@@ -1,0 +1,5015 @@
+{
+ "scene_id": "s0011_v1",
+ "base_scene_id": "s0011",
+ "view": "v1",
+ "variant": "camera",
+ "seed": 20261131,
+ "difficulty": "hard",
+ "generator_version": "1.0.0",
+ "image": {
+  "width": 960,
+  "height": 720,
+  "path": "images/s0011_v1.png",
+  "mask_path": "annotations/s0011/s0011_v1_mask.png",
+  "depth_path": "annotations/s0011/s0011_v1_depth.png"
+ },
+ "camera": {
+  "position": [
+   -5.508000638811887,
+   2.3874452474306276,
+   2.361499184954301
+  ],
+  "target": [
+   -0.396165490983553,
+   6.292648033376834,
+   0.45
+  ],
+  "fov_y_deg": 53.09884682885945,
+  "fx": 720.491228626485,
+  "fy": 720.491228626485,
+  "cx": 480.0,
+  "cy": 360.0,
+  "rotation_world_to_cam": [
+   [
+    0.6070726217692731,
+    -0.7946463564996576,
+    0.0
+   ],
+   [
+    -0.22634531015616424,
+    -0.17291722253273945,
+    -0.9585757323873125
+   ],
+   [
+    0.7617287131705689,
+    0.581925083024767,
+    -0.28483778765839185
+   ]
+  ],
+  "depth_convention": "camera-space z in metres (0 = no surface)"
+ },
+ "room": {
+  "x_min": -9.0,
+  "x_max": 9.0,
+  "y_min": -3.0,
+  "y_max": 16.0,
+  "wall_height": 6.5
+ },
+ "light": {
+  "direction": [
+   -0.22462697293855444,
+   -0.6032557393945746,
+   0.7652615473914569
+  ],
+  "ambient": 0.4310048660555645,
+  "intensity": 0.9667233149255884,
+  "color": [
+   1.0,
+   0.9776802414137958,
+   0.8924410874622526
+  ],
+  "exposure": 0.963935856986497
+ },
+ "instance_ids": {
+  "background": 0,
+  "floor": 1,
+  "wall": 2,
+  "ceiling": 3,
+  "obj_000": 10,
+  "obj_001": 11,
+  "obj_002": 12,
+  "obj_003": 13,
+  "obj_004": 14,
+  "obj_005": 15,
+  "obj_006": 16,
+  "obj_007": 17,
+  "obj_008": 18,
+  "obj_009": 19,
+  "obj_010": 20,
+  "obj_011": 21,
+  "obj_012": 22,
+  "obj_013": 23,
+  "obj_014": 24,
+  "obj_015": 25,
+  "obj_016": 26,
+  "obj_017": 27,
+  "obj_018": 28,
+  "obj_019": 29,
+  "obj_020": 30,
+  "obj_021": 31
+ },
+ "objects": [
+  {
+   "uid": "obj_000",
+   "label": "A20",
+   "cls": "robot",
+   "class_name": "mobile robot",
+   "role": "robot",
+   "shape": "box",
+   "color_name": "red",
+   "instance_id": 10,
+   "center": [
+    1.5212,
+    8.3023,
+    0.22
+   ],
+   "size": [
+    0.9,
+    0.62,
+    0.44
+   ],
+   "yaw": -1.11334,
+   "bottom_z": 0.0,
+   "top_z": 0.44,
+   "footprint": [
+    [
+     1.0443,
+     8.5691
+    ],
+    [
+     1.4418,
+     7.7616
+    ],
+    [
+     1.9981,
+     8.0355
+    ],
+    [
+     1.6006,
+     8.8429
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -0.433,
+    -0.561,
+    9.4063
+   ],
+   "distance_to_camera": 9.433,
+   "pixels_amodal": 2516,
+   "pixels_visible": 989,
+   "visibility": 0.3931,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    406,
+    300,
+    487,
+    343
+   ],
+   "bbox_visible": [
+    407,
+    301,
+    485,
+    339
+   ],
+   "mask_centroid": [
+    426.28,
+    320.21
+   ],
+   "median_depth": 9.2052,
+   "occluded_by": {
+    "obj_004": 824,
+    "obj_005": 1390
+   },
+   "base_visibility": 0.3214,
+   "effective_visibility": 0.3931,
+   "label_tag": {
+    "placed": true,
+    "label": "A20",
+    "anchor": [
+     420,
+     324
+    ],
+    "box": [
+     402,
+     288,
+     438,
+     304
+    ],
+    "mode": "leader"
+   },
+   "tag_cover": 0.0
+  },
+  {
+   "uid": "obj_001",
+   "label": "G02",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 11,
+   "center": [
+    -1.8411,
+    7.3633,
+    0.259
+   ],
+   "size": [
+    0.8366,
+    0.59,
+    0.5179
+   ],
+   "yaw": 1.69987,
+   "bottom_z": 0.0,
+   "top_z": 0.5179,
+   "footprint": [
+    [
+     -1.4947,
+     6.9864
+    ],
+    [
+     -1.6024,
+     7.8161
+    ],
+    [
+     -2.1875,
+     7.7401
+    ],
+    [
+     -2.0798,
+     6.9105
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -1.728,
+    0.3251,
+    6.2876
+   ],
+   "distance_to_camera": 6.5288,
+   "pixels_amodal": 8904,
+   "pixels_visible": 7628,
+   "visibility": 0.8567,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    218,
+    353,
+    344,
+    447
+   ],
+   "bbox_visible": [
+    219,
+    363,
+    343,
+    446
+   ],
+   "mask_centroid": [
+    281.56,
+    403.22
+   ],
+   "median_depth": 6.047,
+   "occluded_by": {
+    "obj_002": 1276
+   },
+   "base_visibility": 1.0,
+   "effective_visibility": 0.8567,
+   "label_tag": {
+    "placed": true,
+    "label": "G02",
+    "anchor": [
+     291,
+     411
+    ],
+    "box": [
+     273,
+     403,
+     310,
+     419
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.0776
+  },
+  {
+   "uid": "obj_002",
+   "label": "D35",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 12,
+   "center": [
+    -1.7967,
+    7.3455,
+    0.6746
+   ],
+   "size": [
+    0.5195,
+    0.4755,
+    0.3135
+   ],
+   "yaw": 1.69987,
+   "bottom_z": 0.5179,
+   "top_z": 0.8314,
+   "footprint": [
+    [
+     -1.5276,
+     7.1185
+    ],
+    [
+     -1.5944,
+     7.6337
+    ],
+    [
+     -2.0659,
+     7.5725
+    ],
+    [
+     -1.9991,
+     7.0573
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -1.6869,
+    -0.0804,
+    6.1927
+   ],
+   "distance_to_camera": 6.4188,
+   "pixels_amodal": 3903,
+   "pixels_visible": 3903,
+   "visibility": 1.0,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    239,
+    323,
+    328,
+    382
+   ],
+   "bbox_visible": [
+    239,
+    324,
+    327,
+    380
+   ],
+   "mask_centroid": [
+    282.72,
+    350.74
+   ],
+   "median_depth": 6.0351,
+   "occluded_by": {},
+   "base_visibility": 1.0,
+   "effective_visibility": 1.0,
+   "label_tag": {
+    "placed": true,
+    "label": "D35",
+    "anchor": [
+     282,
+     351
+    ],
+    "box": [
+     264,
+     343,
+     301,
+     359
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.1517
+  },
+  {
+   "uid": "obj_003",
+   "label": "W41",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 13,
+   "center": [
+    -1.8982,
+    8.4642,
+    0.1607
+   ],
+   "size": [
+    0.4147,
+    0.6083,
+    0.3214
+   ],
+   "yaw": 1.69987,
+   "bottom_z": 0.0,
+   "top_z": 0.3214,
+   "footprint": [
+    [
+     -1.5699,
+     8.2977
+    ],
+    [
+     -1.6233,
+     8.709
+    ],
+    [
+     -2.2265,
+     8.6307
+    ],
+    [
+     -2.1731,
+     8.2194
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -2.6375,
+    0.2418,
+    6.9128
+   ],
+   "distance_to_camera": 7.4028,
+   "pixels_amodal": 3503,
+   "pixels_visible": 2665,
+   "visibility": 0.7608,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    161,
+    358,
+    248,
+    416
+   ],
+   "bbox_visible": [
+    161,
+    358,
+    239,
+    415
+   ],
+   "mask_centroid": [
+    194.48,
+    386.13
+   ],
+   "median_depth": 6.7004,
+   "occluded_by": {
+    "obj_001": 838,
+    "obj_002": 10
+   },
+   "base_visibility": 0.9809,
+   "effective_visibility": 0.7608,
+   "label_tag": {
+    "placed": true,
+    "label": "W41",
+    "anchor": [
+     196,
+     388
+    ],
+    "box": [
+     176,
+     380,
+     216,
+     396
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.2402
+  },
+  {
+   "uid": "obj_004",
+   "label": "C27",
+   "cls": "shelf",
+   "class_name": "shelf rack",
+   "role": "structure",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 14,
+   "center": [
+    0.039,
+    6.789,
+    1.075
+   ],
+   "size": [
+    2.2,
+    0.7,
+    2.15
+   ],
+   "yaw": -2.80916,
+   "bottom_z": 0.0,
+   "top_z": 2.15,
+   "footprint": [
+    [
+     0.9646,
+     7.4788
+    ],
+    [
+     -1.115,
+     6.7609
+    ],
+    [
+     -0.8866,
+     6.0992
+    ],
+    [
+     1.193,
+     6.8171
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -0.1302,
+    -0.7834,
+    7.1531
+   ],
+   "distance_to_camera": 7.1971,
+   "pixels_amodal": 17428,
+   "pixels_visible": 14461,
+   "visibility": 0.8298,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    382,
+    165,
+    532,
+    427
+   ],
+   "bbox_visible": [
+    382,
+    166,
+    531,
+    425
+   ],
+   "mask_centroid": [
+    451.75,
+    294.4
+   ],
+   "median_depth": 6.3872,
+   "occluded_by": {
+    "obj_005": 1457,
+    "obj_006": 896,
+    "obj_007": 356,
+    "obj_008": 494
+   },
+   "base_visibility": 1.0,
+   "effective_visibility": 0.8298,
+   "label_tag": {
+    "placed": true,
+    "label": "C27",
+    "anchor": [
+     456,
+     379
+    ],
+    "box": [
+     438,
+     371,
+     474,
+     387
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.0918
+  },
+  {
+   "uid": "obj_005",
+   "label": "H86",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 15,
+   "center": [
+    0.0458,
+    6.7914,
+    0.5093
+   ],
+   "size": [
+    0.4374,
+    0.5453,
+    0.4186
+   ],
+   "yaw": -2.80916,
+   "bottom_z": 0.3,
+   "top_z": 0.7186,
+   "footprint": [
+    [
+     0.1636,
+     7.1205
+    ],
+    [
+     -0.2499,
+     6.9777
+    ],
+    [
+     -0.0719,
+     6.4622
+    ],
+    [
+     0.3416,
+     6.605
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -0.128,
+    -0.2431,
+    7.3208
+   ],
+   "distance_to_camera": 7.326,
+   "pixels_amodal": 3165,
+   "pixels_visible": 2549,
+   "visibility": 0.8054,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    434,
+    309,
+    501,
+    366
+   ],
+   "bbox_visible": [
+    434,
+    310,
+    499,
+    364
+   ],
+   "mask_centroid": [
+    467.95,
+    336.13
+   ],
+   "median_depth": 7.1455,
+   "occluded_by": {
+    "obj_004": 616
+   },
+   "base_visibility": 0.8,
+   "effective_visibility": 0.8054,
+   "label_tag": {
+    "placed": true,
+    "label": "H86",
+    "anchor": [
+     482,
+     328
+    ],
+    "box": [
+     464,
+     320,
+     501,
+     336
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.2071
+  },
+  {
+   "uid": "obj_006",
+   "label": "P21",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 16,
+   "center": [
+    -0.0017,
+    6.775,
+    1.3221
+   ],
+   "size": [
+    0.5203,
+    0.3864,
+    0.3442
+   ],
+   "yaw": -2.80916,
+   "bottom_z": 1.15,
+   "top_z": 1.4942,
+   "footprint": [
+    [
+     0.1812,
+     7.0425
+    ],
+    [
+     -0.3106,
+     6.8727
+    ],
+    [
+     -0.1845,
+     6.5074
+    ],
+    [
+     0.3073,
+     6.6772
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -0.1438,
+    -1.0087,
+    7.0436
+   ],
+   "distance_to_camera": 7.1169,
+   "pixels_amodal": 2252,
+   "pixels_visible": 1700,
+   "visibility": 0.7549,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    436,
+    235,
+    494,
+    281
+   ],
+   "bbox_visible": [
+    437,
+    236,
+    492,
+    280
+   ],
+   "mask_centroid": [
+    465.49,
+    256.98
+   ],
+   "median_depth": 6.8465,
+   "occluded_by": {
+    "obj_004": 552
+   },
+   "base_visibility": 0.7483,
+   "effective_visibility": 0.7549,
+   "label_tag": {
+    "placed": true,
+    "label": "P21",
+    "anchor": [
+     478,
+     248
+    ],
+    "box": [
+     460,
+     213,
+     496,
+     229
+    ],
+    "mode": "leader"
+   },
+   "tag_cover": 0.0
+  },
+  {
+   "uid": "obj_007",
+   "label": "K90",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 17,
+   "center": [
+    0.4761,
+    6.9399,
+    2.1789
+   ],
+   "size": [
+    0.6021,
+    0.561,
+    0.3578
+   ],
+   "yaw": -2.80916,
+   "bottom_z": 2.0,
+   "top_z": 2.3578,
+   "footprint": [
+    [
+     0.6691,
+     7.3033
+    ],
+    [
+     0.1,
+     7.1068
+    ],
+    [
+     0.2831,
+     6.5765
+    ],
+    [
+     0.8522,
+     6.773
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    0.0152,
+    -1.9666,
+    7.2595
+   ],
+   "distance_to_camera": 7.5211,
+   "pixels_amodal": 2729,
+   "pixels_visible": 1156,
+   "visibility": 0.4236,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    444,
+    146,
+    518,
+    186
+   ],
+   "bbox_visible": [
+    486,
+    146,
+    517,
+    185
+   ],
+   "mask_centroid": [
+    500.44,
+    164.49
+   ],
+   "median_depth": 6.969,
+   "occluded_by": {
+    "obj_004": 132,
+    "obj_008": 1573
+   },
+   "base_visibility": 0.4177,
+   "effective_visibility": 0.4236,
+   "label_tag": {
+    "placed": true,
+    "label": "K90",
+    "anchor": [
+     500,
+     160
+    ],
+    "box": [
+     483,
+     123,
+     518,
+     139
+    ],
+    "mode": "leader"
+   },
+   "tag_cover": 0.0
+  },
+  {
+   "uid": "obj_008",
+   "label": "A62",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 18,
+   "center": [
+    -0.378,
+    6.645,
+    2.2164
+   ],
+   "size": [
+    0.5696,
+    0.5017,
+    0.4327
+   ],
+   "yaw": -2.80916,
+   "bottom_z": 2.0,
+   "top_z": 2.4327,
+   "footprint": [
+    [
+     -0.1906,
+     6.9751
+    ],
+    [
+     -0.729,
+     6.7892
+    ],
+    [
+     -0.5653,
+     6.315
+    ],
+    [
+     -0.0269,
+     6.5009
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -0.269,
+    -1.7582,
+    6.4267
+   ],
+   "distance_to_camera": 6.6683,
+   "pixels_amodal": 3899,
+   "pixels_visible": 3695,
+   "visibility": 0.9477,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    410,
+    137,
+    488,
+    192
+   ],
+   "bbox_visible": [
+    410,
+    137,
+    486,
+    190
+   ],
+   "mask_centroid": [
+    447.35,
+    161.57
+   ],
+   "median_depth": 6.187,
+   "occluded_by": {
+    "obj_004": 204
+   },
+   "base_visibility": 0.8265,
+   "effective_visibility": 0.9477,
+   "label_tag": {
+    "placed": true,
+    "label": "A62",
+    "anchor": [
+     433,
+     159
+    ],
+    "box": [
+     415,
+     151,
+     451,
+     167
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.1567
+  },
+  {
+   "uid": "obj_009",
+   "label": "M91",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 19,
+   "center": [
+    -3.0564,
+    5.0766,
+    0.2799
+   ],
+   "size": [
+    0.5383,
+    0.4046,
+    0.5597
+   ],
+   "yaw": 0.91344,
+   "bottom_z": 0.0,
+   "top_z": 0.5597,
+   "footprint": [
+    [
+     -3.0607,
+     4.7399
+    ],
+    [
+     -2.7318,
+     5.166
+    ],
+    [
+     -3.0521,
+     5.4133
+    ],
+    [
+     -3.381,
+     4.9872
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -0.6487,
+    0.9755,
+    4.0252
+   ],
+   "distance_to_camera": 4.1922,
+   "pixels_amodal": 10924,
+   "pixels_visible": 10924,
+   "visibility": 1.0,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    321,
+    464,
+    411,
+    614
+   ],
+   "bbox_visible": [
+    321,
+    465,
+    409,
+    612
+   ],
+   "mask_centroid": [
+    365.07,
+    537.33
+   ],
+   "median_depth": 3.795,
+   "occluded_by": {},
+   "base_visibility": 1.0,
+   "effective_visibility": 1.0,
+   "label_tag": {
+    "placed": true,
+    "label": "M91",
+    "anchor": [
+     365,
+     518
+    ],
+    "box": [
+     346,
+     510,
+     385,
+     526
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.058
+  },
+  {
+   "uid": "obj_010",
+   "label": "W47",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 20,
+   "center": [
+    -2.7933,
+    5.5148,
+    0.2529
+   ],
+   "size": [
+    0.477,
+    0.6504,
+    0.5057
+   ],
+   "yaw": 0.91344,
+   "bottom_z": 0.0,
+   "top_z": 0.5057,
+   "footprint": [
+    [
+     -2.6816,
+     5.1272
+    ],
+    [
+     -2.3901,
+     5.5049
+    ],
+    [
+     -2.905,
+     5.9023
+    ],
+    [
+     -3.1965,
+     5.5247
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    -0.8371,
+    0.866,
+    4.4884
+   ],
+   "distance_to_camera": 4.6472,
+   "pixels_amodal": 12062,
+   "pixels_visible": 5494,
+   "visibility": 0.4555,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    288,
+    441,
+    406,
+    564
+   ],
+   "bbox_visible": [
+    288,
+    442,
+    403,
+    563
+   ],
+   "mask_centroid": [
+    325.89,
+    488.41
+   ],
+   "median_depth": 4.276,
+   "occluded_by": {
+    "obj_009": 6568
+   },
+   "base_visibility": 0.3706,
+   "effective_visibility": 0.4555,
+   "label_tag": {
+    "placed": true,
+    "label": "W47",
+    "anchor": [
+     305,
+     467
+    ],
+    "box": [
+     285,
+     459,
+     325,
+     475
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.1034
+  },
+  {
+   "uid": "obj_011",
+   "label": "L43",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 21,
+   "center": [
+    2.1534,
+    6.9908,
+    0.2186
+   ],
+   "size": [
+    0.5505,
+    0.6103,
+    0.4372
+   ],
+   "yaw": 0.92636,
+   "bottom_z": 0.0,
+   "top_z": 0.4372,
+   "footprint": [
+    [
+     2.2319,
+     6.5874
+    ],
+    [
+     2.5627,
+     7.0276
+    ],
+    [
+     2.0748,
+     7.3942
+    ],
+    [
+     1.744,
+     6.9541
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    0.9929,
+    -0.476,
+    9.1251
+   ],
+   "distance_to_camera": 9.1913,
+   "pixels_amodal": 2557,
+   "pixels_visible": 2039,
+   "visibility": 0.7974,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    528,
+    299,
+    592,
+    348
+   ],
+   "bbox_visible": [
+    528,
+    300,
+    586,
+    346
+   ],
+   "mask_centroid": [
+    553.29,
+    320.01
+   ],
+   "median_depth": 8.8776,
+   "occluded_by": {
+    "obj_015": 288,
+    "obj_019": 337,
+    "obj_020": 92
+   },
+   "base_visibility": 0.5331,
+   "effective_visibility": 0.7974,
+   "label_tag": {
+    "placed": true,
+    "label": "L43",
+    "anchor": [
+     548,
+     321
+    ],
+    "box": [
+     531,
+     279,
+     566,
+     295
+    ],
+    "mode": "leader"
+   },
+   "tag_cover": 0.1314
+  },
+  {
+   "uid": "obj_012",
+   "label": "P99",
+   "cls": "barrel",
+   "class_name": "barrel",
+   "role": "item",
+   "shape": "cyl",
+   "color_name": "red",
+   "instance_id": 22,
+   "center": [
+    1.3507,
+    4.9305,
+    0.44
+   ],
+   "size": [
+    0.58,
+    0.58,
+    0.88
+   ],
+   "yaw": -3.09557,
+   "bottom_z": 0.0,
+   "top_z": 0.88,
+   "footprint": null,
+   "collides": true,
+   "camera_xyz": [
+    2.1429,
+    -0.1503,
+    7.2517
+   ],
+   "distance_to_camera": 7.5632,
+   "pixels_amodal": 5768,
+   "pixels_visible": 5241,
+   "visibility": 0.9086,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    660,
+    296,
+    729,
+    397
+   ],
+   "bbox_visible": [
+    660,
+    297,
+    727,
+    396
+   ],
+   "mask_centroid": [
+    691.79,
+    345.59
+   ],
+   "median_depth": 7.0253,
+   "occluded_by": {
+    "obj_013": 286,
+    "obj_018": 241
+   },
+   "base_visibility": 0.7933,
+   "effective_visibility": 0.9086,
+   "label_tag": {
+    "placed": true,
+    "label": "P99",
+    "anchor": [
+     693,
+     342
+    ],
+    "box": [
+     675,
+     334,
+     711,
+     350
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.1099
+  },
+  {
+   "uid": "obj_013",
+   "label": "K48",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 23,
+   "center": [
+    1.3507,
+    4.9305,
+    1.05
+   ],
+   "size": [
+    0.2855,
+    0.2855,
+    0.3399
+   ],
+   "yaw": -3.09557,
+   "bottom_z": 0.88,
+   "top_z": 1.2199,
+   "footprint": [
+    [
+     1.4868,
+     5.0797
+    ],
+    [
+     1.2015,
+     5.0665
+    ],
+    [
+     1.2147,
+     4.7813
+    ],
+    [
+     1.4999,
+     4.7945
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    2.1429,
+    -0.735,
+    7.0779
+   ],
+   "distance_to_camera": 7.4316,
+   "pixels_amodal": 1462,
+   "pixels_visible": 1462,
+   "visibility": 1.0,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    677,
+    264,
+    720,
+    308
+   ],
+   "bbox_visible": [
+    678,
+    265,
+    719,
+    306
+   ],
+   "mask_centroid": [
+    697.58,
+    284.8
+   ],
+   "median_depth": 6.9738,
+   "occluded_by": {},
+   "base_visibility": 1.0,
+   "effective_visibility": 1.0,
+   "label_tag": {
+    "placed": true,
+    "label": "K48",
+    "anchor": [
+     697,
+     284
+    ],
+    "box": [
+     680,
+     243,
+     715,
+     259
+    ],
+    "mode": "leader"
+   },
+   "tag_cover": 0.0
+  },
+  {
+   "uid": "obj_014",
+   "label": "C79",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 24,
+   "center": [
+    -3.1522,
+    3.9568,
+    0.2135
+   ],
+   "size": [
+    0.4664,
+    0.4137,
+    0.427
+   ],
+   "yaw": 2.99418,
+   "bottom_z": 0.0,
+   "top_z": 0.427,
+   "footprint": [
+    [
+     -2.8911,
+     4.1271
+    ],
+    [
+     -3.3525,
+     4.1956
+    ],
+    [
+     -3.4133,
+     3.7864
+    ],
+    [
+     -2.9519,
+     3.7179
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    0.1831,
+    1.2544,
+    3.3195
+   ],
+   "distance_to_camera": 3.5534,
+   "pixels_amodal": 16558,
+   "pixels_visible": 16558,
+   "visibility": 1.0,
+   "in_frame_fraction": 0.9998,
+   "behind_camera": false,
+   "bbox_amodal": [
+    451,
+    554,
+    590,
+    720
+   ],
+   "bbox_visible": [
+    452,
+    555,
+    589,
+    720
+   ],
+   "mask_centroid": [
+    518.87,
+    634.31
+   ],
+   "median_depth": 3.1852,
+   "occluded_by": {},
+   "base_visibility": 1.0,
+   "effective_visibility": 0.9998,
+   "label_tag": {
+    "placed": true,
+    "label": "C79",
+    "anchor": [
+     519,
+     634
+    ],
+    "box": [
+     501,
+     626,
+     537,
+     642
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.0348
+  },
+  {
+   "uid": "obj_015",
+   "label": "Y73",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 25,
+   "center": [
+    1.4462,
+    6.0875,
+    0.1556
+   ],
+   "size": [
+    0.628,
+    0.5118,
+    0.3111
+   ],
+   "yaw": 2.99627,
+   "bottom_z": 0.0,
+   "top_z": 0.3111,
+   "footprint": [
+    [
+     1.7939,
+     6.2952
+    ],
+    [
+     1.1725,
+     6.3861
+    ],
+    [
+     1.0984,
+     5.8798
+    ],
+    [
+     1.7198,
+     5.7888
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    1.2815,
+    -0.0993,
+    8.0787
+   ],
+   "distance_to_camera": 8.1803,
+   "pixels_amodal": 2592,
+   "pixels_visible": 451,
+   "visibility": 0.174,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    558,
+    328,
+    632,
+    377
+   ],
+   "bbox_visible": [
+    558,
+    335,
+    574,
+    369
+   ],
+   "mask_centroid": [
+    565.76,
+    351.45
+   ],
+   "median_depth": 7.9759,
+   "occluded_by": {
+    "obj_019": 2141
+   },
+   "base_visibility": 0.1202,
+   "effective_visibility": 0.174,
+   "label_tag": {
+    "placed": true,
+    "label": "Y73",
+    "anchor": [
+     565,
+     359
+    ],
+    "box": [
+     548,
+     330,
+     583,
+     346
+    ],
+    "mode": "leader"
+   },
+   "tag_cover": 0.3126
+  },
+  {
+   "uid": "obj_016",
+   "label": "F36",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 26,
+   "center": [
+    -2.4195,
+    4.1499,
+    0.2323
+   ],
+   "size": [
+    0.6559,
+    0.621,
+    0.4646
+   ],
+   "yaw": 1.51659,
+   "bottom_z": 0.0,
+   "top_z": 0.4646,
+   "footprint": [
+    [
+     -2.1272,
+     3.8056
+    ],
+    [
+     -2.0917,
+     4.4605
+    ],
+    [
+     -2.7118,
+     4.4942
+    ],
+    [
+     -2.7473,
+     3.8393
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    0.4744,
+    1.0372,
+    3.9847
+   ],
+   "distance_to_camera": 4.1447,
+   "pixels_amodal": 19277,
+   "pixels_visible": 9231,
+   "visibility": 0.4789,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    484,
+    473,
+    651,
+    638
+   ],
+   "bbox_visible": [
+    484,
+    502,
+    649,
+    633
+   ],
+   "mask_centroid": [
+    577.92,
+    556.03
+   ],
+   "median_depth": 3.7507,
+   "occluded_by": {
+    "obj_014": 4420,
+    "obj_017": 5626
+   },
+   "base_visibility": 0.291,
+   "effective_visibility": 0.4789,
+   "label_tag": {
+    "placed": true,
+    "label": "F36",
+    "anchor": [
+     611,
+     564
+    ],
+    "box": [
+     594,
+     556,
+     629,
+     572
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.0607
+  },
+  {
+   "uid": "obj_017",
+   "label": "A49",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 27,
+   "center": [
+    -2.4398,
+    4.154,
+    0.6371
+   ],
+   "size": [
+    0.5168,
+    0.5431,
+    0.345
+   ],
+   "yaw": 1.51659,
+   "bottom_z": 0.4646,
+   "top_z": 0.8096,
+   "footprint": [
+    [
+     -2.1826,
+     3.8813
+    ],
+    [
+     -2.1546,
+     4.3973
+    ],
+    [
+     -2.697,
+     4.4268
+    ],
+    [
+     -2.725,
+     3.9107
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    0.4588,
+    0.653,
+    3.8563
+   ],
+   "distance_to_camera": 3.938,
+   "pixels_amodal": 12514,
+   "pixels_visible": 12514,
+   "visibility": 1.0,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    496,
+    425,
+    637,
+    549
+   ],
+   "bbox_visible": [
+    496,
+    426,
+    636,
+    548
+   ],
+   "mask_centroid": [
+    564.68,
+    483.87
+   ],
+   "median_depth": 3.696,
+   "occluded_by": {},
+   "base_visibility": 1.0,
+   "effective_visibility": 1.0,
+   "label_tag": {
+    "placed": true,
+    "label": "A49",
+    "anchor": [
+     565,
+     484
+    ],
+    "box": [
+     547,
+     476,
+     583,
+     492
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.046
+  },
+  {
+   "uid": "obj_018",
+   "label": "Y91",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 28,
+   "center": [
+    0.6344,
+    4.1745,
+    0.1678
+   ],
+   "size": [
+    0.439,
+    0.6604,
+    0.3356
+   ],
+   "yaw": 2.25412,
+   "bottom_z": 0.0,
+   "top_z": 0.3356,
+   "footprint": [
+    [
+     1.029,
+     4.2127
+    ],
+    [
+     0.7518,
+     4.5532
+    ],
+    [
+     0.2397,
+     4.1362
+    ],
+    [
+     0.5169,
+     3.7957
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    2.3088,
+    0.4035,
+    6.3436
+   ],
+   "distance_to_camera": 6.7627,
+   "pixels_amodal": 4207,
+   "pixels_visible": 4207,
+   "visibility": 1.0,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    703,
+    375,
+    787,
+    440
+   ],
+   "bbox_visible": [
+    704,
+    376,
+    786,
+    438
+   ],
+   "mask_centroid": [
+    743.65,
+    406.63
+   ],
+   "median_depth": 6.069,
+   "occluded_by": {},
+   "base_visibility": 1.0,
+   "effective_visibility": 1.0,
+   "label_tag": {
+    "placed": true,
+    "label": "Y91",
+    "anchor": [
+     742,
+     406
+    ],
+    "box": [
+     725,
+     398,
+     760,
+     414
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.1331
+  },
+  {
+   "uid": "obj_019",
+   "label": "L51",
+   "cls": "barrel",
+   "class_name": "barrel",
+   "role": "item",
+   "shape": "cyl",
+   "color_name": "green",
+   "instance_id": 29,
+   "center": [
+    -0.083,
+    5.1508,
+    0.44
+   ],
+   "size": [
+    0.58,
+    0.58,
+    0.88
+   ],
+   "yaw": 1.23685,
+   "bottom_z": 0.0,
+   "top_z": 0.88,
+   "footprint": null,
+   "collides": true,
+   "camera_xyz": [
+    1.0975,
+    0.1362,
+    6.2877
+   ],
+   "distance_to_camera": 6.3842,
+   "pixels_amodal": 7541,
+   "pixels_visible": 7078,
+   "visibility": 0.9386,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    570,
+    318,
+    645,
+    437
+   ],
+   "bbox_visible": [
+    571,
+    320,
+    643,
+    435
+   ],
+   "mask_centroid": [
+    605.47,
+    379.0
+   ],
+   "median_depth": 6.0634,
+   "occluded_by": {
+    "obj_020": 463
+   },
+   "base_visibility": 1.0,
+   "effective_visibility": 0.9386,
+   "label_tag": {
+    "placed": true,
+    "label": "L51",
+    "anchor": [
+     606,
+     365
+    ],
+    "box": [
+     589,
+     357,
+     624,
+     373
+    ],
+    "mode": "inside"
+   },
+   "tag_cover": 0.0997
+  },
+  {
+   "uid": "obj_020",
+   "label": "Z22",
+   "cls": "box",
+   "class_name": "cardboard box",
+   "role": "item",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 30,
+   "center": [
+    -0.083,
+    5.1508,
+    1.0172
+   ],
+   "size": [
+    0.2817,
+    0.2817,
+    0.2745
+   ],
+   "yaw": 1.23685,
+   "bottom_z": 0.88,
+   "top_z": 1.1545,
+   "footprint": [
+    [
+     0.0039,
+     4.9715
+    ],
+    [
+     0.0962,
+     5.2377
+    ],
+    [
+     -0.1699,
+     5.33
+    ],
+    [
+     -0.2623,
+     5.0638
+    ]
+   ],
+   "collides": true,
+   "camera_xyz": [
+    1.0975,
+    -0.4172,
+    6.1233
+   ],
+   "distance_to_camera": 6.2349,
+   "pixels_amodal": 1748,
+   "pixels_visible": 1748,
+   "visibility": 1.0,
+   "in_frame_fraction": 1.0,
+   "behind_camera": false,
+   "bbox_amodal": [
+    584,
+    290,
+    636,
+    334
+   ],
+   "bbox_visible": [
+    585,
+    291,
+    634,
+    332
+   ],
+   "mask_centroid": [
+    608.81,
+    310.6
+   ],
+   "median_depth": 6.0275,
+   "occluded_by": {},
+   "base_visibility": 1.0,
+   "effective_visibility": 1.0,
+   "label_tag": {
+    "placed": true,
+    "label": "Z22",
+    "anchor": [
+     609,
+     311
+    ],
+    "box": [
+     591,
+     269,
+     627,
+     285
+    ],
+    "mode": "leader"
+   },
+   "tag_cover": 0.0
+  },
+  {
+   "uid": "obj_021",
+   "label": "G97",
+   "cls": "entrance",
+   "class_name": "entrance doorway",
+   "role": "entrance",
+   "shape": "box",
+   "color_name": null,
+   "instance_id": 31,
+   "center": [
+    -3.6827,
+    15.965,
+    1.4
+   ],
+   "size": [
+    2.6,
+    0.06,
+    2.8
+   ],
+   "yaw": 0.0,
+   "bottom_z": 0.0,
+   "top_z": 2.8,
+   "footprint": [
+    [
+     -4.9827,
+     15.935
+    ],
+    [
+     -2.3827,
+     15.935
+    ],
+    [
+     -2.3827,
+     15.995
+    ],
+    [
+     -4.9827,
+     15.995
+    ]
+   ],
+   "collides": false,
+   "camera_xyz": [
+    -9.6812,
+    -1.8393,
+    9.5654
+   ],
+   "distance_to_camera": 13.7334,
+   "pixels_amodal": 0,
+   "pixels_visible": 0,
+   "visibility": 0.0,
+   "in_frame_fraction": 0.0,
+   "behind_camera": false,
+   "bbox_amodal": null,
+   "bbox_visible": null,
+   "mask_centroid": null,
+   "median_depth": null,
+   "occluded_by": {},
+   "base_visibility": null,
+   "effective_visibility": 0.0,
+   "label_tag": {
+    "placed": false
+   },
+   "tag_cover": 0.0
+  }
+ ],
+ "relations": {
+  "support": [
+   {
+    "child": "obj_000",
+    "parent": "floor",
+    "overlap_area": 0.558
+   },
+   {
+    "child": "obj_001",
+    "parent": "floor",
+    "overlap_area": 0.49355
+   },
+   {
+    "child": "obj_002",
+    "parent": "obj_001",
+    "overlap_area": 0.24699
+   },
+   {
+    "child": "obj_003",
+    "parent": "floor",
+    "overlap_area": 0.2523
+   },
+   {
+    "child": "obj_004",
+    "parent": "floor",
+    "overlap_area": 0.0256
+   },
+   {
+    "child": "obj_005",
+    "parent": "obj_004",
+    "overlap_area": 0.23855
+   },
+   {
+    "child": "obj_006",
+    "parent": "obj_004",
+    "overlap_area": 0.20102
+   },
+   {
+    "child": "obj_007",
+    "parent": "obj_004",
+    "overlap_area": 0.33776
+   },
+   {
+    "child": "obj_008",
+    "parent": "obj_004",
+    "overlap_area": 0.28574
+   },
+   {
+    "child": "obj_009",
+    "parent": "floor",
+    "overlap_area": 0.2178
+   },
+   {
+    "child": "obj_010",
+    "parent": "floor",
+    "overlap_area": 0.31029
+   },
+   {
+    "child": "obj_011",
+    "parent": "floor",
+    "overlap_area": 0.33601
+   },
+   {
+    "child": "obj_012",
+    "parent": "floor",
+    "overlap_area": 0.2612
+   },
+   {
+    "child": "obj_013",
+    "parent": "obj_012",
+    "overlap_area": 0.08152
+   },
+   {
+    "child": "obj_014",
+    "parent": "floor",
+    "overlap_area": 0.19296
+   },
+   {
+    "child": "obj_015",
+    "parent": "floor",
+    "overlap_area": 0.32139
+   },
+   {
+    "child": "obj_016",
+    "parent": "floor",
+    "overlap_area": 0.4073
+   },
+   {
+    "child": "obj_017",
+    "parent": "obj_016",
+    "overlap_area": 0.2807
+   },
+   {
+    "child": "obj_018",
+    "parent": "floor",
+    "overlap_area": 0.28994
+   },
+   {
+    "child": "obj_019",
+    "parent": "floor",
+    "overlap_area": 0.2612
+   },
+   {
+    "child": "obj_020",
+    "parent": "obj_019",
+    "overlap_area": 0.07937
+   }
+  ],
+  "on_floor": [
+   "obj_000",
+   "obj_001",
+   "obj_003",
+   "obj_004",
+   "obj_009",
+   "obj_010",
+   "obj_011",
+   "obj_012",
+   "obj_014",
+   "obj_015",
+   "obj_016",
+   "obj_018",
+   "obj_019"
+  ],
+  "contacts": [
+   {
+    "a": "obj_001",
+    "b": "obj_002",
+    "kind": "vertical"
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_005",
+    "kind": "vertical"
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_006",
+    "kind": "vertical"
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_007",
+    "kind": "vertical"
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_008",
+    "kind": "vertical"
+   },
+   {
+    "a": "obj_009",
+    "b": "obj_010",
+    "kind": "lateral"
+   },
+   {
+    "a": "obj_012",
+    "b": "obj_013",
+    "kind": "vertical"
+   },
+   {
+    "a": "obj_016",
+    "b": "obj_017",
+    "kind": "vertical"
+   },
+   {
+    "a": "obj_019",
+    "b": "obj_020",
+    "kind": "vertical"
+   }
+  ],
+  "stack_above": {
+   "obj_000": [],
+   "obj_001": [
+    "obj_002"
+   ],
+   "obj_002": [],
+   "obj_003": [],
+   "obj_004": [
+    "obj_005",
+    "obj_006",
+    "obj_007",
+    "obj_008"
+   ],
+   "obj_005": [],
+   "obj_006": [],
+   "obj_007": [],
+   "obj_008": [],
+   "obj_009": [],
+   "obj_010": [],
+   "obj_011": [],
+   "obj_012": [
+    "obj_013"
+   ],
+   "obj_013": [],
+   "obj_014": [],
+   "obj_015": [],
+   "obj_016": [
+    "obj_017"
+   ],
+   "obj_017": [],
+   "obj_018": [],
+   "obj_019": [
+    "obj_020"
+   ],
+   "obj_020": []
+  },
+  "children": {
+   "obj_001": [
+    "obj_002"
+   ],
+   "obj_004": [
+    "obj_005",
+    "obj_006",
+    "obj_007",
+    "obj_008"
+   ],
+   "obj_012": [
+    "obj_013"
+   ],
+   "obj_016": [
+    "obj_017"
+   ],
+   "obj_019": [
+    "obj_020"
+   ]
+  },
+  "parents": {
+   "obj_000": [
+    "floor"
+   ],
+   "obj_001": [
+    "floor"
+   ],
+   "obj_002": [
+    "obj_001"
+   ],
+   "obj_003": [
+    "floor"
+   ],
+   "obj_004": [
+    "floor"
+   ],
+   "obj_005": [
+    "obj_004"
+   ],
+   "obj_006": [
+    "obj_004"
+   ],
+   "obj_007": [
+    "obj_004"
+   ],
+   "obj_008": [
+    "obj_004"
+   ],
+   "obj_009": [
+    "floor"
+   ],
+   "obj_010": [
+    "floor"
+   ],
+   "obj_011": [
+    "floor"
+   ],
+   "obj_012": [
+    "floor"
+   ],
+   "obj_013": [
+    "obj_012"
+   ],
+   "obj_014": [
+    "floor"
+   ],
+   "obj_015": [
+    "floor"
+   ],
+   "obj_016": [
+    "floor"
+   ],
+   "obj_017": [
+    "obj_016"
+   ],
+   "obj_018": [
+    "floor"
+   ],
+   "obj_019": [
+    "floor"
+   ],
+   "obj_020": [
+    "obj_019"
+   ]
+  },
+  "gaps": [
+   {
+    "a": "obj_000",
+    "b": "obj_001",
+    "gap": 2.7518,
+    "closest_a": [
+     1.0443,
+     8.5691
+    ],
+    "closest_b": [
+     -1.6024,
+     7.8161
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_000",
+    "b": "obj_003",
+    "gap": 2.6283,
+    "closest_a": [
+     1.0443,
+     8.5691
+    ],
+    "closest_b": [
+     -1.5699,
+     8.2977
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_000",
+    "b": "obj_004",
+    "gap": 0.5548,
+    "closest_a": [
+     1.4418,
+     7.7616
+    ],
+    "closest_b": [
+     0.9646,
+     7.4788
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_000",
+    "b": "obj_011",
+    "gap": 0.6092,
+    "closest_a": [
+     1.8057,
+     7.9408
+    ],
+    "closest_b": [
+     2.0748,
+     7.3942
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_000",
+    "b": "obj_012",
+    "gap": 2.5436,
+    "closest_a": [
+     1.4418,
+     7.7616
+    ],
+    "closest_b": [
+     1.3374,
+     5.2202
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004",
+     "obj_011",
+     "obj_015"
+    ]
+   },
+   {
+    "a": "obj_000",
+    "b": "obj_015",
+    "gap": 1.4,
+    "closest_a": [
+     1.4418,
+     7.7616
+    ],
+    "closest_b": [
+     1.2391,
+     6.3764
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004",
+     "obj_011"
+    ]
+   },
+   {
+    "a": "obj_000",
+    "b": "obj_018",
+    "gap": 3.2818,
+    "closest_a": [
+     1.4418,
+     7.7616
+    ],
+    "closest_b": [
+     0.7518,
+     4.5532
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004",
+     "obj_012",
+     "obj_015"
+    ]
+   },
+   {
+    "a": "obj_000",
+    "b": "obj_019",
+    "gap": 2.7343,
+    "closest_a": [
+     1.4418,
+     7.7616
+    ],
+    "closest_b": [
+     0.0797,
+     5.3908
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004"
+    ]
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_003",
+    "gap": 0.4735,
+    "closest_a": [
+     -1.6024,
+     7.8161
+    ],
+    "closest_b": [
+     -1.6634,
+     8.2856
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_004",
+    "gap": 0.4417,
+    "closest_a": [
+     -1.4947,
+     6.9864
+    ],
+    "closest_b": [
+     -1.115,
+     6.7609
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_009",
+    "gap": 1.7853,
+    "closest_a": [
+     -2.0798,
+     6.9105
+    ],
+    "closest_b": [
+     -3.0521,
+     5.4133
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_010"
+    ]
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_010",
+    "gap": 1.3023,
+    "closest_a": [
+     -2.0798,
+     6.9105
+    ],
+    "closest_b": [
+     -2.8755,
+     5.8796
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_011",
+    "gap": 3.2389,
+    "closest_a": [
+     -1.4947,
+     6.9864
+    ],
+    "closest_b": [
+     1.744,
+     6.9541
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004"
+    ]
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_012",
+    "gap": 3.2225,
+    "closest_a": [
+     -1.4947,
+     6.9864
+    ],
+    "closest_b": [
+     1.1364,
+     5.1259
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004",
+     "obj_019"
+    ]
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_014",
+    "gap": 2.8992,
+    "closest_a": [
+     -2.0798,
+     6.9105
+    ],
+    "closest_b": [
+     -2.8911,
+     4.1271
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_009",
+     "obj_010",
+     "obj_016"
+    ]
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_015",
+    "gap": 2.734,
+    "closest_a": [
+     -1.4947,
+     6.9864
+    ],
+    "closest_b": [
+     1.1725,
+     6.3861
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004"
+    ]
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_016",
+    "gap": 2.447,
+    "closest_a": [
+     -2.0798,
+     6.9105
+    ],
+    "closest_b": [
+     -2.2124,
+     4.4671
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_010"
+    ]
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_018",
+    "gap": 3.3054,
+    "closest_a": [
+     -1.4947,
+     6.9864
+    ],
+    "closest_b": [
+     0.5922,
+     4.4232
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004",
+     "obj_019"
+    ]
+   },
+   {
+    "a": "obj_001",
+    "b": "obj_019",
+    "gap": 2.0263,
+    "closest_a": [
+     -1.4947,
+     6.9864
+    ],
+    "closest_b": [
+     -0.2728,
+     5.3701
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004"
+    ]
+   },
+   {
+    "a": "obj_003",
+    "b": "obj_004",
+    "gap": 1.6012,
+    "closest_a": [
+     -1.5699,
+     8.2977
+    ],
+    "closest_b": [
+     -1.0474,
+     6.7842
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_001"
+    ]
+   },
+   {
+    "a": "obj_003",
+    "b": "obj_009",
+    "gap": 2.9406,
+    "closest_a": [
+     -2.1731,
+     8.2194
+    ],
+    "closest_b": [
+     -3.0521,
+     5.4133
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_001",
+     "obj_010"
+    ]
+   },
+   {
+    "a": "obj_003",
+    "b": "obj_010",
+    "gap": 2.4299,
+    "closest_a": [
+     -2.1731,
+     8.2194
+    ],
+    "closest_b": [
+     -2.905,
+     5.9023
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_001"
+    ]
+   },
+   {
+    "a": "obj_003",
+    "b": "obj_011",
+    "gap": 3.5759,
+    "closest_a": [
+     -1.5699,
+     8.2977
+    ],
+    "closest_b": [
+     1.744,
+     6.9541
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004"
+    ]
+   },
+   {
+    "a": "obj_003",
+    "b": "obj_015",
+    "gap": 3.3429,
+    "closest_a": [
+     -1.5699,
+     8.2977
+    ],
+    "closest_b": [
+     1.1725,
+     6.3861
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_001",
+     "obj_004"
+    ]
+   },
+   {
+    "a": "obj_003",
+    "b": "obj_016",
+    "gap": 3.7489,
+    "closest_a": [
+     -2.1731,
+     8.2194
+    ],
+    "closest_b": [
+     -2.3762,
+     4.476
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_001",
+     "obj_009",
+     "obj_010"
+    ]
+   },
+   {
+    "a": "obj_003",
+    "b": "obj_019",
+    "gap": 3.1906,
+    "closest_a": [
+     -1.5699,
+     8.2977
+    ],
+    "closest_b": [
+     -0.2095,
+     5.4117
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_001",
+     "obj_004"
+    ]
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_009",
+    "gap": 2.0678,
+    "closest_a": [
+     -0.8866,
+     6.0992
+    ],
+    "closest_b": [
+     -2.7318,
+     5.166
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_010"
+    ]
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_010",
+    "gap": 1.6167,
+    "closest_a": [
+     -0.8866,
+     6.0992
+    ],
+    "closest_b": [
+     -2.3901,
+     5.5049
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_011",
+    "gap": 0.5678,
+    "closest_a": [
+     1.193,
+     6.8171
+    ],
+    "closest_b": [
+     1.744,
+     6.9541
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_012",
+    "gap": 1.5449,
+    "closest_a": [
+     0.7587,
+     6.6672
+    ],
+    "closest_b": [
+     1.2629,
+     5.2069
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_015"
+    ]
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_014",
+    "gap": 2.812,
+    "closest_a": [
+     -0.8866,
+     6.0992
+    ],
+    "closest_b": [
+     -2.8911,
+     4.1271
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_016"
+    ]
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_015",
+    "gap": 0.4007,
+    "closest_a": [
+     1.0418,
+     6.7649
+    ],
+    "closest_b": [
+     1.1725,
+     6.3861
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_016",
+    "gap": 2.0341,
+    "closest_a": [
+     -0.8866,
+     6.0992
+    ],
+    "closest_b": [
+     -2.0917,
+     4.4605
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_018",
+    "gap": 1.996,
+    "closest_a": [
+     0.1004,
+     6.4399
+    ],
+    "closest_b": [
+     0.7518,
+     4.5532
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_012",
+     "obj_019"
+    ]
+   },
+   {
+    "a": "obj_004",
+    "b": "obj_019",
+    "gap": 0.8708,
+    "closest_a": [
+     -0.4937,
+     6.2348
+    ],
+    "closest_b": [
+     -0.2095,
+     5.4117
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_009",
+    "b": "obj_012",
+    "gap": 3.801,
+    "closest_a": [
+     -2.7318,
+     5.166
+    ],
+    "closest_b": [
+     1.061,
+     4.9172
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_010",
+     "obj_018",
+     "obj_019"
+    ]
+   },
+   {
+    "a": "obj_009",
+    "b": "obj_014",
+    "gap": 0.5813,
+    "closest_a": [
+     -3.0607,
+     4.7399
+    ],
+    "closest_b": [
+     -3.1461,
+     4.165
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_016"
+    ]
+   },
+   {
+    "a": "obj_009",
+    "b": "obj_015",
+    "gap": 3.8962,
+    "closest_a": [
+     -2.7318,
+     5.166
+    ],
+    "closest_b": [
+     1.0984,
+     5.8798
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_010",
+     "obj_019"
+    ]
+   },
+   {
+    "a": "obj_009",
+    "b": "obj_016",
+    "gap": 0.4264,
+    "closest_a": [
+     -3.0493,
+     4.7547
+    ],
+    "closest_b": [
+     -2.7118,
+     4.4942
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_014"
+    ]
+   },
+   {
+    "a": "obj_009",
+    "b": "obj_018",
+    "gap": 3.145,
+    "closest_a": [
+     -2.7318,
+     5.166
+    ],
+    "closest_b": [
+     0.2397,
+     4.1362
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_010"
+    ]
+   },
+   {
+    "a": "obj_009",
+    "b": "obj_019",
+    "gap": 2.3596,
+    "closest_a": [
+     -2.7318,
+     5.166
+    ],
+    "closest_b": [
+     -0.3723,
+     5.1717
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_010"
+    ]
+   },
+   {
+    "a": "obj_010",
+    "b": "obj_012",
+    "gap": 3.4953,
+    "closest_a": [
+     -2.3901,
+     5.5049
+    ],
+    "closest_b": [
+     1.0674,
+     4.9926
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_019"
+    ]
+   },
+   {
+    "a": "obj_010",
+    "b": "obj_014",
+    "gap": 1.0218,
+    "closest_a": [
+     -2.6816,
+     5.1272
+    ],
+    "closest_b": [
+     -2.8911,
+     4.1271
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_009",
+     "obj_016"
+    ]
+   },
+   {
+    "a": "obj_010",
+    "b": "obj_015",
+    "gap": 3.5086,
+    "closest_a": [
+     -2.3901,
+     5.5049
+    ],
+    "closest_b": [
+     1.0984,
+     5.8798
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004",
+     "obj_019"
+    ]
+   },
+   {
+    "a": "obj_010",
+    "b": "obj_016",
+    "gap": 0.6338,
+    "closest_a": [
+     -2.6816,
+     5.1272
+    ],
+    "closest_b": [
+     -2.7118,
+     4.4942
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_009"
+    ]
+   },
+   {
+    "a": "obj_010",
+    "b": "obj_018",
+    "gap": 2.9646,
+    "closest_a": [
+     -2.3901,
+     5.5049
+    ],
+    "closest_b": [
+     0.2397,
+     4.1362
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_010",
+    "b": "obj_019",
+    "gap": 2.0452,
+    "closest_a": [
+     -2.3901,
+     5.5049
+    ],
+    "closest_b": [
+     -0.3723,
+     5.1717
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_011",
+    "b": "obj_012",
+    "gap": 1.5867,
+    "closest_a": [
+     2.2319,
+     6.5874
+    ],
+    "closest_b": [
+     1.484,
+     5.1881
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_015"
+    ]
+   },
+   {
+    "a": "obj_011",
+    "b": "obj_015",
+    "gap": 0.4968,
+    "closest_a": [
+     2.0924,
+     6.6923
+    ],
+    "closest_b": [
+     1.7939,
+     6.2952
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_011",
+    "b": "obj_018",
+    "gap": 2.5157,
+    "closest_a": [
+     2.2319,
+     6.5874
+    ],
+    "closest_b": [
+     0.7518,
+     4.5532
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_012",
+     "obj_015"
+    ]
+   },
+   {
+    "a": "obj_011",
+    "b": "obj_019",
+    "gap": 2.2778,
+    "closest_a": [
+     1.744,
+     6.9541
+    ],
+    "closest_b": [
+     0.1363,
+     5.3405
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_004",
+     "obj_015"
+    ]
+   },
+   {
+    "a": "obj_012",
+    "b": "obj_015",
+    "gap": 0.6134,
+    "closest_a": [
+     1.4128,
+     5.2138
+    ],
+    "closest_b": [
+     1.5016,
+     5.8208
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_012",
+    "b": "obj_016",
+    "gap": 3.1856,
+    "closest_a": [
+     1.061,
+     4.9172
+    ],
+    "closest_b": [
+     -2.0917,
+     4.4605
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_018",
+     "obj_019"
+    ]
+   },
+   {
+    "a": "obj_012",
+    "b": "obj_018",
+    "gap": 0.4145,
+    "closest_a": [
+     1.1065,
+     4.7741
+    ],
+    "closest_b": [
+     0.785,
+     4.5124
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_012",
+    "b": "obj_019",
+    "gap": 0.8721,
+    "closest_a": [
+     1.0674,
+     4.9926
+    ],
+    "closest_b": [
+     0.2062,
+     5.1299
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_014",
+    "b": "obj_016",
+    "gap": 0.1592,
+    "closest_a": [
+     -2.8911,
+     4.1271
+    ],
+    "closest_b": [
+     -2.7322,
+     4.1185
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_014",
+    "b": "obj_018",
+    "gap": 3.1309,
+    "closest_a": [
+     -2.8911,
+     4.1271
+    ],
+    "closest_b": [
+     0.2397,
+     4.1362
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_016"
+    ]
+   },
+   {
+    "a": "obj_014",
+    "b": "obj_019",
+    "gap": 2.7006,
+    "closest_a": [
+     -2.8911,
+     4.1271
+    ],
+    "closest_b": [
+     -0.344,
+     5.0242
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_016"
+    ]
+   },
+   {
+    "a": "obj_015",
+    "b": "obj_016",
+    "gap": 3.4916,
+    "closest_a": [
+     1.0984,
+     5.8798
+    ],
+    "closest_b": [
+     -2.0917,
+     4.4605
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_019"
+    ]
+   },
+   {
+    "a": "obj_015",
+    "b": "obj_018",
+    "gap": 1.3711,
+    "closest_a": [
+     1.0984,
+     5.8798
+    ],
+    "closest_b": [
+     0.7518,
+     4.5532
+    ],
+    "corridor_free": false,
+    "blockers": [
+     "obj_012"
+    ]
+   },
+   {
+    "a": "obj_015",
+    "b": "obj_019",
+    "gap": 1.1001,
+    "closest_a": [
+     1.0984,
+     5.8798
+    ],
+    "closest_b": [
+     0.1779,
+     5.2773
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_016",
+    "b": "obj_018",
+    "gap": 2.3456,
+    "closest_a": [
+     -2.1024,
+     4.2633
+    ],
+    "closest_b": [
+     0.2397,
+     4.1362
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_016",
+    "b": "obj_019",
+    "gap": 1.8363,
+    "closest_a": [
+     -2.0917,
+     4.4605
+    ],
+    "closest_b": [
+     -0.3489,
+     5.0392
+    ],
+    "corridor_free": true,
+    "blockers": []
+   },
+   {
+    "a": "obj_018",
+    "b": "obj_019",
+    "gap": 0.7007,
+    "closest_a": [
+     0.5491,
+     4.3881
+    ],
+    "closest_b": [
+     0.1067,
+     4.9315
+    ],
+    "corridor_free": true,
+    "blockers": []
+   }
+  ],
+  "occlusion": [
+   {
+    "occluded": "obj_000",
+    "occluder": "obj_004",
+    "pixels": 824,
+    "fraction_of_occluded": 0.3275
+   },
+   {
+    "occluded": "obj_000",
+    "occluder": "obj_005",
+    "pixels": 1390,
+    "fraction_of_occluded": 0.5525
+   },
+   {
+    "occluded": "obj_001",
+    "occluder": "obj_002",
+    "pixels": 1276,
+    "fraction_of_occluded": 0.1433
+   },
+   {
+    "occluded": "obj_003",
+    "occluder": "obj_001",
+    "pixels": 838,
+    "fraction_of_occluded": 0.2392
+   },
+   {
+    "occluded": "obj_003",
+    "occluder": "obj_002",
+    "pixels": 10,
+    "fraction_of_occluded": 0.0029
+   },
+   {
+    "occluded": "obj_004",
+    "occluder": "obj_005",
+    "pixels": 1457,
+    "fraction_of_occluded": 0.0836
+   },
+   {
+    "occluded": "obj_004",
+    "occluder": "obj_006",
+    "pixels": 896,
+    "fraction_of_occluded": 0.0514
+   },
+   {
+    "occluded": "obj_004",
+    "occluder": "obj_007",
+    "pixels": 356,
+    "fraction_of_occluded": 0.0204
+   },
+   {
+    "occluded": "obj_004",
+    "occluder": "obj_008",
+    "pixels": 494,
+    "fraction_of_occluded": 0.0283
+   },
+   {
+    "occluded": "obj_005",
+    "occluder": "obj_004",
+    "pixels": 616,
+    "fraction_of_occluded": 0.1946
+   },
+   {
+    "occluded": "obj_006",
+    "occluder": "obj_004",
+    "pixels": 552,
+    "fraction_of_occluded": 0.2451
+   },
+   {
+    "occluded": "obj_007",
+    "occluder": "obj_004",
+    "pixels": 132,
+    "fraction_of_occluded": 0.0484
+   },
+   {
+    "occluded": "obj_007",
+    "occluder": "obj_008",
+    "pixels": 1573,
+    "fraction_of_occluded": 0.5764
+   },
+   {
+    "occluded": "obj_008",
+    "occluder": "obj_004",
+    "pixels": 204,
+    "fraction_of_occluded": 0.0523
+   },
+   {
+    "occluded": "obj_010",
+    "occluder": "obj_009",
+    "pixels": 6568,
+    "fraction_of_occluded": 0.5445
+   },
+   {
+    "occluded": "obj_011",
+    "occluder": "obj_015",
+    "pixels": 288,
+    "fraction_of_occluded": 0.1126
+   },
+   {
+    "occluded": "obj_011",
+    "occluder": "obj_019",
+    "pixels": 337,
+    "fraction_of_occluded": 0.1318
+   },
+   {
+    "occluded": "obj_011",
+    "occluder": "obj_020",
+    "pixels": 92,
+    "fraction_of_occluded": 0.036
+   },
+   {
+    "occluded": "obj_012",
+    "occluder": "obj_013",
+    "pixels": 286,
+    "fraction_of_occluded": 0.0496
+   },
+   {
+    "occluded": "obj_012",
+    "occluder": "obj_018",
+    "pixels": 241,
+    "fraction_of_occluded": 0.0418
+   },
+   {
+    "occluded": "obj_015",
+    "occluder": "obj_019",
+    "pixels": 2141,
+    "fraction_of_occluded": 0.826
+   },
+   {
+    "occluded": "obj_016",
+    "occluder": "obj_014",
+    "pixels": 4420,
+    "fraction_of_occluded": 0.2293
+   },
+   {
+    "occluded": "obj_016",
+    "occluder": "obj_017",
+    "pixels": 5626,
+    "fraction_of_occluded": 0.2919
+   },
+   {
+    "occluded": "obj_019",
+    "occluder": "obj_020",
+    "pixels": 463,
+    "fraction_of_occluded": 0.0614
+   }
+  ],
+  "camera_order": [
+   "obj_014",
+   "obj_017",
+   "obj_016",
+   "obj_009",
+   "obj_010",
+   "obj_020",
+   "obj_019",
+   "obj_002",
+   "obj_001",
+   "obj_008",
+   "obj_018",
+   "obj_006",
+   "obj_004",
+   "obj_005",
+   "obj_003",
+   "obj_013",
+   "obj_007",
+   "obj_012",
+   "obj_015",
+   "obj_011",
+   "obj_000",
+   "obj_021"
+  ]
+ },
+ "scene_checks": {
+  "penetrations": [],
+  "unsupported": []
+ },
+ "physics": {
+  "backend": "pybullet",
+  "support": [
+   [
+    "obj_000",
+    "floor"
+   ],
+   [
+    "obj_001",
+    "floor"
+   ],
+   [
+    "obj_002",
+    "obj_001"
+   ],
+   [
+    "obj_003",
+    "floor"
+   ],
+   [
+    "obj_004",
+    "floor"
+   ],
+   [
+    "obj_005",
+    "obj_004"
+   ],
+   [
+    "obj_006",
+    "obj_004"
+   ],
+   [
+    "obj_007",
+    "obj_004"
+   ],
+   [
+    "obj_008",
+    "obj_004"
+   ],
+   [
+    "obj_009",
+    "floor"
+   ],
+   [
+    "obj_010",
+    "floor"
+   ],
+   [
+    "obj_011",
+    "floor"
+   ],
+   [
+    "obj_012",
+    "floor"
+   ],
+   [
+    "obj_013",
+    "obj_012"
+   ],
+   [
+    "obj_014",
+    "floor"
+   ],
+   [
+    "obj_015",
+    "floor"
+   ],
+   [
+    "obj_016",
+    "floor"
+   ],
+   [
+    "obj_017",
+    "obj_016"
+   ],
+   [
+    "obj_018",
+    "floor"
+   ],
+   [
+    "obj_019",
+    "floor"
+   ],
+   [
+    "obj_020",
+    "obj_019"
+   ]
+  ],
+  "contacts": [
+   [
+    "obj_001",
+    "obj_002",
+    "vertical"
+   ],
+   [
+    "obj_004",
+    "obj_005",
+    "vertical"
+   ],
+   [
+    "obj_004",
+    "obj_006",
+    "vertical"
+   ],
+   [
+    "obj_004",
+    "obj_007",
+    "vertical"
+   ],
+   [
+    "obj_004",
+    "obj_008",
+    "vertical"
+   ],
+   [
+    "obj_009",
+    "obj_010",
+    "lateral"
+   ],
+   [
+    "obj_012",
+    "obj_013",
+    "vertical"
+   ],
+   [
+    "obj_016",
+    "obj_017",
+    "vertical"
+   ],
+   [
+    "obj_019",
+    "obj_020",
+    "vertical"
+   ]
+  ],
+  "penetrations": [],
+  "max_displacement": 0.0001,
+  "stable": true,
+  "moved": {}
+ },
+ "render": {
+  "backend": "numpy"
+ },
+ "meta": {
+  "phantom_labels": [
+   "G35",
+   "D26",
+   "D78",
+   "R17"
+  ],
+  "arena": [
+   0.0,
+   6.5,
+   3.5,
+   3.0
+  ],
+  "attempt": 0,
+  "similar_objects": false,
+  "item_budget": 14
+ },
+ "scene": {
+  "scene_id": "s0011_v1",
+  "base_scene_id": "s0011",
+  "seed": 20261131,
+  "difficulty": "hard",
+  "room": {
+   "x_min": -9.0,
+   "x_max": 9.0,
+   "y_min": -3.0,
+   "y_max": 16.0,
+   "wall_height": 6.5
+  },
+  "objects": [
+   {
+    "uid": "obj_000",
+    "cls": "robot",
+    "center": [
+     1.5212030594763006,
+     8.302284375996031,
+     0.22
+    ],
+    "size": [
+     0.9,
+     0.62,
+     0.44
+    ],
+    "yaw": -1.1133359599083437,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       -0.09
+      ],
+      "size": [
+       0.9,
+       0.62,
+       0.26
+      ],
+      "color": [
+       0.16,
+       0.17,
+       0.19
+      ],
+      "material": "robot_body"
+     },
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0.060000000000000026
+      ],
+      "size": [
+       0.8280000000000001,
+       0.558,
+       0.04
+      ],
+      "color": [
+       0.8,
+       0.13,
+       0.11
+      ],
+      "material": "robot_deck"
+     },
+     {
+      "shape": "cyl",
+      "offset": [
+       0.28800000000000003,
+       0,
+       0.15
+      ],
+      "size": [
+       0.14,
+       0.14,
+       0.14
+      ],
+      "color": [
+       0.98,
+       0.62,
+       0.08
+      ],
+      "material": "beacon"
+     }
+    ],
+    "shape": "box",
+    "role": "robot",
+    "label": "A20",
+    "color_name": "red",
+    "movable": false,
+    "collides": true,
+    "gen": {}
+   },
+   {
+    "uid": "obj_001",
+    "cls": "box",
+    "center": [
+     -1.8411025756997874,
+     7.363279813404304,
+     0.2589517085337775
+    ],
+    "size": [
+     0.8365615620556295,
+     0.5899691116677049,
+     0.517903417067555
+    ],
+    "yaw": 1.6998721866947186,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.8365615620556295,
+       0.5899691116677049,
+       0.517903417067555
+      ],
+      "color": [
+       0.8212754996649498,
+       0.6683495148694545,
+       0.4367549502018594
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "G02",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "passage": {
+      "with": "obj_003",
+      "gap": 0.4734738880724532
+     },
+     "motif": "passage"
+    }
+   },
+   {
+    "uid": "obj_002",
+    "cls": "box",
+    "center": [
+     -1.7967388262810668,
+     7.345497729529931,
+     0.6746438023950481
+    ],
+    "size": [
+     0.5194793981520532,
+     0.47545649667685913,
+     0.31348077065498603
+    ],
+    "yaw": 1.6998721866947186,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.5194793981520532,
+       0.47545649667685913,
+       0.31348077065498603
+      ],
+      "color": [
+       0.7635068423940609,
+       0.6412330023497176,
+       0.3821366979709887
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "D35",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "parent": "obj_001",
+     "motif": "passage"
+    }
+   },
+   {
+    "uid": "obj_003",
+    "cls": "box",
+    "center": [
+     -1.8982096604239536,
+     8.464216341096074,
+     0.1606880737548657
+    ],
+    "size": [
+     0.4147483209776198,
+     0.6083232307794878,
+     0.3213761475097314
+    ],
+    "yaw": 1.6998721866947186,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.4147483209776198,
+       0.6083232307794878,
+       0.3213761475097314
+      ],
+      "color": [
+       0.8164855741104429,
+       0.5790842946987586,
+       0.39576754423845345
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "W41",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "motif": "passage"
+    }
+   },
+   {
+    "uid": "obj_004",
+    "cls": "shelf",
+    "center": [
+     0.03899582588458861,
+     6.7889907348668785,
+     1.075
+    ],
+    "size": [
+     2.2,
+     0.7,
+     2.15
+    ],
+    "yaw": -2.809161199033721,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       -1.06,
+       -0.31,
+       0.0
+      ],
+      "size": [
+       0.08,
+       0.08,
+       2.15
+      ],
+      "color": [
+       0.13,
+       0.27,
+       0.62
+      ],
+      "material": "rack_post"
+     },
+     {
+      "shape": "box",
+      "offset": [
+       -1.06,
+       0.31,
+       0.0
+      ],
+      "size": [
+       0.08,
+       0.08,
+       2.15
+      ],
+      "color": [
+       0.13,
+       0.27,
+       0.62
+      ],
+      "material": "rack_post"
+     },
+     {
+      "shape": "box",
+      "offset": [
+       1.06,
+       -0.31,
+       0.0
+      ],
+      "size": [
+       0.08,
+       0.08,
+       2.15
+      ],
+      "color": [
+       0.13,
+       0.27,
+       0.62
+      ],
+      "material": "rack_post"
+     },
+     {
+      "shape": "box",
+      "offset": [
+       1.06,
+       0.31,
+       0.0
+      ],
+      "size": [
+       0.08,
+       0.08,
+       2.15
+      ],
+      "color": [
+       0.13,
+       0.27,
+       0.62
+      ],
+      "material": "rack_post"
+     },
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       -0.8049999999999999
+      ],
+      "size": [
+       2.2,
+       0.7,
+       0.06
+      ],
+      "color": [
+       0.9,
+       0.47,
+       0.1
+      ],
+      "material": "rack_board"
+     },
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0.04499999999999993
+      ],
+      "size": [
+       2.2,
+       0.7,
+       0.06
+      ],
+      "color": [
+       0.9,
+       0.47,
+       0.1
+      ],
+      "material": "rack_board"
+     },
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0.895
+      ],
+      "size": [
+       2.2,
+       0.7,
+       0.06
+      ],
+      "color": [
+       0.9,
+       0.47,
+       0.1
+      ],
+      "material": "rack_board"
+     }
+    ],
+    "shape": "box",
+    "role": "structure",
+    "label": "C27",
+    "color_name": null,
+    "movable": false,
+    "collides": true,
+    "gen": {
+     "motif": "rack"
+    }
+   },
+   {
+    "uid": "obj_005",
+    "cls": "box",
+    "center": [
+     0.04584130941132879,
+     6.79135409601053,
+     0.509289690408141
+    ],
+    "size": [
+     0.43741996697616603,
+     0.5453478979350018,
+     0.4185793808162821
+    ],
+    "yaw": -2.809161199033721,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.43741996697616603,
+       0.5453478979350018,
+       0.4185793808162821
+      ],
+      "color": [
+       0.6312820986336959,
+       0.535026693897632,
+       0.37066788159078723
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "H86",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "parent": "obj_004",
+     "motif": "rack"
+    }
+   },
+   {
+    "uid": "obj_006",
+    "cls": "box",
+    "center": [
+     -0.0016551546521883093,
+     6.774956233508914,
+     1.3221161048232979
+    ],
+    "size": [
+     0.5202503092216234,
+     0.3863909615691079,
+     0.3442322096465962
+    ],
+    "yaw": -2.809161199033721,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.5202503092216234,
+       0.3863909615691079,
+       0.3442322096465962
+      ],
+      "color": [
+       0.8068450160352182,
+       0.669149611103866,
+       0.40968140366996025
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "P21",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "parent": "obj_004",
+     "motif": "rack"
+    }
+   },
+   {
+    "uid": "obj_007",
+    "cls": "box",
+    "center": [
+     0.4760951967516298,
+     6.939896608058527,
+     2.178889530256072
+    ],
+    "size": [
+     0.6021078698185142,
+     0.5609599491194717,
+     0.35777906051214403
+    ],
+    "yaw": -2.809161199033721,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.6021078698185142,
+       0.5609599491194717,
+       0.35777906051214403
+      ],
+      "color": [
+       0.8182661887580341,
+       0.5500828600311827,
+       0.44724169335534764
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "K90",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "parent": "obj_004",
+     "motif": "rack"
+    }
+   },
+   {
+    "uid": "obj_008",
+    "cls": "box",
+    "center": [
+     -0.3779509039735767,
+     6.64504243720898,
+     2.216354997906726
+    ],
+    "size": [
+     0.5695727285582892,
+     0.5016805431462986,
+     0.43270999581345254
+    ],
+    "yaw": -2.809161199033721,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.5695727285582892,
+       0.5016805431462986,
+       0.43270999581345254
+      ],
+      "color": [
+       0.693239386150122,
+       0.561790595890276,
+       0.43076895967501877
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "A62",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "parent": "obj_004",
+     "motif": "rack"
+    }
+   },
+   {
+    "uid": "obj_009",
+    "cls": "box",
+    "center": [
+     -3.0564430043581043,
+     5.0766101368683705,
+     0.2798610607666368
+    ],
+    "size": [
+     0.538276597111677,
+     0.4046228212947734,
+     0.5597221215332736
+    ],
+    "yaw": 0.913441181388405,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.538276597111677,
+       0.4046228212947734,
+       0.5597221215332736
+      ],
+      "color": [
+       0.6664333154235987,
+       0.5484937440061342,
+       0.33122321999747895
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "M91",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "touching": "obj_010",
+     "motif": "flush_pair"
+    }
+   },
+   {
+    "uid": "obj_010",
+    "cls": "box",
+    "center": [
+     -2.7932649326718955,
+     5.5147695580890375,
+     0.2528714852863789
+    ],
+    "size": [
+     0.47704401864511115,
+     0.6504363795545636,
+     0.5057429705727579
+    ],
+    "yaw": 0.913441181388405,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.47704401864511115,
+       0.6504363795545636,
+       0.5057429705727579
+      ],
+      "color": [
+       0.8190996706690898,
+       0.5771423068554828,
+       0.447788801060489
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "W47",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "motif": "flush_pair"
+    }
+   },
+   {
+    "uid": "obj_011",
+    "cls": "box",
+    "center": [
+     2.153356311941497,
+     6.990821729331364,
+     0.21860291044013072
+    ],
+    "size": [
+     0.5505485846406534,
+     0.6103178368943806,
+     0.43720582088026144
+    ],
+    "yaw": 0.926356623356507,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.5505485846406534,
+       0.6103178368943806,
+       0.43720582088026144
+      ],
+      "color": [
+       0.7787467142256657,
+       0.6402056128159079,
+       0.3880431431133186
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "L43",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "motif": "single"
+    }
+   },
+   {
+    "uid": "obj_012",
+    "cls": "barrel",
+    "center": [
+     1.3507169879678864,
+     4.9305102802428245,
+     0.44
+    ],
+    "size": [
+     0.58,
+     0.58,
+     0.88
+    ],
+    "yaw": -3.095573848842463,
+    "parts": [
+     {
+      "shape": "cyl",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.58,
+       0.58,
+       0.88
+      ],
+      "color": [
+       0.8,
+       0.13,
+       0.11
+      ],
+      "material": "drum"
+     }
+    ],
+    "shape": "cyl",
+    "role": "item",
+    "label": "P99",
+    "color_name": "red",
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "motif": "stack2"
+    }
+   },
+   {
+    "uid": "obj_013",
+    "cls": "box",
+    "center": [
+     1.3507169879678864,
+     4.9305102802428245,
+     1.0499522931184417
+    ],
+    "size": [
+     0.28551329820314086,
+     0.28551329820314086,
+     0.33990458623688363
+    ],
+    "yaw": -3.095573848842463,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.28551329820314086,
+       0.28551329820314086,
+       0.33990458623688363
+      ],
+      "color": [
+       0.7481424304871216,
+       0.6044006294138592,
+       0.4014443381675178
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "K48",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "parent": "obj_012",
+     "motif": "stack2"
+    }
+   },
+   {
+    "uid": "obj_014",
+    "cls": "box",
+    "center": [
+     -3.1522198943362993,
+     3.9567686935608792,
+     0.21348986064819944
+    ],
+    "size": [
+     0.4664412984642764,
+     0.4136819526066573,
+     0.4269797212963989
+    ],
+    "yaw": 2.9941814099688844,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.4664412984642764,
+       0.4136819526066573,
+       0.4269797212963989
+      ],
+      "color": [
+       0.6723650937292732,
+       0.5292033468639574,
+       0.34910892496723817
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "C79",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "motif": "single"
+    }
+   },
+   {
+    "uid": "obj_015",
+    "cls": "box",
+    "center": [
+     1.4461784605155028,
+     6.087470251403678,
+     0.15556140752616784
+    ],
+    "size": [
+     0.6280245081062316,
+     0.5117518725527573,
+     0.3111228150523357
+    ],
+    "yaw": 2.9962705674992645,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.6280245081062316,
+       0.5117518725527573,
+       0.3111228150523357
+      ],
+      "color": [
+       0.6801683351921933,
+       0.5662628792891466,
+       0.3729464218957524
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "Y73",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "motif": "single"
+    }
+   },
+   {
+    "uid": "obj_016",
+    "cls": "box",
+    "center": [
+     -2.4195113349182087,
+     4.149898656418187,
+     0.23231825613524507
+    ],
+    "size": [
+     0.6558886969896954,
+     0.6209845439843742,
+     0.46463651227049013
+    ],
+    "yaw": 1.5165948889680572,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.6558886969896954,
+       0.6209845439843742,
+       0.46463651227049013
+      ],
+      "color": [
+       0.693179166288311,
+       0.5339303670390478,
+       0.3945303856909417
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "F36",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "occluder_of": "obj_009"
+    }
+   },
+   {
+    "uid": "obj_017",
+    "cls": "box",
+    "center": [
+     -2.439804272882863,
+     4.154014197239312,
+     0.6371295719545653
+    ],
+    "size": [
+     0.5168142418422309,
+     0.5431442759150856,
+     0.34498611936815043
+    ],
+    "yaw": 1.5165948889680572,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.5168142418422309,
+       0.5431442759150856,
+       0.34498611936815043
+      ],
+      "color": [
+       0.7127626901157196,
+       0.5072244314349728,
+       0.3434568381514941
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "A49",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "parent": "obj_016",
+     "occluder_of": "obj_009"
+    }
+   },
+   {
+    "uid": "obj_018",
+    "cls": "box",
+    "center": [
+     0.6343887142297975,
+     4.174454419898593,
+     0.1678001697523796
+    ],
+    "size": [
+     0.43904825894249216,
+     0.6603898065978966,
+     0.3356003395047592
+    ],
+    "yaw": 2.254124586549965,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.43904825894249216,
+       0.6603898065978966,
+       0.3356003395047592
+      ],
+      "color": [
+       0.7457871197134108,
+       0.5992095797939703,
+       0.4203943491088813
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "Y91",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "occluder_of": "obj_012"
+    }
+   },
+   {
+    "uid": "obj_019",
+    "cls": "barrel",
+    "center": [
+     -0.08300565551214532,
+     5.15075904654229,
+     0.44
+    ],
+    "size": [
+     0.58,
+     0.58,
+     0.88
+    ],
+    "yaw": 1.2368528707047721,
+    "parts": [
+     {
+      "shape": "cyl",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.58,
+       0.58,
+       0.88
+      ],
+      "color": [
+       0.12,
+       0.56,
+       0.24
+      ],
+      "material": "drum"
+     }
+    ],
+    "shape": "cyl",
+    "role": "item",
+    "label": "L51",
+    "color_name": "green",
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "occluder_of": "obj_004"
+    }
+   },
+   {
+    "uid": "obj_020",
+    "cls": "box",
+    "center": [
+     -0.08300565551214532,
+     5.15075904654229,
+     1.0172338825098284
+    ],
+    "size": [
+     0.2817262645803319,
+     0.2817262645803319,
+     0.27446776501965675
+    ],
+    "yaw": 1.2368528707047721,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       0.2817262645803319,
+       0.2817262645803319,
+       0.27446776501965675
+      ],
+      "color": [
+       0.8164577571564829,
+       0.6171166945035566,
+       0.4157585920380345
+      ],
+      "material": "cardboard"
+     }
+    ],
+    "shape": "box",
+    "role": "item",
+    "label": "Z22",
+    "color_name": null,
+    "movable": true,
+    "collides": true,
+    "gen": {
+     "parent": "obj_019",
+     "occluder_of": "obj_004"
+    }
+   },
+   {
+    "uid": "obj_021",
+    "cls": "entrance",
+    "center": [
+     -3.682659646741058,
+     15.965,
+     1.4
+    ],
+    "size": [
+     2.6,
+     0.06,
+     2.8
+    ],
+    "yaw": 0.0,
+    "parts": [
+     {
+      "shape": "box",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       2.6,
+       0.06,
+       2.8
+      ],
+      "color": [
+       0.1,
+       0.11,
+       0.13
+      ],
+      "material": "door"
+     }
+    ],
+    "shape": "box",
+    "role": "entrance",
+    "label": "G97",
+    "color_name": null,
+    "movable": false,
+    "collides": false,
+    "gen": {}
+   }
+  ],
+  "camera": {
+   "position": [
+    -5.508000638811887,
+    2.3874452474306276,
+    2.361499184954301
+   ],
+   "target": [
+    -0.396165490983553,
+    6.292648033376834,
+    0.45
+   ],
+   "fov_y_deg": 53.09884682885945,
+   "width": 960,
+   "height": 720
+  },
+  "light": {
+   "direction": [
+    -0.22462697293855444,
+    -0.6032557393945746,
+    0.7652615473914569
+   ],
+   "ambient": 0.4310048660555645,
+   "intensity": 0.9667233149255884,
+   "color": [
+    1.0,
+    0.9776802414137958,
+    0.8924410874622526
+   ],
+   "exposure": 0.963935856986497
+  },
+  "appearance": {
+   "floor_color": [
+    0.6152906699070393,
+    0.6152906699070393,
+    0.5872234410413137
+   ],
+   "wall_color": [
+    0.7091427849437338,
+    0.7091427849437338,
+    0.7091427849437338
+   ],
+   "ceiling_color": [
+    0.2,
+    0.21,
+    0.23
+   ],
+   "aisle_lines_x": [],
+   "texture_seed": 23366977
+  },
+  "view": "v1",
+  "variant": "camera",
+  "meta": {
+   "cameras": [
+    {
+     "position": [
+      -0.7586923657878604,
+      0.10234531201778996,
+      2.484461331021644
+     ],
+     "target": [
+      -0.22343408353598593,
+      6.259054919733829,
+      0.45
+     ],
+     "fov_y_deg": 54.281371336063366,
+     "width": 960,
+     "height": 720
+    },
+    {
+     "position": [
+      -5.508000638811887,
+      2.3874452474306276,
+      2.361499184954301
+     ],
+     "target": [
+      -0.396165490983553,
+      6.292648033376834,
+      0.45
+     ],
+     "fov_y_deg": 53.09884682885945,
+     "width": 960,
+     "height": 720
+    },
+    {
+     "position": [
+      5.858745515559224,
+      10.934809246682505,
+      1.6927898624006634
+     ],
+     "target": [
+      0.04252290120440314,
+      6.6006440683629055,
+      0.6
+     ],
+     "fov_y_deg": 50.14293275297191,
+     "width": 960,
+     "height": 720
+    }
+   ],
+   "phantom_labels": [
+    "G35",
+    "D26",
+    "D78",
+    "R17"
+   ],
+   "arena": [
+    0.0,
+    6.5,
+    3.5,
+    3.0
+   ],
+   "attempt": 0,
+   "similar_objects": false,
+   "item_budget": 14
+  },
+  "generator_version": "1.0.0"
+ }
+}

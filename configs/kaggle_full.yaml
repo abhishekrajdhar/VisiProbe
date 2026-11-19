@@ -1,0 +1,8 @@
+# Full benchmark: 150 base scenes -> ~750 images. CPU only; about 20 minutes with 4 workers.
+# Build:  visiprobe generate --config configs/kaggle_full.yaml --workers 4
+# The run is resumable: re-running the same command skips base scenes that are already complete.
+dataset:
+  root: dataset_full
+  num_base_scenes: 150
+render:
+  backend: numpy        # set to "auto" to use Blender when a blender binary is available (falls back to numpy)

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visiprobe"
+version = "1.0.0"
+description = "VisiProbe: a synthetic visual reasoning benchmark for frontier multimodal models (warehouse robotics)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+    "pillow>=10.1",
+    "pyyaml>=6.0",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+physics = ["pybullet>=3.2.5"]
+dashboard = ["streamlit>=1.36", "plotly>=5.20"]
+providers = ["openai>=1.40", "anthropic>=0.40", "google-genai>=1.0"]
+dev = ["pytest>=7.4", "nbformat>=5.9"]
+
+[project.scripts]
+visiprobe = "visiprobe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+visiprobe = ["render/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "pybullet: needs the optional pybullet package",
+    "slow: end-to-end tests that render several scenes",
+]

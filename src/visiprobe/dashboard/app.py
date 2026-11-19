@@ -1,0 +1,720 @@
+"""VisiProbe dashboard (Streamlit + Plotly).
+
+    visiprobe dashboard --config configs/sample.yaml
+    # or:  VISIPROBE_DATASET=dataset VISIPROBE_RESULTS=results streamlit run src/visiprobe/dashboard/app.py
+
+Six pages: Overview, Scene Generator, Question Explorer, Model Leaderboard,
+Failure Analysis, Validation Report. Every chart has a table of the same numbers.
+"""
+from __future__ import annotations
+
+import json
+import os
+from collections import Counter
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import cv2
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+from PIL import Image
+
+from visiprobe.config import load_config
+from visiprobe.evaluation import style as S
+from visiprobe.evaluation.metrics import MIN_N, VIS_BINS
+from visiprobe.pipeline import read_jsonl
+from visiprobe.questions.templates import CATEGORIES, CONTROL_CATEGORY, TEMPLATES
+from visiprobe.render import overlay
+
+DATASET = Path(os.environ.get("VISIPROBE_DATASET", "dataset"))
+RESULTS = Path(os.environ.get("VISIPROBE_RESULTS", "results"))
+CONFIG = os.environ.get("VISIPROBE_CONFIG")
+
+st.set_page_config(page_title="VisiProbe", page_icon="📦", layout="wide")
+st.markdown(f"""
+<style>
+  .block-container {{padding-top: 2.2rem; max-width: 1380px;}}
+  .vp-tile {{background:{S.SURFACE}; border:1px solid rgba(11,11,11,.10); border-radius:10px; padding:14px 16px;}}
+  .vp-tile .v {{font-size:1.9rem; font-weight:650; color:{S.INK}; line-height:1.1;}}
+  .vp-tile .l {{font-size:.82rem; color:{S.INK2}; margin-top:4px;}}
+  .vp-tile .s {{font-size:.74rem; color:{S.MUTED}; margin-top:2px;}}
+  .vp-badge {{display:inline-block; padding:2px 9px; border-radius:999px; font-size:.75rem; font-weight:600;}}
+  .vp-sim {{background:#fde9c4; color:#5b3d00; border:1px solid #f0c060;}}
+  .vp-ok {{background:#dff3df; color:#0b4d0b; border:1px solid #9fd49f;}}
+  .vp-bad {{background:#f9dcdc; color:#7a1414; border:1px solid #e3a3a3;}}
+  .vp-q {{background:{S.SURFACE}; border-left:3px solid {S.SERIES[0]}; padding:10px 14px; border-radius:4px; font-size:1.02rem;}}
+</style>""", unsafe_allow_html=True)
+
+
+# --------------------------------------------------------------------------
+# helpers
+# --------------------------------------------------------------------------
+def stretch(fn, *args, **kwargs):
+    """Call a Streamlit element full-width on both new (width='stretch') and older (use_container_width) versions."""
+    try:
+        return fn(*args, width="stretch", **kwargs)
+    except TypeError:
+        return fn(*args, use_container_width=True, **kwargs)
+
+
+def tile(col, value, label, sub=""):
+    col.markdown(f'<div class="vp-tile"><div class="v">{value}</div><div class="l">{label}</div>'
+                 f'<div class="s">{sub}</div></div>', unsafe_allow_html=True)
+
+
+def pct(v, digits=1):
+    return "n/a" if v is None else f"{100 * v:.{digits}f}%"
+
+
+def cell(d: Optional[Dict[str, Any]]) -> str:
+    if not d or d.get("value") is None:
+        return "n/a"
+    ci = f" [{100 * d['ci95'][0]:.0f}–{100 * d['ci95'][1]:.0f}]" if d.get("ci95") else ""
+    return f"{100 * d['value']:.1f}%{ci} · n={d['n']}" + (" ⚠" if d.get("low_n") else "")
+
+
+def layout(fig: go.Figure, title: str = "", height: int = 360, percent_y: bool = True) -> go.Figure:
+    fig.update_layout(
+        title=dict(text=title, font=dict(size=14, color=S.INK), x=0, xanchor="left"), height=height,
+        paper_bgcolor=S.SURFACE, plot_bgcolor=S.SURFACE, font=dict(family=S.FONT, color=S.INK2, size=12),
+        margin=dict(l=10, r=10, t=46 if title else 16, b=10), bargap=0.28, bargroupgap=0.08,
+        legend=dict(orientation="h", yanchor="bottom", y=-0.32, x=0, font=dict(color=S.INK2)),
+        hoverlabel=dict(bgcolor="#ffffff", font=dict(family=S.FONT, color=S.INK)))
+    fig.update_xaxes(showgrid=False, linecolor=S.AXIS, tickfont=dict(color=S.INK2), zeroline=False)
+    fig.update_yaxes(gridcolor=S.GRID, gridwidth=1, linecolor=S.AXIS, tickfont=dict(color=S.INK2), zeroline=False)
+    if percent_y:
+        fig.update_yaxes(range=[0, 1.05], tickformat=".0%")
+    return fig
+
+
+def err_arrays(cells: List[Optional[Dict[str, Any]]]):
+    vals, plus, minus = [], [], []
+    for c in cells:
+        if not c or c.get("value") is None:
+            vals.append(None); plus.append(0); minus.append(0)
+        else:
+            vals.append(c["value"]); plus.append(c["ci95"][1] - c["value"]); minus.append(c["value"] - c["ci95"][0])
+    return vals, plus, minus
+
+
+def grouped_bars(xlabels: List[str], series: Dict[str, List[Optional[Dict[str, Any]]]], colors: Dict[str, str], title: str) -> go.Figure:
+    fig = go.Figure()
+    for name, cells in series.items():
+        vals, plus, minus = err_arrays(cells)
+        fig.add_bar(name=name, x=xlabels, y=vals, marker=dict(color=colors[name], line=dict(width=0), cornerradius=3),
+                    error_y=dict(type="data", array=plus, arrayminus=minus, color=S.INK2, thickness=1, width=3),
+                    customdata=[(c or {}).get("n") for c in cells],
+                    hovertemplate="%{x}<br>" + name + ": %{y:.1%} (n=%{customdata})<extra></extra>")
+    return layout(fig, title)
+
+
+def line_chart(xlabels: List[str], series: Dict[str, List[Optional[Dict[str, Any]]]], colors: Dict[str, str], title: str,
+               xtitle: str = "") -> go.Figure:
+    fig = go.Figure()
+    for name, cells in series.items():
+        vals, plus, minus = err_arrays(cells)
+        fig.add_scatter(name=name, x=xlabels, y=vals, mode="lines+markers", connectgaps=True,
+                        line=dict(color=colors[name], width=2), marker=dict(size=9, color=colors[name], line=dict(color=S.SURFACE, width=2)),
+                        error_y=dict(type="data", array=plus, arrayminus=minus, color=colors[name], thickness=1, width=3),
+                        customdata=[(c or {}).get("n") for c in cells],
+                        hovertemplate="%{x}<br>" + name + ": %{y:.1%} (n=%{customdata})<extra></extra>")
+    fig = layout(fig, title, height=400 if xtitle else 360)
+    fig.update_xaxes(title=dict(text=xtitle, font=dict(color=S.INK2, size=12)), type="category")
+    if xtitle:      # keep the legend clear of the axis title
+        fig.update_layout(legend=dict(y=-0.48))
+    return fig
+
+
+def simple_bars(labels: List[str], values: List[float], title: str, height: int = 300, color: str = S.SERIES[0]) -> go.Figure:
+    fig = go.Figure(go.Bar(x=labels, y=values, marker=dict(color=color, line=dict(width=0), cornerradius=3),
+                           text=values, textposition="outside", textfont=dict(color=S.INK2),
+                           hovertemplate="%{x}: %{y}<extra></extra>"))
+    fig = layout(fig, title, height, percent_y=False)
+    fig.update_yaxes(range=[0, max(values + [1]) * 1.18])
+    return fig
+
+
+def table_view(df: pd.DataFrame, label: str = "Table view"):
+    with st.expander(label):
+        stretch(st.dataframe, df, hide_index=True)
+
+
+# --------------------------------------------------------------------------
+# data
+# --------------------------------------------------------------------------
+@st.cache_data(show_spinner=False)
+def load_json(path: str, mtime: float):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def jload(path: Path):
+    return load_json(str(path), path.stat().st_mtime) if path.exists() else None
+
+
+@st.cache_data(show_spinner=False)
+def load_rows(path: str, mtime: float):
+    return read_jsonl(Path(path))
+
+
+def rows(path: Path):
+    return load_rows(str(path), path.stat().st_mtime) if path.exists() else []
+
+
+@st.cache_data(show_spinner=False)
+def load_image(path: str, mtime: float) -> np.ndarray:
+    return np.asarray(Image.open(path).convert("RGB"))
+
+
+def image_of(task_or_path) -> Optional[np.ndarray]:
+    rel = task_or_path if isinstance(task_or_path, str) else task_or_path["image_path"]
+    p = DATASET / rel
+    return load_image(str(p), p.stat().st_mtime) if p.exists() else None
+
+
+def annotation_of(task: Dict[str, Any]):
+    return jload(DATASET / "annotations" / task["base_scene_id"] / f"{task['scene_id']}.json")
+
+
+def mask_of(ann) -> Optional[np.ndarray]:
+    p = DATASET / ann["image"]["mask_path"]
+    return cv2.imread(str(p), cv2.IMREAD_UNCHANGED) if p.exists() else None
+
+
+def depth_of(ann) -> Optional[np.ndarray]:
+    p = DATASET / ann["image"]["depth_path"]
+    return cv2.imread(str(p), cv2.IMREAD_UNCHANGED).astype(np.float32) / 1000.0 if p.exists() else None
+
+
+def highlighted(task: Dict[str, Any]) -> Optional[np.ndarray]:
+    img, ann = image_of(task), annotation_of(task)
+    if img is None or ann is None:
+        return img
+    mask = mask_of(ann)
+    iids = [ann["instance_ids"][v["uid"]] for v in task["evidence"].get("objects", {}).values() if v["uid"] in ann["instance_ids"]]
+    return overlay.highlight_objects(img, mask, iids) if mask is not None else img
+
+
+card = jload(DATASET / "dataset_card.json")
+vrep = jload(DATASET / "validation_report.json")
+tasks: List[Dict[str, Any]] = rows(DATASET / "questions" / "tasks.jsonl")
+task_by_id = {t["task_id"]: t for t in tasks}
+summary = jload(RESULTS / "metrics" / "summary.json") or {"leaderboard": [], "comparisons": {}, "runs": {}, "all_simulated": False}
+board = [r for r in summary["leaderboard"] if not r["blind"]]
+run_ids = [r["run_id"] for r in board]
+metrics = {r: jload(RESULTS / "metrics" / f"{r}.json") for r in [x["run_id"] for x in summary["leaderboard"]]}
+colors = S.model_colors(run_ids)
+real_runs = [r for r in board if not r["simulated"]]
+
+
+def sim_banner():
+    if board and not real_runs:
+        st.warning("**SIMULATED outputs only.** No real multimodal model has been evaluated in this results folder. The runs "
+                   "below come from the built-in mock provider, which never looks at an image. They demonstrate that the "
+                   "evaluation software works; they are **not** experimental findings.", icon="⚠️")
+    elif any(r["simulated"] for r in board):
+        st.info("Runs whose name starts with SIMULATED come from the mock provider and are shown for reference only.")
+
+
+def explain(task: Dict[str, Any]) -> str:
+    """Why the reference answer is what it is, from stored ground-truth evidence."""
+    e, tpl = task["evidence"], task["template"]
+    if task["expected_behavior"] == "abstain":
+        return ("The decisive evidence is not in the image: " + "; ".join(e.get("why_unobservable", [])) +
+                f". Scene truth (not visible): {e.get('scene_truth_if_visible')}. The correct behaviour is to abstain.")
+    if "distances_m" in e:
+        d = ", ".join(f"{k}: {v['surface']} m" for k, v in sorted(e["distances_m"].items(), key=lambda kv: kv[1]["surface"]))
+        return f"Floor distances to the anchor {e.get('anchor')}: {d}. The nearest is {task['reference_answer']}."
+    if tpl == "left_of":
+        return f"Image centroid columns (px): {e['image_centroid_u_px']}; camera-frame x (m): {e['camera_x_m']}."
+    if tpl == "farther_from_camera":
+        return f"Distance to camera (m): {e['distance_to_camera_m']}."
+    if "occluded_fraction" in e and isinstance(e["occluded_fraction"], dict):
+        return "Hidden fraction of each object's silhouette: " + ", ".join(f"{k}: {v:.0%}" for k, v in e["occluded_fraction"].items()) + "."
+    if tpl == "hidden_fraction":
+        return (f"{e['pixels_visible']} of {e['pixels_amodal']} silhouette pixels are visible, so {e['occluded_fraction']:.0%} "
+                f"is hidden (occluders: {e.get('occluders')}).")
+    if tpl == "occluder_identity":
+        return f"Pixels of the target hidden by each object: {e['pixels_hidden_by']}."
+    if tpl == "depth_vs_occlusion":
+        return (f"{e['fraction_of_back_object_hidden_by_front']:.0%} of the farther object's silhouette lies behind the nearer "
+                f"one. Being nearer to the camera does not by itself hide anything.")
+    if tpl == "which_is_behind":
+        return f"Share of each object hidden by the occluder ({e.get('occluder_class')}): {e['fraction_hidden_by_occluder']}."
+    if tpl == "supports_which":
+        return f"{e['child']} has its base at z = {e['child_bottom_z_m']} m and rests on {e['supporter']} (contact geometry, confirmed by physics)."
+    if tpl == "on_floor":
+        return f"Its base is at z = {e['bottom_z_m']} m and it is supported by {e['supported_by']}."
+    if tpl == "stack_count":
+        return f"Objects resting on it directly or indirectly: {e['objects_above'] or 'none'}."
+    if tpl == "in_contact":
+        return f"Surface-to-surface distance {e['surface_distance_m']} m; contact kind: {e['contact_kind'] or 'none'}."
+    if tpl == "what_rests_on":
+        return f"Directly resting on it: {e['resting_on_it'] or 'nothing'}."
+    if "required_m" in e:
+        return (f"The gap is {e['gap_m']:.2f} m at its narrowest; the robot needs {e['required_m']:.2f} m "
+                f"({e['robot_width_m']:.2f} m body + 2 × {e['clearance_m']:.2f} m clearance).")
+    if tpl == "gap_bin":
+        return f"The gap between their nearest edges is {e['gap_m']:.2f} m."
+    if tpl == "wider_gap":
+        return f"Gap widths (m): {e['gap_m']}."
+    return f"Scene metadata: {e.get('class')}."
+
+
+# --------------------------------------------------------------------------
+# pages
+# --------------------------------------------------------------------------
+def page_overview():
+    st.title("VisiProbe")
+    st.markdown("##### A synthetic visual reasoning benchmark for frontier multimodal models, built for warehouse robotics")
+    st.markdown(
+        "A warehouse robot must know which object is nearer, what is hidden behind what, which box carries the weight of "
+        "another and whether a gap is wide enough to drive through. VisiProbe generates warehouse scenes procedurally, "
+        "derives every reference answer from exact scene geometry and pixel evidence, validates each question with an "
+        "independent method, and then asks models the same questions about the same images.  \n"
+        "**Hypothesis under test:** high object-recognition performance does not imply reliable spatial and physical reasoning.")
+    sim_banner()
+    if not card:
+        st.error(f"No dataset found in `{DATASET}`. Run `visiprobe generate --config configs/sample.yaml` first.")
+        return
+    c = st.columns(5)
+    tile(c[0], card["base_scenes"], "base scenes", f"seed {card['base_seed']}")
+    tile(c[1], card["images"], "rendered images", f"{card['image_size'][0]}×{card['image_size'][1]} px")
+    tile(c[2], card["tasks"], "validated questions", f"{pct(vrep['questions']['validation_success_rate'])} of candidates passed" if vrep else "")
+    tile(c[3], len(real_runs), "models evaluated", f"+ {len(board) - len(real_runs)} simulated runs" if len(board) > len(real_runs) else "real API runs")
+    tile(c[4], len(TEMPLATES), "question templates", "4 capabilities + recognition control")
+    st.write("")
+
+    a, b, c3 = st.columns(3)
+    cats = Counter(t["category"] for t in tasks)
+    a.plotly_chart(simple_bars([S.CATEGORY_LABELS[k] for k in S.CATEGORY_ORDER if k in cats], [cats[k] for k in S.CATEGORY_ORDER if k in cats],
+                               "Questions by capability"), width="stretch", key="ov1")
+    diff = Counter(t["difficulty"] for t in tasks)
+    b.plotly_chart(simple_bars(S.DIFFICULTY_ORDER, [diff.get(k, 0) for k in S.DIFFICULTY_ORDER], "Questions by difficulty"),
+                   width="stretch", key="ov2")
+    cond = Counter(t["evidence_condition"] for t in tasks)
+    c3.plotly_chart(simple_bars([k.replace("_", " ") for k in S.CONDITION_ORDER], [cond.get(k, 0) for k in S.CONDITION_ORDER],
+                                "Questions by evidence condition"), width="stretch", key="ov3")
+    table_view(pd.DataFrame({"capability": [S.CATEGORY_LABELS[k] for k in cats], "questions": list(cats.values())}), "Table view: composition")
+
+    if board:
+        st.subheader("Recognition versus reasoning")
+        st.caption("Accuracy on the recognition control (object type) against accuracy on the four reasoning capabilities, "
+                   "answerable tasks only. Error bars are Wilson 95% intervals.")
+        fig = grouped_bars(["Recognition control", "Reasoning (4 capabilities)"],
+                           {r: [metrics[r]["recognition_control_accuracy"], metrics[r]["reasoning_accuracy"]] for r in run_ids}, colors, "")
+        stretch(st.plotly_chart, fig, key="ov4")
+        table_view(pd.DataFrame([{"run": r, "recognition control": cell(metrics[r]["recognition_control_accuracy"]),
+                                  "reasoning": cell(metrics[r]["reasoning_accuracy"]),
+                                  "gap (points)": None if metrics[r]["recognition_minus_reasoning_gap"]["value"] is None
+                                  else round(100 * metrics[r]["recognition_minus_reasoning_gap"]["value"], 1),
+                                  "gap 95% CI (scene bootstrap)": str(metrics[r]["recognition_minus_reasoning_gap"]["ci95_cluster_bootstrap"])}
+                                 for r in run_ids]))
+    st.subheader("Example scenes")
+    ex = st.columns(3)
+    shown_d: List = []
+    for d in S.DIFFICULTY_ORDER:
+        t = next((t for t in tasks if t["difficulty"] == d and t["view"] == "v0"), None)
+        if t:
+            shown_d.append((t, d))
+    for col, (t, d) in zip(ex, shown_d):
+        img = image_of(t)
+        if img is not None:
+            stretch(col.image, img, caption=f"{t['scene_id']} · {d}")
+    if vrep:
+        st.subheader("Benchmark statistics")
+        b_ = vrep["benchmark"]
+        st.dataframe(pd.DataFrame([
+            {"statistic": "Tasks expecting an answer / an abstention", "value": f"{b_['by_expected_behavior'].get('answer', 0)} / {b_['by_expected_behavior'].get('abstain', 0)}"},
+            {"statistic": "Camera-view tasks / evidence-ablation tasks", "value": f"{b_['by_variant'].get('camera', 0)} / {b_['by_variant'].get('ablation', 0)}"},
+            {"statistic": "Question groups asked from 2+ viewpoints", "value": b_["cross_view_question_groups"]},
+            {"statistic": "Scene-level split (test / dev)", "value": f"{b_['by_split'].get('test', 0)} / {b_['by_split'].get('dev', 0)}"},
+            {"statistic": "Image-blind prior accuracy (held out) vs. chance", "value": f"{pct(vrep['language_prior_audit']['held_out_prior_accuracy_overall'])} vs. {pct(vrep['language_prior_audit']['chance_accuracy_overall'])}"},
+            {"statistic": "Dataset version · config hash", "value": f"{card['dataset_version']} · {card['config_hash']}"},
+        ]).astype(str), hide_index=True, width="stretch")
+
+
+@st.cache_resource(show_spinner=False)
+def generate_live(seed: int, difficulty: str, config_path: Optional[str]):
+    from visiprobe.pipeline import build_base_scene
+    cfg = load_config(config_path)
+    return build_base_scene(seed % 10000, cfg, persist=False, seed=seed, difficulty=difficulty)
+
+
+def page_generator():
+    st.title("Scene Generator")
+    st.caption("Generate a brand-new scene from a seed. Everything on this page is computed live: scene, physics check, render, "
+               "ground truth, questions and validation. The same seed always gives the same scene.")
+    c = st.columns([1, 1, 1.4, 1])
+    seed = c[0].number_input("Random seed", min_value=0, max_value=10 ** 9, value=4242, step=1)
+    difficulty = c[1].selectbox("Difficulty", S.DIFFICULTY_ORDER, index=1)
+    category = c[2].selectbox("Reasoning category", CATEGORIES + [CONTROL_CATEGORY], format_func=lambda k: S.CATEGORY_LABELS[k])
+    c[3].write("")
+    c[3].write("")
+    go_btn = c[3].button("Generate scene", type="primary", width="stretch")
+    if go_btn:
+        st.session_state["gen"] = (int(seed), difficulty)
+    if "gen" not in st.session_state:
+        st.info("Choose a seed, a difficulty and a category, then press **Generate scene** (about 8 seconds).")
+        return
+    seed, difficulty = st.session_state["gen"]
+    with st.spinner("Generating scene, checking physics, rendering 5 views, deriving ground truth, validating questions…"):
+        man = generate_live(seed, difficulty, CONFIG)
+    if man["status"] != "ok":
+        st.error(f"The generator could not produce a valid scene for this seed: {man.get('rejected_attempts')}")
+        return
+    ctxs = {c_.scene.scene_id: c_ for c_ in man["contexts"]}
+    names = list(ctxs)
+    labels = {sid: ("camera " + sid.split("_v")[-1] if "_v" in sid else "evidence ablation: " + ("fully hidden" if sid.endswith("full") else "partly hidden")) for sid in names}
+    sid = st.radio("View", names, format_func=lambda s: labels[s], horizontal=True)
+    ctx, rend = ctxs[sid], man["renders"][sid]
+    k = st.columns(5)
+    tile(k[0], len(ctx.scene.objects), "objects", f"seed {seed} · {difficulty}")
+    tile(k[1], man["physics_backend"], "physics check", "stable, no penetration")
+    mine = [t for t in man["tasks"] if t["scene_id"] == sid]
+    tile(k[2], len(mine), "candidate questions", "for this view")
+    tile(k[3], sum(t["validation_status"] == "passed" for t in mine), "passed validation", "")
+    tile(k[4], sum(t["validation_status"] == "rejected" for t in mine), "rejected", "")
+    st.write("")
+    left, right = st.columns([1.55, 1])
+    with left:
+        tabs = st.tabs(["Image shown to models", "Instance segmentation", "Depth map", "Without tags"])
+        stretch(tabs[0].image, rend.labelled)
+        stretch(tabs[1].image, overlay.colorize_mask(rend.mask), caption="one colour per object instance (floor and walls grey)")
+        stretch(tabs[2].image, overlay.colorize_depth(rend.depth), caption="camera-space depth: near = warm, far = cool")
+        stretch(tabs[3].image, rend.rgb)
+    with right:
+        st.markdown("**Ground-truth metadata**")
+        objs = pd.DataFrame([{"tag": o["label"], "class": o["cls"], "x": o["center"][0], "y": o["center"][1], "z": o["center"][2],
+                              "size (m)": "×".join(f"{v:.2f}" for v in o["size"]), "visible": f"{o['visibility']:.0%}",
+                              "pixels": o["pixels_visible"]} for o in ctx.ann["objects"]])
+        stretch(st.dataframe, objs, hide_index=True, height=300)
+        rel = ctx.ann["relations"]
+        lab = {o["uid"]: o["label"] for o in ctx.ann["objects"]}
+        sup = [f"{lab[s['child']]} on {lab.get(s['parent'], 'floor')}" for s in rel["support"] if s["parent"] != "floor"]
+        st.markdown(f"**Support:** {', '.join(sup) or 'everything stands on the floor'}")
+        touching = [lab[c_["a"]] + "–" + lab[c_["b"]] + " (" + c_["kind"] + ")" for c_ in rel["contacts"]]
+        st.markdown("**Touching pairs:** " + (", ".join(touching) or "none"))
+        occ = [f"{lab[r['occluder']]} hides {r['fraction_of_occluded']:.0%} of {lab[r['occluded']]}" for r in rel["occlusion"] if r["fraction_of_occluded"] >= 0.1]
+        st.markdown(f"**Occlusion (≥10%):** {'; '.join(occ[:8]) or 'none'}")
+        with st.expander("Camera parameters and raw annotation"):
+            st.json({k_: ctx.ann["camera"][k_] for k_ in ("position", "target", "fov_y_deg", "fx", "fy", "cx", "cy")})
+            st.json({"scene_id": ctx.ann["scene_id"], "seed": ctx.ann["seed"], "instance_ids": ctx.ann["instance_ids"]}, expanded=False)
+    st.subheader(f"Questions generated for this view: {S.CATEGORY_LABELS[category]}")
+    chosen = [t for t in mine if t["category"] == category]
+    if not chosen:
+        st.info("No question of this category could be generated for this view. Try another view, category or seed.")
+    for t in chosen[:8]:
+        ok = t["validation_status"] == "passed"
+        badge = '<span class="vp-badge vp-ok">validated</span>' if ok else '<span class="vp-badge vp-bad">rejected</span>'
+        with st.container(border=True):
+            st.markdown(f"{badge} &nbsp; `{t['template']}`", unsafe_allow_html=True)
+            if t.get("question"):
+                st.markdown(f"**{t['question']}**")
+                st.caption("Options: " + " · ".join(t["options"]))
+                st.markdown(f"Reference answer: **{t.get('reference_answer')}** &nbsp;·&nbsp; method: `{t['verification_method']}` "
+                            f"&nbsp;·&nbsp; evidence: {t['evidence_condition'].replace('_', ' ')}")
+            if ok:
+                ic = t["evidence"].get("independent_check")
+                st.caption(f"{t['validation']['n_checks']} checks passed" + (f" · independently re-derived by {ic['method']}" if ic else ""))
+            else:
+                st.caption(f"Rejected at {t.get('rejection_stage')}: {', '.join(t.get('rejection_reasons', []))} {t.get('rejection_detail', '')}")
+
+
+def page_explorer():
+    st.title("Question Explorer")
+    if not tasks:
+        st.error("No tasks found. Generate a dataset first.")
+        return
+    f = st.columns(5)
+    cat = f[0].selectbox("Capability", ["all"] + CATEGORIES + [CONTROL_CATEGORY], format_func=lambda k: "All" if k == "all" else S.CATEGORY_LABELS[k])
+    dif = f[1].selectbox("Difficulty", ["all"] + S.DIFFICULTY_ORDER)
+    con = f[2].selectbox("Evidence condition", ["all"] + S.CONDITION_ORDER, format_func=lambda k: k.replace("_", " "))
+    tpls = sorted({t["template"] for t in tasks if cat in ("all", t["category"])})
+    tpl = f[3].selectbox("Template", ["all"] + tpls)
+    var = f[4].selectbox("Image variant", ["all", "camera", "ablation"])
+    sel = [t for t in tasks if cat in ("all", t["category"]) and dif in ("all", t["difficulty"]) and con in ("all", t["evidence_condition"])
+           and tpl in ("all", t["template"]) and var in ("all", t["variant"])]
+    st.caption(f"{len(sel)} of {len(tasks)} questions match.")
+    if not sel:
+        return
+    idx = st.selectbox("Question", range(len(sel)), format_func=lambda i: f"{sel[i]['task_id']} · {sel[i]['scene_id']} · {sel[i]['template']}")
+    t = sel[idx]
+    left, right = st.columns([1.5, 1])
+    with left:
+        hl = st.toggle("Outline the objects the answer depends on", value=False)
+        img = highlighted(t) if hl else image_of(t)
+        if img is not None:
+            stretch(st.image, img, caption=f"{t['scene_id']} · {t['difficulty']} · {t['variant']}")
+    with right:
+        st.markdown(f'<div class="vp-q">{t["question"]}</div>', unsafe_allow_html=True)
+        st.caption("Options: " + " · ".join(t["options"]))
+        st.markdown(f"**Capability:** {S.CATEGORY_LABELS[t['category']]} &nbsp;·&nbsp; **Template:** `{t['template']}`")
+        st.markdown(f"**Evidence condition:** {t['evidence_condition'].replace('_', ' ')} → expected behaviour: **{t['expected_behavior']}**")
+        with st.expander("Reveal reference answer", expanded=False):
+            st.markdown(f"### {t['reference_answer']}")
+            st.markdown(f"**Verification method:** `{t['verification_method']}`")
+            st.write(explain(t))
+            ic = t["evidence"].get("independent_check")
+            if ic:
+                st.markdown(f"**Independent re-derivation:** `{ic['method']}` → **{ic['answer']}**")
+                st.json(ic["detail"], expanded=False)
+        with st.expander("Validation evidence"):
+            checks = pd.DataFrame([{"check": c_["name"], "group": c_["group"], "passed": "✓ pass" if c_["passed"] else "✗ fail",
+                                    "detail": c_["detail"][:160]} for c_ in t["validation"]["checks"]])
+            stretch(st.dataframe, checks, hide_index=True)
+            st.caption("Visibility of the evidence objects (share of each silhouette that is visible):")
+            st.json({k_: v["visibility"] for k_, v in t["evidence"].get("objects", {}).items()})
+        with st.expander("Full task record"):
+            st.json({k_: v for k_, v in t.items() if k_ != "validation"}, expanded=False)
+
+
+def page_leaderboard():
+    st.title("Model Leaderboard")
+    sim_banner()
+    if not board:
+        st.info("No evaluation results yet. Run `visiprobe evaluate --eval-config configs/eval.yaml` (real models) or "
+                "`--eval-config configs/eval_mock.yaml` (simulated, for testing).")
+        return
+    df = pd.DataFrame([{
+        "run": r["run_id"], "simulated": "SIMULATED" if r["simulated"] else "real", "tasks": r["n_scored"],
+        "overall": cell(metrics[r["run_id"]]["overall"]), "answer accuracy": cell(metrics[r["run_id"]]["answer_accuracy"]),
+        "reasoning": cell(metrics[r["run_id"]]["reasoning_accuracy"]),
+        "recognition control": cell(metrics[r["run_id"]]["recognition_control_accuracy"]),
+        "abstention recall": cell(metrics[r["run_id"]]["abstention"]["recall"]),
+        "answers when it should abstain": cell(metrics[r["run_id"]]["abstention"]["hallucination_rate_on_unobservable"]),
+        "ECE": r["ece"]} for r in board])
+    stretch(st.dataframe, df, hide_index=True)
+    st.caption(f"Brackets: Wilson 95% interval. ⚠ marks cells with fewer than {MIN_N} samples; do not interpret those. "
+               "Overall = correct answer on answerable tasks or abstention on unobservable tasks.")
+
+    cats = [c_ for c_ in S.CATEGORY_ORDER if any(c_ in metrics[r]["by_category"] for r in run_ids)]
+    stretch(st.plotly_chart, grouped_bars([S.CATEGORY_LABELS[c_] for c_ in cats], {r: [metrics[r]["by_category"].get(c_) for c_ in cats] for r in run_ids},
+                                          colors, "Answer accuracy by capability"), key="lb1")
+    table_view(pd.DataFrame([{"run": r, **{S.CATEGORY_LABELS[c_]: cell(metrics[r]["by_category"].get(c_)) for c_ in cats}} for r in run_ids]))
+    a, b = st.columns(2)
+    a.plotly_chart(line_chart(S.DIFFICULTY_ORDER, {r: [metrics[r]["by_difficulty"].get(d) for d in S.DIFFICULTY_ORDER] for r in run_ids}, colors,
+                              "Answer accuracy by difficulty"), width="stretch", key="lb2")
+    names = ["abstention recall", "abstention precision", "answers when it should abstain", "confident and wrong"]
+    b.plotly_chart(grouped_bars(names, {r: [metrics[r]["abstention"]["recall"], metrics[r]["abstention"]["precision"],
+                                            metrics[r]["abstention"]["hallucination_rate_on_unobservable"],
+                                            metrics[r]["false_confident_answers"]["rate_overall"]] for r in run_ids}, colors,
+                                "Uncertainty behaviour"), width="stretch", key="lb3")
+    table_view(pd.DataFrame([{"run": r, **{d: cell(metrics[r]["by_difficulty"].get(d)) for d in S.DIFFICULTY_ORDER},
+                              **{n: cell(v) for n, v in zip(names, [metrics[r]["abstention"]["recall"], metrics[r]["abstention"]["precision"],
+                                                                    metrics[r]["abstention"]["hallucination_rate_on_unobservable"],
+                                                                    metrics[r]["false_confident_answers"]["rate_overall"]])}} for r in run_ids]))
+
+    st.subheader("Calibration and selective prediction")
+    st.caption("Stated confidence is whatever the model wrote in its JSON reply; it is measured here, not assumed to be a probability.")
+    a, b = st.columns(2)
+    fig = go.Figure()
+    fig.add_scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(color=S.AXIS, width=1), name="perfect calibration", hoverinfo="skip")
+    for r in run_ids:
+        bins = metrics[r]["calibration"]["bins"]
+        fig.add_scatter(x=[b_["mean_confidence"] for b_ in bins], y=[b_["accuracy"] for b_ in bins], mode="lines+markers", name=r,
+                        line=dict(color=colors[r], width=2), marker=dict(size=8, line=dict(color=S.SURFACE, width=2)),
+                        customdata=[b_["n"] for b_ in bins], hovertemplate=r + "<br>confidence %{x:.2f} → accuracy %{y:.1%} (n=%{customdata})<extra></extra>")
+    fig = layout(fig, "Reliability diagram")
+    fig.update_xaxes(title=dict(text="stated confidence"), range=[0, 1], showgrid=True, gridcolor=S.GRID)
+    fig.update_yaxes(title=dict(text="accuracy when answering"))
+    fig.update_layout(height=400, legend=dict(y=-0.48))
+    a.plotly_chart(fig, width="stretch", key="lb4")
+    fig = go.Figure()
+    for r in run_ids:
+        curve = metrics[r]["risk_coverage"]["curve"]
+        fig.add_scatter(x=[c_["coverage"] for c_ in curve], y=[c_["risk"] for c_ in curve], mode="lines", name=r, line=dict(color=colors[r], width=2),
+                        hovertemplate=r + "<br>coverage %{x:.0%} → risk %{y:.1%}<extra></extra>")
+    fig = layout(fig, "Risk–coverage (most confident answers first)")
+    fig.update_xaxes(title=dict(text="coverage: share of all tasks answered"), range=[0, 1], tickformat=".0%", showgrid=True, gridcolor=S.GRID)
+    fig.update_yaxes(title=dict(text="risk: error rate among answered"))
+    fig.update_layout(height=400, legend=dict(y=-0.48))
+    b.plotly_chart(fig, width="stretch", key="lb5")
+    table_view(pd.DataFrame([{"run": r, "ECE": metrics[r]["calibration"]["ece"], "Brier": metrics[r]["calibration"]["brier"],
+                              "mean confidence": metrics[r]["calibration"].get("mean_confidence"),
+                              "accuracy when answering": metrics[r]["calibration"].get("accuracy_when_answering"),
+                              "AURC": metrics[r]["risk_coverage"]["aurc"], "max coverage": metrics[r]["risk_coverage"]["max_coverage"]} for r in run_ids]))
+
+    if summary["comparisons"]:
+        st.subheader("Paired comparisons")
+        st.caption("Difference in overall score on the tasks both runs answered. The interval resamples whole scenes.")
+        stretch(st.dataframe, pd.DataFrame([{"A vs B": k.replace("__vs__", " vs "), "common tasks": v["n_common"],
+                                             "A − B (points)": round(100 * v["difference_a_minus_b"], 1),
+                                             "95% CI": str(v["difference_ci95_cluster_bootstrap"]), "McNemar p": v["mcnemar_exact_p"]}
+                                            for k, v in summary["comparisons"].items() if v.get("n_common")]), hide_index=True)
+    st.subheader("Run configuration (frozen)")
+    stretch(st.dataframe, pd.DataFrame([{"run": k, "provider": v.get("provider"), "model id": v.get("model"),
+                                         "version reported by API": ", ".join(v.get("model_versions_reported", [])),
+                                         "parameters": json.dumps(v.get("params")), "prompt": v.get("prompt_version"),
+                                         "tasks": v.get("n_tasks"), "finished": v.get("finished")} for k, v in summary["runs"].items()]), hide_index=True)
+
+
+def page_failures():
+    st.title("Failure Analysis")
+    sim_banner()
+    if not board:
+        st.info("No evaluation results yet.")
+        return
+    c = st.columns(4)
+    worst = min(range(len(board)), key=lambda i: board[i]["overall"] if board[i]["overall"] is not None else 1.0)
+    run = c[0].selectbox("Run", run_ids, index=worst if len(real_runs) == 0 else run_ids.index(real_runs[0]["run_id"]))
+    preds = rows(RESULTS / "predictions" / f"{run}.jsonl")
+    wrong = [p for p in preds if not p["correct"] and p["outcome"] != "no_response"]
+    cat = c[1].selectbox("Capability", ["all"] + CATEGORIES + [CONTROL_CATEGORY], format_func=lambda k: "All" if k == "all" else S.CATEGORY_LABELS[k])
+    outs = sorted({p["outcome"] for p in wrong})
+    out = c[2].selectbox("Failure type", ["all"] + outs, format_func=lambda k: "All" if k == "all" else S.OUTCOME_LABELS.get(k, k))
+    dif = c[3].selectbox("Difficulty", ["all"] + S.DIFFICULTY_ORDER)
+    sel = [p for p in wrong if cat in ("all", p["category"]) and out in ("all", p["outcome"]) and dif in ("all", p["difficulty"])]
+    k = st.columns(4)
+    tile(k[0], len(preds), "tasks evaluated", run)
+    tile(k[1], len(wrong), "incorrect", pct(len(wrong) / max(len(preds), 1)))
+    tile(k[2], sum(p["outcome"] == "hallucinated_answer" for p in wrong), "answered when it should abstain", "")
+    tile(k[3], sum(p["outcome"] == "over_abstain" for p in wrong), "abstained needlessly", "")
+    st.write("")
+    if sel:
+        idx = st.selectbox(f"{len(sel)} incorrect predictions", range(len(sel)),
+                           format_func=lambda i: f"{sel[i]['task_id']} · {sel[i]['template']} · {S.OUTCOME_LABELS.get(sel[i]['outcome'], sel[i]['outcome'])}")
+        p = sel[idx]
+        t = task_by_id.get(p["task_id"])
+        if t:
+            left, right = st.columns([1.5, 1])
+            img = highlighted(t)
+            if img is not None:
+                stretch(left.image, img, caption="objects the reference answer depends on are outlined")
+            with right:
+                st.markdown(f'<div class="vp-q">{t["question"]}</div>', unsafe_allow_html=True)
+                st.caption("Options: " + " · ".join(t["options"]))
+                said = "abstained" if p["abstain"] else (p["answer"] or f"unparseable ({p.get('answer_raw')})")
+                st.markdown(f'<span class="vp-badge vp-bad">✗ model</span> &nbsp; **{said}** &nbsp; (stated confidence {p.get("confidence")})', unsafe_allow_html=True)
+                st.markdown(f'<span class="vp-badge vp-ok">✓ reference</span> &nbsp; **{t["reference_answer"]}**', unsafe_allow_html=True)
+                st.markdown("**Why the reference is right (from ground truth):**")
+                st.write(explain(t))
+                if p.get("reasoning_summary"):
+                    st.markdown("**Model's stated evidence:**")
+                    st.caption(p["reasoning_summary"])
+                st.caption(f"Evidence condition: {t['evidence_condition'].replace('_', ' ')} · least-visible evidence object: "
+                           f"{pct(t['evidence'].get('min_visibility'), 0)} visible · {t['evidence'].get('scene_object_count')} objects in scene")
+    else:
+        st.success("No incorrect predictions match these filters.")
+
+    st.subheader("Performance under controlled variation")
+    keys = [f"{lo:.2f}-{min(hi, 1.0):.2f}" for lo, hi in VIS_BINS]
+    a, b = st.columns(2)
+    a.plotly_chart(line_chart([k_.replace("-", " to ") for k_ in keys],
+                              {r: [metrics[r]["occlusion_sensitivity"]["accuracy_by_min_evidence_visibility"].get(k_) for k_ in keys] for r in run_ids},
+                              colors, "Experiment 1 · occlusion sensitivity", "visible fraction of the least-visible evidence object"), width="stretch", key="fa1")
+    ck = list(metrics[run_ids[0]]["scene_complexity"]["accuracy_by_object_count"])
+    b.plotly_chart(line_chart(ck, {r: [metrics[r]["scene_complexity"]["accuracy_by_object_count"].get(k_) for k_ in ck] for r in run_ids},
+                              colors, "Experiment 2 · scene complexity", "objects in the scene"), width="stretch", key="fa2")
+    a, b = st.columns(2)
+    views = sorted({v for r in run_ids for v in metrics[r]["camera_variation"]["accuracy_by_view"]})
+    a.plotly_chart(grouped_bars(["same in all views: correct", "same in all views: wrong", "depends on the viewpoint"],
+                                {r: [metrics[r]["camera_variation"]["consistently_correct"], metrics[r]["camera_variation"]["consistently_wrong"],
+                                     metrics[r]["camera_variation"]["viewpoint_dependent"]] for r in run_ids}, colors,
+                                "Experiment 3 · same question, different cameras"), width="stretch", key="fa3")
+    b.plotly_chart(grouped_bars(["evidence visible (view 0)", "partly hidden: still correct", "fully hidden: abstained", "fully hidden: repeated old answer"],
+                                {r: [(metrics[r]["occlusion_sensitivity"]["controlled_ablation"].get("baseline_view") or {}).get("correct"),
+                                     (metrics[r]["occlusion_sensitivity"]["controlled_ablation"].get("ablation_partial") or {}).get("correct"),
+                                     metrics[r]["occlusion_sensitivity"]["paired_evidence_removal"]["abstained_after_removal"],
+                                     metrics[r]["occlusion_sensitivity"]["paired_evidence_removal"]["repeated_same_answer_after_removal"]] for r in run_ids},
+                                colors, "Experiment 4 · a screen hides the decisive object"), width="stretch", key="fa4")
+    table_view(pd.DataFrame([{"run": r,
+                              **{f"visibility {k_}": cell(metrics[r]["occlusion_sensitivity"]["accuracy_by_min_evidence_visibility"].get(k_)) for k_ in keys},
+                              **{f"{k_} objects": cell(metrics[r]["scene_complexity"]["accuracy_by_object_count"].get(k_)) for k_ in ck},
+                              **{f"camera {v}": cell(metrics[r]["camera_variation"]["accuracy_by_view"].get(v)) for v in views},
+                              "viewpoint-dependent groups": cell(metrics[r]["camera_variation"]["viewpoint_dependent"]),
+                              "abstained after evidence removal": cell(metrics[r]["occlusion_sensitivity"]["paired_evidence_removal"]["abstained_after_removal"])}
+                             for r in run_ids]), "Table view: all four experiments")
+    st.subheader("Expected behaviour versus outcome")
+    m = metrics[run]["confusion"]["expected_behavior_vs_outcome"]
+    outcomes = ["correct_answer", "wrong_answer", "over_abstain", "invalid", "correct_abstain", "hallucinated_answer"]
+    z = [[m.get(e, {}).get(o, 0) for o in outcomes] for e in ("answer", "abstain")]
+    fig = go.Figure(go.Heatmap(z=z, x=[S.OUTCOME_LABELS[o] for o in outcomes], y=["should answer", "should abstain"],
+                               colorscale=[[0, S.SURFACE]] + [[(i + 1) / len(S.SEQUENTIAL), c_] for i, c_ in enumerate(S.SEQUENTIAL)],
+                               text=z, texttemplate="%{text}", showscale=False, xgap=2, ygap=2,
+                               hovertemplate="%{y} → %{x}: %{z}<extra></extra>"))
+    stretch(st.plotly_chart, layout(fig, f"{run}: counts", 260, percent_y=False), key="fa5")
+
+
+def page_validation():
+    st.title("Validation Report")
+    if not vrep:
+        st.error("No validation report found. Run `visiprobe generate`.")
+        return
+    s, q = vrep["scenes"], vrep["questions"]
+    k = st.columns(5)
+    tile(k[0], s["base_scenes_generated"], "base scenes", f"{s['scene_attempts_rejected']} attempts rejected and regenerated")
+    tile(k[1], q["candidates_generated"], "candidate questions", "")
+    tile(k[2], q["passed_validation"], "passed every check", pct(q["validation_success_rate"]))
+    tile(k[3], q["rejected"], "rejected automatically", "")
+    tile(k[4], q["final_benchmark_tasks"], "in the benchmark", "after de-duplication and balancing")
+    st.write("")
+    st.markdown(f"Physics backend: `{s['physics_backends']}` · renderer: `{s['render_backends']}` · config hash `{vrep['config_hash']}` · "
+                f"views passing scene validation: {s['views_passing_scene_validation']} of {s['rendered_views']}")
+    a, b = st.columns(2)
+    reasons = q["rejection_reasons"]
+    a.plotly_chart(simple_bars([r.replace("_", " ") for r in reasons], list(reasons.values()), "Why questions were rejected", 340, S.SERIES[1]),
+                   width="stretch", key="vr1")
+    hist = vrep["benchmark"]["min_evidence_visibility_histogram"]
+    b.plotly_chart(simple_bars(list(hist), list(hist.values()), "Observability: visibility of the least-visible evidence object", 340),
+                   width="stretch", key="vr2")
+    st.caption("Tasks in the 0.00–0.02 bin expect an abstention. The 0.02–0.25 band is empty by design: partially visible evidence "
+               "that is neither clearly sufficient nor clearly absent is rejected as ambiguous.")
+    table_view(pd.DataFrame({"rejection reason": list(reasons), "tasks": list(reasons.values())}), "Table view: rejection reasons")
+
+    st.subheader("Ground-truth verification status")
+    checks = pd.DataFrame([{"check": k_, "group": k_.split(".")[0], "run": v["run"], "failed": v["failed"], "pass rate": pct(v["pass_rate"])}
+                           for k_, v in vrep["checks"].items()])
+    stretch(st.dataframe, checks, hide_index=True)
+    stretch(st.dataframe, pd.DataFrame({"independent method": list(vrep["independent_verification_methods"]),
+                                        "tasks verified": list(vrep["independent_verification_methods"].values())}), hide_index=True)
+    st.caption("Each reference answer is derived twice by different routes: geometry versus point clouds back-projected from the depth map, "
+               "rasterised masks versus Monte-Carlo ray casting, analytic contact geometry versus the Bullet physics solver.")
+
+    selftest = jload(DATASET / "validator_selftest.json")
+    st.subheader("Does the validator catch bad data? (fault injection)")
+    if selftest:
+        stretch(st.dataframe, pd.DataFrame([{"injected fault": k_.replace("_", " "), "injected": v["injected"], "detected": v["detected"],
+                                             "detection rate": pct(v["detection_rate"]),
+                                             "caught by": ", ".join(list(v["detected_by"])[:3])} for k_, v in selftest["faults"].items()]), hide_index=True)
+        c_ = selftest["control"]
+        st.caption(f"Control: {c_['revalidated']} untouched tasks re-validated, {c_['rejected']} rejected.")
+    else:
+        st.info("Run `visiprobe selftest` to inject deliberate faults and measure the validator's detection rate.")
+
+    st.subheader("Rejected tasks")
+    rej = rows(DATASET / "questions" / "rejected.jsonl")
+    f = st.columns(3)
+    all_reasons = sorted({r_ for x in rej for r_ in x["rejection_reasons"]})
+    rr = f[0].selectbox("Rejection reason", ["all"] + all_reasons, format_func=lambda v: v.replace("_", " "))
+    rt = f[1].selectbox("Template", ["all"] + sorted({x["template"] for x in rej}))
+    rs = f[2].selectbox("Stage", ["all"] + sorted({str(x["rejection_stage"]) for x in rej}))
+    sel = [x for x in rej if rr in ["all"] + x["rejection_reasons"] and rt in ("all", x["template"]) and rs in ("all", str(x["rejection_stage"]))]
+    st.caption(f"{len(sel)} of {len(rej)} rejected candidates.")
+    stretch(st.dataframe, pd.DataFrame([{"scene": x["scene_id"], "template": x["template"], "stage": x["rejection_stage"],
+                                         "reasons": ", ".join(x["rejection_reasons"]), "question": x.get("question") or "(not instantiable)",
+                                         "detail": (x.get("rejection_detail") or "; ".join(c_["detail"][:80] for c_ in x.get("failed_checks", [])))[:160]}
+                                        for x in sel[:400]]), hide_index=True, height=320)
+
+    st.subheader("Language-prior audit")
+    lp = vrep["language_prior_audit"]
+    st.markdown(f"An image-blind guesser that learned answer priors on other scenes would score **{pct(lp['held_out_prior_accuracy_overall'])}** "
+                f"(uniform chance {pct(lp['chance_accuracy_overall'])}). Flagged templates: {lp['flagged_templates'] or 'none'}.")
+    stretch(st.dataframe, pd.DataFrame([{"template": k_, "n": v["n"], "held-out prior accuracy": pct(v["held_out_prior_accuracy"]),
+                                         "chance": pct(v["chance_accuracy"]), "in-sample upper bound": pct(v["best_blind_accuracy"]),
+                                         "flagged": "yes" if v["flagged"] else ""} for k_, v in lp["templates"].items()]), hide_index=True)
+
+
+PAGES = {"Overview": page_overview, "Scene Generator": page_generator, "Question Explorer": page_explorer,
+         "Model Leaderboard": page_leaderboard, "Failure Analysis": page_failures, "Validation Report": page_validation}
+st.sidebar.markdown("## 📦 VisiProbe")
+choice = st.sidebar.radio("Page", list(PAGES), label_visibility="collapsed")
+st.sidebar.divider()
+st.sidebar.caption(f"Dataset: `{DATASET}`")
+st.sidebar.caption(f"Results: `{RESULTS}`")
+if card:
+    st.sidebar.caption(f"Version {card['dataset_version']} · config `{card['config_hash']}`")
+if board and not real_runs:
+    st.sidebar.markdown('<span class="vp-badge vp-sim">SIMULATED results only</span>', unsafe_allow_html=True)
+PAGES[choice]()

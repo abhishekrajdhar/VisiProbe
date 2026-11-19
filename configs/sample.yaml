@@ -1,0 +1,5 @@
+# Small sample dataset that ships with the repository (12 base scenes, ~60 images).
+# Build:  visiprobe generate --config configs/sample.yaml --workers 4
+dataset:
+  root: dataset
+  num_base_scenes: 12

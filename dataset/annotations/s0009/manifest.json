@@ -1,0 +1,86 @@
+{
+ "base_scene_id": "s0009",
+ "index": 9,
+ "seed": 20261129,
+ "difficulty": "easy",
+ "config_hash": "a112884005de",
+ "status": "ok",
+ "attempt": 0,
+ "rejected_attempts": [],
+ "scene_ids": [
+  "s0009_v0",
+  "s0009_v1",
+  "s0009_v2",
+  "s0009_a_full",
+  "s0009_a_part"
+ ],
+ "ablations": [
+  {
+   "scene_id": "s0009_a_full",
+   "target": "obj_003",
+   "target_label": "P08",
+   "level": "full",
+   "target_visibility": 0.0
+  },
+  {
+   "scene_id": "s0009_a_part",
+   "target": "obj_003",
+   "target_label": "P08",
+   "level": "partial",
+   "target_visibility": 0.4162
+  }
+ ],
+ "split": "dev",
+ "object_count": 6,
+ "physics_backend": "pybullet",
+ "render_backend": "numpy",
+ "scene_reports": {
+  "s0009_v0": {
+   "passed": true,
+   "failed": []
+  },
+  "s0009_v1": {
+   "passed": true,
+   "failed": []
+  },
+  "s0009_v2": {
+   "passed": true,
+   "failed": []
+  },
+  "s0009_a_full": {
+   "passed": true,
+   "failed": []
+  },
+  "s0009_a_part": {
+   "passed": true,
+   "failed": []
+  }
+ },
+ "n_candidates": 120,
+ "n_passed": 114,
+ "n_selected": 29,
+ "seconds": 10.39,
+ "files": [
+  "images/s0009_v0.png",
+  "annotations/s0009/s0009_v0.json",
+  "annotations/s0009/s0009_v0_mask.png",
+  "annotations/s0009/s0009_v0_depth.png",
+  "images/s0009_v1.png",
+  "annotations/s0009/s0009_v1.json",
+  "annotations/s0009/s0009_v1_mask.png",
+  "annotations/s0009/s0009_v1_depth.png",
+  "images/s0009_v2.png",
+  "annotations/s0009/s0009_v2.json",
+  "annotations/s0009/s0009_v2_mask.png",
+  "annotations/s0009/s0009_v2_depth.png",
+  "images/s0009_a_full.png",
+  "annotations/s0009/s0009_a_full.json",
+  "annotations/s0009/s0009_a_full_mask.png",
+  "annotations/s0009/s0009_a_full_depth.png",
+  "images/s0009_a_part.png",
+  "annotations/s0009/s0009_a_part.json",
+  "annotations/s0009/s0009_a_part_mask.png",
+  "annotations/s0009/s0009_a_part_depth.png",
+  "questions/by_scene/s0009.jsonl"
+ ]
+}

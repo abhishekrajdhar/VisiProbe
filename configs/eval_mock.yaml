@@ -1,0 +1,36 @@
+# SIMULATED models only. Use this to test the evaluation pipeline without API keys.
+# Nothing here looks at an image; results are labelled SIMULATED everywhere.
+results_root: results
+split: all
+bootstrap_samples: 1000
+models:
+  - name: SIMULATED-oracle
+    provider: mock
+    model: simulated/oracle
+    params: {profile: oracle}
+  - name: SIMULATED-A
+    provider: mock
+    model: simulated/sim-a
+    params:
+      profile: sim
+      base_accuracy: {recognition_control: 0.97, spatial_reasoning: 0.80, occlusion_reasoning: 0.66, physical_reasoning: 0.62, geometric_reasoning: 0.55}
+      occlusion_penalty: 0.45
+      complexity_penalty: 0.025
+      abstain_recall: 0.25
+      over_abstain_rate: 0.01
+      overconfidence: 0.18
+  - name: SIMULATED-B
+    provider: mock
+    model: simulated/sim-b
+    params:
+      profile: sim
+      base_accuracy: {recognition_control: 0.95, spatial_reasoning: 0.84, occlusion_reasoning: 0.78, physical_reasoning: 0.74, geometric_reasoning: 0.66}
+      occlusion_penalty: 0.25
+      complexity_penalty: 0.012
+      abstain_recall: 0.80
+      over_abstain_rate: 0.05
+      overconfidence: 0.02
+  - name: SIMULATED-random
+    provider: mock
+    model: simulated/random
+    params: {profile: random}

@@ -1,0 +1,50 @@
+{
+ "run_id": "SIMULATED-A",
+ "status": "completed",
+ "provider": "mock",
+ "model": "simulated/sim-a",
+ "model_versions_reported": [
+  "simulated/sim"
+ ],
+ "params": {
+  "profile": "sim",
+  "base_accuracy": {
+   "recognition_control": 0.97,
+   "spatial_reasoning": 0.8,
+   "occlusion_reasoning": 0.66,
+   "physical_reasoning": 0.62,
+   "geometric_reasoning": 0.55
+  },
+  "occlusion_penalty": 0.45,
+  "complexity_penalty": 0.025,
+  "abstain_recall": 0.25,
+  "over_abstain_rate": 0.01,
+  "overconfidence": 0.18
+ },
+ "simulated": true,
+ "blind": false,
+ "prompt_version": "v1",
+ "prompt_fingerprint": "4a048bd5b1a2",
+ "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+ "dataset": {
+  "root": "dataset",
+  "config_hash": "a112884005de",
+  "dataset_version": "1.0"
+ },
+ "split": "all",
+ "n_tasks": 332,
+ "task_ids_sha256": "bf9f9ea688a588eb",
+ "counts": {
+  "cached": 0,
+  "called": 332,
+  "errors": 0
+ },
+ "started": "2026-11-20T01:52:38",
+ "finished": "2026-11-20T01:52:38",
+ "tokens": {
+  "input": 0,
+  "output": 0
+ },
+ "rate_limit_rpm": 60,
+ "concurrency": 4
+}

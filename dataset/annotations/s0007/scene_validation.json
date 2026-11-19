@@ -1,0 +1,342 @@
+{
+ "s0007_v0": {
+  "scene_id": "s0007_v0",
+  "passed": true,
+  "failed": [],
+  "checks": [
+   {
+    "name": "scene.unique_ids",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.objects_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.positive_dimensions",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.no_interpenetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.every_object_supported",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.camera_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.physics_no_penetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.physics_stable",
+    "group": "scene",
+    "passed": true,
+    "detail": "{}"
+   },
+   {
+    "name": "scene.support_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   },
+   {
+    "name": "scene.contact_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   }
+  ],
+  "physics_backend": "pybullet"
+ },
+ "s0007_v1": {
+  "scene_id": "s0007_v1",
+  "passed": true,
+  "failed": [],
+  "checks": [
+   {
+    "name": "scene.unique_ids",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.objects_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.positive_dimensions",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.no_interpenetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.every_object_supported",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.camera_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.physics_no_penetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.physics_stable",
+    "group": "scene",
+    "passed": true,
+    "detail": "{}"
+   },
+   {
+    "name": "scene.support_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   },
+   {
+    "name": "scene.contact_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   }
+  ],
+  "physics_backend": "pybullet"
+ },
+ "s0007_v2": {
+  "scene_id": "s0007_v2",
+  "passed": true,
+  "failed": [],
+  "checks": [
+   {
+    "name": "scene.unique_ids",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.objects_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.positive_dimensions",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.no_interpenetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.every_object_supported",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.camera_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.physics_no_penetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.physics_stable",
+    "group": "scene",
+    "passed": true,
+    "detail": "{}"
+   },
+   {
+    "name": "scene.support_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   },
+   {
+    "name": "scene.contact_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   }
+  ],
+  "physics_backend": "pybullet"
+ },
+ "s0007_a_full": {
+  "scene_id": "s0007_a_full",
+  "passed": true,
+  "failed": [],
+  "checks": [
+   {
+    "name": "scene.unique_ids",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.objects_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.positive_dimensions",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.no_interpenetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.every_object_supported",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.camera_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.physics_no_penetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.physics_stable",
+    "group": "scene",
+    "passed": true,
+    "detail": "{}"
+   },
+   {
+    "name": "scene.support_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   },
+   {
+    "name": "scene.contact_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   }
+  ],
+  "physics_backend": "pybullet"
+ },
+ "s0007_a_part": {
+  "scene_id": "s0007_a_part",
+  "passed": true,
+  "failed": [],
+  "checks": [
+   {
+    "name": "scene.unique_ids",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.objects_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.positive_dimensions",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.no_interpenetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.every_object_supported",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.camera_inside_room",
+    "group": "scene",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scene.physics_no_penetration",
+    "group": "scene",
+    "passed": true,
+    "detail": "[]"
+   },
+   {
+    "name": "scene.physics_stable",
+    "group": "scene",
+    "passed": true,
+    "detail": "{}"
+   },
+   {
+    "name": "scene.support_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   },
+   {
+    "name": "scene.contact_graph_agrees_with_physics",
+    "group": "scene",
+    "passed": true,
+    "detail": "{'only_analytic': [], 'only_physics': []}"
+   }
+  ],
+  "physics_backend": "pybullet"
+ }
+}

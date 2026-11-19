@@ -1,0 +1,24 @@
+# Core pipeline (CPU only)
+numpy>=1.24
+opencv-python-headless>=4.8
+pillow>=10.1
+pyyaml>=6.0
+pandas>=2.0
+matplotlib>=3.7
+
+# Independent physics validation (optional but recommended; without it a geometric sampling fallback is used)
+pybullet>=3.2.5
+
+# Dashboard
+streamlit>=1.50
+plotly>=5.20
+
+# Model providers (only the ones you evaluate are needed; OpenAI and Gemini use plain HTTPS and need no SDK)
+anthropic>=1.0
+
+# Development
+pytest>=7.4
+nbformat>=5.9
+
+# Optional Blender beauty renderer: either a `blender` binary on PATH or, in a separate Python 3.11 environment,
+#   pip install bpy      (then export BLENDER_PYTHON=/path/to/that/python)

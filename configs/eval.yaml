@@ -1,0 +1,59 @@
+# Real model evaluation. API keys come from environment variables only:
+#   ANTHROPIC_API_KEY   OPENAI_API_KEY   GEMINI_API_KEY (or GOOGLE_API_KEY)
+# A model whose key is missing is skipped with a message; nothing is fabricated.
+#
+# Everything in this file is frozen into results/runs/<name>.json for each run.
+# Raw responses are cached under results/raw_responses/, so re-running is free
+# unless a model id, a parameter, the prompt or an image changes.
+results_root: results
+split: test                 # test | dev | all  (splits are scene-level)
+max_tasks: null             # e.g. 600 for a cheaper, stratified subset
+sample_seed: 7
+confident_threshold: 0.8
+bootstrap_samples: 1000
+retry: {max_attempts: 5, base_delay: 2.0, max_delay: 60.0}
+
+models:
+  - name: claude-opus-5-5
+    provider: anthropic
+    model: claude-opus-5-5
+    rpm: 40
+    concurrency: 4
+    params:
+      max_tokens: 16000
+      effort: medium            # thinking depth; sampling parameters are not accepted by this model
+      refusal_fallback: false   # keep false for benchmarking: a fallback would let another model answer
+
+  # OpenAI: replace `model` with the vision model id you have access to, then set enabled: true.
+  # Every key under params (except timeout / image_detail) is sent verbatim in the request body.
+  - name: openai-vision
+    provider: openai
+    model: REPLACE_WITH_OPENAI_MODEL_ID
+    enabled: false
+    rpm: 60
+    concurrency: 4
+    params:
+      max_completion_tokens: 4000
+      image_detail: high
+      # temperature: 0          # add for models that accept it
+      # seed: 7
+
+  # Google Gemini: replace `model`, then set enabled: true.
+  - name: gemini-vision
+    provider: gemini
+    model: REPLACE_WITH_GEMINI_MODEL_ID
+    enabled: false
+    rpm: 30
+    concurrency: 2
+    params:
+      generation_config: {temperature: 0, maxOutputTokens: 4000}
+
+  # Any OpenAI-compatible server (vLLM, Ollama, OpenRouter...), e.g. an open-weight VLM on a Kaggle T4.
+  - name: local-vlm
+    provider: openai_compatible
+    model: REPLACE_WITH_SERVED_MODEL_NAME
+    base_url: http://localhost:8000/v1
+    enabled: false
+    rpm: 120
+    concurrency: 2
+    params: {temperature: 0, max_tokens: 600}
