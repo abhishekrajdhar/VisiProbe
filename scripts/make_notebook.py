@@ -1,7 +1,12 @@
 """Build notebooks/visiprobe_kaggle.ipynb from the cells below (keeps the notebook reviewable as plain Python).
 
-    python scripts/make_notebook.py
+    python scripts/make_notebook.py              # write the notebook
+    python scripts/make_notebook.py --dry-run    # execute the code cells locally with environment overrides
+
+The code cells contain no shell magics, so the notebook runs unattended (`kaggle kernels push`) and the same
+cells can be executed outside Jupyter for a dry run.
 """
+import sys
 from pathlib import Path
 
 import nbformat as nbf
@@ -11,100 +16,152 @@ CELLS = [
 
 A synthetic visual reasoning benchmark for frontier multimodal models (warehouse robotics).
 
-This notebook runs the whole pipeline: environment check, tests, **full dataset generation** (150 base scenes, about 750 images),
-validator fault-injection, re-validation from disk, model evaluation, metrics, figures and the research report.
+This notebook runs the whole pipeline unattended: environment check, tests, **full dataset generation** (150 base scenes,
+about 750 images), validator fault injection, re-validation from disk, model evaluation, metrics, figures, the research
+report and a single-scene demo.
 
-**Compute.** Everything except model inference is CPU-only and deterministic. The GPU is not required; it is only used if you
-switch the renderer to Blender or serve an open-weight vision-language model locally. Generation takes roughly 20 minutes on
-Kaggle's 4 CPU cores and is resumable: re-running the generation cell skips finished scenes.
+**Compute.** Everything except model inference is CPU-only and deterministic, so the notebook is meant to run with the
+accelerator **off**. Generation is resumable within a session: re-running the generation cell skips finished scenes.
 
-**Before running:** add the project source as a Kaggle dataset named `visiprobe-src` (`scripts/package_for_kaggle.sh` builds
-the zip), or set `SOURCE_GIT_URL` below. To evaluate real models, add `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and/or
-`GEMINI_API_KEY` under *Add-ons > Secrets*. Keys are read from Secrets into environment variables and never written to disk."""),
-    ("code", """import os, shutil, subprocess, sys, glob
+**Source.** Attach the project source as a Kaggle dataset named `visiprobe-src` (`scripts/package_for_kaggle.sh` builds
+the zip), or set `SOURCE_GIT_URL` below.
+
+**Models.** To evaluate real models, add `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and/or `GEMINI_API_KEY` under
+*Add-ons > Secrets* and set the model ids in `configs/eval.yaml`. Keys are read into environment variables and never
+written to disk. With no key present the notebook runs the **simulated** provider, whose results are labelled SIMULATED
+and are not findings.
+
+**Outputs** (in `/kaggle/working`): `summary.json`, `logs/`, the validation reports, the research report with figures,
+demo panels, and `visiprobe_dataset.zip` / `visiprobe_results.zip`."""),
+    ("code", """import glob, json, multiprocessing, os, platform, shutil, subprocess, sys, time
 from pathlib import Path
 
-SOURCE_GIT_URL = ""                 # optional: a git URL to clone instead of using the attached dataset
-WORK = Path("/kaggle/working/VisiProbe") if Path("/kaggle/working").exists() else Path.cwd() / "VisiProbe_run"
+SOURCE_GIT_URL = ""                  # optional: clone this instead of using the attached dataset
+ON_KAGGLE = Path("/kaggle/working").exists()
+OUT = Path("/kaggle/working") if ON_KAGGLE else Path(os.environ.get("VISIPROBE_NB_OUT", "visiprobe_nb_out")).resolve()
+WORK = (Path("/kaggle/temp") if ON_KAGGLE else OUT / "_work") / "VisiProbe"      # scratch: thousands of files stay out of the outputs
+LOGS = OUT / "logs"
+LOGS.mkdir(parents=True, exist_ok=True)
+N_SCENES = int(os.environ.get("VISIPROBE_NB_SCENES", "0"))      # 0 = the full config; a small number gives a quick dry run
+T_START = time.time()
 
 if not (WORK / "pyproject.toml").exists():
+    WORK.parent.mkdir(parents=True, exist_ok=True)
+    local = os.environ.get("VISIPROBE_SRC")
     if SOURCE_GIT_URL:
         subprocess.run(["git", "clone", "--depth", "1", SOURCE_GIT_URL, str(WORK)], check=True)
+    elif local:
+        shutil.copytree(local, WORK, ignore=shutil.ignore_patterns(".venv*", ".git", "dataset*", "results", "dist", "__pycache__", "*.egg-info"))
     else:
-        candidates = glob.glob("/kaggle/input/**/pyproject.toml", recursive=True) + glob.glob("/kaggle/input/**/visiprobe-src.zip", recursive=True)
-        assert candidates, "Attach the 'visiprobe-src' dataset or set SOURCE_GIT_URL"
-        src = Path(candidates[0])
+        found = glob.glob("/kaggle/input/**/pyproject.toml", recursive=True) + glob.glob("/kaggle/input/**/visiprobe-src.zip", recursive=True)
+        if not found:
+            for p in sorted(glob.glob("/kaggle/input/**", recursive=True))[:60]:
+                print(p)
+            raise SystemExit("Source not found: attach the 'visiprobe-src' dataset or set SOURCE_GIT_URL")
+        src = Path(found[0])
         if src.suffix == ".zip":
             shutil.unpack_archive(str(src), str(WORK))
         else:
-            shutil.copytree(src.parent, WORK, dirs_exist_ok=True)
+            shutil.copytree(src.parent, WORK)
 os.chdir(WORK)
-print("project root:", WORK)"""),
-    ("code", """# Install. PyBullet compiles from source on some images (a few minutes); if it fails the pipeline still runs
-# with the geometric sampling fallback and says so in the validation report.
-!pip install -q -e . "streamlit>=1.50" "plotly>=5.20" "anthropic>=1.0" pytest nbformat
-!pip install -q pybullet || echo "pybullet not installed: geometric sampling fallback will be used" """),
-    ("code", """import multiprocessing, platform
-print("python", platform.python_version(), "| cpus", multiprocessing.cpu_count())
-!nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || echo "no GPU visible (not needed)"
+print("project root:", WORK, "| outputs:", OUT)
+
+STEPS = {}
+def run(name, cmd, tail=12, env=None):
+    \"\"\"Run a shell command in the project root, keep its full log, print the last lines, record time and exit code.\"\"\"
+    t0 = time.time()
+    log = LOGS / f"{name}.txt"
+    with open(log, "w") as fh:
+        proc = subprocess.run(cmd, shell=True, stdout=fh, stderr=subprocess.STDOUT, cwd=WORK, env={**os.environ, **(env or {})})
+    STEPS[name] = {"seconds": round(time.time() - t0, 1), "exit_code": proc.returncode}
+    lines = [l for l in log.read_text(errors="replace").splitlines() if "pybullet build time" not in l]
+    print("\\n".join(lines[-tail:]))
+    print(f"--- [{name}] exit {proc.returncode} in {STEPS[name]['seconds']} s")
+    return proc.returncode
+
+PY = sys.executable
+VP = f"{PY} -m visiprobe.cli"
 try:
-    import pybullet; print("pybullet: available")
-except Exception as e:
-    print("pybullet: NOT available ->", e)
-print("blender binary:", shutil.which("blender") or "not installed (reference NumPy renderer will be used)")"""),
+    from IPython.display import Image as IPImage
+except Exception:          # plain Python (dry run outside Jupyter)
+    IPImage = lambda **kw: None
+def show(*items):
+    try:
+        from IPython.display import display
+        for it in items:
+            display(it)
+    except Exception:
+        pass"""),
+    ("code", """# Install. PyBullet may compile from source (a few minutes). If it cannot be installed the pipeline still runs with the
+# geometric sampling fallback, and the validation report records which backend was used.
+if os.environ.get("VISIPROBE_SKIP_INSTALL") != "1":
+    run("00_install", f"{PY} -m pip install -q -e . 'anthropic>=1.0' pytest", tail=4)
+    run("00_install_pybullet", f"{PY} -m pip install -q pybullet", tail=3)
+ENV = {"python": platform.python_version(), "platform": platform.platform(), "cpus": multiprocessing.cpu_count()}
+import importlib
+importlib.invalidate_caches()
+try:
+    import pybullet  # noqa: F401
+    ENV["pybullet"] = True
+except Exception as exc:
+    ENV["pybullet"] = False
+    print("pybullet NOT available -> geometric sampling fallback:", str(exc)[:200])
+gpu = subprocess.run("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader", shell=True, capture_output=True, text=True)
+ENV["gpu"] = gpu.stdout.strip() or "none (not needed)"
+ENV["blender"] = shutil.which("blender") or "not installed (reference NumPy renderer)"
+print(json.dumps(ENV, indent=1))"""),
     ("md", """## 1. Self-check
 
-Unit tests and a tiny end-to-end run in a temporary directory. Both must pass before the full build."""),
-    ("code", """!python -m pytest -q 2>&1 | tail -5
-!python -m visiprobe.cli smoke --scenes 2 2>&1 | tail -3"""),
+Unit tests and a tiny end-to-end run in a temporary directory."""),
+    ("code", """run("01_pytest", f"{PY} -m pytest -rs", tail=6)
+run("02_smoke", f"{VP} smoke --scenes 2", tail=2)"""),
     ("md", """## 2. Optional: Blender renderer
 
-Leave `USE_BLENDER = False` for the deterministic NumPy reference renderer (recommended: identical on every machine).
-With `True`, a Blender release is downloaded and used for the RGB image; ground-truth masks still come from the reference
-rasteriser and each Blender image is accepted only if its silhouettes agree with those masks. If Eevee cannot get a GPU
-context the script falls back to Cycles, and if Blender fails altogether the pipeline falls back to NumPy."""),
+Leave `USE_BLENDER = False` for the deterministic NumPy reference renderer (identical on every machine). With `True`, a
+Blender release is downloaded and used for the RGB image; ground-truth masks still come from the reference rasteriser,
+and a Blender image is accepted only if its silhouettes agree with those masks. If Eevee cannot get a GPU context the
+script falls back to Cycles, and if Blender fails altogether the pipeline falls back to NumPy."""),
     ("code", """USE_BLENDER = False
 BLENDER_URL = "https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz"
 RENDER_BACKEND = "numpy"
-if USE_BLENDER:
-    if not shutil.which("blender") and not Path("/kaggle/working/blender").exists():
-        !wget -q {BLENDER_URL} -O /kaggle/working/blender.tar.xz && mkdir -p /kaggle/working/blender && tar -xf /kaggle/working/blender.tar.xz -C /kaggle/working/blender --strip-components=1
-    os.environ["BLENDER_BIN"] = shutil.which("blender") or "/kaggle/working/blender/blender"
+if USE_BLENDER and ON_KAGGLE:
+    bdir = Path("/kaggle/temp/blender")
+    if not shutil.which("blender") and not (bdir / "blender").exists():
+        bdir.mkdir(parents=True, exist_ok=True)
+        run("03_blender_download", f"wget -q {BLENDER_URL} -O /kaggle/temp/blender.tar.xz && tar -xf /kaggle/temp/blender.tar.xz -C {bdir} --strip-components=1", tail=3)
+    os.environ["BLENDER_BIN"] = shutil.which("blender") or str(bdir / "blender")
     RENDER_BACKEND = "auto"
 print("render backend:", RENDER_BACKEND)"""),
     ("md", """## 3. Generate the benchmark
 
-150 base scenes x (3 cameras + 2 evidence-ablation variants). Resumable and batchable:
-`--start` / `--count` select a range of base scenes, and finished scenes are skipped."""),
-    ("code", """CONFIG = "configs/kaggle_full.yaml"
+150 base scenes x (3 cameras + 2 evidence-ablation variants). `--start` / `--count` select a range of base scenes, and
+finished scenes are skipped on a re-run."""),
+    ("code", """import yaml
+CONFIG = "configs/kaggle_full.yaml"
 WORKERS = max(1, multiprocessing.cpu_count())
-!python -m visiprobe.cli generate --config {CONFIG} --workers {WORKERS} --backend {RENDER_BACKEND} 2>&1 | tail -8"""),
+count = f"--count {N_SCENES}" if N_SCENES else ""
+run("04_generate", f"{VP} generate --config {CONFIG} --workers {WORKERS} --backend {RENDER_BACKEND} {count}", tail=8)
+root = (WORK / yaml.safe_load(open(CONFIG))["dataset"]["root"]).resolve()
+print("dataset root:", root)"""),
     ("code", """# Validity evidence: (a) inject deliberate faults and count detections, (b) re-run every check on the stored files.
-!python -m visiprobe.cli selftest --config {CONFIG} --scenes 3 2>&1 | grep -v "pybullet build"
-!python -m visiprobe.cli validate --config {CONFIG} 2>&1 | tail -1"""),
-    ("code", """from IPython.display import Markdown, Image as IPImage, display
-import json, yaml
-root = Path(yaml.safe_load(open(CONFIG))["dataset"]["root"])
-display(Markdown((root / "VALIDATION_REPORT.md").read_text()))"""),
-    ("code", """tasks = [json.loads(l) for l in open(root / "questions" / "tasks.jsonl")]
+run("05_validator_selftest", f"{VP} selftest --config {CONFIG} --scenes 3", tail=14)
+run("06_revalidate_from_disk", f"{VP} validate --config {CONFIG}", tail=2)"""),
+    ("code", """print((root / "VALIDATION_REPORT.md").read_text()[:6000])
+tasks = [json.loads(l) for l in open(root / "questions" / "tasks.jsonl")]
 print(len(tasks), "validated tasks")
 shown = set()
 for t in tasks:
     if t["category"] in shown or t["view"] != "v0":
         continue
     shown.add(t["category"])
-    display(IPImage(filename=str(root / t["image_path"]), width=720))
+    show(IPImage(filename=str(root / t["image_path"]), width=720))
     print(f"[{t['category']} / {t['difficulty']}] {t['question']}\\n  options: {t['options']}\\n  reference: {t['reference_answer']}  (method: {t['verification_method']})\\n")
     if len(shown) == 4:
         break"""),
     ("md", """## 4. Evaluate models
 
-API keys come from Kaggle Secrets. A model whose key is missing is skipped. If no key is present at all, the notebook runs
-the **simulated** provider instead so that the rest of the pipeline can be exercised; those results are labelled SIMULATED
-everywhere and are not findings.
-
-**Cost.** One request per task per model, about 1,100 input tokens (image + prompt) and under 150 visible output tokens.
-Set `MAX_TASKS` to evaluate a stratified subset first. Edit `configs/eval.yaml` to choose model identifiers."""),
+**Cost.** One request per task per model: about 1,100 input tokens (image + prompt) and under 150 visible output tokens.
+`MAX_TASKS` evaluates a stratified subset first. Real models run only when a key is present in Kaggle Secrets."""),
     ("code", """try:
     from kaggle_secrets import UserSecretsClient
     secrets = UserSecretsClient()
@@ -117,42 +174,61 @@ except Exception:
     pass
 have = [k for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY") if os.environ.get(k)]
 EVAL = "configs/eval.yaml" if have else "configs/eval_mock.yaml"
-MAX_TASKS = 600          # None = the whole test split
-print("keys present:", have or "none -> SIMULATED provider (software test only)")"""),
-    ("code", """extra = f"--max-tasks {MAX_TASKS}" if MAX_TASKS else ""
-!python -m visiprobe.cli evaluate --config {CONFIG} --eval-config {EVAL} {extra} 2>&1 | grep -v "pybullet build" | tail -12
-!python -m visiprobe.cli metrics --eval-config {EVAL} 2>&1 | grep -v "pybullet build" """),
-    ("code", """# Optional language-prior control: the same questions with the image withheld (real models only).
-if have:
-    !python -m visiprobe.cli evaluate --config {CONFIG} --eval-config {EVAL} --blind --max-tasks 300 2>&1 | tail -4"""),
-    ("md", """## 5. Report and figures"""),
-    ("code", """!python -m visiprobe.cli report --config {CONFIG} --eval-config {EVAL} 2>&1 | tail -1
-display(Markdown(Path("results/report/VISIPROBE_REPORT.md").read_text().replace("](../figures/", "](results/figures/")))
+MAX_TASKS = 600 if have else None        # real models: a stratified subset first; simulated: everything (free)
+print("keys present:", have or "none -> SIMULATED provider (software test only, not findings)")
+extra = f"--max-tasks {MAX_TASKS}" if MAX_TASKS else ""
+run("07_evaluate", f"{VP} evaluate --config {CONFIG} --eval-config {EVAL} --results {OUT / 'results'} {extra}", tail=10)
+run("08_metrics", f"{VP} metrics --eval-config {EVAL} --results {OUT / 'results'}", tail=10)
+if have:     # language-prior control: the same questions with the image withheld
+    run("09_evaluate_blind", f"{VP} evaluate --config {CONFIG} --eval-config {EVAL} --results {OUT / 'results'} --blind --max-tasks 300", tail=6)"""),
+    ("md", """## 5. Report, figures and a single-scene demo"""),
+    ("code", """run("10_report", f"{VP} report --config {CONFIG} --eval-config {EVAL} --results {OUT / 'results'}", tail=2)
+model_flag = "--model claude-opus-5-5" if os.environ.get("ANTHROPIC_API_KEY") else ""
+run("11_demo", f"{VP} demo --config {CONFIG} --eval-config {EVAL} --index 7 --out {OUT / 'demo'} {model_flag}", tail=45)
 for name in ("capability_comparison", "occlusion_curve", "abstention", "calibration", "confusion_matrices"):
-    p = Path("results/figures") / f"{name}.png"
+    p = OUT / "results" / "figures" / f"{name}.png"
     if p.exists():
-        display(IPImage(filename=str(p), width=820))"""),
-    ("md", """## 6. End-to-end demonstration on one new scene
+        show(IPImage(filename=str(p), width=820))
+for p in sorted((OUT / "demo").glob("*_v0_*.png"))[:2]:
+    show(IPImage(filename=str(p), width=820))"""),
+    ("md", """## 6. Package outputs
 
-Generate a scene, generate a question, compute its reference answer, validate it independently, ask a model, score the reply."""),
-    ("code", """model_flag = "--model claude-opus-5-5" if os.environ.get("ANTHROPIC_API_KEY") else ""
-!python -m visiprobe.cli demo --config {CONFIG} --eval-config {EVAL} --index 7 {model_flag} 2>&1 | grep -v "pybullet build"
-for p in sorted(Path("results/demo").glob("s0007_v0_*.png"))[:2]:
-    display(IPImage(filename=str(p), width=820))"""),
-    ("md", """## 7. Package outputs
+Small, readable files are copied next to the zips so the run can be checked without downloading the whole dataset.
+To browse everything: unzip `visiprobe_dataset.zip` next to the source tree and run
+`visiprobe dashboard --root <dataset folder> --results <results folder>`."""),
+    ("code", """for name in ("VALIDATION_REPORT.md", "VALIDATOR_SELFTEST.md", "validation_report.json", "validator_selftest.json", "dataset_card.json"):
+    if (root / name).exists():
+        shutil.copy(root / name, OUT / name)
+samples = OUT / "sample_images"
+samples.mkdir(exist_ok=True)
+for p in sorted((root / "images").glob("*.png"))[:15]:
+    shutil.copy(p, samples / p.name)
+raw = OUT / "results" / "raw_responses"       # thousands of small files: they go into the zip, not the output listing
+shutil.make_archive(str(OUT / "visiprobe_dataset"), "zip", root_dir=str(root))
+shutil.make_archive(str(OUT / "visiprobe_results"), "zip", root_dir=str(OUT / "results"))
+shutil.rmtree(raw, ignore_errors=True)
 
-The dataset and results are zipped into `/kaggle/working` so they appear as notebook outputs. To browse them, download the
-zip, unpack it next to the source tree and run `visiprobe dashboard --root <dataset folder> --results results`."""),
-    ("code", """out = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path.cwd()
-shutil.make_archive(str(out / "visiprobe_dataset"), "zip", root_dir=str(root))
-shutil.rmtree("results/raw_responses", ignore_errors=False) if False else None      # keep raw responses: they are the evidence
-shutil.make_archive(str(out / "visiprobe_results"), "zip", root_dir="results")
-for p in sorted(out.glob("visiprobe_*.zip")):
-    print(p.name, f"{p.stat().st_size / 1e6:.0f} MB")"""),
+rep = json.loads((root / "validation_report.json").read_text())
+st = json.loads((root / "validator_selftest.json").read_text()) if (root / "validator_selftest.json").exists() else None
+board = OUT / "results" / "metrics" / "summary.json"
+summary = {
+    "environment": ENV, "render_backend": RENDER_BACKEND, "steps": STEPS, "total_minutes": round((time.time() - T_START) / 60, 1),
+    "pytest_last_line": (LOGS / "01_pytest.txt").read_text(errors="replace").strip().splitlines()[-1],
+    "smoke_last_line": (LOGS / "02_smoke.txt").read_text(errors="replace").strip().splitlines()[-1],
+    "revalidate_last_line": (LOGS / "06_revalidate_from_disk.txt").read_text(errors="replace").strip().splitlines()[-1],
+    "scenes": rep["scenes"], "questions": {k: v for k, v in rep["questions"].items() if not k.startswith("by_")},
+    "benchmark": rep["benchmark"], "language_prior_audit": {k: v for k, v in rep["language_prior_audit"].items() if k != "templates"},
+    "validator_selftest": st, "evaluation_config": EVAL, "real_model_keys_present": have,
+    "leaderboard": json.loads(board.read_text())["leaderboard"] if board.exists() else None,
+    "archives_mb": {p.name: round(p.stat().st_size / 1e6, 1) for p in sorted(OUT.glob("visiprobe_*.zip"))},
+}
+(OUT / "summary.json").write_text(json.dumps(summary, indent=1))
+print(json.dumps({k: summary[k] for k in ("total_minutes", "pytest_last_line", "smoke_last_line", "revalidate_last_line", "archives_mb")}, indent=1))
+print("failed steps:", [k for k, v in STEPS.items() if v["exit_code"] != 0] or "none")"""),
 ]
 
 
-def main() -> None:
+def build() -> Path:
     nb = nbf.v4.new_notebook()
     nb.metadata = {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                    "language_info": {"name": "python"}}
@@ -162,7 +238,19 @@ def main() -> None:
     nbf.write(nb, str(out))
     nbf.validate(nbf.read(str(out), as_version=4))
     print(f"wrote {out} ({len(nb.cells)} cells)")
+    return out
+
+
+def dry_run() -> None:
+    """Execute the code cells in one namespace, exactly as Jupyter would, without Jupyter."""
+    ns: dict = {"__name__": "__main__"}
+    for i, (kind, src) in enumerate(CELLS):
+        if kind == "code":
+            print(f"\n===== cell {i} =====")
+            exec(compile(src, f"<cell {i}>", "exec"), ns)
 
 
 if __name__ == "__main__":
-    main()
+    build()
+    if "--dry-run" in sys.argv:
+        dry_run()

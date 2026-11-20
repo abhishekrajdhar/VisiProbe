@@ -315,6 +315,7 @@ def build_base_scene(index: int, cfg: Dict[str, Any], persist: bool = True, seed
 
     # ---- evidence-ablation variants of view 0 ----
     ablation_info: List[Dict[str, Any]] = []
+    used_backends = {c.ann["render"]["backend"] for c in ctxs}
     ctxs_extra: List[ViewContext] = []
     if ds["ablation_levels"] and chosen_groups:
         chosen_cands = {key: Candidate(groups[key][0]["template"], groups[key][0]["candidate"]["refs"],
@@ -334,6 +335,7 @@ def build_base_scene(index: int, cfg: Dict[str, Any], persist: bool = True, seed
             sreport = validate_scene(sc, actx.ann, rep)
             scene_reports[sc.scene_id] = sreport
             tvis = actx.gv.vis(target)
+            used_backends.add(actx.ann["render"]["backend"])
             ablation_info.append({"scene_id": sc.scene_id, "target": target, "target_label": actx.gv.label(target),
                                   "level": sc.meta["ablation"]["level"], "target_visibility": round(tvis, 4)})
             mine: List[Dict[str, Any]] = []
@@ -377,7 +379,7 @@ def build_base_scene(index: int, cfg: Dict[str, Any], persist: bool = True, seed
         "status": "ok", "attempt": base.meta["attempt"], "rejected_attempts": rejected_attempts,
         "scene_ids": scene_ids, "ablations": ablation_info, "split": split_of(index, cfg),
         "object_count": len(base.objects), "physics_backend": base_physics.get("backend"),
-        "render_backend": cfg["render"]["backend"],
+        "render_backend": "+".join(sorted(used_backends)), "render_backend_requested": cfg["render"]["backend"],
         "scene_reports": {k: {"passed": v["passed"], "failed": v["failed"]} for k, v in scene_reports.items()},
         "n_candidates": len(tasks), "n_passed": sum(t["validation_status"] == "passed" for t in tasks),
         "n_selected": sum(t["selected"] for t in tasks), "seconds": round(time.time() - t0, 2),

@@ -1,0 +1,108 @@
+# VisiProbe: architecture, implementation plan and engineering decisions
+
+## Implementation plan (as executed)
+
+The project was built in milestones, each finished with working, executed code before the next began.
+
+| # | Milestone | Outcome | How it was checked |
+|---|---|---|---|
+| 0 | Inspect the environment | Empty folder, Python 3.11 available, no Blender, no API keys, 8 GB free disk | shell inspection |
+| 1 | Scene representation and generator | `scene.py`, `geometry.py`, `generator/warehouse.py` | rendered one scene per difficulty and looked at them |
+| 2 | Reference renderer | `render/raster.py`, `render/overlay.py` | hand-built scene; floor pixels back-project onto z = 0 |
+| 3 | Ground-truth engine | `ground_truth/engine.py`, `ground_truth/physics.py` | analytic vs. PyBullet agreement on 45 scenes: 45/45 |
+| 4 | Question generation | `questions/templates.py`, `questions/generate.py` | printed the questions of two scenes and read them |
+| 5 | Independent validation | `validation/independent.py`, `validation/validator.py` | 6-scene trial; later fault injection |
+| 6 | Dataset pipeline | `pipeline.py`, `dataset.py` | sample dataset, re-validation from disk |
+| 7 | Evaluation | `evaluation/*` | simulated providers; oracle must score 100% |
+| 8 | Report, figures, dashboard | `evaluation/report.py`, `figures.py`, `dashboard/app.py` | all six pages opened in a browser, no exceptions |
+| 9 | Blender backend | `render/blender_backend.py`, `blender_script.py` | Eevee and Cycles, silhouette agreement ≥ 99.98% |
+| 10 | Fault injection | `validation/selftest.py` | exposed a gap (stale images), which was then closed |
+| 11 | Tests, notebook, docs | `tests/`, `notebooks/`, `docs/` | 81 tests passing |
+
+## Data flow
+
+```text
+seed, difficulty, config
+        │
+        ▼
+generator/warehouse.py ──► Scene (objects made of box / cylinder parts, room, light, 3 cameras)
+        │                        │
+        │                        ├─► ground_truth/physics.py   Bullet: penetration, contacts, stability   ─┐
+        ▼                        │                                                                         │ scene
+render/raster.py ────────────────┤                                                                         │ validation
+   RGB image, instance mask,     ├─► ground_truth/engine.py    support, contact, gaps, occlusion, spatial ─┘
+   depth map, amodal masks       │
+        │                        ▼
+        │              questions/templates.py   propose candidates from verified relations, build the task
+        │              questions/generate.py    evidence condition: fully / partially / unobservable
+        ▼                        │
+validation/validator.py ◄────────┘   scene · evidence · ground-truth (independent.py) · question checks
+        │
+        ▼
+pipeline.py   select (de-duplicate, balance), evidence-ablation variants, per-scene manifest
+dataset.py    tasks.jsonl, rejected.jsonl, splits, validation report, prior audit
+        │
+        ▼
+evaluation/runner.py ──► providers ──► raw_responses ──► parsing.py ──► predictions ──► metrics.py
+                                                                                   └──► figures.py, report.py, dashboard
+```
+
+## Engineering decisions
+
+**The reference renderer is a NumPy rasteriser, and Blender is optional.** The brief prefers Blender with a Python
+fallback. Ground truth needs instance masks, depth and amodal masks that match the image exactly; getting those from
+Eevee depends on version-specific passes and a GPU context that a headless Kaggle container may not provide. So one
+deterministic CPU rasteriser produces the image and every annotation in a single pass. It needs only NumPy, renders a
+960×720 view in about a second, and gives byte-identical output on every machine. Blender is supported as a beauty
+renderer: the scene is exported as the exact triangles of the reference mesh, and each Blender image is accepted only
+if a flat id pass agrees with the reference masks. Blender can therefore improve the look of an image but can never
+change what is true about it. If Blender is missing or fails, generation continues with the reference renderer and
+records why.
+
+**Every solid is a vertical prism.** Objects are yaw-rotated boxes and vertical cylinders (cylinders are 24-gon prisms
+in both the renderer and the geometry). Footprints are convex polygons, 3D distance decomposes into a polygon distance
+and a height gap, and support reduces to "face heights coincide and footprints overlap". That restriction is what makes
+the reference answers exact rather than approximate.
+
+**Tags instead of referring expressions.** "The box on the left" is ambiguous and leaks information. Random tags drawn
+on the image remove both problems. A tag is anchored at the interior point of the object's *visible* mask farthest from
+its boundary, and small objects get a leader line.
+
+**Abstention is expected only when missing evidence is detectable.** If a hidden box sits on top of a stack, a model
+cannot know there is something to be uncertain about, so demanding abstention would be unfair. The benchmark expects
+abstention only when a named object has no tag in the image or the contact region is visibly blocked; evidence that is
+missing in an undetectable way causes the task to be rejected.
+
+**A phantom option.** Support questions include one tag that exists nowhere in the scene. Without it, a model could
+answer a hidden-support question by elimination (the only option not visible elsewhere must be the supporter).
+
+**The validator is tested by fault injection.** A validation pass rate says nothing unless the validator can fail.
+`visiprobe selftest` breaks scenes, masks and answers on purpose and counts detections. Its first run showed that an
+image left stale after a scene edit was caught only 2 times in 6, which led to the image-versus-geometry check.
+
+**Scene-clustered statistics.** Tasks from one scene share objects and lighting, so intervals on headline numbers
+resample whole base scenes. Cells with fewer than 30 samples are flagged.
+
+**No fabricated results.** Without credentials the pipeline runs a simulated provider whose records are flagged, whose
+run names begin with `SIMULATED`, and whose presence makes the report print a banner and state that there are no
+findings.
+
+**Refusal fallbacks are off for Claude.** The Anthropic API can re-run a declined request on another model. In a
+benchmark that would attribute one model's answer to another, so it is disabled by default; if enabled, such responses
+are flagged and excluded from the model's metrics.
+
+## Deviations from the suggested layout
+
+- Code lives in `src/visiprobe/<module>/` rather than `src/<module>/` so the project installs as a normal package.
+- A `render/` package was added next to `generator/`.
+- Depth is stored as a 16-bit PNG in millimetres rather than as an array file: portable, and the validator runs on
+  exactly what is stored.
+
+## Extending
+
+- **New template**: add `propose` and `build` functions and a `Template(...)` entry in `questions/templates.py`, then a
+  branch in `validation/validator.py::recompute` that derives the answer by a different route. The validator fails
+  closed: until that branch exists, every task of the new template is rejected as not verifiable.
+- **New provider**: subclass `Provider` in `evaluation/providers/`, implement `generate`, register it in
+  `providers/__init__.py`.
+- **New object class**: add a factory in `scene.py` built from box / cylinder parts and a material in `render/raster.py`.

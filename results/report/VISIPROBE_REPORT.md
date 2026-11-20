@@ -1,6 +1,6 @@
 # VisiProbe: a synthetic visual reasoning benchmark for warehouse robotics
 
-_Generated 2026-11-20 01:52 from dataset `dataset` and results `results`. Every number below is read from machine-written files._
+_Generated 2026-11-20 19:34 from dataset `dataset` and results `results`. Every number below is read from machine-written files._
 
 > ## SIMULATED OUTPUTS ONLY
 > No real multimodal model has been evaluated in this results directory. Every run below comes from the built-in **mock provider**, which never looks at an image and whose behaviour is scripted. The tables and figures prove that the evaluation software works end to end. **They are not experimental findings and say nothing about any real model.**

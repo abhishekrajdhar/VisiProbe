@@ -59,7 +59,7 @@
  "n_candidates": 154,
  "n_passed": 121,
  "n_selected": 28,
- "seconds": 11.68,
+ "seconds": 11.14,
  "files": [
   "images/s0005_v0.png",
   "annotations/s0005/s0005_v0.json",

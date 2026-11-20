@@ -107,7 +107,11 @@ def grouped_bars(xlabels: List[str], series: Dict[str, List[Optional[Dict[str, A
                     error_y=dict(type="data", array=plus, arrayminus=minus, color=S.INK2, thickness=1, width=3),
                     customdata=[(c or {}).get("n") for c in cells],
                     hovertemplate="%{x}<br>" + name + ": %{y:.1%} (n=%{customdata})<extra></extra>")
-    return layout(fig, title)
+    fig = layout(fig, title)
+    fig.update_xaxes(tickangle=0)
+    if any("<br>" in x for x in xlabels):       # two-line category labels need room above the legend
+        fig.update_layout(height=400, legend=dict(y=-0.42))
+    return fig
 
 
 def line_chart(xlabels: List[str], series: Dict[str, List[Optional[Dict[str, Any]]]], colors: Dict[str, str], title: str,
@@ -497,7 +501,8 @@ def page_leaderboard():
     a.plotly_chart(line_chart(S.DIFFICULTY_ORDER, {r: [metrics[r]["by_difficulty"].get(d) for d in S.DIFFICULTY_ORDER] for r in run_ids}, colors,
                               "Answer accuracy by difficulty"), width="stretch", key="lb2")
     names = ["abstention recall", "abstention precision", "answers when it should abstain", "confident and wrong"]
-    b.plotly_chart(grouped_bars(names, {r: [metrics[r]["abstention"]["recall"], metrics[r]["abstention"]["precision"],
+    b.plotly_chart(grouped_bars([n.replace(" when it", "<br>when it").replace("abstention ", "abstention<br>").replace("confident and", "confident<br>and")
+                                 for n in names], {r: [metrics[r]["abstention"]["recall"], metrics[r]["abstention"]["precision"],
                                             metrics[r]["abstention"]["hallucination_rate_on_unobservable"],
                                             metrics[r]["false_confident_answers"]["rate_overall"]] for r in run_ids}, colors,
                                 "Uncertainty behaviour"), width="stretch", key="lb3")
@@ -609,11 +614,11 @@ def page_failures():
                               colors, "Experiment 2 · scene complexity", "objects in the scene"), width="stretch", key="fa2")
     a, b = st.columns(2)
     views = sorted({v for r in run_ids for v in metrics[r]["camera_variation"]["accuracy_by_view"]})
-    a.plotly_chart(grouped_bars(["same in all views: correct", "same in all views: wrong", "depends on the viewpoint"],
+    a.plotly_chart(grouped_bars(["correct from<br>every camera", "wrong from<br>every camera", "depends on<br>the camera"],
                                 {r: [metrics[r]["camera_variation"]["consistently_correct"], metrics[r]["camera_variation"]["consistently_wrong"],
                                      metrics[r]["camera_variation"]["viewpoint_dependent"]] for r in run_ids}, colors,
                                 "Experiment 3 · same question, different cameras"), width="stretch", key="fa3")
-    b.plotly_chart(grouped_bars(["evidence visible (view 0)", "partly hidden: still correct", "fully hidden: abstained", "fully hidden: repeated old answer"],
+    b.plotly_chart(grouped_bars(["evidence visible:<br>correct", "partly hidden:<br>still correct", "fully hidden:<br>abstained", "fully hidden:<br>repeated old answer"],
                                 {r: [(metrics[r]["occlusion_sensitivity"]["controlled_ablation"].get("baseline_view") or {}).get("correct"),
                                      (metrics[r]["occlusion_sensitivity"]["controlled_ablation"].get("ablation_partial") or {}).get("correct"),
                                      metrics[r]["occlusion_sensitivity"]["paired_evidence_removal"]["abstained_after_removal"],

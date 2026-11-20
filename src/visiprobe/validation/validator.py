@@ -300,7 +300,8 @@ def recompute(task: Dict[str, Any], ctx: ViewContext) -> Dict[str, Any]:
         return {"answer": CLASS_NAMES[o.cls], "method": "scene_object_class", "detail": {"cls": o.cls}}
     if tpl == "object_color":
         return {"answer": ctx.scene.get(refs["target"]).color_name, "method": "scene_object_color", "detail": {}}
-    return {"skip": "no independent check registered"}
+    # fail closed: a template nobody wrote an independent check for must not enter the benchmark
+    return {"answer": None, "method": "none", "detail": "no independent check registered for this template"}
 
 
 def _corridor_blockers(ctx: ViewContext, a: str, b: str, pad: float) -> List[str]:

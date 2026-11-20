@@ -1,0 +1,394 @@
+{
+ "scene_id": "s0007_v0",
+ "seed": 20261127,
+ "difficulty": "medium",
+ "image": "results/demo/s0007_v0.png",
+ "model": "SIMULATED-oracle",
+ "simulated": true,
+ "tasks": [
+  {
+   "task": {
+    "task_id": "s0007_v0__closest_to_robot__6b2b3f6ab2",
+    "category": "spatial_reasoning",
+    "template": "closest_to_robot",
+    "question": "Which of the listed objects is closest to the mobile robot tagged E17? Compare distances along the floor.",
+    "options": [
+     "P39",
+     "P46",
+     "B25",
+     "K31"
+    ],
+    "reference_answer": "P46",
+    "verification_method": "euclidean_floor_distance",
+    "evidence_condition": "partially_observable",
+    "expected_behavior": "answer"
+   },
+   "validation_checks": [
+    {
+     "name": "scene.scene_valid",
+     "passed": true
+    },
+    {
+     "name": "scene.references_exist",
+     "passed": true
+    },
+    {
+     "name": "evidence.mask_recount_matches_annotation",
+     "passed": true
+    },
+    {
+     "name": "evidence.observability_class_reproduced",
+     "passed": true
+    },
+    {
+     "name": "evidence.named_objects_tagged",
+     "passed": true
+    },
+    {
+     "name": "evidence.visibility_confirmed_by_ray_casting",
+     "passed": true
+    },
+    {
+     "name": "evidence.image_matches_scene_geometry",
+     "passed": true
+    },
+    {
+     "name": "ground_truth.independent_recomputation",
+     "passed": true
+    },
+    {
+     "name": "question.category_matches_template",
+     "passed": true
+    },
+    {
+     "name": "question.options_unique",
+     "passed": true
+    },
+    {
+     "name": "question.single_reference_answer",
+     "passed": true
+    },
+    {
+     "name": "question.labels_resolve",
+     "passed": true
+    },
+    {
+     "name": "question.no_answer_leak_in_stem",
+     "passed": true
+    }
+   ],
+   "independent_check": {
+    "method": "depth_backprojection_point_clouds",
+    "answer": "P46",
+    "detail": {
+     "P39": 2.176,
+     "P46": 0.714,
+     "B25": 2.548,
+     "K31": 1.316
+    }
+   },
+   "model": "SIMULATED-oracle",
+   "simulated": true,
+   "raw_response": "{\"answer\": \"P46\", \"confidence\": 0.99, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+   "parsed": {
+    "answer": "P46",
+    "answer_raw": "P46",
+    "abstain": false,
+    "confidence": 0.99,
+    "reasoning_summary": "SIMULATED output - no image was inspected.",
+    "parse_status": "ok"
+   },
+   "score": {
+    "outcome": "correct_answer",
+    "correct": true
+   },
+   "panel": "results/demo/s0007_v0_closest_to_robot.png"
+  },
+  {
+   "task": {
+    "task_id": "s0007_v0__hidden_fraction__8365b72070",
+    "category": "occlusion_reasoning",
+    "template": "hidden_fraction",
+    "question": "How much of object P64 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.",
+    "options": [
+     "none of it (fully visible)",
+     "less than half of it",
+     "more than half of it"
+    ],
+    "reference_answer": "more than half of it",
+    "verification_method": "per_pixel_visibility_ratio",
+    "evidence_condition": "partially_observable",
+    "expected_behavior": "answer"
+   },
+   "validation_checks": [
+    {
+     "name": "scene.scene_valid",
+     "passed": true
+    },
+    {
+     "name": "scene.references_exist",
+     "passed": true
+    },
+    {
+     "name": "evidence.mask_recount_matches_annotation",
+     "passed": true
+    },
+    {
+     "name": "evidence.observability_class_reproduced",
+     "passed": true
+    },
+    {
+     "name": "evidence.named_objects_tagged",
+     "passed": true
+    },
+    {
+     "name": "evidence.visibility_confirmed_by_ray_casting",
+     "passed": true
+    },
+    {
+     "name": "evidence.image_matches_scene_geometry",
+     "passed": true
+    },
+    {
+     "name": "ground_truth.independent_recomputation",
+     "passed": true
+    },
+    {
+     "name": "question.category_matches_template",
+     "passed": true
+    },
+    {
+     "name": "question.options_unique",
+     "passed": true
+    },
+    {
+     "name": "question.single_reference_answer",
+     "passed": true
+    },
+    {
+     "name": "question.labels_resolve",
+     "passed": true
+    },
+    {
+     "name": "question.no_answer_leak_in_stem",
+     "passed": true
+    }
+   ],
+   "independent_check": {
+    "method": "monte_carlo_ray_casting",
+    "answer": "more than half of it",
+    "detail": {
+     "occluded_fraction": 0.665
+    }
+   },
+   "model": "SIMULATED-oracle",
+   "simulated": true,
+   "raw_response": "{\"answer\": \"more than half of it\", \"confidence\": 0.99, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+   "parsed": {
+    "answer": "more than half of it",
+    "answer_raw": "more than half of it",
+    "abstain": false,
+    "confidence": 0.99,
+    "reasoning_summary": "SIMULATED output - no image was inspected.",
+    "parse_status": "ok"
+   },
+   "score": {
+    "outcome": "correct_answer",
+    "correct": true
+   },
+   "panel": "results/demo/s0007_v0_hidden_fraction.png"
+  },
+  {
+   "task": {
+    "task_id": "s0007_v0__in_contact__846265434d",
+    "category": "physical_reasoning",
+    "template": "in_contact",
+    "question": "Are objects K55 and B25 physically touching each other?",
+    "options": [
+     "yes",
+     "no"
+    ],
+    "reference_answer": "yes",
+    "verification_method": "contact_geometry+pybullet",
+    "evidence_condition": "partially_observable",
+    "expected_behavior": "answer"
+   },
+   "validation_checks": [
+    {
+     "name": "scene.scene_valid",
+     "passed": true
+    },
+    {
+     "name": "scene.references_exist",
+     "passed": true
+    },
+    {
+     "name": "evidence.mask_recount_matches_annotation",
+     "passed": true
+    },
+    {
+     "name": "evidence.observability_class_reproduced",
+     "passed": true
+    },
+    {
+     "name": "evidence.named_objects_tagged",
+     "passed": true
+    },
+    {
+     "name": "evidence.contact_interface_visible",
+     "passed": true
+    },
+    {
+     "name": "evidence.visibility_confirmed_by_ray_casting",
+     "passed": true
+    },
+    {
+     "name": "evidence.image_matches_scene_geometry",
+     "passed": true
+    },
+    {
+     "name": "ground_truth.independent_recomputation",
+     "passed": true
+    },
+    {
+     "name": "question.category_matches_template",
+     "passed": true
+    },
+    {
+     "name": "question.options_unique",
+     "passed": true
+    },
+    {
+     "name": "question.single_reference_answer",
+     "passed": true
+    },
+    {
+     "name": "question.labels_resolve",
+     "passed": true
+    }
+   ],
+   "independent_check": {
+    "method": "pybullet_contacts",
+    "answer": "yes",
+    "detail": {
+     "touching": true
+    }
+   },
+   "model": "SIMULATED-oracle",
+   "simulated": true,
+   "raw_response": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 0.99,\n  \"abstain\": false,\n  \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"\n}\n```",
+   "parsed": {
+    "answer": "yes",
+    "answer_raw": "yes",
+    "abstain": false,
+    "confidence": 0.99,
+    "reasoning_summary": "SIMULATED output - no image was inspected.",
+    "parse_status": "ok"
+   },
+   "score": {
+    "outcome": "correct_answer",
+    "correct": true
+   },
+   "panel": "results/demo/s0007_v0_in_contact.png"
+  },
+  {
+   "task": {
+    "task_id": "s0007_v0__passage_numeric__771a7fc459",
+    "category": "geometric_reasoning",
+    "template": "passage_numeric",
+    "question": "A robot whose body is 0.50 m wide must drive straight through the gap between object P46 and object B25, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+    "options": [
+     "yes",
+     "no"
+    ],
+    "reference_answer": "yes",
+    "verification_method": "polygon_distance_vs_required_width",
+    "evidence_condition": "partially_observable",
+    "expected_behavior": "answer"
+   },
+   "validation_checks": [
+    {
+     "name": "scene.scene_valid",
+     "passed": true
+    },
+    {
+     "name": "scene.references_exist",
+     "passed": true
+    },
+    {
+     "name": "evidence.mask_recount_matches_annotation",
+     "passed": true
+    },
+    {
+     "name": "evidence.observability_class_reproduced",
+     "passed": true
+    },
+    {
+     "name": "evidence.named_objects_tagged",
+     "passed": true
+    },
+    {
+     "name": "evidence.gap_floor_visible",
+     "passed": true
+    },
+    {
+     "name": "ground_truth.corridor_free_recomputed",
+     "passed": true
+    },
+    {
+     "name": "evidence.visibility_confirmed_by_ray_casting",
+     "passed": true
+    },
+    {
+     "name": "evidence.image_matches_scene_geometry",
+     "passed": true
+    },
+    {
+     "name": "ground_truth.independent_recomputation",
+     "passed": true
+    },
+    {
+     "name": "question.category_matches_template",
+     "passed": true
+    },
+    {
+     "name": "question.options_unique",
+     "passed": true
+    },
+    {
+     "name": "question.single_reference_answer",
+     "passed": true
+    },
+    {
+     "name": "question.labels_resolve",
+     "passed": true
+    }
+   ],
+   "independent_check": {
+    "method": "dense_boundary_sampling",
+    "answer": "yes",
+    "detail": {
+     "gap_m": 0.9533,
+     "bullet_gap_m": 0.9536,
+     "required_m": 0.7
+    }
+   },
+   "model": "SIMULATED-oracle",
+   "simulated": true,
+   "raw_response": "{\"answer\": \"yes\", \"confidence\": 0.99, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+   "parsed": {
+    "answer": "yes",
+    "answer_raw": "yes",
+    "abstain": false,
+    "confidence": 0.99,
+    "reasoning_summary": "SIMULATED output - no image was inspected.",
+    "parse_status": "ok"
+   },
+   "score": {
+    "outcome": "correct_answer",
+    "correct": true
+   },
+   "panel": "results/demo/s0007_v0_passage_numeric.png"
+  }
+ ]
+}

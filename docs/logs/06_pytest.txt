@@ -1,0 +1,10 @@
+........................................................................ [ 88%]
+.........                                                                [100%]
+============================= slowest 5 durations ==============================
+7.19s call     tests/test_end_to_end.py::test_independent_runs_are_bit_identical
+7.19s setup    tests/test_end_to_end.py::test_dataset_layout_and_records
+6.39s call     tests/test_questions_and_validation.py::test_fault_injection_detects_everything
+3.33s setup    tests/test_questions_and_validation.py::test_every_capability_gets_questions
+3.14s call     tests/test_questions_and_validation.py::test_observability_classes_on_a_controlled_scene
+.........                                                                [100%]
+81 passed in 33.96s

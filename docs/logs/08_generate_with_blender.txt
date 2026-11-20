@@ -1,0 +1,10 @@
+Generating base scenes 0..0 into /private/tmp/claude-501/-Users-abhishekrajdhardubey-developer-innodata/69084adc-8c60-4468-b388-783bdc5518a2/scratchpad/ds_blender/ (config 4d4d30a14191, workers 1, renderer auto)
+[1/1] s0000 ok       selected=28 passed=115/122  (11s)
+Dataset: 1 base scenes, 5 images, 28 tasks (122 candidates, 94.3% passed validation)
+Validation report: /private/tmp/claude-501/-Users-abhishekrajdhardubey-developer-innodata/69084adc-8c60-4468-b388-783bdc5518a2/scratchpad/ds_blender/VALIDATION_REPORT.md
+render backends: {'auto': 1} | tasks: 28 | validation pass rate: 0.9426
+  s0000_a_full.json {'backend': 'blender', 'blender_engine': 'BLENDER_EEVEE', 'blender_version': '5.0.1', 'pixel_agreement': 0.99986, 'min_object_iou': 0.9998, 'blender_seconds': 1.43, 'blender_error': None}
+  s0000_a_part.json {'backend': 'blender', 'blender_engine': 'BLENDER_EEVEE', 'blender_version': '5.0.1', 'pixel_agreement': 0.99986, 'min_object_iou': 0.9984, 'blender_seconds': 1.44, 'blender_error': None}
+  s0000_v0.json {'backend': 'blender', 'blender_engine': 'BLENDER_EEVEE', 'blender_version': '5.0.1', 'pixel_agreement': 0.99986, 'min_object_iou': 0.9989, 'blender_seconds': 2.31, 'blender_error': None}
+  s0000_v1.json {'backend': 'blender', 'blender_engine': 'BLENDER_EEVEE', 'blender_version': '5.0.1', 'pixel_agreement': 0.99983, 'min_object_iou': 0.9991, 'blender_seconds': 1.41, 'blender_error': None}
+  s0000_v2.json {'backend': 'blender', 'blender_engine': 'BLENDER_EEVEE', 'blender_version': '5.0.1', 'pixel_agreement': 0.99987, 'min_object_iou': 0.9997, 'blender_seconds': 1.57, 'blender_error': None}

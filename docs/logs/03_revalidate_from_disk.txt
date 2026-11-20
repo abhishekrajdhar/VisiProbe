@@ -1,0 +1,7 @@
+{
+ "tasks_rechecked": 338,
+ "reproduced": 338,
+ "not_reproduced": 0,
+ "differences": []
+}
+Re-validated from disk in 16s: 338/338 verdicts reproduced
