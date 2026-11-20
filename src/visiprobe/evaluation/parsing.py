@@ -79,9 +79,15 @@ def match_option(raw: Any, options: List[str], answer_type: str) -> Optional[str
             return normed.get("no")
     if answer_type == "integer":
         tok = _WORD_NUM.get(s, s)
-        m = re.fullmatch(r"(\d+)(?:\s*(?:objects?|items?|boxes))?", tok)
-        if m and m.group(1) in normed:
+        m = re.fullmatch(r"(?:at least |>=\s*)?(\d+)\s*(?:\+|or more|or greater)?(?:\s*(?:objects?|items?|boxes))?", tok)
+        if not m:
+            return None
+        if m.group(1) in normed:
             return normed[m.group(1)]
+        for text, option in normed.items():           # an open-ended option such as "2 or more"
+            top = re.fullmatch(r"(\d+) or more", text)
+            if top and int(m.group(1)) >= int(top.group(1)):
+                return option
         return None
     # "2", "2)", "option 2" -> the 2nd option (never for integer answers, where digits are the answer itself)
     m = re.fullmatch(r"(?:option\s*)?#?(\d+)[).:]?", s)

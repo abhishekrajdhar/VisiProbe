@@ -3,17 +3,17 @@
  "dataset_version": "1.0",
  "visiprobe_version": "1.0.0",
  "generator_version": "1.0.0",
- "config_hash": "a112884005de",
+ "config_hash": "ee01acc36cef",
  "base_seed": 20261120,
  "base_scenes": 12,
  "images": 60,
- "tasks": 332,
+ "tasks": 340,
  "categories": {
-  "occlusion_reasoning": 90,
-  "recognition_control": 18,
-  "geometric_reasoning": 70,
-  "physical_reasoning": 72,
-  "spatial_reasoning": 82
+  "occlusion_reasoning": 91,
+  "recognition_control": 21,
+  "geometric_reasoning": 76,
+  "physical_reasoning": 68,
+  "spatial_reasoning": 84
  },
  "render_backend": "numpy",
  "image_size": [
@@ -208,6 +208,7 @@
   },
   "questions": {
    "max_per_view": 7,
+   "balance_version": 2,
    "max_per_ablation_view": 4,
    "option_count": 4,
    "margins": {
@@ -231,7 +232,8 @@
    "gap_recompute_tol": 0.02,
    "floor_gap_visible": 0.55,
    "use_pybullet": "auto",
-   "max_answer_share": 0.7
+   "max_prior_gain": 0.1,
+   "prior_flag_gain": 0.12
   }
  }
 }

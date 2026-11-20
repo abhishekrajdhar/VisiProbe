@@ -6,7 +6,7 @@
    "provider": "mock",
    "simulated": true,
    "blind": false,
-   "n_scored": 332,
+   "n_scored": 340,
    "n_no_response": 0,
    "overall": 1.0,
    "overall_ci95": [
@@ -34,27 +34,27 @@
    "provider": "mock",
    "simulated": true,
    "blind": false,
-   "n_scored": 332,
+   "n_scored": 340,
    "n_no_response": 0,
-   "overall": 0.6205,
+   "overall": 0.5882,
    "overall_ci95": [
-    0.541,
-    0.6946
+    0.5254,
+    0.6587
    ],
-   "answer_accuracy": 0.6047,
-   "reasoning_accuracy": 0.588,
-   "recognition_control": 0.8824,
-   "recognition_minus_reasoning": 0.2944,
-   "spatial_reasoning": 0.625,
-   "occlusion_reasoning": 0.6,
-   "physical_reasoning": 0.5294,
-   "geometric_reasoning": 0.5968,
-   "abstention_precision": 0.5854,
-   "abstention_recall": 0.7742,
-   "hallucination_rate": 0.2258,
-   "false_confident_rate": 0.012,
-   "ece": 0.1568,
-   "aurc": 0.1142
+   "answer_accuracy": 0.5723,
+   "reasoning_accuracy": 0.5517,
+   "recognition_control": 0.8571,
+   "recognition_minus_reasoning": 0.3054,
+   "spatial_reasoning": 0.6119,
+   "occlusion_reasoning": 0.4835,
+   "physical_reasoning": 0.6615,
+   "geometric_reasoning": 0.4776,
+   "abstention_precision": 0.5641,
+   "abstention_recall": 0.7586,
+   "hallucination_rate": 0.2414,
+   "false_confident_rate": 0.0118,
+   "ece": 0.1807,
+   "aurc": 0.1397
   },
   {
    "run_id": "SIMULATED-A",
@@ -62,27 +62,27 @@
    "provider": "mock",
    "simulated": true,
    "blind": false,
-   "n_scored": 332,
+   "n_scored": 340,
    "n_no_response": 0,
-   "overall": 0.4398,
+   "overall": 0.4647,
    "overall_ci95": [
-    0.3921,
-    0.494
+    0.3953,
+    0.5396
    ],
-   "answer_accuracy": 0.4651,
-   "reasoning_accuracy": 0.4507,
-   "recognition_control": 0.7059,
-   "recognition_minus_reasoning": 0.2552,
-   "spatial_reasoning": 0.5781,
-   "occlusion_reasoning": 0.3444,
-   "physical_reasoning": 0.4412,
-   "geometric_reasoning": 0.4839,
-   "abstention_precision": 0.6667,
-   "abstention_recall": 0.1935,
-   "hallucination_rate": 0.8065,
-   "false_confident_rate": 0.0482,
-   "ece": 0.2287,
-   "aurc": 0.2915
+   "answer_accuracy": 0.4855,
+   "reasoning_accuracy": 0.4621,
+   "recognition_control": 0.8095,
+   "recognition_minus_reasoning": 0.3474,
+   "spatial_reasoning": 0.5672,
+   "occlusion_reasoning": 0.4176,
+   "physical_reasoning": 0.4615,
+   "geometric_reasoning": 0.4179,
+   "abstention_precision": 0.7778,
+   "abstention_recall": 0.2414,
+   "hallucination_rate": 0.7586,
+   "false_confident_rate": 0.0324,
+   "ece": 0.2116,
+   "aurc": 0.245
   },
   {
    "run_id": "SIMULATED-random",
@@ -90,117 +90,117 @@
    "provider": "mock",
    "simulated": true,
    "blind": false,
-   "n_scored": 332,
+   "n_scored": 340,
    "n_no_response": 0,
-   "overall": 0.2861,
+   "overall": 0.3059,
    "overall_ci95": [
-    0.2416,
-    0.3304
+    0.2659,
+    0.3561
    ],
-   "answer_accuracy": 0.3156,
-   "reasoning_accuracy": 0.3134,
-   "recognition_control": 0.3529,
-   "recognition_minus_reasoning": 0.0395,
-   "spatial_reasoning": 0.3594,
-   "occlusion_reasoning": 0.2444,
-   "physical_reasoning": 0.3088,
-   "geometric_reasoning": 0.371,
+   "answer_accuracy": 0.3344,
+   "reasoning_accuracy": 0.3379,
+   "recognition_control": 0.2857,
+   "recognition_minus_reasoning": -0.0522,
+   "spatial_reasoning": 0.3582,
+   "occlusion_reasoning": 0.3736,
+   "physical_reasoning": 0.2615,
+   "geometric_reasoning": 0.3433,
    "abstention_precision": null,
    "abstention_recall": 0.0,
    "hallucination_rate": 1.0,
-   "false_confident_rate": 0.1476,
-   "ece": 0.3285,
-   "aurc": 0.7395
+   "false_confident_rate": 0.1206,
+   "ece": 0.2992,
+   "aurc": 0.6834
   }
  ],
  "comparisons": {
   "SIMULATED-oracle__vs__SIMULATED-B": {
-   "n_common": 332,
+   "n_common": 340,
    "accuracy_a": 1.0,
-   "accuracy_b": 0.6205,
-   "difference_a_minus_b": 0.3795,
+   "accuracy_b": 0.5882,
+   "difference_a_minus_b": 0.4118,
    "difference_ci95_cluster_bootstrap": [
-    0.3054,
-    0.459
+    0.3413,
+    0.4746
    ],
-   "only_a_correct": 126,
+   "only_a_correct": 140,
    "only_b_correct": 0,
    "mcnemar_exact_p": 0.0,
    "low_n": false,
    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
   },
   "SIMULATED-oracle__vs__SIMULATED-A": {
-   "n_common": 332,
+   "n_common": 340,
    "accuracy_a": 1.0,
-   "accuracy_b": 0.4398,
-   "difference_a_minus_b": 0.5602,
+   "accuracy_b": 0.4647,
+   "difference_a_minus_b": 0.5353,
    "difference_ci95_cluster_bootstrap": [
-    0.506,
-    0.6079
+    0.4604,
+    0.6047
    ],
-   "only_a_correct": 186,
+   "only_a_correct": 182,
    "only_b_correct": 0,
    "mcnemar_exact_p": 0.0,
    "low_n": false,
    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
   },
   "SIMULATED-oracle__vs__SIMULATED-random": {
-   "n_common": 332,
+   "n_common": 340,
    "accuracy_a": 1.0,
-   "accuracy_b": 0.2861,
-   "difference_a_minus_b": 0.7139,
+   "accuracy_b": 0.3059,
+   "difference_a_minus_b": 0.6941,
    "difference_ci95_cluster_bootstrap": [
-    0.6696,
-    0.7584
+    0.6439,
+    0.7341
    ],
-   "only_a_correct": 237,
+   "only_a_correct": 236,
    "only_b_correct": 0,
    "mcnemar_exact_p": 0.0,
    "low_n": false,
    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
   },
   "SIMULATED-B__vs__SIMULATED-A": {
-   "n_common": 332,
-   "accuracy_a": 0.6205,
-   "accuracy_b": 0.4398,
-   "difference_a_minus_b": 0.1807,
+   "n_common": 340,
+   "accuracy_a": 0.5882,
+   "accuracy_b": 0.4647,
+   "difference_a_minus_b": 0.1235,
    "difference_ci95_cluster_bootstrap": [
-    0.1254,
-    0.2321
+    0.0695,
+    0.1749
    ],
-   "only_a_correct": 107,
-   "only_b_correct": 47,
-   "mcnemar_exact_p": 0.0,
+   "only_a_correct": 95,
+   "only_b_correct": 53,
+   "mcnemar_exact_p": 0.0007,
    "low_n": false,
    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
   },
   "SIMULATED-B__vs__SIMULATED-random": {
-   "n_common": 332,
-   "accuracy_a": 0.6205,
-   "accuracy_b": 0.2861,
-   "difference_a_minus_b": 0.3343,
+   "n_common": 340,
+   "accuracy_a": 0.5882,
+   "accuracy_b": 0.3059,
+   "difference_a_minus_b": 0.2824,
    "difference_ci95_cluster_bootstrap": [
-    0.2515,
-    0.4172
+    0.2206,
+    0.3382
    ],
-   "only_a_correct": 151,
-   "only_b_correct": 40,
+   "only_a_correct": 133,
+   "only_b_correct": 37,
    "mcnemar_exact_p": 0.0,
    "low_n": false,
    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
   },
   "SIMULATED-A__vs__SIMULATED-random": {
-   "n_common": 332,
-   "accuracy_a": 0.4398,
-   "accuracy_b": 0.2861,
-   "difference_a_minus_b": 0.1536,
+   "n_common": 340,
+   "accuracy_a": 0.4647,
+   "accuracy_b": 0.3059,
+   "difference_a_minus_b": 0.1588,
    "difference_ci95_cluster_bootstrap": [
-    0.1051,
-    0.1952
+    0.1035,
+    0.217
    ],
-   "only_a_correct": 96,
-   "only_b_correct": 45,
-   "mcnemar_exact_p": 2e-05,
+   "only_a_correct": 100,
+   "only_b_correct": 46,
+   "mcnemar_exact_p": 1e-05,
    "low_n": false,
    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
   }
@@ -236,19 +236,19 @@
    "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
    "dataset": {
     "root": "dataset",
-    "config_hash": "a112884005de",
+    "config_hash": "ee01acc36cef",
     "dataset_version": "1.0"
    },
    "split": "all",
-   "n_tasks": 332,
-   "task_ids_sha256": "bf9f9ea688a588eb",
+   "n_tasks": 340,
+   "task_ids_sha256": "6c828fe019ac00b0",
    "counts": {
     "cached": 0,
-    "called": 332,
+    "called": 340,
     "errors": 0
    },
-   "started": "2026-11-20T19:34:28",
-   "finished": "2026-11-20T19:34:28",
+   "started": "2026-11-20T21:44:37",
+   "finished": "2026-11-20T21:44:37",
    "tokens": {
     "input": 0,
     "output": 0
@@ -286,19 +286,19 @@
    "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
    "dataset": {
     "root": "dataset",
-    "config_hash": "a112884005de",
+    "config_hash": "ee01acc36cef",
     "dataset_version": "1.0"
    },
    "split": "all",
-   "n_tasks": 332,
-   "task_ids_sha256": "bf9f9ea688a588eb",
+   "n_tasks": 340,
+   "task_ids_sha256": "6c828fe019ac00b0",
    "counts": {
     "cached": 0,
-    "called": 332,
+    "called": 340,
     "errors": 0
    },
-   "started": "2026-11-20T19:34:28",
-   "finished": "2026-11-20T19:34:28",
+   "started": "2026-11-20T21:44:37",
+   "finished": "2026-11-20T21:44:37",
    "tokens": {
     "input": 0,
     "output": 0
@@ -324,19 +324,19 @@
    "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
    "dataset": {
     "root": "dataset",
-    "config_hash": "a112884005de",
+    "config_hash": "ee01acc36cef",
     "dataset_version": "1.0"
    },
    "split": "all",
-   "n_tasks": 332,
-   "task_ids_sha256": "bf9f9ea688a588eb",
+   "n_tasks": 340,
+   "task_ids_sha256": "6c828fe019ac00b0",
    "counts": {
     "cached": 0,
-    "called": 332,
+    "called": 340,
     "errors": 0
    },
-   "started": "2026-11-20T19:34:28",
-   "finished": "2026-11-20T19:34:28",
+   "started": "2026-11-20T21:44:37",
+   "finished": "2026-11-20T21:44:37",
    "tokens": {
     "input": 0,
     "output": 0
@@ -362,19 +362,19 @@
    "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
    "dataset": {
     "root": "dataset",
-    "config_hash": "a112884005de",
+    "config_hash": "ee01acc36cef",
     "dataset_version": "1.0"
    },
    "split": "all",
-   "n_tasks": 332,
-   "task_ids_sha256": "bf9f9ea688a588eb",
+   "n_tasks": 340,
+   "task_ids_sha256": "6c828fe019ac00b0",
    "counts": {
     "cached": 0,
-    "called": 332,
+    "called": 340,
     "errors": 0
    },
-   "started": "2026-11-20T19:34:28",
-   "finished": "2026-11-20T19:34:28",
+   "started": "2026-11-20T21:44:37",
+   "finished": "2026-11-20T21:44:37",
    "tokens": {
     "input": 0,
     "output": 0

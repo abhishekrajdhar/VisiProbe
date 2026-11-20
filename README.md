@@ -26,10 +26,10 @@ interactive dashboard.
 | Validator fault injection | Run. 562 injected faults of five kinds, all detected; 0 of 369 clean tasks rejected. |
 | Evaluation runner, metrics, figures, report, dashboard | Run end to end with the **simulated** provider. |
 | Real model evaluation (Anthropic, OpenAI, Gemini) | **Not run.** No API credentials were available. The provider code is written but has not been exercised against live endpoints, so there are **no real model results** in this repository. |
-| Full 150-scene dataset | **Not generated yet.** `configs/kaggle_full.yaml` and the Kaggle notebook are ready; it is a ~20-minute CPU job. |
-| Tests | 81 passing (`docs/logs/06_pytest.txt`). |
+| Full 150-scene dataset | Built on Kaggle (CPU only, 51 minutes for the whole notebook): 150 base scenes, 745 images, **4,103 validated tasks**; 4,103 of 4,103 verdicts reproduced from disk. Not stored in this repository (264 MB zip in the kernel's outputs). See "Full build" below. |
+| Tests | 81 passing locally (`docs/logs/06_pytest.txt`) and on Kaggle (Linux x86, Python 3.13). |
 
-Everything in `results/` comes from simulated models that never look at an image. Those files exist to show that the
+Everything in `results/` (and in the Kaggle run's results) comes from simulated models that never look at an image. Those files exist to show that the
 evaluation software works; they are labelled `SIMULATED` in every table, chart and record and must not be read as findings.
 
 ## Quick start
@@ -148,15 +148,43 @@ depict each object where the scene description says it is.
 The first version of the validator caught only 2 of the 6 stale-image cases. That gap is why the
 image-versus-geometry consistency check exists.
 
-**5. Questions cannot be answered from language priors.** Option order is shuffled, yes/no answers are rebalanced, and
-the validation report includes an audit: an image-blind guesser that learns each template's most frequent answer on
-other scenes scores 36.2% on the sample dataset against 35.1% for uniform chance. `--blind` measures the same thing on
-real models by withholding the image.
+**5. How far language priors get you is measured, not assumed.** Option order is shuffled, tags are random, and the
+validation report includes an audit: an image-blind guesser that learns each template's most frequent answer on other
+scenes. On the full build that guesser scores **43.9% against 35.1% for uniform chance**, so priors are worth about nine
+points. (On the 12-scene sample the same audit gave 36.2%, which was too small a sample to show the problem.) The
+imbalance sits in a few templates: `stack_count` (52% vs. 20% chance: the answer is almost always 0 or 1),
+`what_rests_on` (43% vs. 25%: "nothing" is always the last option), `gap_bin`, `robot_passage` (68% "yes"),
+`depth_vs_occlusion` (66% "no") and `hidden_fraction`. Until these are rebalanced, compare every model with its own
+`--blind` run (image withheld) and with the audit's per-template baseline rather than with uniform chance.
 
 Sample dataset: 1,755 candidate questions, 1,502 passed every check (85.6%), 253 rejected automatically. The main reasons
 were ambiguous partial visibility (138), the floor of a gap not being visible (104) and too few visible pixels (27).
 Full detail: [`dataset/VALIDATION_REPORT.md`](dataset/VALIDATION_REPORT.md) and
 [`dataset/VALIDATOR_SELFTEST.md`](dataset/VALIDATOR_SELFTEST.md).
+
+### Full build (Kaggle, 150 base scenes)
+
+| | |
+|---|---:|
+| Base scenes generated / failed / regenerated | 150 / 0 / 0 |
+| Images (camera views + evidence-ablation variants) | 745 (450 + 295) |
+| Candidate questions | 21,963 |
+| Passed every check | 18,331 (83.5%) |
+| Rejected automatically | 3,632 |
+| Final benchmark tasks | 4,103 (test 3,271 / dev 832) |
+| Tasks expecting an answer / an abstention | 3,677 / 426 |
+| Question groups asked from two or more cameras | 731 |
+| Verdicts reproduced when re-validated from disk | 4,103 of 4,103 |
+
+Tasks per capability: occlusion 1,128, spatial 946, geometric 921, physical 871, recognition control 237.
+
+At this scale the validator also caught things the sample never triggered: 26 tasks where ray casting did not reproduce
+the rasterised visibility, 19 where the independent corridor test disagreed with the analytic one, and 1 hidden object
+that still carried a tag. All were rejected. The reference answer and its independent re-derivation never disagreed on
+any of the 18,846 tasks that reached that check.
+
+The four images compared between the Kaggle build (Linux x86, Python 3.13) and the local build (macOS ARM, Python 3.11)
+were pixel-identical; only the PNG compression differed.
 
 ## Metacognition: knowing when the image does not contain the answer
 
@@ -280,9 +308,19 @@ Measured on an Apple M4 (10 cores), sample configuration, 960×720 images:
 | Test suite | 34 s |
 | Blender Eevee, per image | ≈ 1.5 s (Cycles fallback: about 75 s per image on this machine) |
 
-Estimates for the full benchmark, not yet measured: 150 base scenes should take roughly 15–25 minutes on Kaggle's four
-CPU cores and produce about 750 images, about 4,000 tasks and about 450 MB of files. **No GPU is needed** for any of
-this, and no model is trained or fine-tuned. Peak memory is about 1.3 GB per worker (measured on a hard scene). The T4 only matters if you switch the
+Measured on Kaggle (4 CPU cores, accelerator off) for the full 150-scene build:
+
+| Step | Time |
+|---|---|
+| Install, including compiling PyBullet | 4.5 min |
+| Tests + smoke test | 2.4 min |
+| Generation: 150 base scenes, 745 images, 21,963 candidates validated | 35.7 min |
+| Fault-injection self-test | 2.2 min |
+| Re-validation of 4,103 tasks from disk | 5.3 min |
+| Simulated evaluation, metrics, report, demo | 1 min |
+| **Whole notebook** | **51 min** |
+
+The dataset zips to 264 MB. **No GPU is needed** for any of this, and no model is trained or fine-tuned. Peak memory is about 1.3 GB per worker (measured on a hard scene). The T4 only matters if you switch the
 renderer to Blender or serve an open-weight model locally.
 
 **API cost is the only external cost.** One request per task per model: about 1,000–1,300 input tokens (image plus
@@ -336,6 +374,9 @@ VISIPROBE_SKIP_INSTALL=1` to execute the same cells locally on two scenes before
 - **Closed answer sets** allow deterministic scoring but permit guessing; chance and blind baselines are reported.
 - **Single still image**: no video, stereo or depth sensor.
 - **Stated confidence** may not reflect any internal probability.
+- **Answer priors.** In the full build an image-blind guesser beats uniform chance by about nine points because a few
+  templates have skewed answer distributions (see the audit above). They need rebalancing before headline numbers are
+  compared with chance.
 - **Sample dataset size.** With 12 scenes many per-cell counts are below 30 and are flagged; use the full build for
   comparisons.
 - The Blender backend uses flat materials and is plainer than the reference renderer's procedural textures.

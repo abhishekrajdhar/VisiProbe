@@ -189,3 +189,81 @@ def test_fault_injection_detects_everything(cfg):
             assert f["detected"] == f["injected"], (name, f)
     assert res["faults"]["wrong_reference"]["injected"] >= 20
     assert res["control"]["rejected"] == 0
+
+
+# ---------------------------------------------------------------- answer balancing
+def test_answer_classes_and_preferences_are_deterministic():
+    from visiprobe.questions.templates import BALANCE, FLOOR_OPT, NOTHING_OPT, answer_class, class_penalty, class_preference
+    assert answer_class({"template": "supports_which", "reference_answer": "K52"}) == "object"
+    assert answer_class({"template": "supports_which", "reference_answer": FLOOR_OPT}) == FLOOR_OPT
+    assert answer_class({"template": "what_rests_on", "reference_answer": "ABSTAIN",
+                         "evidence": {"scene_truth_if_visible": NOTHING_OPT}}) == NOTHING_OPT
+    assert answer_class({"template": "on_floor", "reference_answer": "no"}) == "no"
+    assert class_preference("on_floor", 3) == class_preference("on_floor", 3)
+    assert class_penalty({"template": "closest_to_robot", "reference_answer": "K52"}, 3) == 0     # no target mix: never penalised
+    for name, (mix, scarce) in BALANCE.items():
+        assert set(scarce) <= set(mix), name
+        assert all(sorted(class_preference(name, i)) == sorted(set(mix)) for i in range(50)), name   # a full ordering
+        wanted = Counter(class_preference(name, i)[0] for i in range(6000))
+        for cls in set(mix):                                 # the wanted answer follows the target mix closely
+            assert abs(wanted[cls] / 6000 - mix.count(cls) / len(mix)) < 0.01, (name, cls)
+    # block randomisation: no fixed tie between the wanted answer and the difficulty cycle (index % 3)
+    for name in ("stack_count", "hidden_fraction", "on_floor"):
+        pairs = {(i % 3, class_preference(name, i)[0]) for i in range(600)}
+        assert len(pairs) == 3 * len(set(BALANCE[name][0])), name
+
+
+def test_selection_spreads_answers_and_shuffles_the_nothing_option(built):
+    selected = [t for t in built["tasks"] if t["selected"]]
+    assert selected
+    for t in built["tasks"]:
+        if t["template"] == "what_rests_on" and t.get("options"):
+            assert "nothing" in t["options"] and "nothing_pos" in t["candidate"]["params"]
+    # candidates now cover several answers per template, so the selector has something to balance with
+    by_tpl = {}
+    for t in built["tasks"]:
+        if t["validation_status"] == "passed" and t["expected_behavior"] == "answer" and t["variant"] == "camera":
+            by_tpl.setdefault(t["template"], set()).add(t["reference_answer"])
+    assert len(by_tpl.get("left_of", ())) == 2
+    assert sum(len(v) >= 2 for k, v in by_tpl.items() if k in ("stack_count", "gap_bin", "hidden_fraction", "on_floor")) >= 2
+
+
+def _prior_task(i, template, answer, options, scene, scope="view"):
+    return {"task_id": f"t{i:04d}", "qgroup_id": f"g{i:04d}", "template": template, "scope": scope, "base_scene_id": scene,
+            "expected_behavior": "answer", "answer_type": "choice", "reference_answer": answer, "options": options,
+            "acceptable_answers": [answer]}
+
+
+def test_prior_audit_finds_constant_answers_and_positions():
+    from visiprobe.dataset import language_prior_audit
+    tasks = []
+    for i in range(120):          # "nothing" is right 60% of the time and sits at a random position
+        opts = ["A10", "B20", "C30"]
+        opts.insert(i % 4, "nothing")
+        tasks.append(_prior_task(i, "what_rests_on", "nothing" if i % 5 < 3 else "A10", opts, f"s{i % 30}"))
+    for i in range(120):          # the correct tag is always listed first
+        tasks.append(_prior_task(1000 + i, "closest_to_robot", f"K{i:02d}"[:3], [f"K{i:02d}"[:3], "Z01", "Z02", "Z03"], f"s{i % 30}"))
+    for i in range(120):          # balanced yes/no
+        tasks.append(_prior_task(2000 + i, "on_floor", "yes" if i % 2 else "no", ["yes", "no"], f"s{(i * 7) % 30}"))
+    audit = language_prior_audit(tasks, 0.12)["templates"]
+    assert audit["what_rests_on"]["best_strategy"] == "answer" and audit["what_rests_on"]["held_out_prior_accuracy"] == pytest.approx(0.6, abs=0.02)
+    assert audit["closest_to_robot"]["held_out_prior_accuracy"] == 1.0 and audit["closest_to_robot"]["flagged"]
+    # a balanced template must score at chance, not below it (leave-one-out scoring gets this wrong)
+    assert abs(audit["on_floor"]["gain_over_chance"]) < 0.08 and not audit["on_floor"]["flagged"]
+    assert audit["what_rests_on"]["flagged"]
+
+
+def test_rebalance_caps_majority_answers_without_gutting_a_template():
+    from visiprobe.dataset import rebalance
+    tasks = [_prior_task(i, "robot_passage", "yes" if i < 80 else "no", ["yes", "no"], f"s{i}", scope="base") for i in range(100)]
+    dropped = set(rebalance(tasks, 0.10))
+    kept = [t for t in tasks if t["task_id"] not in dropped]
+    share = sum(t["reference_answer"] == "yes" for t in kept) / len(kept)
+    assert share <= 0.60 + 1e-9 and all(t["reference_answer"] == "yes" for t in tasks if t["task_id"] in dropped)
+    assert len(kept) >= 50                                    # never removes more than half of a template
+    assert sum(t["reference_answer"] == "no" for t in kept) == 20
+    balanced = [_prior_task(i, "on_floor", "yes" if i % 2 else "no", ["yes", "no"], f"s{i}", scope="base") for i in range(100)]
+    assert rebalance(balanced, 0.10) == []
+    # only two of five counts exist: the rule adapts to what is present instead of deleting everything
+    counts = [_prior_task(i, "stack_count", "0" if i % 2 else "1", ["0", "1", "2 or more"], f"s{i}", scope="base") for i in range(100)]
+    assert rebalance(counts, 0.10) == []

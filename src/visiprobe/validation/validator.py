@@ -21,7 +21,7 @@ import numpy as np
 from ..ground_truth import physics
 from ..questions.generate import assess_observability
 from ..questions.templates import (ABSTAIN, CLEAR_VIS, FLOOR_OPT, FRACTION_BINS, GAP_BINS, NO, NOTHING_OPT,
-                                   TEMPLATES, YES, GTView)
+                                   TEMPLATES, YES, GTView, stack_answer)
 from . import independent as ind
 
 LABEL_RE = re.compile(r"\b[A-HJ-NPR-Z]\d{2}\b")
@@ -254,7 +254,7 @@ def recompute(task: Dict[str, Any], ctx: ViewContext) -> Dict[str, Any]:
                     if c not in seen:
                         seen.append(c); nxt.append(c)
             frontier = nxt
-        return {"answer": str(len(seen)), "method": f"{_backend(ctx)}_support_closure", "detail": {"above": seen}}
+        return {"answer": stack_answer(len(seen)), "method": f"{_backend(ctx)}_support_closure", "detail": {"above": seen}}
 
     if tpl == "in_contact":
         touching = _touching(ctx, refs["a"], refs["b"])

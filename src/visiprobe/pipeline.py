@@ -22,7 +22,7 @@ from .config import config_hash, dataset_root
 from .generator.warehouse import generate_base_scene, make_ablation, make_views
 from .ground_truth import engine
 from .questions.generate import instantiate, propose_all
-from .questions.templates import CATEGORIES, CONTROL_CATEGORY, TEMPLATES, Candidate
+from .questions.templates import CATEGORIES, CONTROL_CATEGORY, TEMPLATES, Candidate, class_penalty
 from .render import raster, render_scene
 from .scene import Scene
 from .validation.validator import ViewContext, scene_physics, validate_scene, validate_task
@@ -186,23 +186,25 @@ def _rotation(names: List[str], k: int) -> Dict[str, int]:
 
 def _select_base(groups: Dict[str, List[Dict[str, Any]]], index: int, n_views: int) -> List[str]:
     """Pick base-scope question groups: one per capability (+ control on alternate scenes)."""
-    by_cat: Dict[str, List[Tuple[int, str, str]]] = {}
+    by_cat: Dict[str, List[Tuple[int, str, str, int]]] = {}
     for key, tasks in groups.items():
         tpl = TEMPLATES[tasks[0]["template"]]
         if tpl.scope != "base":
             continue
-        passes = sum(1 for t in tasks if t["validation_status"] == "passed" and t["variant"] == "camera")
-        if passes:
-            by_cat.setdefault(tpl.category, []).append((passes, tasks[0]["template"], key))
+        ok = [t for t in tasks if t["validation_status"] == "passed" and t["variant"] == "camera"]
+        if ok:
+            # how far this group's answer is from the answer wanted for this scene (keeps answer priors flat)
+            by_cat.setdefault(tpl.category, []).append((len(ok), tasks[0]["template"], key, class_penalty(ok[0], index)))
     chosen: List[str] = []
     plan = [("spatial_reasoning", 1), ("physical_reasoning", 1), ("geometric_reasoning", 2)]
     plan.append((CONTROL_CATEGORY, 1) if index % 2 == 0 else ("physical_reasoning", 2))
     for cat, n in plan:
         names = [t.name for t in TEMPLATES.values() if t.category == cat and t.scope == "base"]
         rank = _rotation(names, index // 2 if cat == CONTROL_CATEGORY else index)
-        cands = sorted(by_cat.get(cat, []), key=lambda c: (-min(c[0], max(2, n_views - 1)), rank[c[1]], c[2]))
+        enough = min(2, n_views)        # prefer groups that survive validation from at least two cameras
+        cands = sorted(by_cat.get(cat, []), key=lambda c: (-(c[0] >= enough), rank[c[1]], c[3], -c[0], c[2]))
         used = {TEMPLATES[k.split(":")[1]].name for k in chosen if TEMPLATES[k.split(":")[1]].category == cat}
-        for passes, tname, key in cands:
+        for passes, tname, key, _penalty in cands:
             if tname in used or key in chosen:
                 continue
             used.add(tname)
@@ -218,7 +220,7 @@ def _select_view(tasks: List[Dict[str, Any]], index: int, view_idx: int, n_occ: 
         names = [t.name for t in TEMPLATES.values() if t.category == cat and t.scope == "view"]
         rank = _rotation(names, index + view_idx)
         ok = sorted((t for t in tasks if t["category"] == cat and t["scope"] == "view" and t["validation_status"] == "passed"),
-                    key=lambda t: (rank[t["template"]], t["task_id"]))
+                    key=lambda t: (rank[t["template"]], class_penalty(t, index, view_idx), t["task_id"]))
         used = set()
         for t in ok:
             if t["template"] in used:

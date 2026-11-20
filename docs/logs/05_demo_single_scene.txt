@@ -7,7 +7,7 @@
 [3/7] Ground truth from scene geometry
       support edges 15, contact pairs 3, clearance pairs 61, occlusion pairs 14
 [4/7] Rule-based question generation
-      40 candidate questions for this view, 36 passed validation, 4 rejected
+      57 candidate questions for this view, 51 passed validation, 6 rejected
 
   --- spatial_reasoning / closest_to_robot ---
   Q: Which of the listed objects is closest to the mobile robot tagged E17? Compare distances along the floor.
@@ -18,7 +18,7 @@
 [7/7] SIMULATED-oracle [SIMULATED - not a real model] answered: P46  (confidence 0.99)  ->  CORRECT [correct_answer]
 
   --- occlusion_reasoning / hidden_fraction ---
-  Q: How much of object P64 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.
+  Q: How much of object E58 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.
      options: ['none of it (fully visible)', 'less than half of it', 'more than half of it']
 [5/7] Reference answer: more than half of it   (method: per_pixel_visibility_ratio; evidence: partially_observable, expected behaviour: answer)
 [6/7] Independent validation: 13/13 checks passed

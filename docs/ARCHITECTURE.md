@@ -80,6 +80,32 @@ answer a hidden-support question by elimination (the only option not visible els
 `visiprobe selftest` breaks scenes, masks and answers on purpose and counts detections. Its first run showed that an
 image left stale after a scene edit was caught only 2 times in 6, which led to the image-versus-geometry check.
 
+**Answer priors are engineered against, then measured.** The first full build showed that an image-blind guesser
+could beat chance by a wide margin on a few templates: stack counts were almost always 0 or 1, "nothing" was always
+the last option, and narrow gaps were validated less often than wide ones. Three things changed in response:
+
+- *Supply.* Each template now proposes candidates for every answer its scene can support (one per gap-width class,
+  per hidden-fraction class, per count, both yes and no), with two or three candidates for answers that are in short
+  supply, so a scarce answer is not lost to a single failed validation.
+- *Selection.* Each template has a target answer mix (`BALANCE` in `questions/templates.py`). For every scene the
+  selector knows which answer is wanted and prefers a candidate with that answer. The wanted answer is
+  block-randomised: each run of len(mix) consecutive turns of a template uses every entry of the mix exactly once in
+  a hashed order. That needs no state shared between parallel workers, keeps the mix exact, and avoids tying an answer
+  to the difficulty cycle. When the wanted answer is unavailable, scarce answers are taken first and the remaining
+  ones in a hashed order, since a fixed fallback would recreate the skew.
+- *Backstop.* At dataset assembly, surplus tasks are dropped until no answer exceeds its target share by more than
+  ten points, never removing more than half of a template. View-invariant questions are dropped as whole groups so
+  cross-camera and ablation pairs stay intact.
+
+`stack_count` also changed shape: its options are now `0`, `1`, `2 or more`, because taller stacks are too rare to be
+answer classes of their own, and no selection rule can balance five options when two of them made up 94% of the
+answers in the first build.
+
+The audit that measures the result uses repeated two-fold cross-validation by base scene and reports the better of
+two blind strategies (most frequent answer, most frequent correct position), floored at chance. An earlier
+leave-one-scene-out version was biased low on balanced templates (it scored a perfectly balanced yes/no template at
+0%), which made the benchmark look better than it was; a unit test now pins the correct behaviour.
+
 **Scene-clustered statistics.** Tasks from one scene share objects and lighting, so intervals on headline numbers
 resample whole base scenes. Cells with fewer than 30 samples are flagged.
 

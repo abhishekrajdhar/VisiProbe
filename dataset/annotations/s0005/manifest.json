@@ -3,7 +3,7 @@
  "index": 5,
  "seed": 20261125,
  "difficulty": "hard",
- "config_hash": "a112884005de",
+ "config_hash": "ee01acc36cef",
  "status": "ok",
  "attempt": 0,
  "rejected_attempts": [],
@@ -17,23 +17,24 @@
  "ablations": [
   {
    "scene_id": "s0005_a_full",
-   "target": "obj_013",
-   "target_label": "K18",
+   "target": "obj_003",
+   "target_label": "X85",
    "level": "full",
    "target_visibility": 0.0
   },
   {
    "scene_id": "s0005_a_part",
-   "target": "obj_013",
-   "target_label": "K18",
+   "target": "obj_003",
+   "target_label": "X85",
    "level": "partial",
-   "target_visibility": 0.2493
+   "target_visibility": 0.2998
   }
  ],
  "split": "test",
  "object_count": 19,
  "physics_backend": "pybullet",
  "render_backend": "numpy",
+ "render_backend_requested": "numpy",
  "scene_reports": {
   "s0005_v0": {
    "passed": true,
@@ -56,10 +57,10 @@
    "failed": []
   }
  },
- "n_candidates": 154,
- "n_passed": 121,
- "n_selected": 28,
- "seconds": 11.14,
+ "n_candidates": 208,
+ "n_passed": 164,
+ "n_selected": 29,
+ "seconds": 12.43,
  "files": [
   "images/s0005_v0.png",
   "annotations/s0005/s0005_v0.json",

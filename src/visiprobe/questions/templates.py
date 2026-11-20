@@ -193,8 +193,10 @@ def b_left_of(c, gv, cfg):
 
 def p_left_of(gv, rng, cfg):
     pool = [u for u in gv.of_role("item", "structure", "robot") if gv.tagged(u) and gv.vis(u) >= 0.5]
-    return _collect(lambda: (lambda p: Candidate("", {"a": p[0], "b": p[1]}) if p else None)(_pick(rng, pool, 2)),
-                    b_left_of, gv, cfg)
+    pairs = _collect(lambda: (lambda p: Candidate("", {"a": p[0], "b": p[1]}) if p else None)(_pick(rng, pool, 2)),
+                     b_left_of, gv, cfg)
+    # asking the same pair the other way round flips the answer, so both answers are always on offer
+    return pairs + [Candidate("", {"a": c.refs["b"], "b": c.refs["a"]}) for c in pairs]
 
 
 def b_farther(c, gv, cfg):
@@ -290,10 +292,8 @@ def p_hidden_fraction(gv, rng, cfg):
         for name, lo, hi in FRACTION_BINS:
             if lo <= gv.occluded(u) <= hi:
                 by_bin.setdefault(name, []).append(u)
-    names = [b[0] for b in FRACTION_BINS if by_bin.get(b[0])]
-    # rarest bin first so the answer distribution stays as flat as the scenes allow
-    names.sort(key=lambda n: (len(by_bin[n]), str(rng.random())))
-    return [Candidate("", {"target": str(rng.choice(by_bin[n]))}) for n in names[:2]]
+    # one candidate per answer that this view can support; selection balances them across the dataset
+    return [Candidate("", {"target": str(rng.choice(by_bin[b[0]]))}) for b in FRACTION_BINS if by_bin.get(b[0])]
 
 
 def b_occluder_identity(c, gv, cfg):
@@ -407,7 +407,15 @@ def p_count_occluded(gv, rng, cfg):
     pool = [u for u in _occ_pool(gv) if _state(gv, u) != "unclear"]
     if len(pool) < 3:
         return []
-    return _collect(lambda: Candidate("", {"options": _pick(rng, pool, min(4, len(pool)))}), b_count_occluded, gv, cfg)
+    k = min(4, len(pool))
+    out, seen = [], set()
+    for _ in range(40):                     # keep one option set per distinct count
+        opts = _pick(rng, pool, k)
+        n = sum(1 for u in opts if _state(gv, u) == "partial")
+        if n not in seen:
+            seen.add(n)
+            out.append(Candidate("", {"options": opts}))
+    return out
 
 
 def b_which_is_behind(c, gv, cfg):
@@ -484,20 +492,23 @@ def p_supports_which(gv, rng, cfg):
     labelled = gv.of_role("item", "structure")
     phantom = gv.scene.meta["phantom_labels"][0]
 
-    def make():
-        pool = stacked if (stacked and (rng.random() < 0.7 or not floor)) else floor
-        if not pool:
-            return None
-        child = str(rng.choice(pool))
-        parent = gv.parents[child][0]
-        near = sorted((u for u in labelled if u not in (child, parent)),
-                      key=lambda u: engine.floor_distance(gv.so(child), gv.so(u))[0])
-        distract = near[:4]
-        k = 2 if parent != engine.FLOOR else 3
-        picks = _pick(rng, distract, min(k, len(distract)))
-        toks = picks + ([parent] if parent != engine.FLOOR else []) + ["@phantom", "@floor"]
-        return Candidate("", {"child": child}, {"order": [str(v) for v in rng.permutation(toks)], "phantom": phantom})
-    return _collect(make, b_supports_which, gv, cfg)
+    def maker(pool):
+        def make():
+            if not pool:
+                return None
+            child = str(rng.choice(pool))
+            parent = gv.parents[child][0]
+            near = sorted((u for u in labelled if u not in (child, parent)),
+                          key=lambda u: engine.floor_distance(gv.so(child), gv.so(u))[0])
+            distract = near[:4]
+            k = 2 if parent != engine.FLOOR else 3
+            picks = _pick(rng, distract, min(k, len(distract)))
+            toks = picks + ([parent] if parent != engine.FLOOR else []) + ["@phantom", "@floor"]
+            return Candidate("", {"child": child}, {"order": [str(v) for v in rng.permutation(toks)], "phantom": phantom})
+        return make
+    # one candidate whose answer is an object and one whose answer is the floor
+    return (_collect(maker(stacked), b_supports_which, gv, cfg, limit=2, tries=10)
+            + _collect(maker(floor), b_supports_which, gv, cfg, limit=1, tries=8))
 
 
 def b_on_floor(c, gv, cfg):
@@ -517,29 +528,33 @@ def p_on_floor(gv, rng, cfg):
     items = gv.of_role("item")
     on = [u for u in items if engine.FLOOR in gv.parents.get(u, [])]
     off = [u for u in items if gv.parents.get(u) and engine.FLOOR not in gv.parents[u]]
-    order = [on, off] if rng.random() < 0.5 else [off, on]
-    return [Candidate("", {"target": str(rng.choice(g))}) for g in order if g]
+    return [Candidate("", {"target": u}) for g in (on, off) for u in _pick(rng, g, min(2, len(g)))]
+
+
+STACK_OPTIONS = ["0", "1", "2 or more"]      # taller stacks are too rare to be answer classes of their own
+
+
+def stack_answer(count: int) -> str:
+    return str(count) if count < 2 else STACK_OPTIONS[2]
 
 
 def b_stack_count(c, gv, cfg):
     base = c.refs["base"]
     above = gv.stack_above.get(base, [])
-    if len(above) > 4:
-        raise Reject("count_out_of_range")
     q = (f"How many objects are stacked on top of object {gv.label(base)}? Count every object that rests on it "
          f"directly or on something that rests on it.")
-    return {"question": q, "options": ["0", "1", "2", "3", "4"], "answer": str(len(above)), "answer_type": "integer",
+    return {"question": q, "options": list(STACK_OPTIONS), "answer": stack_answer(len(above)), "answer_type": "integer",
             "method": "support_graph_transitive_closure+pybullet",
             "observability": _obs(named=[base], silent=above),
-            "evidence": {"objects_above": [gv.label(u) for u in above]}}
+            "evidence": {"objects_above": [gv.label(u) for u in above], "count": len(above)}}
 
 
 def p_stack_count(gv, rng, cfg):
-    bases = gv.floor_standing("item", "structure")
-    some = [u for u in bases if 1 <= len(gv.stack_above.get(u, [])) <= 4]
-    none = [u for u in bases if not gv.stack_above.get(u)]
-    order = [some, none] if rng.random() < 0.7 else [none, some]
-    return [Candidate("", {"base": str(rng.choice(g))}) for g in order if g]
+    by_class: Dict[str, List[str]] = {}
+    for u in gv.floor_standing("item", "structure"):
+        by_class.setdefault(stack_answer(len(gv.stack_above.get(u, []))), []).append(u)
+    # up to two candidates per answer that occurs in the scene, so a scarce answer survives one failed validation
+    return [Candidate("", {"base": u}) for cls in STACK_OPTIONS[::-1] for u in _pick(rng, by_class.get(cls, []), min(2, len(by_class.get(cls, []))))]
 
 
 def b_in_contact(c, gv, cfg):
@@ -573,8 +588,8 @@ def p_in_contact(gv, rng, cfg):
     order = [pos_pool, neg_pairs] if rng.random() < 0.5 else [neg_pairs, pos_pool]
     out = []
     for g in order:
-        if g:
-            a, b = g[int(rng.integers(len(g)))]
+        for k in [int(v) for v in rng.permutation(len(g))[:2]]:       # up to two pairs per answer
+            a, b = g[k]
             pair = [a, b] if rng.random() < 0.5 else [b, a]
             out.append(Candidate("", {"a": pair[0], "b": pair[1]}))
     return out
@@ -590,7 +605,8 @@ def b_what_rests_on(c, gv, cfg):
         raise Reject("support_changed")
     if any(u in gv.stack_above.get(base, []) and u not in kids for u in opts_u):
         raise Reject("indirect_stack_member_in_options")
-    options = [gv.label(u) for u in opts_u] + [NOTHING_OPT]
+    options = [gv.label(u) for u in opts_u]
+    options.insert(min(int(c.params.get("nothing_pos", len(options))), len(options)), NOTHING_OPT)   # shuffled slot
     ans = gv.label(kids[0]) if kids else NOTHING_OPT
     q = (f"Which of the listed objects rests directly on top of object {gv.label(base)}? "
          f"Answer \"{NOTHING_OPT}\" if nothing rests on it.")
@@ -604,19 +620,16 @@ def p_what_rests_on(gv, rng, cfg):
     items = gv.of_role("item")
     one = [u for u in items if len(gv.children.get(u, [])) == 1]
     none = [u for u in items if not gv.children.get(u)]
-    order = [one, none] if rng.random() < 0.65 else [none, one]
     out = []
-    for g in order:
-        if not g:
-            continue
-        base = str(rng.choice(g))
+    # several bases that carry something (the scarce answer class) and a couple that carry nothing
+    for base in _pick(rng, one, min(3, len(one))) + _pick(rng, none, min(2, len(none))):
         kids = gv.children.get(base, [])
         near = sorted((u for u in items if u != base and u not in gv.stack_above.get(base, [])),
                       key=lambda u: engine.floor_distance(gv.so(base), gv.so(u))[0])[:5]
         picks = _pick(rng, near, min(3 - len(kids), len(near)))
         opts = [str(v) for v in rng.permutation(kids + picks)]
         if len(opts) >= 2:
-            out.append(Candidate("", {"base": base, "options": opts}))
+            out.append(Candidate("", {"base": base, "options": opts}, {"nothing_pos": int(rng.integers(0, len(opts) + 1))}))
     return out
 
 
@@ -755,7 +768,7 @@ def p_gap_bin(gv, rng, cfg):
             if name:
                 by.setdefault(name, []).append(g)
     out = []
-    for name in [str(v) for v in rng.permutation(list(by))][:2]:
+    for name in [str(v) for v in rng.permutation(list(by))]:      # one candidate per width class present
         g = by[name][int(rng.integers(len(by[name])))]
         out.append(Candidate("", {"a": g["a"], "b": g["b"]}))
     return out
@@ -874,6 +887,74 @@ TEMPLATES: Dict[str, Template] = {t.name: t for t in [
 ]}
 
 CATEGORIES = ["spatial_reasoning", "occlusion_reasoning", "physical_reasoning", "geometric_reasoning"]
+
+# --------------------------------------------------------------------------
+# Answer balancing. For each template: the mix of answers the benchmark aims for, and the answers that are in
+# short supply and are therefore taken whenever a scene offers them. "object" stands for "the answer is some
+# object's tag", as opposed to a constant option such as "the floor".
+# --------------------------------------------------------------------------
+_GAP = [b[0] for b in GAP_BINS]
+_FRAC = [b[0] for b in FRACTION_BINS]
+BALANCE: Dict[str, Tuple[List[str], List[str]]] = {
+    "on_floor": ([YES, NO], []),
+    "in_contact": ([YES, NO], []),
+    "passage_numeric": ([YES, NO], []),
+    "robot_passage": ([YES, NO], []),
+    "left_of": ([YES, NO], []),
+    "depth_vs_occlusion": ([YES, NO], []),
+    "stack_count": (STACK_OPTIONS, [STACK_OPTIONS[2]]),
+    "count_occluded": (["0", "1", "2", "3", "4"], ["4", "0"]),
+    "gap_bin": (_GAP, [_GAP[0], _GAP[3]]),
+    "hidden_fraction": (_FRAC, [_FRAC[2]]),
+    "what_rests_on": (["object", "object", "object", NOTHING_OPT], ["object"]),
+    "supports_which": (["object", "object", "object", "object", FLOOR_OPT], ["object"]),
+}
+
+
+def answer_class(task: Dict[str, Any]) -> Optional[str]:
+    """The answer of a task as a balancing class (the scene truth, also for tasks that expect abstention)."""
+    truth = (task.get("evidence") or {}).get("scene_truth_if_visible", task.get("reference_answer"))
+    spec = BALANCE.get(task.get("template", ""))
+    if truth is None or spec is None:
+        return truth
+    return truth if truth in spec[0] else "object"
+
+
+def class_preference(template: str, index: int, view_idx: int = 0) -> List[str]:
+    """Wanted answer for this (template, scene, view), then scarce answers, then the rest in a hashed order.
+
+    Deterministic, with no state shared between workers. The wanted answer is block-randomized: a template comes
+    up for selection once every `period` scenes (the number of templates it rotates with); consecutive turns are
+    grouped into blocks of len(mix), and each block uses every entry of the mix exactly once in a hashed order.
+    That keeps the answer mix exact over each block while avoiding any fixed tie between answer and difficulty.
+    The hashed tail matters too: a fixed tail would hand every scene that lacks the wanted answer to the same
+    common answer and recreate the skew this is meant to remove.
+    """
+    spec = BALANCE.get(template)
+    if not spec:
+        return []
+    mix, scarce = spec
+    tpl = TEMPLATES[template]
+    period = sum(1 for t in TEMPLATES.values() if t.category == tpl.category and t.scope == tpl.scope)
+
+    def h(salt: str) -> int:
+        return int(hashlib.sha1(f"{template}:{salt}".encode()).hexdigest()[:8], 16)
+    turn = (index + view_idx) // max(1, period)
+    block, slot = divmod(turn, len(mix))
+    order = sorted(range(len(mix)), key=lambda i: h(f"block:{block}:{i}"))
+    wanted = mix[order[slot]]
+    rest = sorted((c for c in dict.fromkeys(mix) if c != wanted and c not in scarce),
+                  key=lambda c: h(f"tail:{index}:{view_idx}:{c}"))
+    return [wanted] + [c for c in scarce if c != wanted] + rest
+
+
+def class_penalty(task: Dict[str, Any], index: int, view_idx: int = 0) -> int:
+    """0 when the task has the wanted answer, growing with distance down the fallback order."""
+    pref = class_preference(task.get("template", ""), index, view_idx)
+    if not pref:
+        return 0
+    cls = answer_class(task)
+    return pref.index(cls) if cls in pref else len(pref)
 CONTROL_CATEGORY = "recognition_control"
 
 

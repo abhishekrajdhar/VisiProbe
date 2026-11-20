@@ -3,11 +3,11 @@
  "physics_backend": "pybullet",
  "faults": {
   "wrong_reference": {
-   "injected": 357,
-   "detected": 357,
+   "injected": 438,
+   "detected": 438,
    "detection_rate": 1.0,
    "detected_by": {
-    "independent_answer_disagrees": 357
+    "independent_answer_disagrees": 438
    }
   },
   "floating_object": {
@@ -31,28 +31,28 @@
    }
   },
   "tampered_mask": {
-   "injected": 163,
-   "detected": 163,
+   "injected": 165,
+   "detected": 165,
    "detection_rate": 1.0,
    "detected_by": {
-    "image_geometry_mismatch": 163,
-    "mask_annotation_mismatch": 163,
-    "contact_interface_not_visible": 39,
-    "not_verifiable_from_evidence": 13
+    "image_geometry_mismatch": 165,
+    "mask_annotation_mismatch": 165,
+    "contact_interface_not_visible": 42,
+    "not_verifiable_from_evidence": 12
    }
   },
   "stale_image": {
-   "injected": 6,
-   "detected": 6,
+   "injected": 7,
+   "detected": 7,
    "detection_rate": 1.0,
    "detected_by": {
-    "image_geometry_mismatch": 6,
-    "gap_floor_not_visible": 2
+    "image_geometry_mismatch": 7,
+    "gap_floor_not_visible": 3
    }
   }
  },
  "control": {
-  "revalidated": 369,
+  "revalidated": 449,
   "rejected": 0,
   "false_rejection_rate": 0.0
  }

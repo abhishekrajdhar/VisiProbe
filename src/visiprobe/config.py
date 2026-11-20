@@ -57,6 +57,7 @@ DEFAULTS: Dict[str, Any] = {
     },
     "questions": {
         "max_per_view": 7,
+        "balance_version": 2,          # answer-balanced selection (bumping this invalidates resumable manifests)
         "max_per_ablation_view": 4,
         "option_count": 4,
         "margins": {
@@ -80,7 +81,8 @@ DEFAULTS: Dict[str, Any] = {
         "gap_recompute_tol": 0.02,
         "floor_gap_visible": 0.55,
         "use_pybullet": "auto",        # auto | true | false
-        "max_answer_share": 0.70,      # language-prior audit threshold per template
+        "max_prior_gain": 0.10,        # an answer may exceed its target share by at most this much (rebalancing)
+        "prior_flag_gain": 0.12,       # audit flags a template when a blind prior beats chance by more than this
     },
 }
 

@@ -3,7 +3,7 @@
  "index": 6,
  "seed": 20261126,
  "difficulty": "easy",
- "config_hash": "a112884005de",
+ "config_hash": "ee01acc36cef",
  "status": "ok",
  "attempt": 0,
  "rejected_attempts": [],
@@ -34,6 +34,7 @@
  "object_count": 9,
  "physics_backend": "pybullet",
  "render_backend": "numpy",
+ "render_backend_requested": "numpy",
  "scene_reports": {
   "s0006_v0": {
    "passed": true,
@@ -56,10 +57,10 @@
    "failed": []
   }
  },
- "n_candidates": 151,
- "n_passed": 132,
+ "n_candidates": 189,
+ "n_passed": 172,
  "n_selected": 28,
- "seconds": 10.31,
+ "seconds": 10.72,
  "files": [
   "images/s0006_v0.png",
   "annotations/s0006/s0006_v0.json",

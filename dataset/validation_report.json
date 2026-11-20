@@ -1,6 +1,6 @@
 {
  "dataset_version": "1.0",
- "config_hash": "a112884005de",
+ "config_hash": "ee01acc36cef",
  "base_seed": 20261120,
  "generator_version": "1.0.0",
  "scenes": {
@@ -27,56 +27,57 @@
   }
  },
  "questions": {
-  "candidates_generated": 1755,
-  "passed_validation": 1502,
-  "rejected": 253,
-  "validation_success_rate": 0.8558,
-  "selected_for_benchmark": 338,
-  "removed_by_language_prior_rebalance": 6,
-  "final_benchmark_tasks": 332,
+  "candidates_generated": 2287,
+  "passed_validation": 1975,
+  "rejected": 312,
+  "validation_success_rate": 0.8636,
+  "selected_for_benchmark": 340,
+  "removed_by_language_prior_rebalance": 0,
+  "final_benchmark_tasks": 340,
   "rejections_by_stage": {
-   "observability": 147,
-   "validation": 104,
+   "observability": 184,
+   "validation": 126,
    "generation": 2
   },
   "rejection_reasons": {
-   "ambiguous_partial_visibility": 138,
-   "gap_floor_not_visible": 104,
-   "too_few_visible_pixels": 27,
-   "contact_region_partly_hidden": 13,
-   "label_not_placed": 3,
+   "ambiguous_partial_visibility": 166,
+   "gap_floor_not_visible": 126,
+   "too_few_visible_pixels": 39,
+   "contact_region_partly_hidden": 26,
+   "unnamed_evidence_hidden": 6,
+   "label_not_placed": 4,
    "corridor_blocked": 2
   },
   "by_category": {
    "geometric_reasoning": {
-    "candidates": 321,
-    "passed": 174,
-    "rejected": 147,
-    "in_benchmark": 70
+    "candidates": 366,
+    "passed": 188,
+    "rejected": 178,
+    "in_benchmark": 76
    },
    "occlusion_reasoning": {
-    "candidates": 653,
-    "passed": 599,
-    "rejected": 54,
-    "in_benchmark": 90
+    "candidates": 774,
+    "passed": 724,
+    "rejected": 50,
+    "in_benchmark": 91
    },
    "physical_reasoning": {
-    "candidates": 384,
-    "passed": 358,
-    "rejected": 26,
-    "in_benchmark": 72
+    "candidates": 678,
+    "passed": 619,
+    "rejected": 59,
+    "in_benchmark": 68
    },
    "recognition_control": {
     "candidates": 141,
-    "passed": 137,
-    "rejected": 4,
-    "in_benchmark": 18
+    "passed": 138,
+    "rejected": 3,
+    "in_benchmark": 21
    },
    "spatial_reasoning": {
-    "candidates": 256,
-    "passed": 234,
+    "candidates": 328,
+    "passed": 306,
     "rejected": 22,
-    "in_benchmark": 82
+    "in_benchmark": 84
    }
   },
   "by_template": {
@@ -87,16 +88,16 @@
     "in_benchmark": 42
    },
    "count_occluded": {
-    "candidates": 118,
-    "passed": 113,
-    "rejected": 5,
+    "candidates": 205,
+    "passed": 201,
+    "rejected": 4,
     "in_benchmark": 16
    },
    "depth_vs_occlusion": {
     "candidates": 103,
-    "passed": 85,
-    "rejected": 18,
-    "in_benchmark": 16
+    "passed": 96,
+    "rejected": 7,
+    "in_benchmark": 17
    },
    "farther_from_camera": {
     "candidates": 72,
@@ -105,45 +106,45 @@
     "in_benchmark": 15
    },
    "gap_bin": {
-    "candidates": 83,
-    "passed": 55,
-    "rejected": 28,
-    "in_benchmark": 22
+    "candidates": 127,
+    "passed": 75,
+    "rejected": 52,
+    "in_benchmark": 29
    },
    "hidden_fraction": {
-    "candidates": 117,
-    "passed": 104,
-    "rejected": 13,
+    "candidates": 151,
+    "passed": 141,
+    "rejected": 10,
     "in_benchmark": 17
    },
    "in_contact": {
-    "candidates": 75,
-    "passed": 69,
-    "rejected": 6,
+    "candidates": 123,
+    "passed": 111,
+    "rejected": 12,
     "in_benchmark": 15
    },
    "left_of": {
-    "candidates": 72,
-    "passed": 72,
+    "candidates": 144,
+    "passed": 144,
     "rejected": 0,
-    "in_benchmark": 18
+    "in_benchmark": 19
    },
    "nearest_to_entrance": {
     "candidates": 28,
     "passed": 24,
     "rejected": 4,
-    "in_benchmark": 7
+    "in_benchmark": 8
    },
    "object_color": {
     "candidates": 63,
     "passed": 62,
     "rejected": 1,
-    "in_benchmark": 9
+    "in_benchmark": 12
    },
    "object_type": {
     "candidates": 78,
-    "passed": 75,
-    "rejected": 3,
+    "passed": 76,
+    "rejected": 2,
     "in_benchmark": 9
    },
    "occluder_identity": {
@@ -153,332 +154,350 @@
     "in_benchmark": 12
    },
    "on_floor": {
-    "candidates": 77,
-    "passed": 71,
-    "rejected": 6,
-    "in_benchmark": 17
+    "candidates": 140,
+    "passed": 127,
+    "rejected": 13,
+    "in_benchmark": 18
    },
    "passage_numeric": {
-    "candidates": 83,
-    "passed": 48,
-    "rejected": 35,
-    "in_benchmark": 18
+    "candidates": 81,
+    "passed": 45,
+    "rejected": 36,
+    "in_benchmark": 19
    },
    "robot_passage": {
     "candidates": 80,
-    "passed": 46,
-    "rejected": 34,
-    "in_benchmark": 23
+    "passed": 40,
+    "rejected": 40,
+    "in_benchmark": 21
    },
    "stack_count": {
-    "candidates": 77,
-    "passed": 76,
-    "rejected": 1,
-    "in_benchmark": 13
+    "candidates": 149,
+    "passed": 135,
+    "rejected": 14,
+    "in_benchmark": 10
    },
    "supports_which": {
-    "candidates": 80,
-    "passed": 72,
-    "rejected": 8,
-    "in_benchmark": 16
+    "candidates": 110,
+    "passed": 96,
+    "rejected": 14,
+    "in_benchmark": 14
    },
    "what_rests_on": {
-    "candidates": 75,
-    "passed": 70,
-    "rejected": 5,
+    "candidates": 156,
+    "passed": 150,
+    "rejected": 6,
     "in_benchmark": 11
    },
    "which_is_behind": {
     "candidates": 110,
-    "passed": 102,
-    "rejected": 8,
+    "passed": 92,
+    "rejected": 18,
     "in_benchmark": 15
    },
    "which_partially_hidden": {
     "candidates": 116,
-    "passed": 116,
-    "rejected": 0,
+    "passed": 115,
+    "rejected": 1,
     "in_benchmark": 14
    },
    "wider_gap": {
-    "candidates": 75,
-    "passed": 25,
+    "candidates": 78,
+    "passed": 28,
     "rejected": 50,
     "in_benchmark": 7
    }
   },
   "by_difficulty": {
    "easy": {
-    "candidates": 529,
-    "passed": 489,
-    "rejected": 40,
-    "in_benchmark": 112
+    "candidates": 636,
+    "passed": 599,
+    "rejected": 37,
+    "in_benchmark": 113
    },
    "hard": {
-    "candidates": 625,
-    "passed": 503,
-    "rejected": 122,
-    "in_benchmark": 108
+    "candidates": 851,
+    "passed": 689,
+    "rejected": 162,
+    "in_benchmark": 112
    },
    "medium": {
-    "candidates": 601,
-    "passed": 510,
-    "rejected": 91,
-    "in_benchmark": 112
+    "candidates": 800,
+    "passed": 687,
+    "rejected": 113,
+    "in_benchmark": 115
    }
   }
  },
  "benchmark": {
-  "tasks": 332,
+  "tasks": 340,
   "images_with_tasks": 60,
   "by_category": {
-   "occlusion_reasoning": 90,
-   "recognition_control": 18,
-   "geometric_reasoning": 70,
-   "physical_reasoning": 72,
-   "spatial_reasoning": 82
+   "occlusion_reasoning": 91,
+   "recognition_control": 21,
+   "geometric_reasoning": 76,
+   "physical_reasoning": 68,
+   "spatial_reasoning": 84
   },
   "by_difficulty": {
-   "easy": 112,
-   "medium": 112,
-   "hard": 108
+   "easy": 113,
+   "medium": 115,
+   "hard": 112
   },
   "by_evidence_condition": {
-   "partially_observable": 230,
-   "fully_observable": 71,
-   "unobservable": 31
+   "fully_observable": 101,
+   "unobservable": 29,
+   "partially_observable": 210
   },
   "by_expected_behavior": {
-   "answer": 301,
-   "abstain": 31
+   "answer": 311,
+   "abstain": 29
   },
   "by_variant": {
-   "ablation": 93,
-   "camera": 239
+   "ablation": 94,
+   "camera": 246
   },
   "by_split": {
-   "test": 274,
+   "test": 282,
    "dev": 58
   },
-  "cross_view_question_groups": 56,
+  "cross_view_question_groups": 60,
   "min_evidence_visibility_histogram": {
-   "0.00-0.02": 30,
+   "0.00-0.02": 28,
    "0.02-0.25": 0,
    "0.25-0.50": 54,
-   "0.50-0.75": 107,
-   "0.75-0.90": 70,
-   "0.90-1.00": 71
+   "0.50-0.75": 101,
+   "0.75-0.90": 56,
+   "0.90-1.00": 101
   }
  },
  "checks": {
   "evidence.contact_interface_visible": {
-   "run": 145,
+   "run": 251,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.gap_floor_visible": {
-   "run": 321,
-   "failed": 113,
-   "pass_rate": 0.648
+   "run": 351,
+   "failed": 133,
+   "pass_rate": 0.6211
   },
   "evidence.hidden_objects_confirmed_by_ray_casting": {
-   "run": 57,
+   "run": 61,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.hidden_objects_have_no_tag": {
-   "run": 57,
+   "run": 61,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.image_matches_scene_geometry": {
-   "run": 1549,
+   "run": 2040,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.mask_recount_matches_annotation": {
-   "run": 1606,
+   "run": 2101,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.named_objects_tagged": {
-   "run": 1549,
+   "run": 2040,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.observability_class_reproduced": {
-   "run": 1606,
+   "run": 2101,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.visibility_confirmed_by_ray_casting": {
-   "run": 1549,
+   "run": 2040,
    "failed": 0,
    "pass_rate": 1.0
   },
   "ground_truth.corridor_free_recomputed": {
-   "run": 321,
+   "run": 351,
    "failed": 0,
    "pass_rate": 1.0
   },
   "ground_truth.independent_recomputation": {
-   "run": 1606,
+   "run": 2101,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.category_matches_template": {
-   "run": 1606,
+   "run": 2101,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.labels_resolve": {
-   "run": 1606,
+   "run": 2101,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.no_answer_leak_in_stem": {
-   "run": 980,
+   "run": 1148,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.options_unique": {
-   "run": 1606,
+   "run": 2101,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.single_reference_answer": {
-   "run": 1606,
+   "run": 2101,
    "failed": 0,
    "pass_rate": 1.0
   },
   "scene.references_exist": {
-   "run": 1606,
+   "run": 2101,
    "failed": 0,
    "pass_rate": 1.0
   },
   "scene.scene_valid": {
-   "run": 1606,
+   "run": 2101,
    "failed": 0,
    "pass_rate": 1.0
   }
  },
  "independent_verification_methods": {
-  "monte_carlo_ray_casting": 599,
-  "pybullet_contacts": 210,
-  "dense_boundary_sampling": 174,
-  "pybullet_support_closure": 76,
-  "scene_object_class": 75,
-  "pybullet_contacts+removal_test": 72,
-  "mask_centroids+backprojected_camera_x": 72,
+  "monte_carlo_ray_casting": 724,
+  "pybullet_contacts": 388,
+  "dense_boundary_sampling": 188,
+  "mask_centroids+backprojected_camera_x": 144,
+  "pybullet_support_closure": 135,
+  "pybullet_contacts+removal_test": 96,
+  "scene_object_class": 76,
   "median_ray_distance_from_depth_map": 72,
-  "scene_object_color": 62,
-  "depth_backprojection_point_clouds": 62
+  "depth_backprojection_point_clouds": 63,
+  "scene_object_color": 62
  },
  "language_prior_audit": {
   "templates": {
    "closest_to_robot": {
     "n": 31,
-    "fixed_answer_vocabulary": false,
-    "held_out_prior_accuracy": 0.0,
-    "answer_distribution": null,
+    "held_out_prior_accuracy": 0.2715,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.2715,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.4516,
+    "frequent_answers": {
+     "F50": 4,
+     "F27": 4,
+     "P07": 4,
+     "G32": 4,
+     "D19": 4,
+     "M51": 4
+    },
     "correct_option_position_distribution": {
      "0": 4,
      "1": 14,
      "2": 12,
      "3": 1
     },
-    "best_blind_accuracy": 0.4516,
-    "chance_accuracy": 0.2715,
     "flagged": false
    },
    "count_occluded": {
     "n": 16,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.625,
-    "answer_distribution": {
-     "1": 10,
-     "2": 4,
-     "3": 2
+    "held_out_prior_accuracy": 0.2031,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.2031,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.3125,
+    "frequent_answers": {
+     "0": 5,
+     "4": 5,
+     "1": 5
     },
     "correct_option_position_distribution": {
-     "1": 10,
-     "2": 4,
-     "3": 2
+     "0": 5,
+     "1": 5,
+     "2": 1,
+     "4": 5
     },
-    "best_blind_accuracy": 0.625,
-    "chance_accuracy": 0.2031,
     "flagged": false
    },
    "depth_vs_occlusion": {
-    "n": 16,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.5625,
-    "answer_distribution": {
-     "no": 9,
-     "yes": 7
+    "n": 17,
+    "held_out_prior_accuracy": 0.7059,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.5,
+    "gain_over_chance": 0.2059,
+    "best_blind_accuracy": 0.7059,
+    "frequent_answers": {
+     "no": 12,
+     "yes": 5
     },
     "correct_option_position_distribution": {
-     "0": 7,
-     "1": 9
+     "0": 5,
+     "1": 12
     },
-    "best_blind_accuracy": 0.5625,
-    "chance_accuracy": 0.5,
     "flagged": false
    },
    "farther_from_camera": {
     "n": 15,
-    "fixed_answer_vocabulary": false,
-    "held_out_prior_accuracy": 0.7333,
-    "answer_distribution": null,
-    "correct_option_position_distribution": {
-     "0": 4,
-     "1": 11
-    },
-    "best_blind_accuracy": 0.7333,
+    "held_out_prior_accuracy": 0.5,
+    "best_strategy": "answer",
     "chance_accuracy": 0.5,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.6,
+    "frequent_answers": {},
+    "correct_option_position_distribution": {
+     "0": 6,
+     "1": 9
+    },
     "flagged": false
    },
    "gap_bin": {
-    "n": 21,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.0,
-    "answer_distribution": {
-     "between 0.5 m and 1 m": 10,
-     "between 1 m and 2 m": 8,
-     "more than 2 m": 3
+    "n": 28,
+    "held_out_prior_accuracy": 0.25,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.25,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.3929,
+    "frequent_answers": {
+     "between 0.5 m and 1 m": 11,
+     "more than 2 m": 9,
+     "between 1 m and 2 m": 6
     },
     "correct_option_position_distribution": {
-     "1": 10,
-     "2": 8,
-     "3": 3
+     "0": 2,
+     "1": 11,
+     "2": 6,
+     "3": 9
     },
-    "best_blind_accuracy": 0.4762,
-    "chance_accuracy": 0.25,
     "flagged": false
    },
    "hidden_fraction": {
     "n": 17,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.5294,
-    "answer_distribution": {
-     "less than half of it": 9,
-     "none of it (fully visible)": 6,
-     "more than half of it": 2
+    "held_out_prior_accuracy": 0.3529,
+    "best_strategy": "position",
+    "chance_accuracy": 0.3333,
+    "gain_over_chance": 0.0196,
+    "best_blind_accuracy": 0.4118,
+    "frequent_answers": {
+     "none of it (fully visible)": 7,
+     "more than half of it": 5,
+     "less than half of it": 5
     },
     "correct_option_position_distribution": {
-     "0": 6,
-     "1": 9,
-     "2": 2
+     "0": 7,
+     "1": 5,
+     "2": 5
     },
-    "best_blind_accuracy": 0.5294,
-    "chance_accuracy": 0.3333,
     "flagged": false
    },
    "in_contact": {
     "n": 15,
-    "fixed_answer_vocabulary": true,
     "held_out_prior_accuracy": 0.6667,
-    "answer_distribution": {
+    "best_strategy": "answer",
+    "chance_accuracy": 0.5,
+    "gain_over_chance": 0.1667,
+    "best_blind_accuracy": 0.6667,
+    "frequent_answers": {
      "yes": 10,
      "no": 5
     },
@@ -486,15 +505,115 @@
      "0": 10,
      "1": 5
     },
-    "best_blind_accuracy": 0.6667,
-    "chance_accuracy": 0.5,
     "flagged": false
    },
    "left_of": {
-    "n": 18,
-    "fixed_answer_vocabulary": true,
+    "n": 19,
+    "held_out_prior_accuracy": 0.5,
+    "best_strategy": "position",
+    "chance_accuracy": 0.5,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.5263,
+    "frequent_answers": {
+     "yes": 10,
+     "no": 9
+    },
+    "correct_option_position_distribution": {
+     "0": 10,
+     "1": 9
+    },
+    "flagged": false
+   },
+   "nearest_to_entrance": {
+    "n": 2,
+    "held_out_prior_accuracy": 1.0,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.25,
+    "gain_over_chance": 0.75,
+    "best_blind_accuracy": 1.0,
+    "frequent_answers": {},
+    "correct_option_position_distribution": {
+     "1": 2
+    },
+    "flagged": false
+   },
+   "object_color": {
+    "n": 12,
+    "held_out_prior_accuracy": 0.8333,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.25,
+    "gain_over_chance": 0.5833,
+    "best_blind_accuracy": 0.8333,
+    "frequent_answers": {
+     "white": 7,
+     "red": 5
+    },
+    "correct_option_position_distribution": {
+     "2": 10,
+     "3": 2
+    },
+    "flagged": false
+   },
+   "object_type": {
+    "n": 9,
     "held_out_prior_accuracy": 0.5556,
-    "answer_distribution": {
+    "best_strategy": "answer",
+    "chance_accuracy": 0.25,
+    "gain_over_chance": 0.3056,
+    "best_blind_accuracy": 0.5556,
+    "frequent_answers": {
+     "mobile robot": 5
+    },
+    "correct_option_position_distribution": {
+     "1": 5,
+     "2": 2,
+     "3": 2
+    },
+    "flagged": false
+   },
+   "occluder_identity": {
+    "n": 12,
+    "held_out_prior_accuracy": 0.2792,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.25,
+    "gain_over_chance": 0.0292,
+    "best_blind_accuracy": 0.4167,
+    "frequent_answers": {
+     "X56": 3
+    },
+    "correct_option_position_distribution": {
+     "0": 1,
+     "1": 1,
+     "2": 5,
+     "3": 5
+    },
+    "flagged": false
+   },
+   "on_floor": {
+    "n": 17,
+    "held_out_prior_accuracy": 0.5,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.5,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.5294,
+    "frequent_answers": {
+     "no": 9,
+     "yes": 8
+    },
+    "correct_option_position_distribution": {
+     "0": 8,
+     "1": 9
+    },
+    "flagged": false
+   },
+   "passage_numeric": {
+    "n": 18,
+    "held_out_prior_accuracy": 0.5,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.5,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.5556,
+    "frequent_answers": {
      "no": 10,
      "yes": 8
     },
@@ -502,198 +621,130 @@
      "0": 8,
      "1": 10
     },
-    "best_blind_accuracy": 0.5556,
-    "chance_accuracy": 0.5,
-    "flagged": false
-   },
-   "object_color": {
-    "n": 9,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.0,
-    "answer_distribution": {
-     "red": 4,
-     "purple": 3,
-     "white": 2
-    },
-    "correct_option_position_distribution": {
-     "0": 2,
-     "2": 4,
-     "3": 3
-    },
-    "best_blind_accuracy": 0.4444,
-    "chance_accuracy": 0.25,
-    "flagged": false
-   },
-   "object_type": {
-    "n": 8,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.0,
-    "answer_distribution": {
-     "cardboard box": 5,
-     "mobile robot": 2,
-     "shelf rack": 1
-    },
-    "correct_option_position_distribution": {
-     "2": 7,
-     "3": 1
-    },
-    "best_blind_accuracy": 0.625,
-    "chance_accuracy": 0.25,
-    "flagged": false
-   },
-   "occluder_identity": {
-    "n": 12,
-    "fixed_answer_vocabulary": false,
-    "held_out_prior_accuracy": 0.0833,
-    "answer_distribution": null,
-    "correct_option_position_distribution": {
-     "0": 4,
-     "1": 2,
-     "2": 3,
-     "3": 3
-    },
-    "best_blind_accuracy": 0.3333,
-    "chance_accuracy": 0.25,
-    "flagged": false
-   },
-   "on_floor": {
-    "n": 17,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.7059,
-    "answer_distribution": {
-     "yes": 12,
-     "no": 5
-    },
-    "correct_option_position_distribution": {
-     "0": 12,
-     "1": 5
-    },
-    "best_blind_accuracy": 0.7059,
-    "chance_accuracy": 0.5,
-    "flagged": false
-   },
-   "passage_numeric": {
-    "n": 16,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.6875,
-    "answer_distribution": {
-     "yes": 11,
-     "no": 5
-    },
-    "correct_option_position_distribution": {
-     "0": 11,
-     "1": 5
-    },
-    "best_blind_accuracy": 0.6875,
-    "chance_accuracy": 0.5,
     "flagged": false
    },
    "robot_passage": {
-    "n": 19,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.6842,
-    "answer_distribution": {
-     "no": 13,
+    "n": 15,
+    "held_out_prior_accuracy": 0.5,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.5,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.6,
+    "frequent_answers": {
+     "no": 9,
      "yes": 6
     },
     "correct_option_position_distribution": {
      "0": 6,
-     "1": 13
+     "1": 9
     },
-    "best_blind_accuracy": 0.6842,
-    "chance_accuracy": 0.5,
     "flagged": false
    },
    "stack_count": {
-    "n": 13,
-    "fixed_answer_vocabulary": true,
-    "held_out_prior_accuracy": 0.0,
-    "answer_distribution": {
-     "1": 7,
-     "0": 6
+    "n": 10,
+    "held_out_prior_accuracy": 0.3333,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.3333,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.5,
+    "frequent_answers": {
+     "0": 5,
+     "1": 3
     },
     "correct_option_position_distribution": {
-     "0": 6,
-     "1": 7
+     "0": 5,
+     "1": 3,
+     "2": 2
     },
-    "best_blind_accuracy": 0.5385,
-    "chance_accuracy": 0.2,
     "flagged": false
    },
    "supports_which": {
-    "n": 14,
-    "fixed_answer_vocabulary": false,
-    "held_out_prior_accuracy": 0.0,
-    "answer_distribution": null,
-    "correct_option_position_distribution": {
-     "2": 6,
-     "3": 8
-    },
-    "best_blind_accuracy": 0.5714,
+    "n": 13,
+    "held_out_prior_accuracy": 0.3077,
+    "best_strategy": "answer",
     "chance_accuracy": 0.2,
+    "gain_over_chance": 0.1077,
+    "best_blind_accuracy": 0.6154,
+    "frequent_answers": {
+     "T28": 4,
+     "P08": 4,
+     "P89": 3
+    },
+    "correct_option_position_distribution": {
+     "0": 5,
+     "4": 8
+    },
     "flagged": false
    },
    "what_rests_on": {
-    "n": 9,
-    "fixed_answer_vocabulary": false,
-    "held_out_prior_accuracy": 0.0,
-    "answer_distribution": null,
-    "correct_option_position_distribution": {
-     "2": 4,
-     "3": 5
-    },
-    "best_blind_accuracy": 0.5556,
+    "n": 10,
+    "held_out_prior_accuracy": 0.6,
+    "best_strategy": "answer",
     "chance_accuracy": 0.25,
+    "gain_over_chance": 0.35,
+    "best_blind_accuracy": 0.6,
+    "frequent_answers": {
+     "N38": 4,
+     "E96": 3,
+     "Z96": 3
+    },
+    "correct_option_position_distribution": {
+     "1": 4,
+     "2": 6
+    },
     "flagged": false
    },
    "which_is_behind": {
     "n": 15,
-    "fixed_answer_vocabulary": false,
-    "held_out_prior_accuracy": 0.1333,
-    "answer_distribution": null,
+    "held_out_prior_accuracy": 0.3033,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.25,
+    "gain_over_chance": 0.0533,
+    "best_blind_accuracy": 0.4,
+    "frequent_answers": {},
     "correct_option_position_distribution": {
      "0": 2,
-     "1": 2,
-     "2": 5,
-     "3": 6
+     "1": 6,
+     "2": 3,
+     "3": 4
     },
-    "best_blind_accuracy": 0.4,
-    "chance_accuracy": 0.25,
     "flagged": false
    },
    "which_partially_hidden": {
     "n": 14,
-    "fixed_answer_vocabulary": false,
-    "held_out_prior_accuracy": 0.5,
-    "answer_distribution": null,
+    "held_out_prior_accuracy": 0.25,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.25,
+    "gain_over_chance": 0.0,
+    "best_blind_accuracy": 0.4286,
+    "frequent_answers": {},
     "correct_option_position_distribution": {
      "0": 4,
-     "1": 1,
-     "2": 7,
-     "3": 2
+     "1": 3,
+     "2": 6,
+     "3": 1
     },
-    "best_blind_accuracy": 0.5,
-    "chance_accuracy": 0.25,
     "flagged": false
    },
    "wider_gap": {
     "n": 6,
-    "fixed_answer_vocabulary": false,
     "held_out_prior_accuracy": 0.6667,
-    "answer_distribution": null,
+    "best_strategy": "answer",
+    "chance_accuracy": 0.5,
+    "gain_over_chance": 0.1667,
+    "best_blind_accuracy": 0.6667,
+    "frequent_answers": {},
     "correct_option_position_distribution": {
      "0": 4,
      "1": 2
     },
-    "best_blind_accuracy": 0.6667,
-    "chance_accuracy": 0.5,
     "flagged": false
    }
   },
-  "best_blind_accuracy_overall": 0.5615,
-  "held_out_prior_accuracy_overall": 0.3621,
-  "chance_accuracy_overall": 0.3513,
-  "note": "best_blind_accuracy is an in-sample upper bound: an oracle that already knows each template's most frequent answer (or correct option position) in this very dataset. held_out_prior_accuracy learns that prior on other base scenes only, which is what an image-blind guesser could actually achieve.",
+  "best_blind_accuracy_overall": 0.5241,
+  "held_out_prior_accuracy_overall": 0.4322,
+  "chance_accuracy_overall": 0.3529,
+  "note": "held_out_prior_accuracy is what an image-blind guesser achieves after learning each template's most frequent answer, or most frequent correct option position (the better of the two), on half of the base scenes and applying it to the other half (20 random halvings). best_blind_accuracy is the in-sample upper bound of the same idea.",
   "flagged_templates": []
  }
 }

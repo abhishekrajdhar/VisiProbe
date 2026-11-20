@@ -1,12 +1,12 @@
-Evaluating 4 model(s) on 332 tasks (split all)
-  - SIMULATED-oracle [SIMULATED]: done, 332 calls, 0 cached, 0 errors
-  - SIMULATED-A [SIMULATED]: done, 332 calls, 0 cached, 0 errors
-  - SIMULATED-B [SIMULATED]: done, 332 calls, 0 cached, 0 errors
-  - SIMULATED-random [SIMULATED]: done, 332 calls, 0 cached, 0 errors
+Evaluating 4 model(s) on 340 tasks (split all)
+  - SIMULATED-oracle [SIMULATED]: done, 340 calls, 0 cached, 0 errors
+  - SIMULATED-A [SIMULATED]: done, 340 calls, 0 cached, 0 errors
+  - SIMULATED-B [SIMULATED]: done, 340 calls, 0 cached, 0 errors
+  - SIMULATED-random [SIMULATED]: done, 340 calls, 0 cached, 0 errors
 WARNING: Every run in this summary comes from the SIMULATED mock provider. These numbers test the software only; they are not experimental findings.
 run_id                              overall      answer_accuracy   reasoning_accuracy  recognition_control    abstention_recall   hallucination_rate                  ece
 SIMULATED-oracle                      1.000                1.000                1.000                1.000                1.000                0.000                0.010
-SIMULATED-B                           0.621                0.605                0.588                0.882                0.774                0.226                0.157
-SIMULATED-A                           0.440                0.465                0.451                0.706                0.194                0.806                0.229
-SIMULATED-random                      0.286                0.316                0.313                0.353                0.000                1.000                0.329
+SIMULATED-B                           0.588                0.572                0.552                0.857                0.759                0.241                0.181
+SIMULATED-A                           0.465                0.485                0.462                0.809                0.241                0.759                0.212
+SIMULATED-random                      0.306                0.334                0.338                0.286                0.000                1.000                0.299
 Wrote results/report/VISIPROBE_REPORT.md and 9 figures

@@ -16,19 +16,19 @@
  "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
  "dataset": {
   "root": "dataset",
-  "config_hash": "a112884005de",
+  "config_hash": "ee01acc36cef",
   "dataset_version": "1.0"
  },
  "split": "all",
- "n_tasks": 332,
- "task_ids_sha256": "bf9f9ea688a588eb",
+ "n_tasks": 340,
+ "task_ids_sha256": "6c828fe019ac00b0",
  "counts": {
   "cached": 0,
-  "called": 332,
+  "called": 340,
   "errors": 0
  },
- "started": "2026-11-20T19:34:28",
- "finished": "2026-11-20T19:34:28",
+ "started": "2026-11-20T21:44:37",
+ "finished": "2026-11-20T21:44:37",
  "tokens": {
   "input": 0,
   "output": 0

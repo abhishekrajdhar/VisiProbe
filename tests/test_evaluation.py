@@ -55,6 +55,16 @@ def test_parse_other_answer_types():
     assert match_option("K52 or B07", LABEL_TASK["options"], "choice") is None    # ambiguous -> no credit
 
 
+def test_open_ended_count_option():
+    task = {"task_id": "t6", "options": ["0", "1", "2 or more"], "answer_type": "integer", "acceptable_answers": ["2 or more"],
+            "reference_answer": "2 or more", "expected_behavior": "answer"}
+    for text in ('{"answer": "2 or more"}', '{"answer": 3}', '{"answer": "2"}', '{"answer": "4 objects"}', '{"answer": "at least 2"}', '{"answer": "2+"}'):
+        assert parse_response(text, task)["answer"] == "2 or more", text
+    assert parse_response('{"answer": 1}', task)["answer"] == "1"          # a digit is the count, never an option index
+    assert parse_response('{"answer": "zero"}', task)["answer"] == "0"
+    assert parse_response('{"answer": "several"}', task)["answer"] is None
+
+
 def test_scoring_outcomes():
     def run(task, text):
         return score(task, parse_response(text, task))

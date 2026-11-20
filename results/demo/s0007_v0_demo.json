@@ -106,10 +106,10 @@
   },
   {
    "task": {
-    "task_id": "s0007_v0__hidden_fraction__8365b72070",
+    "task_id": "s0007_v0__hidden_fraction__03d13d647b",
     "category": "occlusion_reasoning",
     "template": "hidden_fraction",
-    "question": "How much of object P64 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.",
+    "question": "How much of object E58 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.",
     "options": [
      "none of it (fully visible)",
      "less than half of it",
@@ -178,7 +178,7 @@
     "method": "monte_carlo_ray_casting",
     "answer": "more than half of it",
     "detail": {
-     "occluded_fraction": 0.665
+     "occluded_fraction": 0.74
     }
    },
    "model": "SIMULATED-oracle",

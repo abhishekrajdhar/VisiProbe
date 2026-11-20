@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import random
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -15,7 +16,7 @@ from typing import Any, Dict, List, Optional
 from . import DATASET_VERSION, __version__
 from .config import config_hash, dataset_root
 from .pipeline import load_view, read_jsonl, write_json, write_jsonl
-from .questions.templates import ABSTAIN, CATEGORIES, CONTROL_CATEGORY, TEMPLATES
+from .questions.templates import ABSTAIN, BALANCE, CATEGORIES, CONTROL_CATEGORY, TEMPLATES, answer_class
 from .scene import GENERATOR_VERSION
 
 PUBLIC_FIELDS = ["task_id", "source_id", "scene_id", "base_scene_id", "view", "variant", "image_path", "category",
@@ -28,71 +29,121 @@ def _stable_order(task_id: str) -> str:
     return hashlib.sha1(task_id.encode()).hexdigest()
 
 
-def _fixed_vocabulary(t: Dict[str, Any]) -> bool:
-    """True when the answer space is the same for every task of the template (so a prior could help)."""
-    return t["answer_type"] in ("yesno", "integer") or t["template"] in ("hidden_fraction", "gap_bin", "object_type", "object_color")
+def _blind_cross_validation(rows: List[Dict[str, Any]], splits: int = 20, seed: int = 0):
+    """Accuracy of two image-blind strategies under repeated two-fold cross-validation by base scene.
+
+    Half of the scenes teach the prior, the other half test it, both ways, over `splits` random halvings.
+    (Leave-one-scene-out is not used: on a balanced template, removing a scene's answers tilts the majority
+    towards the opposite answer and scores the prior far below chance, which would flatter the benchmark.)
+    """
+    scenes = sorted({t["base_scene_id"] for t in rows})
+    if len(scenes) < 4:
+        return None
+    rng = random.Random(seed)
+    hit_answer = hit_position = total = 0
+    for _ in range(splits):
+        order = scenes[:]
+        rng.shuffle(order)
+        half = set(order[: len(order) // 2])
+        for flag in (True, False):
+            train = [t for t in rows if (t["base_scene_id"] in half) == flag]
+            test = [t for t in rows if (t["base_scene_id"] in half) != flag]
+            if not train or not test:
+                continue
+            answer = sorted(Counter(t["reference_answer"] for t in train).items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+            pos = sorted(Counter(t["options"].index(t["reference_answer"]) for t in train).items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+            for t in test:
+                by_position = t["options"][pos] if pos < len(t["options"]) else t["options"][0]
+                hit_answer += (answer if answer in t["options"] else by_position) == t["reference_answer"]
+                hit_position += by_position == t["reference_answer"]
+                total += 1
+    return (hit_answer / total, hit_position / total) if total else None
 
 
-def language_prior_audit(tasks: List[Dict[str, Any]], max_share: float) -> Dict[str, Any]:
-    """How well could a model score without looking at the image?"""
+def language_prior_audit(tasks: List[Dict[str, Any]], flag_gain: float = 0.12) -> Dict[str, Any]:
+    """How well could a model score without looking at the image?
+
+    Two image-blind strategies are tried per template, each learned on one half of the base scenes and tested on
+    the other half:
+      * "answer": always give the most frequent answer string (falls back to a position when that string is not
+        among the options, which is the normal case for random tags but not for "yes", "the floor", "nothing"...);
+      * "position": always pick the most frequent correct option position.
+    The better of the two is reported, so the audit errs towards overstating what a prior can do.
+    """
     per: Dict[str, Any] = {}
-    blind_hits = 0.0
-    held_hits = 0
     answerable = [t for t in tasks if t["expected_behavior"] == "answer"]
+    held_total = upper_total = 0.0
     for name in sorted({t["template"] for t in answerable}):
         rows = [t for t in answerable if t["template"] == name]
         answers = Counter(t["reference_answer"] for t in rows)
         positions = Counter(t["options"].index(t["reference_answer"]) for t in rows)
-        fixed = _fixed_vocabulary(rows[0])
-        if fixed:
-            share = answers.most_common(1)[0][1] / len(rows)
-        else:   # tag answers are re-randomized per scene: the best prior is a positional guess
-            share = positions.most_common(1)[0][1] / len(rows)
-        blind_hits += share * len(rows)
-        # held-out version: the prior is learned on *other* base scenes, then applied to this one
-        held = 0
-        for t in rows:
-            others = [o for o in rows if o["base_scene_id"] != t["base_scene_id"]]
-            if not others:
-                continue
-            if fixed:
-                guess = Counter(o["reference_answer"] for o in others).most_common(1)[0][0]
-                held += guess == t["reference_answer"]
-            else:
-                pos = Counter(o["options"].index(o["reference_answer"]) for o in others).most_common(1)[0][0]
-                held += pos == t["options"].index(t["reference_answer"])
-        held_hits += held
-        per[name] = {"n": len(rows), "fixed_answer_vocabulary": fixed, "held_out_prior_accuracy": round(held / len(rows), 4),
-                     "answer_distribution": dict(answers.most_common()) if fixed else None,
+        upper = max(answers.most_common(1)[0][1], positions.most_common(1)[0][1]) / len(rows)
+        cv = _blind_cross_validation(rows)
+        by_answer, by_position = cv if cv else (upper, upper)
+        chance = sum(1 / len(t["options"]) for t in rows) / len(rows)
+        # a blind guesser can always fall back on uniform guessing, so the estimate is never below chance
+        # (on a near-balanced template the halves anti-correlate slightly and would otherwise read below it)
+        held = max(by_answer, by_position, chance)
+        frequent = {a: n for a, n in answers.items() if n >= max(3, 0.05 * len(rows))}
+        held_total += held * len(rows)
+        upper_total += upper * len(rows)
+        per[name] = {"n": len(rows), "held_out_prior_accuracy": round(held, 4),
+                     "best_strategy": "answer" if by_answer >= by_position else "position",
+                     "chance_accuracy": round(chance, 4), "gain_over_chance": round(held - chance, 4),
+                     "best_blind_accuracy": round(upper, 4),
+                     "frequent_answers": dict(sorted(frequent.items(), key=lambda kv: -kv[1])[:6]),
                      "correct_option_position_distribution": {str(k): v for k, v in sorted(positions.items())},
-                     "best_blind_accuracy": round(share, 4), "chance_accuracy": round(sum(1 / len(t["options"]) for t in rows) / len(rows), 4),
-                     "flagged": bool(len(rows) >= 20 and share > max_share)}
+                     "flagged": bool(len(rows) >= 30 and held - chance > flag_gain)}
+    n = max(len(answerable), 1)
     return {"templates": per,
-            "best_blind_accuracy_overall": round(blind_hits / max(len(answerable), 1), 4),
-            "held_out_prior_accuracy_overall": round(held_hits / max(len(answerable), 1), 4),
-            "chance_accuracy_overall": round(sum(1 / len(t["options"]) for t in answerable) / max(len(answerable), 1), 4),
-            "note": "best_blind_accuracy is an in-sample upper bound: an oracle that already knows each template's most "
-                    "frequent answer (or correct option position) in this very dataset. held_out_prior_accuracy learns "
-                    "that prior on other base scenes only, which is what an image-blind guesser could actually achieve.",
+            "best_blind_accuracy_overall": round(upper_total / n, 4),
+            "held_out_prior_accuracy_overall": round(held_total / n, 4),
+            "chance_accuracy_overall": round(sum(1 / len(t["options"]) for t in answerable) / n, 4),
+            "note": "held_out_prior_accuracy is what an image-blind guesser achieves after learning each template's "
+                    "most frequent answer, or most frequent correct option position (the better of the two), on half "
+                    "of the base scenes and applying it to the other half (20 random halvings). best_blind_accuracy "
+                    "is the in-sample upper bound of the same idea.",
             "flagged_templates": sorted(k for k, v in per.items() if v["flagged"])}
 
 
-def rebalance(tasks: List[Dict[str, Any]], max_share: float) -> List[str]:
-    """Drop surplus majority-answer tasks of yes/no templates so the prior cannot exceed `max_share`."""
+def rebalance(tasks: List[Dict[str, Any]], max_gain: float = 0.10, min_keep: float = 0.5) -> List[str]:
+    """Drop surplus tasks so that no answer exceeds its target share by more than `max_gain`.
+
+    Works on every template that has a target answer mix (questions.templates.BALANCE). View-invariant questions are
+    dropped as whole groups (all cameras and ablation variants together) so that cross-view analyses stay paired.
+    Never removes more than (1 - min_keep) of a template: when the scenes simply do not contain the rarer answers,
+    the remaining skew is left in place and shows up in the language-prior audit instead of being hidden.
+    """
     dropped: List[str] = []
-    by_tpl: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-    for t in tasks:
-        if t["expected_behavior"] == "answer" and t["answer_type"] == "yesno":
-            by_tpl[t["template"]].append(t)
-    for name, rows in by_tpl.items():
-        counts = Counter(t["reference_answer"] for t in rows)
-        if len(rows) < 20 or len(counts) < 2:
+    for name, (mix, _) in BALANCE.items():
+        mine = [t for t in tasks if t["template"] == name]
+        answerable = [t for t in mine if t["expected_behavior"] == "answer"]
+        if len(answerable) < 30:
             continue
-        (maj, n_maj), (_, n_min) = counts.most_common(2)
-        allowed = int(max_share / (1 - max_share) * n_min)
-        if n_maj > allowed:
-            surplus = sorted((t for t in rows if t["reference_answer"] == maj), key=lambda t: _stable_order(t["task_id"]))
-            dropped += [t["task_id"] for t in surplus[: n_maj - allowed]]
+        units: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        for t in mine:
+            units[t["qgroup_id"] if t.get("scope") == "base" else t["task_id"]].append(t)
+        counts = Counter(answer_class(t) for t in answerable)
+        present = [c for c in dict.fromkeys(mix) if counts.get(c)]
+        weight = Counter(c for c in mix if c in present)
+        target = {c: weight[c] / sum(weight.values()) for c in present}
+        floor = min_keep * len(answerable)
+        order = sorted(units, key=_stable_order)
+        while sum(counts.values()) > floor:
+            total = sum(counts.values())
+            over = {c: counts[c] / total - (target.get(c, 0.0) + max_gain) for c in counts}
+            worst = max(over, key=lambda c: (over[c], c))
+            if over[worst] <= 0:
+                break
+            unit = next((u for u in order if any(answer_class(t) == worst and t["expected_behavior"] == "answer"
+                                                  for t in units[u])), None)
+            if unit is None:
+                break
+            for t in units.pop(unit):
+                dropped.append(t["task_id"])
+                if t["expected_behavior"] == "answer":
+                    counts[answer_class(t)] -= 1
+            order.remove(unit)
     return dropped
 
 
@@ -104,8 +155,7 @@ def finalize_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
     for m in ok:
         candidates += read_jsonl(root / "questions" / "by_scene" / f"{m['base_scene_id']}.jsonl")
     selected = [t for t in candidates if t.get("selected")]
-    max_share = float(cfg["validation"]["max_answer_share"])
-    dropped = set(rebalance(selected, max_share))
+    dropped = set(rebalance(selected, float(cfg["validation"].get("max_prior_gain", 0.10))))
     final = sorted((t for t in selected if t["task_id"] not in dropped), key=lambda t: t["task_id"])
     public = []
     for n, t in enumerate(final, 1):
@@ -216,7 +266,7 @@ def build_validation_report(cfg, manifests, candidates, public, dropped) -> Dict
         "checks": {k: {**v, "pass_rate": round(1 - v["failed"] / v["run"], 4) if v["run"] else None}
                    for k, v in sorted(checks.items())},
         "independent_verification_methods": dict(methods.most_common()),
-        "language_prior_audit": language_prior_audit(public, float(cfg["validation"]["max_answer_share"])),
+        "language_prior_audit": language_prior_audit(public, float(cfg["validation"].get("prior_flag_gain", 0.12))),
     }
 
 
@@ -260,9 +310,9 @@ def validation_report_markdown(r: Dict[str, Any]) -> str:
               f"(uniform chance {r['language_prior_audit']['chance_accuracy_overall']:.1%}; in-sample oracle upper bound "
               f"{r['language_prior_audit']['best_blind_accuracy_overall']:.1%}). "
               f"Flagged templates: {r['language_prior_audit']['flagged_templates'] or 'none'}.", "",
-              "| Template | n | Held-out prior | In-sample upper bound | Chance | Flagged |", "|---|---:|---:|---:|---:|---|"]
-    lines += [f"| {k} | {v['n']} | {v['held_out_prior_accuracy']:.1%} | {v['best_blind_accuracy']:.1%} | {v['chance_accuracy']:.1%} | {'yes' if v['flagged'] else ''} |"
-              for k, v in r["language_prior_audit"]["templates"].items()]
+              "| Template | n | Held-out prior | Chance | Gain | Best strategy | Flagged |", "|---|---:|---:|---:|---:|---|---|"]
+    lines += [f"| {k} | {v['n']} | {v['held_out_prior_accuracy']:.1%} | {v['chance_accuracy']:.1%} | {100 * v['gain_over_chance']:+.1f} | {v['best_strategy']} | {'yes' if v['flagged'] else ''} |"
+              for k, v in sorted(r["language_prior_audit"]["templates"].items(), key=lambda kv: -kv[1]["gain_over_chance"])]
     return "\n".join(lines) + "\n"
 
 
