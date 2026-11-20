@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00614",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "81620cc5128c4db04e8c",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:03:43",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged S24? Compare distances along the floor.\nOptions:\n1) A05\n2) T24\n3) A64\n4) K46",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:03:48",
+ "status": "ok",
+ "response_text": "{\"answer\": \"A05\", \"confidence\": 0.25, \"abstain\": false, \"reasoning_summary\": \"The image was withheld as a control, so this is an uninformed guess among four options with no visual evidence.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 485,
+  "output_tokens": 120
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjqNVurcjvTfrbUZKKW",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.874,
+ "attempts": 1,
+ "error": null
+}

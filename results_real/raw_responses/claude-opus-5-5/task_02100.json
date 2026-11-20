@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02100",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "26962ff6fe817dfa5b1e",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:38",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object B93 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0076_v1.png",
+  "image_sha256": "45a4dbc94cd329152f6bda2cb88edc829aa7c935632cb70e04aef11cca93db29",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:47",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.62, \"abstain\": false, \"reasoning_summary\": \"B93 sits behind the T36/W77 stack rather than on T36's visible top face, and its size and height match a box on the floor at about U02's depth, though its base is hidden.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 439
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjSsfi9TZ1iCcHgmT9p",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 5.569,
+ "attempts": 1,
+ "error": null
+}

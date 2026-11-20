@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03590",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "7dc19ae6f73f5bec913f",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:47",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How much of object C51 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.\nOptions:\n1) none of it (fully visible)\n2) less than half of it\n3) more than half of it",
+  "image_path": "images/s0132_a_part.png",
+  "image_sha256": "7a97a1a1b0719c8ac2e926882594b84283361811c2b5a09f14166a0a43184163",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:52",
+ "status": "ok",
+ "response_text": "{\"answer\": \"none of it (fully visible)\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The C51 box on the right side of pallet Y70 has its full outline visible, with nothing in front of it; U27 sits beside it to the left rather than in front.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1382,
+  "output_tokens": 219
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjgjLYRX1XP3me6QjNz",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 3.391,
+ "attempts": 1,
+ "error": null
+}

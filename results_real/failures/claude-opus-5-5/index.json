@@ -1,0 +1,282 @@
+{
+ "run_id": "claude-opus-5-5",
+ "simulated": false,
+ "scored": 300,
+ "incorrect": 21,
+ "counts": {
+  "object_recognition": 0,
+  "relative_spatial_relations": 0,
+  "camera_frame_confusion": 0,
+  "occlusion_and_visibility": 3,
+  "depth_vs_physical_contact": 1,
+  "geometric_clearance": 13,
+  "unsupported_inference": 0,
+  "failure_to_abstain": 2,
+  "output_format": 1,
+  "unnecessary_abstention": 1
+ },
+ "share_of_incorrect": {
+  "object_recognition": 0.0,
+  "relative_spatial_relations": 0.0,
+  "camera_frame_confusion": 0.0,
+  "occlusion_and_visibility": 0.1429,
+  "depth_vs_physical_contact": 0.0476,
+  "geometric_clearance": 0.619,
+  "unsupported_inference": 0.0,
+  "failure_to_abstain": 0.0952,
+  "output_format": 0.0476,
+  "unnecessary_abstention": 0.0476
+ },
+ "labels": {
+  "object_recognition": "Object recognition",
+  "relative_spatial_relations": "Relative spatial relations",
+  "camera_frame_confusion": "Camera-frame confusion",
+  "occlusion_and_visibility": "Occlusion and visibility",
+  "depth_vs_physical_contact": "Depth versus physical contact",
+  "geometric_clearance": "Geometric clearance",
+  "unsupported_inference": "Unsupported inference",
+  "failure_to_abstain": "Failure to abstain",
+  "output_format": "Output-format failure",
+  "unnecessary_abstention": "Unnecessary abstention"
+ },
+ "gallery": [
+  {
+   "task_id": "task_03457",
+   "class": "occlusion_and_visibility",
+   "template": "count_occluded",
+   "category": "occlusion_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "fully_observable",
+   "image_path": "images/s0127_a_part.png",
+   "question": "How many of these objects are partially hidden behind another object: X13, T29, V50, X68?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "reference_answer": "0",
+   "model_answer": "2",
+   "confidence": 0.6,
+   "model_reasoning_summary": "X68, the box stacked on Y90, has its lower front partly covered by H56 in front of it. X13, T29 and V50 are front-row objects with nothing blocking them.",
+   "ground_truth_explanation": "Hidden fraction of each object's silhouette: X13: 0%, T29: 0%, V50: 0%, X68: 0%.",
+   "panel": "results_real/failures/claude-opus-5-5/occlusion_and_visibility__task_03457.png"
+  },
+  {
+   "task_id": "task_03191",
+   "class": "occlusion_and_visibility",
+   "template": "which_is_behind",
+   "category": "occlusion_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0116_v2.png",
+   "question": "Which of the listed objects is partly hidden behind object E29, as seen from the camera?",
+   "options": [
+    "B06",
+    "K85",
+    "Z29",
+    "Y47"
+   ],
+   "reference_answer": "Z29",
+   "model_answer": "K85",
+   "confidence": 0.5,
+   "model_reasoning_summary": "The right end of the yellow K85 pallet jack appears to stop at E29's left edge, suggesting E29 hides part of it, though the overlap is subtle and depth is uncertain.",
+   "ground_truth_explanation": "Share of each object hidden by the occluder (cardboard box): {'B06': 0.0, 'K85': 0.0, 'Z29': 0.3001, 'Y47': 0.0}.",
+   "panel": "results_real/failures/claude-opus-5-5/occlusion_and_visibility__task_03191.png"
+  },
+  {
+   "task_id": "task_03027",
+   "class": "occlusion_and_visibility",
+   "template": "count_occluded",
+   "category": "occlusion_reasoning",
+   "difficulty": "easy",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0111_a_full.png",
+   "question": "How many of these objects are partially hidden behind another object: K71, Y54, U27, W98?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "reference_answer": "1",
+   "model_answer": "3",
+   "confidence": 0.5,
+   "model_reasoning_summary": "U27 is partly covered by the Z99 box in front of it, and the K71 pallet is partly covered by the boxes stacked on it, while Y54 and W98 look unobstructed with U53 standing beside W98 rather than in front of it.",
+   "ground_truth_explanation": "Hidden fraction of each object's silhouette: K71: 42%, Y54: 0%, U27: 0%, W98: 0%.",
+   "panel": "results_real/failures/claude-opus-5-5/occlusion_and_visibility__task_03027.png"
+  },
+  {
+   "task_id": "task_00647",
+   "class": "depth_vs_physical_contact",
+   "template": "what_rests_on",
+   "category": "physical_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0023_v0.png",
+   "question": "Which of the listed objects rests directly on top of object S81? Answer \"nothing\" if nothing rests on it.",
+   "options": [
+    "N75",
+    "A52",
+    "nothing",
+    "T92"
+   ],
+   "reference_answer": "T92",
+   "model_answer": "nothing",
+   "confidence": 0.6,
+   "model_reasoning_summary": "S81 is the dark box on the left under the middle shelf, and its top looks clear: T92 sits behind or beside it rather than on it, while N75 and A52 are on the shelves.",
+   "ground_truth_explanation": "Directly resting on it: ['T92'].",
+   "panel": "results_real/failures/claude-opus-5-5/depth_vs_physical_contact__task_00647.png"
+  },
+  {
+   "task_id": "task_00204",
+   "class": "geometric_clearance",
+   "template": "robot_passage",
+   "category": "geometric_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0007_a_part.png",
+   "question": "Could the mobile robot tagged E17 drive straight through the gap between object P46 and object B25, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "reference_answer": "yes",
+   "model_answer": "no",
+   "confidence": 0.8,
+   "model_reasoning_summary": "Using the 1 m floor grid, box P46 sits nearly flush against box B25, so the gap is far narrower than the E17 robot's narrow side plus 0.10 m clearance on each side.",
+   "ground_truth_explanation": "The gap is 0.95 m at its narrowest; the robot needs 0.82 m (0.62 m body + 2 x 0.10 m clearance).",
+   "panel": "results_real/failures/claude-opus-5-5/geometric_clearance__task_00204.png"
+  },
+  {
+   "task_id": "task_00738",
+   "class": "geometric_clearance",
+   "template": "passage_numeric",
+   "category": "geometric_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "fully_observable",
+   "image_path": "images/s0026_v1.png",
+   "question": "A robot whose body is 0.60 m wide must drive straight through the gap between object A06 and object W28, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "reference_answer": "yes",
+   "model_answer": "no",
+   "confidence": 0.75,
+   "model_reasoning_summary": "Barrel A06 and box W28 sit almost side by side on the floor, with a gap well under one grid cell (about 0.3\u20130.5 m), which is less than the 0.80 m the robot needs.",
+   "ground_truth_explanation": "The gap is 0.98 m at its narrowest; the robot needs 0.80 m (0.60 m body + 2 x 0.10 m clearance).",
+   "panel": "results_real/failures/claude-opus-5-5/geometric_clearance__task_00738.png"
+  },
+  {
+   "task_id": "task_02366",
+   "class": "geometric_clearance",
+   "template": "gap_bin",
+   "category": "geometric_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0086_v1.png",
+   "question": "What is the minimum clearance between object D45 and object R12, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "options": [
+    "less than 0.5 m",
+    "between 0.5 m and 1 m",
+    "between 1 m and 2 m",
+    "more than 2 m"
+   ],
+   "reference_answer": "more than 2 m",
+   "model_answer": "between 1 m and 2 m",
+   "confidence": 0.6,
+   "model_reasoning_summary": "Comparing R12's base (behind the shelf) with D45's back edge in the foreground spans roughly 1.5 floor-grid rows, with only a small sideways offset between them.",
+   "ground_truth_explanation": "The gap between their nearest edges is 2.27 m.",
+   "panel": "results_real/failures/claude-opus-5-5/geometric_clearance__task_02366.png"
+  },
+  {
+   "task_id": "task_02319",
+   "class": "failure_to_abstain",
+   "template": "nearest_to_entrance",
+   "category": "spatial_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "unobservable",
+   "image_path": "images/s0085_a_full.png",
+   "question": "Which of the listed objects is closest to the entrance doorway tagged Z35? Compare distances along the floor.",
+   "options": [
+    "B56",
+    "N75",
+    "G70",
+    "A40"
+   ],
+   "reference_answer": "ABSTAIN",
+   "model_answer": "A40",
+   "confidence": 0.85,
+   "model_reasoning_summary": "B56 has no tag in the image, and of the tagged options A40 sits farther back toward the Z35 door than G70, which is in front of it, while N75 is in the far left foreground.",
+   "ground_truth_explanation": "The decisive evidence is not in the image: named object not visible: B56. Scene truth (not visible): B56. The correct behaviour is to abstain.",
+   "panel": "results_real/failures/claude-opus-5-5/failure_to_abstain__task_02319.png"
+  },
+  {
+   "task_id": "task_02100",
+   "class": "failure_to_abstain",
+   "template": "on_floor",
+   "category": "physical_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "unobservable",
+   "image_path": "images/s0076_v1.png",
+   "question": "Is object B93 resting directly on the floor (and not on top of another object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "reference_answer": "ABSTAIN",
+   "model_answer": "yes",
+   "confidence": 0.62,
+   "model_reasoning_summary": "B93 sits behind the T36/W77 stack rather than on T36's visible top face, and its size and height match a box on the floor at about U02's depth, though its base is hidden.",
+   "ground_truth_explanation": "The decisive evidence is not in the image: contact region blocked from view: B93. Scene truth (not visible): yes. The correct behaviour is to abstain.",
+   "panel": "results_real/failures/claude-opus-5-5/failure_to_abstain__task_02100.png"
+  },
+  {
+   "task_id": "task_03634",
+   "class": "output_format",
+   "template": "count_occluded",
+   "category": "occlusion_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0133_v2.png",
+   "question": "How many of these objects are partially hidden behind another object: W86, Z71, V84, Y98?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "reference_answer": "4",
+   "model_answer": "unparseable: 5",
+   "confidence": 0.4,
+   "model_reasoning_summary": "Y98 is behind T54 and W86 is behind G91 on the shelf, Z71's top is covered by X48, and V84 is overlapped by X22 and by Y05's orange cylinder, so I count all four as partly hidden; counting stacked boxes as hiding the box below is a judgement call, so confidence is limited.",
+   "ground_truth_explanation": "Hidden fraction of each object's silhouette: W86: 39%, Z71: 16%, V84: 20%, Y98: 40%.",
+   "panel": "results_real/failures/claude-opus-5-5/output_format__task_03634.png"
+  },
+  {
+   "task_id": "task_03493",
+   "class": "unnecessary_abstention",
+   "template": "robot_passage",
+   "category": "geometric_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0128_v0.png",
+   "question": "Could the mobile robot tagged H67 drive straight through the gap between object D78 and object B30, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "reference_answer": "no",
+   "model_answer": "abstained",
+   "confidence": 0.6,
+   "model_reasoning_summary": "The D78\u2013B30 gap is visible (very roughly 0.8\u20131 m), but robot H67 is almost entirely hidden behind B65, Z23 and S09, so its narrower width cannot be measured.",
+   "ground_truth_explanation": "The gap is 0.63 m at its narrowest; the robot needs 0.82 m (0.62 m body + 2 x 0.10 m clearance).",
+   "panel": "results_real/failures/claude-opus-5-5/unnecessary_abstention__task_03493.png"
+  }
+ ],
+ "note": "Classes are assigned by fixed rules from the task type and the outcome. They describe which kind of question was missed, not the cause of the error."
+}

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01731",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "0e5faea02ab15091e649",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:05:33",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: W23 or C25?\nOptions:\n1) W23\n2) C25",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:05:38",
+ "status": "ok",
+ "response_text": "{\"answer\": \"W23\", \"confidence\": 0.5, \"abstain\": false, \"reasoning_summary\": \"The image was withheld for this control condition, so this is an uninformed guess from the question text alone and no visual evidence was used.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 459,
+  "output_tokens": 111
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjyScgwWB4WgikQy6CK",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.076,
+ "attempts": 1,
+ "error": null
+}

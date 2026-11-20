@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03630",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "fffeecff034eaf1f72b6",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:09:23",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object A22 to the left of object M16?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:09:28",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.5, \"abstain\": false, \"reasoning_summary\": \"No image was provided in this control condition, so this is an uninformed guess with no visual evidence about where A22 and M16 sit.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 464,
+  "output_tokens": 113
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEkGUKboRMBPGG65nxrd",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.74,
+ "attempts": 1,
+ "error": null
+}

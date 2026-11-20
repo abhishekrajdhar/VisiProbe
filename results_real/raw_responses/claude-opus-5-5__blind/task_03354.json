@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03354",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "f0cb2c8c94ffd4974a5f",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:08:47",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects V51 and H94 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:08:53",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.55, \"abstain\": false, \"reasoning_summary\": \"The image was withheld for this control condition, so this is a prior-based guess that two tagged warehouse objects are more often separated than in contact.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 458,
+  "output_tokens": 149
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEkDpM2yXLFXLhdbF421",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.222,
+ "attempts": 1,
+ "error": null
+}

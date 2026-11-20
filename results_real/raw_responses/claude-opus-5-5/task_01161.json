@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01161",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "0c2802ea429946f5bd54",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:56:55",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object U56?\nOptions:\n1) blue\n2) green\n3) yellow\n4) white",
+  "image_path": "images/s0042_v0.png",
+  "image_sha256": "29a245408c7ea4f88fddce5740f5d270a3857cd660c35483ad6a6ea64a1f0bb6",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:56:59",
+ "status": "ok",
+ "response_text": "{\"answer\": \"white\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The U56 tag sits on a white cylindrical barrel, and the box C93 rests on top of it.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1337,
+  "output_tokens": 71
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjKFZ7briVrAFFtT619",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.361,
+ "attempts": 1,
+ "error": null
+}

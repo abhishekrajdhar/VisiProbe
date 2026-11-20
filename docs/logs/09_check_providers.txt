@@ -1,0 +1,17 @@
+$ visiprobe check-providers --eval-config configs/eval.yaml --results results_real_dev
+# 2026-11-21. Reconstructed from results_real_dev/provider_checks.json (the file the command wrote); nothing re-sent.
+
+claude-opus-5-5  provider=anthropic  model=claude-opus-5-5  ->  PASSED
+   ok   credentials          {"detail": "present"}
+   ok   model_identifier     {"detail": {"id": "claude-opus-5-5", "display_name": "Claude Opus 5.5"}}
+   ok   request              {"api_status": "ok", "error": null, "model_version_reported": "claude-opus-5-5", "usage": {"input_tokens": 844, "output_tokens": 76}, "latency_s": 7.399, "attempts": 1, "finish_reason": "end_turn"}
+   ok   response_parsing     {"parse_status": "ok", "answer": "A35", "confidence": 0.98, "abstain": false, "raw_response": "{\"answer\": \"A35\", \"confidence\": 0.98, \"abstain\": false, \"reasoning_summary\": \"The tag reading \\\"A35\\\" sits directly on the red rectangle on the left, while F12 is on the blue one.\"}"}
+   ok   image_transmission   {"expected": "A35", "got": "A35", "detail": "the answer depends on reading tags and colours in the probe image"}
+   ok   caching              {"counts": {"cached": 1, "called": 0, "errors": 0}}
+   ok   failure_logging      {"run_status": "failed", "logged_errors": 1, "last_error": "HTTP 404: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: visiprobe-nonexistent-model-000'}, 'request_id': 'req_011ChEi2pVBHPGzn6DbJRLg1'}", "prediction_outcome": "no_response"}
+
+gpt-6.2-astra  provider=openai  model=gpt-6.2-astra  ->  NOT PASSED
+   FAIL credentials          {"detail": "environment variable OPENAI_API_KEY is not set"}
+
+gemini-4-carbon  provider=gemini  model=gemini-4-carbon  ->  NOT PASSED
+   FAIL credentials          {"detail": "neither GEMINI_API_KEY nor GOOGLE_API_KEY is set"}

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03562",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "f1eb41e11eef520cb8c3",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:41",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Exactly one of the listed objects is partially hidden behind another object. Which one?\nOptions:\n1) P34\n2) H41\n3) C40\n4) R62",
+  "image_path": "images/s0131_a_full.png",
+  "image_sha256": "4696b605eff94427c3f5eecc5e3bd015a74ca1ffdb3d17a5b48c9b41f526fb44",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:50",
+ "status": "ok",
+ "response_text": "{\"answer\": \"R62\", \"confidence\": 0.45, \"abstain\": false, \"reasoning_summary\": \"The green H41 crate appears to sit in front of the lower part of the R62 box, so I judge R62 partly hidden; however, C40 may also be partly blocked by R62, so this is uncertain.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1353,
+  "output_tokens": 624
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjgHeT5Q5BNEnSGEgue",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 7.54,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02901",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "560da126a2dc3a70380a",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:07:51",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object U52?\nOptions:\n1) yellow\n2) green\n3) white\n4) blue",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:07:57",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yellow\", \"confidence\": 0.3, \"abstain\": false, \"reasoning_summary\": \"The image was withheld, so this is a guess from common warehouse equipment colours, with yellow chosen as the most typical; no visual evidence was used.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 461,
+  "output_tokens": 138
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk9j4utppYeL2aCqPhW",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.077,
+ "attempts": 1,
+ "error": null
+}

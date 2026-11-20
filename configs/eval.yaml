@@ -1,16 +1,26 @@
-# Real model evaluation. API keys come from environment variables only:
-#   ANTHROPIC_API_KEY   OPENAI_API_KEY   GEMINI_API_KEY (or GOOGLE_API_KEY)
-# A model whose key is missing is skipped with a message; nothing is fabricated.
+# Real model evaluation (protocol v1 draft; frozen copies of these settings live in protocol/).
 #
-# Everything in this file is frozen into results/runs/<name>.json for each run.
-# Raw responses are cached under results/raw_responses/, so re-running is free
-# unless a model id, a parameter, the prompt or an image changes.
-results_root: results
-split: test                 # test | dev | all  (splits are scene-level)
-max_tasks: null             # e.g. 600 for a cheaper, stratified subset
+# Credentials: environment variables or a git-ignored .env file (see .env.example); on Kaggle, Secrets.
+#   ANTHROPIC_API_KEY   OPENAI_API_KEY   GEMINI_API_KEY (or GOOGLE_API_KEY)
+# A model whose key is missing is recorded as "not run"; nothing is fabricated.
+#
+# Model identifiers. None is invented:
+#   claude-opus-5-5    Anthropic model table shipped with the Claude API reference (cached 2026-11-03)
+#   gpt-6.2-astra      developers.openai.com/api/docs/models, read 2026-11-21 ("our flagship model")
+#   gemini-4-carbon    aistudio.google.com/docs/models, read 2026-11-21 ("our strongest reasoning model")
+# Documentation is not proof that your account can call a model. `visiprobe check-providers` asks each provider's
+# own model registry for the id and sends one real request; `visiprobe evaluate` refuses any model without a
+# passing check for exactly these settings.
+#
+# Settings cannot be made identical across providers (not every model accepts a temperature, and reasoning
+# controls differ). Each model runs at its provider's medium / default reasoning setting; whatever is sent is
+# recorded per run in <results_root>/runs/<name>.json.
+results_root: results_real
+split: test
+max_tasks: null
 sample_seed: 7
 confident_threshold: 0.8
-bootstrap_samples: 1000
+bootstrap_samples: 2000
 retry: {max_attempts: 5, base_delay: 2.0, max_delay: 60.0}
 
 models:
@@ -21,32 +31,28 @@ models:
     concurrency: 4
     params:
       max_tokens: 16000
-      effort: medium            # thinking depth; sampling parameters are not accepted by this model
-      refusal_fallback: false   # keep false for benchmarking: a fallback would let another model answer
+      effort: medium            # reasoning depth; this model accepts no sampling parameters
+      refusal_fallback: false   # a fallback would let a different model answer on this one's behalf
 
-  # OpenAI: replace `model` with the vision model id you have access to, then set enabled: true.
-  # Every key under params (except timeout / image_detail) is sent verbatim in the request body.
-  - name: openai-vision
+  - name: gpt-6.2-astra
     provider: openai
-    model: REPLACE_WITH_OPENAI_MODEL_ID
-    enabled: false
+    model: gpt-6.2-astra
     rpm: 60
     concurrency: 4
     params:
-      max_completion_tokens: 4000
+      api: responses            # POST /v1/responses; use chat_completions for older models
+      max_output_tokens: 8000   # includes reasoning tokens
+      reasoning: {effort: medium}
       image_detail: high
-      # temperature: 0          # add for models that accept it
-      # seed: 7
 
-  # Google Gemini: replace `model`, then set enabled: true.
-  - name: gemini-vision
+  - name: gemini-4-carbon
     provider: gemini
-    model: REPLACE_WITH_GEMINI_MODEL_ID
-    enabled: false
+    model: gemini-4-carbon
     rpm: 30
     concurrency: 2
     params:
-      generation_config: {temperature: 0, maxOutputTokens: 4000}
+      api: generate_content     # switch to `interactions` if check-providers reports this endpoint unsupported
+      generation_config: {maxOutputTokens: 8000}
 
   # Any OpenAI-compatible server (vLLM, Ollama, OpenRouter...), e.g. an open-weight VLM on a Kaggle T4.
   - name: local-vlm

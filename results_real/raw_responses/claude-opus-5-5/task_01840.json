@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01840",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "bd4d2b384a96e5fe7311",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:57",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: P91 or F89?\nOptions:\n1) P91\n2) F89",
+  "image_path": "images/s0067_v0.png",
+  "image_sha256": "dc8bccc2a196fd9f8f4a1758e301d84ebb6921c947a71c0165acebb86410bd15",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:03",
+ "status": "ok",
+ "response_text": "{\"answer\": \"F89\", \"confidence\": 0.93, \"abstain\": false, \"reasoning_summary\": \"F89 sits beside the shelving, higher in the image and further back, while P91 is in the foreground near the bottom of the frame.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1335,
+  "output_tokens": 111
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjPyEEsa8fz3skQQf8C",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.72,
+ "attempts": 1,
+ "error": null
+}

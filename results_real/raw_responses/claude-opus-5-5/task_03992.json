@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03992",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "262c878e1eff303758ef",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:02:26",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object N28? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": "images/s0147_a_part.png",
+  "image_sha256": "84a323cc0deee96bc76d0ce6c778ac5bd361da8f7ef3a3f363fffbe60c7fb191",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:02:30",
+ "status": "ok",
+ "response_text": "{\"answer\": \"0\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"N28 is the small red box behind G29, and its top is visible with nothing resting on it; D85 rests on G29, not on N28.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1360,
+  "output_tokens": 165
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjjc2aRdc2jvoJQm7iK",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.097,
+ "attempts": 1,
+ "error": null
+}

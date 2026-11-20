@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03581",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "3ae4b1747e0d06e0eaeb",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:45",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: P06 or H91?\nOptions:\n1) P06\n2) H91",
+  "image_path": "images/s0131_v2.png",
+  "image_sha256": "4b006700c18343f5ff475212c48e8ba09183f92611856615051d33db0547d440",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:48",
+ "status": "ok",
+ "response_text": "{\"answer\": \"P06\", \"confidence\": 0.85, \"abstain\": false, \"reasoning_summary\": \"P06 sits on top of the yellow barrel H88, which stands behind box H91, so P06 is farther from the camera.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1335,
+  "output_tokens": 137
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjgWWcUCyBojc5zQvf6",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.401,
+ "attempts": 1,
+ "error": null
+}

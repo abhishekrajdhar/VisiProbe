@@ -31,7 +31,7 @@ Go to **Scene Generator**. Type a seed the audience picks, choose *hard*, press 
 While it runs (about 8 seconds):
 
 > "This is not loading a file. It is building a scene, checking it in a physics engine, rendering five views, deriving
-> ground truth and validating about 150 candidate questions."
+> ground truth and validating close to 200 candidate questions."
 
 When it appears:
 
@@ -73,7 +73,7 @@ Open the **Validation Report** page.
 > The validator caught all of them and rejected none of the clean tasks. The first time we ran this it missed
 > two-thirds of the stale images, so we added a check. That is what this table is for."
 
-Optional, in the terminal: `.venv/bin/visiprobe validate --config configs/sample.yaml` ("338 of 338 verdicts
+Optional, in the terminal: `.venv/bin/visiprobe validate --config configs/sample.yaml` ("339 of 339 verdicts
 reproduced from the files on disk").
 
 ## 2:50 – 3:40  What a model's results look like
@@ -88,12 +88,13 @@ With real runs:
   ("the gap is 0.61 m; the robot needs 0.82 m").
 - Experiment 4: how often the model abstains after the evidence is hidden, and how often it repeats its old answer.
 
-With simulated runs only: point at the banner and say that these numbers demonstrate the pipeline and are not
-findings. Show one failure panel to demonstrate the explanation, then move on.
+Select `results_real` in the sidebar to show the pilot (one real model, 300 held-out tasks). Say that it is a
+pilot: one model, one run per task. With a simulated results folder selected instead, point at the banner and say
+that those numbers demonstrate the pipeline and are not findings.
 
 ## 3:40 – 4:00  Close
 
-> "Deterministic, CPU-only, reproducible from a seed, 81 tests, about twenty minutes to build the full 150-scene
+> "Deterministic, CPU-only, reproducible from a seed, 110 tests, under an hour to build the full 150-scene
 > benchmark. The open question it answers is the one that matters for putting these models on robots: when they are
 > wrong about the physical world, do they know?"
 
@@ -106,7 +107,9 @@ deterministic rasteriser guarantees that. Blender is supported as a renderer and
 silhouettes match the reference masks; we measured 99.98% agreement.
 
 **How do you know the questions are fair?** Three ways: margins (near-ties are not asked), observability checks (the
-evidence must be visible), and the prior audit (a guesser that never sees the image scores about chance).
+evidence must be visible), and the prior audit. A guesser that never sees the image scores 39.0% against 35.6% for
+chance on the full build. Our first build was ten points above chance on that test, which is why answers are now
+balanced at selection time.
 
 **Is a synthetic result meaningful for real warehouses?** It isolates reasoning from the noise of real imagery, which
 is its value and its limit. A real-image validation set is the next step before any deployment claim.

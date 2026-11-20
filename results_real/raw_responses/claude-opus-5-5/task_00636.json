@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00636",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "302a6c8556936b65ffa5",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:56:03",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object S81? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) N75\n2) A52\n3) nothing\n4) T92",
+  "image_path": "images/s0023_a_full.png",
+  "image_sha256": "5049bdf1b25ce5c44ee446b3f2e9472fd588a718f901c69bfd012b2b7bde4e02",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:56:08",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.9, \"abstain\": true, \"reasoning_summary\": \"No tag reading S81 appears anywhere in the image, so the object the question names cannot be identified.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1364,
+  "output_tokens": 147
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjFSdFrrgDXC79CqfFx",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.157,
+ "attempts": 1,
+ "error": null
+}

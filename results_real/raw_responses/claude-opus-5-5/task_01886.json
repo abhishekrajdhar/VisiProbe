@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01886",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "0a026584547914113a52",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:01",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged Y01?\nOptions:\n1) partition screen\n2) plastic crate\n3) mobile robot\n4) cardboard box",
+  "image_path": "images/s0068_v2.png",
+  "image_sha256": "a5e2b54032277375a9a443c527bb2e10029cfd55584049726187e958ade8bdb3",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:08",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.93, \"abstain\": true, \"reasoning_summary\": \"No tag labelled Y01 appears anywhere in the image; the visible tags are V76, B24, S76, T17, F46, N98, V48, T09, H39, J35, W12, D39, F68, W60, J69, H47, P26, C13 and E37.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1351,
+  "output_tokens": 196
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjQJU7f7AcNYGidmHbS",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.446,
+ "attempts": 1,
+ "error": null
+}

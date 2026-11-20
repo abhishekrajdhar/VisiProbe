@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02001",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "dc1c407cc9d85107ed1c",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:26",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged C18 drive straight through the gap between object C49 and object F44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0073_a_full.png",
+  "image_sha256": "147fd587cddda6605c5dacaab1e3175cf1f8a3c5174bf53b1a82c3dd97a34b23",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:30",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.9, \"abstain\": true, \"reasoning_summary\": \"No tag reading C18 appears anywhere in the image, so the robot's dimensions cannot be determined.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1418,
+  "output_tokens": 95
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjRxgJ5Hfid6VkJnBAx",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.647,
+ "attempts": 1,
+ "error": null
+}

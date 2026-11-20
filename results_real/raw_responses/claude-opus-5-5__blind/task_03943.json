@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03943",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "03bcd9eb089f327a0f63",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:09:50",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object Z31, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) T72\n2) B55\n3) the floor\n4) J11\n5) S46",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:09:56",
+ "status": "ok",
+ "response_text": "{\"answer\": \"the floor\", \"confidence\": 0.25, \"abstain\": false, \"reasoning_summary\": \"No image was provided, so this is a guess from the question text alone, choosing the floor as the most generic support.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 495,
+  "output_tokens": 120
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEkJThSbdvh8StmgXhaP",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.124,
+ "attempts": 1,
+ "error": null
+}

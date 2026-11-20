@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03578",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "ccf817e426e89704e01d",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:44",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object M20 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0131_v1.png",
+  "image_sha256": "054ddd2a8703db8eeb517b681f61998b5747cf9725b21e3c0574c25699074ef2",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:47",
+ "status": "ok",
+ "response_text": "{\"answer\": \"2) no\", \"confidence\": 0.88, \"abstain\": false, \"reasoning_summary\": \"M20's tag points to a box sitting on the lowest wooden shelf of the blue rack, so it rests on the shelf rather than directly on the floor.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 175
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjgQ3BkdYiXgmGXVs8P",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.597,
+ "attempts": 1,
+ "error": null
+}

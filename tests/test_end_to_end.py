@@ -48,6 +48,9 @@ def test_dataset_layout_and_records(dataset):
         assert (root / name).exists(), name
     tasks = load_tasks(root, "all")
     assert len(tasks) >= 30
+    raw = [json.loads(line) for line in (root / "questions" / "tasks.jsonl").read_text().splitlines() if line.strip()]
+    assert len({t["source_id"] for t in raw}) == len(raw) == len(tasks)          # no duplicate tasks on disk
+    assert len({(t["image_path"], t["question"]) for t in raw}) == len(raw)
     required = {"task_id", "scene_id", "image_path", "category", "difficulty", "question", "reference_answer",
                 "acceptable_answers", "verification_method", "evidence", "validation_status"}
     for t in tasks:

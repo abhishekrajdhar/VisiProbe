@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01447",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "e0d419c96be1d9e268a7",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:17",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How much of object A09 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.\nOptions:\n1) none of it (fully visible)\n2) less than half of it\n3) more than half of it",
+  "image_path": "images/s0052_v2.png",
+  "image_sha256": "fc58a66f99b87679d8f74fb812010431b4629a9f6e70c084a8c244e858b3a765",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:23",
+ "status": "ok",
+ "response_text": "{\"answer\": \"none of it (fully visible)\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"A09 sits on top of V43 and nothing stands between it and the camera, so its whole outline is visible.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1382,
+  "output_tokens": 111
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjM2AkjjS8xsJ1puCGt",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.702,
+ "attempts": 1,
+ "error": null
+}

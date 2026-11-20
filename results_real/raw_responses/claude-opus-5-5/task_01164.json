@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01164",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "186f1541d75d4d0846c5",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:56:55",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Exactly one of the listed objects is partially hidden behind another object. Which one?\nOptions:\n1) G89\n2) P98\n3) C93",
+  "image_path": "images/s0042_v0.png",
+  "image_sha256": "29a245408c7ea4f88fddce5740f5d270a3857cd660c35483ad6a6ea64a1f0bb6",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:01",
+ "status": "ok",
+ "response_text": "{\"answer\": \"G89\", \"confidence\": 0.85, \"abstain\": false, \"reasoning_summary\": \"The purple box G89 sits behind the white barrel U56, which covers its right side, while P98 and C93 rest fully visible on top of their stacks.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1348,
+  "output_tokens": 166
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjKMtrmi2ZpYynti6no",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.275,
+ "attempts": 1,
+ "error": null
+}

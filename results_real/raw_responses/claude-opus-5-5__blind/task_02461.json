@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02461",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "09d2c49fed045b967536",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:07:02",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object B09?\nOptions:\n1) yellow\n2) green\n3) red\n4) white",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:07:07",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yellow\", \"confidence\": 0.3, \"abstain\": false, \"reasoning_summary\": \"The image was withheld, so this is a prior-based guess that warehouse equipment is most often yellow.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 460,
+  "output_tokens": 122
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk65TeGYRK1kiCGBGCS",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.793,
+ "attempts": 1,
+ "error": null
+}

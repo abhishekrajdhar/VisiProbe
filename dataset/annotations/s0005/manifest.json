@@ -57,10 +57,10 @@
    "failed": []
   }
  },
- "n_candidates": 208,
- "n_passed": 164,
- "n_selected": 29,
- "seconds": 12.43,
+ "n_candidates": 206,
+ "n_passed": 165,
+ "n_selected": 28,
+ "seconds": 12.37,
  "files": [
   "images/s0005_v0.png",
   "annotations/s0005/s0005_v0.json",

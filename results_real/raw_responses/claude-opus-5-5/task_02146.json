@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02146",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "91b5d7767a7cfa5f6a5d",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:47",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object A97?\nOptions:\n1) white\n2) yellow\n3) green\n4) blue",
+  "image_path": "images/s0078_v0.png",
+  "image_sha256": "717a7d1e8ac5c0ab58f7e66a15b0c6aba8fe5fa32dfb1bb5ce1af2d8f2ade7dc",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:51",
+ "status": "ok",
+ "response_text": "{\"answer\": \"blue\", \"confidence\": 0.97, \"abstain\": false, \"reasoning_summary\": \"The A97 tag sits on a blue box resting on top of the T81 box.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1337,
+  "output_tokens": 63
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjTYAiZbqG3hfxgE456",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.301,
+ "attempts": 1,
+ "error": null
+}

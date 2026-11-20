@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02901",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "7662c9aa95c2d2fbeeee",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:00:15",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object U52?\nOptions:\n1) yellow\n2) green\n3) white\n4) blue",
+  "image_path": "images/s0106_v0.png",
+  "image_sha256": "7cb47d34628d913449a189cfdd7ddb41594aaeaec176391ddc0638927e70894e",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:00:19",
+ "status": "ok",
+ "response_text": "{\"answer\": \"green\", \"confidence\": 0.97, \"abstain\": false, \"reasoning_summary\": \"The U52 tag sits on a clearly green crate in the lower right of the scene.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1337,
+  "output_tokens": 64
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjZygZB781UaQt79bwh",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.703,
+ "attempts": 1,
+ "error": null
+}

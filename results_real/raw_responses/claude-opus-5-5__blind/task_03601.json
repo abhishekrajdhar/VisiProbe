@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03601",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "05648cb2637af1cc7d6c",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:09:22",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged W01?\nOptions:\n1) safety bollard\n2) cardboard box\n3) wooden pallet\n4) mobile robot",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:09:27",
+ "status": "ok",
+ "response_text": "{\"answer\": \"wooden pallet\", \"confidence\": 0.3, \"abstain\": false, \"reasoning_summary\": \"No image was provided, so this is a guess from the tag letter W, which may stand for wooden; no visual evidence was used.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 476,
+  "output_tokens": 134
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEkGMrAgUPzXP8miJHu9",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.141,
+ "attempts": 1,
+ "error": null
+}

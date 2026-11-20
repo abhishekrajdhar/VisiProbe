@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01688",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "ce2b218452abc644dc4e",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:50",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged C25? Compare distances along the floor.\nOptions:\n1) W11\n2) F99\n3) H23\n4) A39",
+  "image_path": "images/s0061_v2.png",
+  "image_sha256": "01d5a45e5c488047ad9e8e80598712a087e05b30938c9c8f4e304e8d24924187",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:53",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.9, \"abstain\": true, \"reasoning_summary\": \"No C25 tag or entrance doorway is visible anywhere in the image, so the distances cannot be compared.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1362,
+  "output_tokens": 88
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjPB1sTVoyt8Bmk8jRD",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.788,
+ "attempts": 1,
+ "error": null
+}

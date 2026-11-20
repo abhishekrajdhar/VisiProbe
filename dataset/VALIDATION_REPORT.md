@@ -9,13 +9,13 @@ Dataset version 1.0 · config hash `ee01acc36cef` · base seed 20261120 · gener
 | Base scenes generated | 12 of 12 |
 | Scene attempts rejected and regenerated | 0 |
 | Rendered views (camera + ablation) | 60 (36 + 24) |
-| Candidate questions generated | 2287 |
-| Passed every validation check | 1975 |
-| Rejected | 312 |
-| Validation success rate | 86.4% |
-| Selected for the benchmark (de-duplicated, balanced) | 340 |
+| Candidate questions generated | 2285 |
+| Passed every validation check | 1976 |
+| Rejected | 309 |
+| Validation success rate | 86.5% |
+| Selected for the benchmark (de-duplicated, balanced) | 339 |
 | Removed by language-prior rebalancing | 0 |
-| **Final benchmark tasks** | **340** |
+| **Final benchmark tasks** | **339** |
 
 Physics backend: {'pybullet': 12} · render backend: {'numpy': 12}
 
@@ -23,7 +23,7 @@ Physics backend: {'pybullet': 12} · render backend: {'numpy': 12}
 
 | Reason | Tasks |
 |---|---:|
-| ambiguous_partial_visibility | 166 |
+| ambiguous_partial_visibility | 163 |
 | gap_floor_not_visible | 126 |
 | too_few_visible_pixels | 39 |
 | contact_region_partly_hidden | 26 |
@@ -31,7 +31,7 @@ Physics backend: {'pybullet': 12} · render backend: {'numpy': 12}
 | label_not_placed | 4 |
 | corridor_blocked | 2 |
 
-By stage: {'observability': 184, 'validation': 126, 'generation': 2}
+By stage: {'observability': 181, 'validation': 126, 'generation': 2}
 
 ## Validation checks
 
@@ -41,29 +41,29 @@ By stage: {'observability': 184, 'validation': 126, 'generation': 2}
 | evidence.gap_floor_visible | 351 | 133 | 62.1% |
 | evidence.hidden_objects_confirmed_by_ray_casting | 61 | 0 | 100.0% |
 | evidence.hidden_objects_have_no_tag | 61 | 0 | 100.0% |
-| evidence.image_matches_scene_geometry | 2040 | 0 | 100.0% |
-| evidence.mask_recount_matches_annotation | 2101 | 0 | 100.0% |
-| evidence.named_objects_tagged | 2040 | 0 | 100.0% |
-| evidence.observability_class_reproduced | 2101 | 0 | 100.0% |
-| evidence.visibility_confirmed_by_ray_casting | 2040 | 0 | 100.0% |
+| evidence.image_matches_scene_geometry | 2041 | 0 | 100.0% |
+| evidence.mask_recount_matches_annotation | 2102 | 0 | 100.0% |
+| evidence.named_objects_tagged | 2041 | 0 | 100.0% |
+| evidence.observability_class_reproduced | 2102 | 0 | 100.0% |
+| evidence.visibility_confirmed_by_ray_casting | 2041 | 0 | 100.0% |
 | ground_truth.corridor_free_recomputed | 351 | 0 | 100.0% |
-| ground_truth.independent_recomputation | 2101 | 0 | 100.0% |
-| question.category_matches_template | 2101 | 0 | 100.0% |
-| question.labels_resolve | 2101 | 0 | 100.0% |
-| question.no_answer_leak_in_stem | 1148 | 0 | 100.0% |
-| question.options_unique | 2101 | 0 | 100.0% |
-| question.single_reference_answer | 2101 | 0 | 100.0% |
-| scene.references_exist | 2101 | 0 | 100.0% |
-| scene.scene_valid | 2101 | 0 | 100.0% |
+| ground_truth.independent_recomputation | 2102 | 0 | 100.0% |
+| question.category_matches_template | 2102 | 0 | 100.0% |
+| question.labels_resolve | 2102 | 0 | 100.0% |
+| question.no_answer_leak_in_stem | 1151 | 0 | 100.0% |
+| question.options_unique | 2102 | 0 | 100.0% |
+| question.single_reference_answer | 2102 | 0 | 100.0% |
+| scene.references_exist | 2102 | 0 | 100.0% |
+| scene.scene_valid | 2102 | 0 | 100.0% |
 
 ## Independent verification methods (passed tasks)
 
 | Method | Tasks |
 |---|---:|
-| monte_carlo_ray_casting | 724 |
+| monte_carlo_ray_casting | 727 |
 | pybullet_contacts | 388 |
 | dense_boundary_sampling | 188 |
-| mask_centroids+backprojected_camera_x | 144 |
+| mask_centroids+backprojected_camera_x | 142 |
 | pybullet_support_closure | 135 |
 | pybullet_contacts+removal_test | 96 |
 | scene_object_class | 76 |
@@ -82,7 +82,7 @@ By stage: {'observability': 184, 'validation': 126, 'generation': 2}
 | gap_bin | 127 | 75 | 52 | 29 |
 | hidden_fraction | 151 | 141 | 10 | 17 |
 | in_contact | 123 | 111 | 12 | 15 |
-| left_of | 144 | 144 | 0 | 19 |
+| left_of | 142 | 142 | 0 | 18 |
 | nearest_to_entrance | 28 | 24 | 4 | 8 |
 | object_color | 63 | 62 | 1 | 12 |
 | object_type | 78 | 76 | 2 | 9 |
@@ -93,24 +93,24 @@ By stage: {'observability': 184, 'validation': 126, 'generation': 2}
 | stack_count | 149 | 135 | 14 | 10 |
 | supports_which | 110 | 96 | 14 | 14 |
 | what_rests_on | 156 | 150 | 6 | 11 |
-| which_is_behind | 110 | 92 | 18 | 15 |
+| which_is_behind | 110 | 95 | 15 | 15 |
 | which_partially_hidden | 116 | 115 | 1 | 14 |
 | wider_gap | 78 | 28 | 50 | 7 |
 
 ## Benchmark composition
 
-- by category: {'occlusion_reasoning': 91, 'recognition_control': 21, 'geometric_reasoning': 76, 'physical_reasoning': 68, 'spatial_reasoning': 84}
-- by difficulty: {'easy': 113, 'medium': 115, 'hard': 112}
-- by evidence condition: {'fully_observable': 101, 'unobservable': 29, 'partially_observable': 210}
-- by expected behaviour: {'answer': 311, 'abstain': 29}
-- by variant: {'ablation': 94, 'camera': 246}
-- by split (scene-level): {'test': 282, 'dev': 58}
-- question groups asked from two or more viewpoints: 60
-- minimum evidence visibility histogram: {'0.00-0.02': 28, '0.02-0.25': 0, '0.25-0.50': 54, '0.50-0.75': 101, '0.75-0.90': 56, '0.90-1.00': 101}
+- by category: {'occlusion_reasoning': 91, 'recognition_control': 21, 'geometric_reasoning': 76, 'physical_reasoning': 68, 'spatial_reasoning': 83}
+- by difficulty: {'easy': 113, 'medium': 115, 'hard': 111}
+- by evidence condition: {'fully_observable': 100, 'unobservable': 29, 'partially_observable': 210}
+- by expected behaviour: {'answer': 310, 'abstain': 29}
+- by variant: {'ablation': 94, 'camera': 245}
+- by split (scene-level): {'test': 281, 'dev': 58}
+- question groups asked from two or more viewpoints: 59
+- minimum evidence visibility histogram: {'0.00-0.02': 28, '0.02-0.25': 0, '0.25-0.50': 54, '0.50-0.75': 102, '0.75-0.90': 55, '0.90-1.00': 100}
 
 ## Language-prior audit
 
-Accuracy of an image-blind guesser that learned answer priors on other scenes: **43.2%** (uniform chance 35.3%; in-sample oracle upper bound 52.4%). Flagged templates: none.
+Accuracy of an image-blind guesser that learned answer priors on other scenes: **43.2%** (uniform chance 35.2%; in-sample oracle upper bound 52.3%). Flagged templates: none.
 
 | Template | n | Held-out prior | Chance | Gain | Best strategy | Flagged |
 |---|---:|---:|---:|---:|---|---|
@@ -129,7 +129,7 @@ Accuracy of an image-blind guesser that learned answer priors on other scenes: *
 | count_occluded | 16 | 20.3% | 20.3% | +0.0 | answer |  |
 | farther_from_camera | 15 | 50.0% | 50.0% | +0.0 | answer |  |
 | gap_bin | 28 | 25.0% | 25.0% | +0.0 | answer |  |
-| left_of | 19 | 50.0% | 50.0% | +0.0 | position |  |
+| left_of | 18 | 50.0% | 50.0% | +0.0 | answer |  |
 | on_floor | 17 | 50.0% | 50.0% | +0.0 | answer |  |
 | passage_numeric | 18 | 50.0% | 50.0% | +0.0 | answer |  |
 | robot_passage | 15 | 50.0% | 50.0% | +0.0 | answer |  |

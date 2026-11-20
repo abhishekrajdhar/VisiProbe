@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01697",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "9eed4c2e30646a682816",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:53",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object C25?\nOptions:\n1) white\n2) green\n3) blue\n4) red",
+  "image_path": "images/s0062_a_part.png",
+  "image_sha256": "641784710e63dd2609322987ba1eb2e4c8ee118abbb0a63b7197403335e5f2c1",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:56",
+ "status": "ok",
+ "response_text": "{\"answer\": \"white\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"C25's leader line ends on a light white/grey object just behind the yellow-framed Z49 board.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1335,
+  "output_tokens": 145
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjPRAgCBKA8sh3RbDtJ",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.463,
+ "attempts": 1,
+ "error": null
+}

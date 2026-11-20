@@ -54,6 +54,13 @@ class Provider:
         """None when usable, otherwise a human-readable reason (missing key, missing package)."""
         return None
 
+    def check_model(self) -> Dict[str, Any]:
+        """Ask the provider whether the configured model identifier exists (no generation, no cost).
+
+        Returns {"ok": bool, "detail": ...}. Raises nothing: an unreachable endpoint is reported as not ok.
+        """
+        return {"ok": True, "detail": "no model registry for this provider"}
+
     def generate(self, system: str, prompt: str, image_path: Optional[Path], task: Optional[Dict[str, Any]] = None
                  ) -> ProviderResponse:
         raise NotImplementedError
@@ -67,10 +74,18 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def post_json(url: str, body: Dict[str, Any], headers: Dict[str, str], timeout: float = 120.0) -> Dict[str, Any]:
-    """Minimal JSON POST with typed errors (standard library only, no SDK needed)."""
-    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"),
-                                 headers={"Content-Type": "application/json", **headers}, method="POST")
+def get_json(url: str, headers: Dict[str, str], timeout: float = 30.0) -> Dict[str, Any]:
+    """JSON GET with the same typed errors as post_json."""
+    return post_json(url, None, headers, timeout)
+
+
+def post_json(url: str, body: Optional[Dict[str, Any]], headers: Dict[str, str], timeout: float = 120.0) -> Dict[str, Any]:
+    """Minimal JSON POST (GET when `body` is None) with typed errors (standard library only, no SDK needed)."""
+    if body is None:
+        req = urllib.request.Request(url, headers=dict(headers), method="GET")
+    else:
+        req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"),
+                                     headers={"Content-Type": "application/json", **headers}, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))

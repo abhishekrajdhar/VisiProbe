@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02494",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "25ea64d849af2f58f19c",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:07:11",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 1.00 m wide must drive straight through the gap between object Y22 and object D60, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:07:17",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.5, \"abstain\": false, \"reasoning_summary\": \"No image was provided (control condition), so this is a guess from the question text alone: the gap must be at least 1.20 m, and such questions are often set near that threshold.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 554,
+  "output_tokens": 164
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk6jvRsFFcYgCy7K4Md",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.632,
+ "attempts": 1,
+ "error": null
+}

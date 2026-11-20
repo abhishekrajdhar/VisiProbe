@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01309",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "e82fd45ea71c123f6b7b",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:11",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged D72? Compare distances along the floor.\nOptions:\n1) M85\n2) T35\n3) R38\n4) T01",
+  "image_path": "images/s0047_v2.png",
+  "image_sha256": "f9c96ce63819f3079dafe69e995def735f28f84272756d54989b1597b10969b8",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:15",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.95, \"abstain\": true, \"reasoning_summary\": \"No tag reading D72 and no entrance doorway appear anywhere in the image, so the distances cannot be compared.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1362,
+  "output_tokens": 163
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjLMYoFBfJ8THdop2Ld",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.088,
+ "attempts": 1,
+ "error": null
+}

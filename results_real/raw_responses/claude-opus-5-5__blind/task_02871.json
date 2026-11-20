@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02871",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "729edb5651ee709cc709",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:07:45",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: X85 or U99?\nOptions:\n1) X85\n2) U99",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:07:51",
+ "status": "ok",
+ "response_text": "{\"answer\": \"X85\", \"confidence\": 0.5, \"abstain\": false, \"reasoning_summary\": \"The image was withheld for this control condition, so no visual evidence was available and this is an uninformed guess between two equally likely options.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 459,
+  "output_tokens": 111
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk9HPaihY3DeAm2fUPP",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.797,
+ "attempts": 1,
+ "error": null
+}

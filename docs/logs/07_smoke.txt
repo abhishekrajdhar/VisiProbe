@@ -1,3 +1,3 @@
 [1/2] s0000 ok       selected=28 passed=148/152  (3s)
 [2/2] s0001 ok       selected=29 passed=172/202  (8s)
-SMOKE TEST PASSED in 12s: 2 scenes, 10 images, 57 tasks, 57 verdicts reproduced from disk, simulated oracle 100%, simulated random 32%, 9 figures, report written
+SMOKE TEST PASSED in 11s: 2 scenes, 10 images, 57 tasks, 57 verdicts reproduced from disk, simulated oracle 100%, simulated random 32%, 9 figures, report written

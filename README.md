@@ -20,17 +20,84 @@ interactive dashboard.
 
 | Component | State |
 |---|---|
-| Scene generator, renderer, ground truth, questions, validation, dataset assembly | Run and tested. Sample dataset in `dataset/`: 12 base scenes, 60 images, 332 validated tasks. |
+| Scene generator, renderer, ground truth, questions, validation, dataset assembly | Run and tested. Sample dataset in `dataset/`: 12 base scenes, 60 images, 339 validated tasks. |
 | PyBullet physics verification | Run. Agrees with the analytic contact engine on every generated scene. |
 | Blender renderer (Eevee, Cycles fallback) | Run on macOS with `bpy` 5.0.1; silhouettes agree with the reference masks on ≥ 99.98% of pixels. Not yet run on Kaggle/Linux. |
-| Validator fault injection | Run. 562 injected faults of five kinds, all detected; 0 of 369 clean tasks rejected. |
-| Evaluation runner, metrics, figures, report, dashboard | Run end to end with the **simulated** provider. |
-| Real model evaluation (Anthropic, OpenAI, Gemini) | **Not run.** No API credentials were available. The provider code is written but has not been exercised against live endpoints, so there are **no real model results** in this repository. |
-| Full 150-scene dataset | Built on Kaggle (CPU only, 51 minutes for the whole notebook): 150 base scenes, 745 images, **4,103 validated tasks**; 4,103 of 4,103 verdicts reproduced from disk. Not stored in this repository (264 MB zip in the kernel's outputs). See "Full build" below. |
-| Tests | 81 passing locally (`docs/logs/06_pytest.txt`) and on Kaggle (Linux x86, Python 3.13). |
+| Validator fault injection | Run. 646 injected faults of five kinds, all detected; 0 of 449 clean tasks rejected. |
+| Evaluation runner, metrics, figures, report, dashboard | Run end to end with the **simulated** provider, including the 300-task pilot subset on the v3 build. |
+| Real model evaluation: Anthropic | **Run: pilot.** On 2026-11-21 `claude-opus-5-5` passed the provider check, was debugged on 60 development tasks, and was then evaluated under frozen protocol v1 on **300 held-out tasks**, with and without the image. All 600 held-out calls succeeded. Results and their limits are in [Pilot results](#pilot-results-one-real-model-300-held-out-tasks). One model, one response per task: this is a pilot, not a model comparison. |
+| Real model evaluation: OpenAI, Gemini | **Not run.** No credentials for either, so no request has been sent. Their clients are tested only against a local server that imitates each API's documented request and response shapes, which verifies this repository's code and not the live services. Their model identifiers are unconfirmed, and they are not part of protocol v1. |
+| Evaluation protocol (version 1.1.0) | Audited before any real run: [`docs/AUDIT_PHASE2.md`](docs/AUDIT_PHASE2.md). Frozen as `protocol/eval_protocol_v1.json` before any held-out request: dataset hash, prompt, model settings, scoring thresholds, the 300-task subset, the primary analysis, and a hash of every source file that builds requests, parses replies, scores them and computes metrics. `evaluate` refuses to run if any of them differs. |
+| Tests | 110 passing locally (`docs/logs/06_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the 23 tests added in 1.1.0 have only been run locally. |
 
 Everything in `results/` (and in the Kaggle run's results) comes from simulated models that never look at an image. Those files exist to show that the
 evaluation software works; they are labelled `SIMULATED` in every table, chart and record and must not be read as findings.
+Real results live only in `results_real/`. Reports and the dashboard separate simulated runs, real API runs,
+development-split runs, and failed or incomplete runs.
+
+## Pilot results: one real model, 300 held-out tasks
+
+`claude-opus-5-5` (Anthropic API, medium effort, one response per task), frozen protocol v1, 300 stratified test
+tasks from 113 base scenes, 2026-11-21. Every table, figure and the failure gallery:
+[`results_real/report/VISIPROBE_REPORT.md`](results_real/report/VISIPROBE_REPORT.md). Raw replies:
+`results_real/raw_responses/`. Brackets are Wilson 95% intervals unless stated.
+
+| Measure | Result | Tasks |
+|---|---|---|
+| Overall (correct answer, or abstention when the evidence is not in the image) | 93.0% [89.5, 95.4] | 279 / 300 |
+| Recognition control (type or colour of a tagged object) | 100% [91.2, 100] | 40 / 40 |
+| Reasoning, four capabilities pooled | 90.5% [85.6, 93.8] | 181 / 200 |
+| Spatial | 100% [92.9, 100] | 50 / 50 |
+| Physical | 98.0% [89.5, 99.7] | 49 / 50 |
+| Occlusion | 92.0% [81.2, 96.9] | 46 / 50 |
+| Geometric (clearances and passages) | 72.0% [58.3, 82.5] | 36 / 50 |
+| **Primary analysis:** chance-corrected recognition minus chance-corrected reasoning | **+0.15 [+0.10, +0.22]** (scene-clustered bootstrap) | 40 vs 200, 111 scenes |
+| Abstained when the evidence was not in the image | 96.7% [88.6, 99.1] | 58 / 60 |
+| Same answerable tasks with the image withheld | 31.2% [25.7, 37.4], against 92.1% with the image and 36.1% for uniform guessing | 75 / 240 |
+| Failed, refused or truncated calls | 0 | 600 calls |
+
+What this shows, and how far it goes:
+
+- **The pre-specified hypothesis is supported for this model on this subset**: the interval for the chance-corrected
+  difference lies above zero (re-weighted to the proportions of the full test split: +0.15 [+0.09, +0.21]).
+- **Almost all of the difference is one capability.** Spatial, physical and occlusion questions were answered at or
+  near the level of the recognition control. Geometric clearance was not (chance-corrected difference to the
+  control +0.50 [+0.27, +0.73]; occlusion +0.12 [+0.03, +0.24]; physical +0.03 [0.00, +0.11]; spatial 0.00). For
+  this model the finding is narrower than the hypothesis as worded: reliable recognition went together with
+  unreliable *metric clearance judgement*, not with unreliable spatial or physical reasoning in general.
+- **The geometric errors point one way** (post hoc, not pre-specified): of 26 questions whose gap was wide enough,
+  10 were answered "not wide enough"; of 6 whose gap was too narrow, none was answered "wide enough"; 3 of 13
+  clearance estimates fell one bin too low and none too high. The misjudged passages were 16% to 69% wider than
+  required; all 8 that were more than 70% wider than required were judged correctly. Nine gaps were asked about
+  twice, in the plain view and in the same view with a screen partly hiding one of the objects involved; three got
+  different answers (wrong in the plain view, right with the screen), so some of these judgements are unstable.
+- **The recognition control is at ceiling and is easy by construction.** A gap to it shows that these reasoning
+  questions were harder for the model than these recognition questions. It does not by itself locate a deficit in
+  the model, and **no human baseline exists** to say how well people judge the same gaps from one image.
+- **Abstention was near-complete but means something narrow.** In 54 of the 60 unobservable tasks the named object
+  is completely hidden, so its tag is absent, which is the case the prompt describes; the model abstained on 53 of
+  those and on 5 of the 6 where the object is visible but the deciding region is hidden. Once it noted that the object had no tag and then chose
+  among the remaining options anyway, at 0.85 stated confidence. Of 39 questions asked before and after a screen
+  hid the decisive object, it abstained after removal on 38 and never repeated its earlier answer.
+- **No dependence on occlusion, scene size or difficulty level was detectable**: 93.4% on fully visible evidence
+  against 91.0% on partly hidden evidence (difference interval −4.6 to +9.3 points); easy 95.0%, medium 90.1%,
+  hard 91.1%. The benchmark's difficulty levels did not separate easy from hard tasks for this model. Viewpoint
+  consistency was not measured: the pilot subset contains no question asked from more than one camera.
+- **The scores depend on the image.** With the image withheld the model answered every task and did no better than
+  uniform guessing, so answer priors do not explain the result.
+- **Stated confidence ran low**: mean 0.80 against 92.1% accuracy when answering (expected calibration error 0.12).
+- **One reply could not be scored**: a count question with options 0 to 4 was answered `5`, while the reply's own
+  summary says all four objects are hidden, which is the reference. Under the frozen parser it is an incorrect
+  answer and stays one; counting it as correct would give 280 of 300.
+
+Limits: one model, one run per task (run-to-run variance unmeasured), 300 tasks, one prompt wording, synthetic
+images of simple solids. Differences between conditions are associations within this benchmark, not causal effects.
+Nothing here is evidence about real warehouse footage, about other models, or about cognition or general reasoning.
+
+Disclosures: (1) one parser rule was added from development replies before the freeze (see the audit, section 9);
+(2) the interval for the pooled primary difference was implemented after the freeze and before any held-out result
+was read, in a separate module, because the frozen metrics code only produced it per capability; (3) the table on
+the direction of geometric errors was added after reading the errors and is labelled post hoc wherever it appears.
 
 ## Quick start
 
@@ -39,7 +106,7 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requi
 # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -e .
 
 .venv/bin/visiprobe smoke                                      # 10 s self-check of the whole pipeline
-.venv/bin/python -m pytest                                     # 81 tests, about 35 s
+.venv/bin/python -m pytest                                     # 110 tests, about 45 s
 .venv/bin/visiprobe generate --config configs/sample.yaml --workers 4      # 12 scenes -> 60 images -> ~330 tasks, about 35 s
 .venv/bin/visiprobe selftest --config configs/sample.yaml      # fault injection: does the validator catch bad data?
 .venv/bin/visiprobe validate --config configs/sample.yaml      # re-run every check on the stored files
@@ -54,16 +121,55 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requi
 
 ### Evaluating real models
 
+The path to a held-out evaluation is gated so that it cannot be done carelessly: `evaluate` refuses a
+real provider that has not passed the one-request check for exactly the configured model, parameters and prompt, and
+refuses to send held-out test tasks to a real provider unless a frozen protocol file matches the live configuration
+(`docs/logs/10_evaluation_gates.txt` shows a refusal).
+
+Credentials come from environment variables, a git-ignored `.env` file (`cp .env.example .env`) or, on Kaggle,
+Secrets. They are never written to results or logs. The verified v3 dataset is expected in `dataset_v3/` (unzip
+`visiprobe_dataset.zip` from the `visiprobe-full-build` kernel output); subsets and protocols refuse any other build.
+
 ```bash
-export ANTHROPIC_API_KEY=...        # and/or OPENAI_API_KEY, GEMINI_API_KEY
-# edit configs/eval.yaml: set the OpenAI / Gemini model ids you have access to and enable them
-.venv/bin/visiprobe evaluate --config configs/sample.yaml --eval-config configs/eval.yaml --max-tasks 50   # check cost first
-.venv/bin/visiprobe evaluate --config configs/sample.yaml --eval-config configs/eval.yaml
-.venv/bin/visiprobe evaluate --config configs/sample.yaml --eval-config configs/eval.yaml --blind          # image withheld
-.venv/bin/visiprobe report   --config configs/sample.yaml --eval-config configs/eval.yaml
+# 1. One small real request per model: credentials, model id, image transmission, parsing, cache, failure log
+.venv/bin/visiprobe check-providers --eval-config configs/eval.yaml --results results_real_dev
+
+# 2. Debug on 60 development tasks, with and without the image. Prompt, parser and settings may only change here.
+.venv/bin/visiprobe evaluate --config configs/v3.yaml --eval-config configs/eval.yaml --results results_real_dev --subset protocol/subsets/dev_debug_60_seed7.json
+.venv/bin/visiprobe evaluate --config configs/v3.yaml --eval-config configs/eval.yaml --results results_real_dev --subset protocol/subsets/dev_debug_60_seed7.json --models claude-opus-5-5 --blind
+
+# 3. Freeze: dataset hash, prompt, model settings, scoring thresholds, test subset, analysis plan, and a hash of
+#    every source file that builds requests, parses replies, scores them and computes metrics. Never overwritten.
+.venv/bin/visiprobe freeze-protocol --config configs/v3.yaml --eval-config configs/eval.yaml --models claude-opus-5-5 --subset protocol/subsets/test_pilot_300_seed7.json --out protocol/eval_protocol_v1.json
+
+# 4. Held-out pilot in its own results folder: 300 stratified test tasks, then the same 300 with the image withheld
+.venv/bin/visiprobe check-providers --eval-config configs/eval.yaml --models claude-opus-5-5
+.venv/bin/visiprobe evaluate --config configs/v3.yaml --eval-config configs/eval.yaml --models claude-opus-5-5 --subset protocol/subsets/test_pilot_300_seed7.json --protocol protocol/eval_protocol_v1.json
+.venv/bin/visiprobe evaluate --config configs/v3.yaml --eval-config configs/eval.yaml --models claude-opus-5-5 --subset protocol/subsets/test_pilot_300_seed7.json --protocol protocol/eval_protocol_v1.json --blind
+
+# 5. Metrics, primary analysis, failure taxonomy and gallery, figures, research report; then look at it
+.venv/bin/visiprobe report --config configs/v3.yaml --eval-config configs/eval.yaml
+.venv/bin/visiprobe dashboard --config configs/v3.yaml --results results_real
 ```
 
-Keys are read from environment variables only. A model whose key is missing is skipped with a message.
+These are the commands that were run on 2026-11-21 for `claude-opus-5-5`. `protocol/eval_protocol_v1.json` now exists
+and covers that model only, so step 3 will refuse to write it again: evaluating another model, or changing anything
+the protocol pins, means freezing a new file under a new name (and saying so next to any comparison).
+
+Per model, step 1 sends one model-registry lookup, one probe request and one deliberately invalid request (to
+prove failures are logged); step 2 sends 120 requests; step 4 repeats step 1 and sends 600. Re-running a step only
+calls the API for requests that are not already cached. A model without credentials is recorded as *not run* with the reason. A call
+that fails after retries, is refused, is cut off by the token limit or is answered by a fallback model is recorded
+as *no response*, counted separately and never scored as a wrong answer. Model identifiers in `configs/eval.yaml`
+are taken from provider documentation (sources in the file) and are checked against each provider's model registry
+by step 1; replace them there if your account uses different ones.
+
+To rehearse the whole sequence without credentials, use the simulated models:
+
+```bash
+.venv/bin/visiprobe evaluate --config configs/v3.yaml --eval-config configs/eval_mock.yaml --results results_simulated_pilot --subset protocol/subsets/test_pilot_300_seed7.json
+.venv/bin/visiprobe report   --config configs/v3.yaml --eval-config configs/eval_mock.yaml --results results_simulated_pilot
+```
 
 ## The central workflow
 
@@ -111,7 +217,9 @@ Three things the design is careful about:
 
 Objects are named by random tags (`K52`, `B07`) drawn independently of class, colour and position, so a tag carries no
 semantic hint. The recognition control is what lets the hypothesis be tested on the same images: the report gives
-recognition accuracy minus reasoning accuracy with a scene-clustered bootstrap interval.
+recognition accuracy minus reasoning accuracy with a scene-clustered bootstrap interval, both raw and corrected for
+chance (the control always has 4 options, so chance is 25%; the reasoning capabilities have 2 to 5 options and
+chance between 30% and 41%).
 
 ## Validity: why the answers can be trusted
 
@@ -138,53 +246,84 @@ depict each object where the scene description says it is.
 
 | Injected fault | Injected | Detected |
 |---|---:|---:|
-| Reference answer replaced by another option | 357 | 357 |
+| Reference answer replaced by another option | 438 | 438 |
 | Object lifted 8 cm off its support | 18 | 18 |
 | Object pushed 6 cm into its support | 18 | 18 |
-| Evidence object erased from the stored mask | 163 | 163 |
-| Scene edited after rendering (stale image), answer changed | 6 | 6 |
-| *Control: untouched tasks wrongly rejected* | 369 | 0 |
+| Evidence object erased from the stored mask | 165 | 165 |
+| Scene edited after rendering (stale image), answer changed | 7 | 7 |
+| *Control: untouched tasks wrongly rejected* | 449 | 0 |
 
-The first version of the validator caught only 2 of the 6 stale-image cases. That gap is why the
+The first version of the validator caught only 2 of 6 stale-image cases. That gap is why the
 image-versus-geometry consistency check exists.
 
-**5. How far language priors get you is measured, not assumed.** Option order is shuffled, tags are random, and the
-validation report includes an audit: an image-blind guesser that learns each template's most frequent answer on other
-scenes. On the full build that guesser scores **43.9% against 35.1% for uniform chance**, so priors are worth about nine
-points. (On the 12-scene sample the same audit gave 36.2%, which was too small a sample to show the problem.) The
-imbalance sits in a few templates: `stack_count` (52% vs. 20% chance: the answer is almost always 0 or 1),
-`what_rests_on` (43% vs. 25%: "nothing" is always the last option), `gap_bin`, `robot_passage` (68% "yes"),
-`depth_vs_occlusion` (66% "no") and `hidden_fraction`. Until these are rebalanced, compare every model with its own
-`--blind` run (image withheld) and with the audit's per-template baseline rather than with uniform chance.
+**5. How far language priors get you is measured, and was fixed once.** The validation report includes an audit of
+what an image-blind guesser can achieve: it learns each template's most frequent answer, or most frequent correct
+option position, on half of the base scenes and is scored on the other half (20 random halvings, the better strategy
+reported, never below chance).
 
-Sample dataset: 1,755 candidate questions, 1,502 passed every check (85.6%), 253 rejected automatically. The main reasons
-were ambiguous partial visibility (138), the floor of a gap not being visible (104) and too few visible pixels (27).
+The first full build failed this audit. Stack counts were almost always 0 or 1, "nothing" was always the last option,
+and several yes/no templates leaned two to one; a blind guesser was about ten points above chance. The second build
+proposes candidates for every answer a scene can support, selects questions against a target answer mix, shuffles
+the "nothing" option, offers `0 / 1 / 2 or more` for stack counts, and drops surplus tasks at assembly.
+
+| | First build | Current build |
+|---|---:|---:|
+| Blind guesser, in-sample upper bound | 45.5% | 42.3% |
+| Uniform chance | 35.1% | 35.6% |
+| Blind guesser, cross-validated | not comparable* | **39.0%** |
+| Templates flagged (blind gain over 12 points) | n/a | 0 of 21 |
+
+\* The first build's audit used leave-one-scene-out scoring, which is biased low on balanced templates (it rates a
+perfectly balanced yes/no template at 0%), so its 43.9% understated the problem and is not shown.
+
+A prior is therefore still worth about 3.4 points overall. The largest remaining gaps are `depth_vs_occlusion`
+(60% "no"), `what_rests_on` (34% "nothing" against a 25% target), `on_floor` and `robot_passage` (both 60/40): these sit
+exactly at the cap the assembly step enforces, because questions with one of the two answers survive validation from
+more cameras. Tightening `validation.max_prior_gain` trades tasks for balance. Whatever the setting, compare each model
+with its own `--blind` run (image withheld) rather than with uniform chance.
+
+Sample dataset: 2,285 candidate questions, 1,976 passed every check (86.5%), 309 rejected automatically. The main reasons
+were ambiguous partial visibility (163), the floor of a gap not being visible (126) and too few visible pixels (39).
 Full detail: [`dataset/VALIDATION_REPORT.md`](dataset/VALIDATION_REPORT.md) and
-[`dataset/VALIDATOR_SELFTEST.md`](dataset/VALIDATOR_SELFTEST.md).
+[`dataset/VALIDATOR_SELFTEST.md`](dataset/VALIDATOR_SELFTEST.md). The prior audit is not meaningful at this size.
 
-### Full build (Kaggle, 150 base scenes)
+### Full build (Kaggle, 150 base scenes, v3)
 
 | | |
 |---|---:|
 | Base scenes generated / failed / regenerated | 150 / 0 / 0 |
 | Images (camera views + evidence-ablation variants) | 745 (450 + 295) |
-| Candidate questions | 21,963 |
-| Passed every check | 18,331 (83.5%) |
-| Rejected automatically | 3,632 |
-| Final benchmark tasks | 4,103 (test 3,271 / dev 832) |
-| Tasks expecting an answer / an abstention | 3,677 / 426 |
-| Question groups asked from two or more cameras | 731 |
-| Verdicts reproduced when re-validated from disk | 4,103 of 4,103 |
+| Candidate questions | 28,771 |
+| Passed every check | 24,535 (85.3%) |
+| Rejected automatically | 4,236 |
+| Selected, then removed by answer rebalancing | 4,164, then 99 |
+| Final benchmark tasks | 4,065 (test 3,244 / dev 821) |
+| Duplicate tasks | 0 |
+| Tasks expecting an answer / an abstention | 3,666 / 399 |
+| Question groups asked from two or more cameras | 720 |
+| Selected tasks reproduced when re-validated from disk | 4,164 of 4,164 |
 
-Tasks per capability: occlusion 1,128, spatial 946, geometric 921, physical 871, recognition control 237.
+Tasks per capability: occlusion 1,064, spatial 960, physical 892, geometric 888, recognition control 261.
 
-At this scale the validator also caught things the sample never triggered: 26 tasks where ray casting did not reproduce
-the rasterised visibility, 19 where the independent corridor test disagreed with the analytic one, and 1 hidden object
-that still carried a tag. All were rejected. The reference answer and its independent re-derivation never disagreed on
-any of the 18,846 tasks that reached that check.
+Build history: v1 (4,103 tasks) failed the answer-prior audit; v2 added answer balancing but contained 4 duplicate
+`left_of` rows because one template could propose the same pair twice; v3 filters repeated candidates, and the run
+summary now reports the duplicate count.
 
-The four images compared between the Kaggle build (Linux x86, Python 3.13) and the local build (macOS ARM, Python 3.11)
-were pixel-identical; only the PNG compression differed.
+At this scale the validator rejected cases the sample never triggers: 33 tasks where ray casting did not reproduce the
+rasterised visibility, 27 where the independent corridor test disagreed with the analytic one, 7 whose contact interface
+was not in view, and 1 hidden object that still carried a tag. In 26,054 comparisons the reference answer and its
+independent re-derivation disagreed once, and that case shows what the check is for. The question asked which object
+was closest to a robot that a screen had half hidden. In 3D the answer was a box 0.80 m away. Judged from the pixels
+that were actually visible, a barrel looked closer (1.20 m against 1.32 m), because the facing sides of the robot and
+the box were behind the screen. The answer was correct in the simulator and not recoverable from the image, so the task
+was rejected.
+
+**Reproducibility across machines.** For the 12 scenes built both on Kaggle (Linux x86, Python 3.13) and locally
+(macOS ARM, Python 3.11): all 60 instance masks and all 60 depth maps were identical, and so were all 336 tasks the
+full build kept from those scenes, including questions, options and reference answers. (The local 12-scene build has
+339; the other 3 were removed by the full build's answer-rebalancing step, which looks at the whole dataset.) The RGB images were identical for 29 of 60 views and differed in at most
+573 of 691,200 pixels (0.08%) in the rest, from floating-point differences in shading. On one machine, two builds are
+byte-identical.
 
 ## Metacognition: knowing when the image does not contain the answer
 
@@ -205,6 +344,11 @@ summary is requested, never a reasoning trace. Reported: answer accuracy, absten
 answering when it should abstain, the rate of confident wrong answers, expected calibration error, Brier score and
 risk–coverage curves. Stated confidence is measured, not assumed to be a probability.
 
+What this layer does and does not measure: in 310 of the 322 unobservable test tasks of the v3 build, the question
+names an object whose tag is nowhere in the image, and the system prompt gives exactly that as its example of when to
+abstain. Abstention accuracy is therefore *instructed detection of a missing referent*. It is not evidence of general
+awareness of uncertainty, and results are reported under that name.
+
 ## Controlled variation
 
 | Experiment | How it is controlled | Reported as |
@@ -219,19 +363,36 @@ answers. Dev/test splits are scene-level: all cameras and ablation variants of a
 
 ## Evaluation framework
 
-- **Providers**: Anthropic (official SDK), OpenAI, Google Gemini, any OpenAI-compatible server (vLLM, Ollama,
-  OpenRouter: this is how an open-weight model can be served on a Kaggle T4), and a simulated provider for testing.
+- **Providers**: Anthropic (official SDK), OpenAI (Responses API; Chat Completions for compatible servers), Google
+  Gemini (`generateContent`, with an Interactions API mode), any OpenAI-compatible server (vLLM, Ollama, OpenRouter:
+  this is how an open-weight model can be served on a Kaggle T4), and a simulated provider for testing. None of the
+  three hosted integrations has been exercised against its live service yet.
+- **Provider check**: `visiprobe check-providers` asks the provider's model registry for the configured id, then
+  sends one request about a generated probe image whose answer (a random tag on a coloured rectangle) cannot be
+  known without reading the image, and checks parsing, caching and failure logging.
+- **Frozen subsets and protocol**: `visiprobe subset` writes a stratified task list with fixed quotas per
+  capability, difficulty and answerability, paired evidence-removal groups, design weights and a hash;
+  `visiprobe freeze-protocol` records dataset hashes, prompt fingerprint, models, request parameters, scoring
+  settings and the subset. `evaluate` verifies all of them before a held-out task leaves the machine.
 - **Identical inputs**: every model gets the same PNG bytes, unmodified, and the same prompt (version `v1`).
 - **Frozen settings**: model id, the version string the API reports back, all request parameters, the prompt
   fingerprint, the dataset config hash and a hash of the task list are written to `results/runs/<name>.json`.
 - **Caching and resumption**: raw responses are stored per task under `results/raw_responses/`; a re-run only calls the
   API for tasks whose model, parameters, prompt or image changed.
-- **Robustness**: per-model rate limit and concurrency, exponential backoff with jitter on retryable errors, every
-  failure appended to `results/logs/api_failures.jsonl`. A failed call is recorded as *no response* and is never scored
-  as a wrong answer.
+- **Robustness**: per-model rate limit and concurrency, exponential backoff with jitter on retryable errors
+  (honouring `Retry-After`), every failure appended to `<results>/logs/api_failures.jsonl`. API errors, refusals,
+  truncated replies and replies served by a fallback model are typed, recorded as *no response* and never scored as
+  wrong answers; a strict score that counts them as wrong is shown next to the scored one.
 - **Scoring**: deterministic exact match after normalisation (`evaluation/parsing.py`). No model judges correctness.
 - **Statistics**: Wilson 95% intervals on every proportion, scene-clustered bootstrap on headline numbers and paired
-  model differences, exact McNemar test, and a warning flag on every cell with fewer than 30 samples.
+  model differences, exact McNemar test, and a warning flag on every cell with fewer than 30 samples. Model
+  comparisons carry a flag saying whether both models were scored on the same task ids. One analysis is
+  pre-specified as primary (recognition minus reasoning, chance-corrected, per model); the rest is exploratory.
+- **Failure taxonomy**: `visiprobe failures` assigns each incorrect prediction to one of nine classes by fixed rules
+  (object recognition, relative spatial relations, camera-frame confusion, occlusion and visibility, depth versus
+  physical contact, geometric clearance, unsupported inference, failure to abstain, output-format failure) and builds
+  a gallery with the evidence objects outlined. The classes describe *which question was missed*, not why the model
+  missed it.
 
 Two notes on the Anthropic configuration in `configs/eval.yaml`: current Claude models do not accept sampling
 parameters, so reasoning depth is pinned with `effort` instead of `temperature`; and server-side refusal fallbacks are
@@ -265,7 +426,7 @@ A task record from the sample dataset (abridged):
   "template": "supports_which",
   "difficulty": "easy",
   "question": "What is directly underneath object N85, bearing its weight? Answer \"the floor\" if it stands directly on the floor.",
-  "options": ["V52", "M15", "E38", "T28", "the floor"],
+  "options": ["V52", "the floor", "E65", "K29", "T28"],
   "reference_answer": "T28",
   "acceptable_answers": ["T28"],
   "verification_method": "contact_geometry+pybullet",
@@ -274,7 +435,7 @@ A task record from the sample dataset (abridged):
                "independent_check": {"method": "pybullet_contacts+removal_test", "answer": "T28"}},
   "evidence_condition": "partially_observable",
   "expected_behavior": "answer",
-  "qgroup_id": "s0000:supports_which:748cd7cee4",
+  "qgroup_id": "s0000:supports_which:9ce610cf9f",
   "split": "test",
   "validation_status": "passed"
 }
@@ -293,6 +454,11 @@ All paths are relative to the dataset root.
 - The config hash covers everything that affects content. Generation is organised per base scene with a manifest, so an
   interrupted run resumes and finished scenes are never regenerated. `--start` / `--count` generate in batches.
 - `visiprobe validate` re-runs every check from the stored files alone.
+- Every evaluation run writes a manifest (`<results>/runs/<name>.json`): model id and the version string the API
+  reported, request parameters, prompt fingerprint, dataset hashes, subset hash, counts of scored and failed calls,
+  token totals, VisiProbe and Python versions. The report ends with a reproducibility section built from these, also
+  written to `<results>/report/REPRODUCIBILITY.md`.
+- Hosted models are not deterministic. One response per task is collected; run-to-run variance is not measured.
 - Execution logs of the runs described here are in `docs/logs/`.
 
 ## Resources and cost
@@ -302,38 +468,42 @@ Measured on an Apple M4 (10 cores), sample configuration, 960×720 images:
 | Step | Time |
 |---|---|
 | One base scene end to end (5 rendered views, ~145 candidate questions validated) | ≈ 11 CPU-seconds |
-| 12 base scenes, 4 workers | 34 s wall clock |
+| 12 base scenes, 4 workers | 35 s wall clock |
 | Fault-injection self-test (3 scenes) | 44 s |
-| Re-validation of 338 tasks from disk | 16 s |
-| Test suite | 34 s |
+| Re-validation of 339 tasks from disk | 17 s |
+| Test suite (110 tests) | 43 s |
 | Blender Eevee, per image | ≈ 1.5 s (Cycles fallback: about 75 s per image on this machine) |
 
-Measured on Kaggle (4 CPU cores, accelerator off) for the full 150-scene build:
+Measured on Kaggle (4 CPU cores, accelerator off) for the full 150-scene build (v3):
 
 | Step | Time |
 |---|---|
 | Install, including compiling PyBullet | 4.5 min |
-| Tests + smoke test | 2.4 min |
-| Generation: 150 base scenes, 745 images, 21,963 candidates validated | 35.7 min |
+| Tests + smoke test | 2.6 min |
+| Generation: 150 base scenes, 745 images, 28,771 candidates validated | 36.6 min |
 | Fault-injection self-test | 2.2 min |
-| Re-validation of 4,103 tasks from disk | 5.3 min |
-| Simulated evaluation, metrics, report, demo | 1 min |
-| **Whole notebook** | **51 min** |
+| Re-validation of 4,164 tasks from disk | 5.5 min |
+| Simulated evaluation, metrics, report, demo | 0.9 min |
+| **Whole notebook** | **53 min** |
 
-The dataset zips to 264 MB. **No GPU is needed** for any of this, and no model is trained or fine-tuned. Peak memory is about 1.3 GB per worker (measured on a hard scene). The T4 only matters if you switch the
+The dataset zips to 265 MB. **No GPU is needed** for any of this, and no model is trained or fine-tuned. Peak memory is about 1.3 GB per worker (measured on a hard scene). The T4 only matters if you switch the
 renderer to Blender or serve an open-weight model locally.
 
 **API cost is the only external cost.** One request per task per model: about 1,000–1,300 input tokens (image plus
 prompt) and 60–150 visible output tokens, plus whatever reasoning tokens the model spends. As a rough guide at Claude
 Opus 5.5 list prices ($4 / $20 per million tokens) and an assumed 400 output tokens per task, that is about $0.013 per
-task: around $8 for a 600-task stratified subset and around $45 for a ~3,300-task test split. Treat these as estimates.
-Run `--max-tasks 50` first; the exact token totals are written to `results/runs/<name>.json`.
+task: around $8 for the 300-task pilot with its image-withheld control (600 requests) and around $45 for the
+~3,200-task test split. Treat these as estimates; prices for the OpenAI and Google models were not looked up. The
+60-task dev run comes first and its exact token totals are written to `<results>/runs/<name>.json`. Measured on
+2026-11-21 for `claude-opus-5-5` at medium effort: 82,245 input and 10,988 output tokens for the 60 dev tasks, about
+1,370 input and 183 output tokens per task, which is about $0.55 at the prices assumed above. The 300-task pilot
+used 410,083 input and 74,696 output tokens with the image and 147,283 and 42,666 without it: about $4.60 for the
+600 held-out requests at the same assumed prices.
 
 ## Kaggle
 
-`notebooks/visiprobe_kaggle.ipynb` runs everything unattended with the accelerator off: install, tests, smoke test,
-full generation, self-test, re-validation, evaluation (real models if Kaggle Secrets hold keys, otherwise simulated and
-labelled), report, demo and packaging of outputs. Either attach the source as a Kaggle dataset named `visiprobe-src`
+`notebooks/visiprobe_kaggle.ipynb` builds the benchmark unattended with the accelerator off: install, tests, smoke test,
+full generation, self-test, re-validation, simulated evaluation (labelled), report, demo and packaging of outputs. Either attach the source as a Kaggle dataset named `visiprobe-src`
 (`scripts/package_for_kaggle.sh` builds the zip) or set `SOURCE_GIT_URL` in the first code cell.
 
 The notebook contains no shell magics. Each step writes a full log to `logs/` and the run ends with `summary.json`
@@ -341,24 +511,43 @@ The notebook contains no shell magics. Each step writes a full log to `logs/` an
 `python scripts/make_notebook.py`; add `--dry-run` with `VISIPROBE_SRC=$PWD VISIPROBE_NB_SCENES=2
 VISIPROBE_SKIP_INSTALL=1` to execute the same cells locally on two scenes before pushing.
 
+`notebooks/visiprobe_eval_kaggle.ipynb` evaluates real models on the finished v3 build and generates nothing. Attach
+the `visiprobe-full-build` notebook output and the `visiprobe-src` dataset, switch on the Kaggle Secrets
+`ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and `GEMINI_API_KEY` (any subset) for the notebook, and run it. It verifies the
+dataset hash, runs the provider checks and the 60-task dev subset, and stops. The held-out pilot only runs when
+`RUN_TEST_PILOT = True` is set in the first cell **and** `protocol/eval_protocol_v1.json` exists in the attached
+source. It has been executed locally without credentials (`--dry-run-eval`), where it stops after the provider
+check; it has not been run on Kaggle.
+
+```bash
+scripts/package_for_kaggle.sh                                  # source zip, now including protocol/
+mkdir -p dist/eval_kernel && cp notebooks/visiprobe_eval_kaggle.ipynb dist/eval_kernel/ && cp notebooks/kernel-metadata.eval.json dist/eval_kernel/kernel-metadata.json
+kaggle kernels push -p dist/eval_kernel                        # creates the private notebook; attach Secrets in the UI, then Save & Run All
+```
+
 ## Dashboard
 
-`visiprobe dashboard --config configs/sample.yaml` opens six pages:
+`visiprobe dashboard --config configs/sample.yaml` opens seven pages. The sidebar selects the dataset and the results
+folder and shows whether the selected results are real, simulated or absent; every page that shows scores carries
+the same label, along with models that were not run and provider checks that did not pass.
 
 1. **Overview**: counts, composition, recognition versus reasoning.
 2. **Scene Generator**: pick a seed, difficulty and category; generates, physics-checks, renders and validates live;
    shows the image, segmentation, depth, ground-truth metadata and the questions with their verdicts.
 3. **Question Explorer**: filter tasks, reveal the reference answer, verification method and validation evidence.
-4. **Model Leaderboard**: accuracy by capability and difficulty, abstention, calibration, risk–coverage, paired comparisons.
-5. **Failure Analysis**: incorrect predictions with the relevant objects outlined and the ground-truth reason, plus the
-   four controlled experiments.
+4. **Model Leaderboard**: run kind and status, scored versus sent requests, failed calls, accuracy by capability and
+   difficulty, recognition versus reasoning (raw and chance-corrected), abstention, calibration, risk–coverage,
+   paired comparisons.
+5. **Failure Analysis**: failure taxonomy and gallery, incorrect predictions with the relevant objects outlined and
+   the ground-truth reason, plus the four controlled experiments.
 6. **Validation Report**: rejection reasons, per-check pass rates, fault-injection results, rejected tasks, prior audit.
+7. **Reproducibility**: run manifests, provider check results, frozen protocol and subset files.
 
 ## How this maps to the judging criteria
 
 | Criterion | Evidence |
 |---|---|
-| Working implementation and repeatability (25%) | `visiprobe smoke`, 81 tests, bit-identical regeneration test, resumable batches, logs in `docs/logs/` |
+| Working implementation and repeatability (25%) | `visiprobe smoke`, 110 tests, bit-identical regeneration test, resumable batches, logs in `docs/logs/` |
 | Validity and validation evidence (25%) | two independent derivations per answer, explicit observability checks, fault-injection table, validation report, prior audit |
 | Meaningful variation (20%) | three difficulty levels, three cameras per scene, evidence-ablation variants, four controlled experiments |
 | Original approach and engineering judgement (15%) | reference rasteriser as the single source of pixels and truth; Blender accepted only when its silhouettes match; validator tested by injected faults; abstention expected only when missing evidence is detectable |
@@ -371,12 +560,25 @@ VISIPROBE_SKIP_INSTALL=1` to execute the same cells locally on two scenes before
   evidence about geometric and physical reasoning under clean rendering, not a prediction of performance on real footage.
 - **Tags.** Naming objects with drawn tags removes referring-expression ambiguity but adds a tag-reading step and covers
   part of small objects (tasks where a tag hides more than 55% of an object are rejected).
+- **One model, one pilot.** Only `claude-opus-5-5` has been evaluated, once, on 300 held-out tasks. There is no
+  comparison between models and no confirmatory run on the full test split.
+- **No human baseline.** Whether a person can answer each question from the single image has not been measured. The
+  validator establishes that the evidence is in the image, not that the judgement is easy.
+- **Abstention is narrow.** See the note under Metacognition: almost all unobservable tasks reduce to noticing that
+  a named tag is absent, after being told to look for that.
+- **The recognition control is easy and small** (211 test tasks, type or colour of a tagged object). If models are at
+  ceiling on it, a recognition-versus-reasoning gap shows that these reasoning questions are harder than these
+  recognition questions; it does not by itself locate a deficit in the model.
+- **A 300-task pilot detects only large effects**: roughly ±13 points on a single capability and ±16 on the
+  recognition gap. Differences between conditions are associations within a synthetic benchmark, not causal effects.
+- **Benchmark accuracy is not cognition.** Scores describe behaviour on these tasks under this prompt.
 - **Closed answer sets** allow deterministic scoring but permit guessing; chance and blind baselines are reported.
 - **Single still image**: no video, stereo or depth sensor.
 - **Stated confidence** may not reflect any internal probability.
-- **Answer priors.** In the full build an image-blind guesser beats uniform chance by about nine points because a few
-  templates have skewed answer distributions (see the audit above). They need rebalancing before headline numbers are
-  compared with chance.
+- **Answer priors.** After rebalancing, an image-blind guesser is still about 3.4 points above uniform chance overall and
+  up to 9 points on the worst templates (see the audit above). Report every model next to its own blind run.
+- **Images are not bit-identical across CPU architectures.** Masks, depth maps and tasks are; RGB shading differs in
+  under 0.1% of pixels. Use one published build of the images for any comparison between models.
 - **Sample dataset size.** With 12 scenes many per-cell counts are below 30 and are flagged; use the full build for
   comparisons.
 - The Blender backend uses flat materials and is plainer than the reference renderer's procedural textures.
@@ -384,7 +586,7 @@ VISIPROBE_SKIP_INSTALL=1` to execute the same cells locally on two scenes before
 ## Repository layout
 
 ```text
-configs/            dataset and evaluation configs (default, sample, kaggle_full, eval, eval_mock)
+configs/            dataset and evaluation configs (default, sample, kaggle_full, v3, eval, eval_mock)
 src/visiprobe/
   scene.py geometry.py config.py pipeline.py dataset.py demo.py cli.py
   generator/        procedural warehouse scenes, camera views, evidence ablation
@@ -392,14 +594,17 @@ src/visiprobe/
   ground_truth/     analytic engine and PyBullet verification
   questions/        21 rule-based templates, observability assessment
   validation/       independent re-derivation, validator, fault injection
-  evaluation/       prompts, providers, runner, parsing, metrics, figures, report
+  evaluation/       prompts, providers, provider check, subsets, protocol, runner, parsing, metrics,
+                    primary analysis, failure taxonomy, figures, report
   dashboard/        Streamlit app
-tests/              81 tests
-notebooks/          Kaggle notebook
+tests/              110 tests
+protocol/           frozen evaluation subsets and the frozen evaluation protocol (v1: claude-opus-5-5)
+notebooks/          Kaggle notebooks: benchmark build, real-model evaluation
 scripts/            run_smoke.sh, run_full.sh, package_for_kaggle.sh, make_notebook.py
-docs/               architecture and plan, presentation outline, demo script, logs
+docs/               architecture and plan, pre-evaluation audit, presentation outline, demo script, logs
 dataset/            sample dataset          results/   simulated evaluation outputs
+results_real/       the real-model pilot: raw replies, predictions, metrics, failure gallery, figures, report
 ```
 
-More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/PRESENTATION_OUTLINE.md`](docs/PRESENTATION_OUTLINE.md),
+More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/AUDIT_PHASE2.md`](docs/AUDIT_PHASE2.md), [`docs/PRESENTATION_OUTLINE.md`](docs/PRESENTATION_OUTLINE.md),
 [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).

@@ -1,0 +1,6 @@
+# The verified v3 build (150 base scenes, 745 images, 4,065 tasks), extracted read-only from the Kaggle
+# kernel output. Evaluation commands point here; nothing writes into this folder.
+#   unzip kaggle_run/v3/visiprobe_dataset.zip -d dataset_v3 && chmod -R a-w dataset_v3
+dataset:
+  root: dataset_v3
+  num_base_scenes: 150

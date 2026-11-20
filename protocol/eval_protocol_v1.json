@@ -1,0 +1,80 @@
+{
+ "protocol_format": 2,
+ "frozen_at": "2026-11-21T00:54:31",
+ "visiprobe_version": "1.1.0",
+ "notes": "Protocol v1: single-model pilot on 300 held-out tasks, plus the same tasks with the image withheld. Covers claude-opus-5-5 only. gpt-6.2-astra and gemini-4-carbon are excluded: no credentials were available, their integrations are unverified against the live services and the parser has not seen their replies; adding them requires a new protocol file. Before freezing, prompt v1, the request settings and the parser were exercised with claude-opus-5-5 on 60 development tasks (dev_debug_60_seed7), with and without the image. Prompt and settings were not changed. One parser rule was added from the development replies: a count answer given as an echoed option line (for example '3) 2') is accepted when its number and text name the same option. No held-out task had been sent to any model when this file was written. (A first copy of this file, written six minutes earlier with identical dataset, prompt, model, scoring, subset and code hashes, wrongly recorded uncommitted_changes=false and was replaced before use.)",
+ "dataset": {
+  "dataset_version": "1.0",
+  "config_hash": "ee01acc36cef",
+  "tasks": 4065,
+  "tasks_sha256": "e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d"
+ },
+ "prompt": {
+  "version": "v1",
+  "fingerprint": "4a048bd5b1a2"
+ },
+ "models": {
+  "claude-opus-5-5": {
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "params": {
+    "max_tokens": 16000,
+    "effort": "medium",
+    "refusal_fallback": false
+   },
+   "base_url": null
+  }
+ },
+ "scoring": {
+  "confident_threshold": 0.8,
+  "bootstrap_samples": 2000
+ },
+ "code": {
+  "prompts.py": "74d3aad9c247745a69e803e7a91c61ded07619fb869a0f7dd6ad0b1b8918f657",
+  "parsing.py": "f1cdf39405bd1193701624d4f4d81697051868a0a5a1dcdaabedee3310652440",
+  "runner.py": "1c50570e1f962210f2cd6ccb05db0b420fdf6cba4b83f3c49140258b028c1687",
+  "metrics.py": "0816f1c479acd983d53f2f1d4c5e0b7ced18a5863764fd0d5097c196b901c331",
+  "failures.py": "a1f31c7822f3afb239ce52c23f11307b5797511a30c985fb32cb4979494a8cba",
+  "subsets.py": "773712487284ae9cf024d0f572ac12af9c22ab8244b29c8c6d55ff4d1cf082c8",
+  "providers/base.py": "16946658df1bc44aef6ea9dec97a69dc4d59b61309a4e1a4de2ec374707b1ff6",
+  "providers/anthropic_provider.py": "8f03e6ebd66a8ca73e41c26267cbdb746d1cb51a618db5e228d8bf57918f70d3"
+ },
+ "source": {
+  "git_commit": "d2bca37ae2fbcdef380abb7536d2dea575e438b3",
+  "uncommitted_changes": true,
+  "note": "file hashes under 'code' identify the exact source; the commit alone does not when changes are uncommitted"
+ },
+ "analysis_plan": {
+  "primary": "per model: accuracy on the recognition control minus accuracy on the four reasoning capabilities, both corrected for chance, answerable tasks only, 95% bootstrap interval clustered by base scene",
+  "controls": [
+   "the same tasks with the image withheld (--blind), compared per capability"
+  ],
+  "exploratory": [
+   "accuracy by capability, difficulty, view, object count and evidence visibility",
+   "abstention on unobservable tasks, coverage, risk-coverage, calibration",
+   "paired evidence-removal and cross-view comparisons",
+   "rule-based failure taxonomy"
+  ],
+  "reporting": [
+   "sample counts and intervals with every number",
+   "cells under 30 samples flagged",
+   "failed calls reported separately; a strict score counts them as wrong",
+   "no causal claims; no claims beyond these tasks and this prompt"
+  ]
+ },
+ "subset": {
+  "file": "protocol/subsets/test_pilot_300_seed7.json",
+  "name": "test_pilot_300_seed7",
+  "split": "test",
+  "size": 300,
+  "seed": 7,
+  "task_ids_sha256": "e63e4133fe2498804eabffe551e0ebbbd208a56c5d8e9288b12a4e21482cd8f2"
+ },
+ "rules": [
+  "prompts, model settings, parser and metrics are fixed before any held-out task is evaluated",
+  "every model is evaluated on the same task ids",
+  "failed calls are reported separately and never scored as wrong answers",
+  "changing anything recorded here requires a new protocol file with a new name"
+ ],
+ "protocol_sha256": "fe6dd7fd89d33b7c1fe0c3345375ee90870f855ba55ee2c1184bfc8767ee7898"
+}

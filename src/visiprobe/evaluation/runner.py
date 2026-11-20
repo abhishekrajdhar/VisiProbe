@@ -128,15 +128,40 @@ def _call(provider, spec, limiter, retry, system, prompt, image_path, task, log_
             time.sleep(delay + random.uniform(0, 0.25 * delay))
 
 
+def classify_failure(record_status: str, served_by_fallback: bool, parsed: Optional[Dict[str, Any]]) -> Optional[str]:
+    """Why a response cannot be scored, or None when it can.
+
+    A failed call is never turned into a wrong answer and never silently dropped: it gets outcome `no_response`
+    with one of these types and is counted separately in every report.
+    """
+    if record_status == "error":
+        return "api_error"
+    if served_by_fallback:
+        return "served_by_fallback"
+    usable = parsed is not None and (parsed["abstain"] or parsed["answer"] is not None)
+    if record_status == "refusal" and not usable:
+        return "refusal"
+    if record_status == "truncated" and not usable:
+        return "truncated"
+    return None
+
+
 def run_model(spec: ModelSpec, tasks: List[Dict[str, Any]], dataset_root: Path, eval_cfg: Dict[str, Any],
-              blind: bool = False, dataset_info: Optional[Dict[str, Any]] = None, progress=print) -> Dict[str, Any]:
-    """Evaluate one model on `tasks`. Returns the run manifest."""
+              blind: bool = False, dataset_info: Optional[Dict[str, Any]] = None, progress=print,
+              subset: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Evaluate one model on `tasks`. Returns the run manifest (also written to runs/<run_id>.json)."""
     results_root = Path(eval_cfg["results_root"])
     provider = get_provider(spec)
     reason = provider.available()
     rid = run_id_for(spec, blind)
     if reason:
-        return {"run_id": rid, "status": "skipped", "reason": reason, "model": spec.model, "provider": spec.provider}
+        # recorded, so that reports can show "not run" instead of silently omitting the model
+        skipped = {"run_id": rid, "status": "skipped", "reason": reason, "model": spec.model, "provider": spec.provider,
+                   "simulated": provider.simulated, "blind": blind, "n_tasks": len(tasks),
+                   "finished": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        if not (results_root / "runs" / f"{rid}.json").exists():
+            write_json(results_root / "runs" / f"{rid}.json", skipped)
+        return skipped
     raw_dir = results_root / "raw_responses" / rid
     raw_dir.mkdir(parents=True, exist_ok=True)
     log_path = results_root / "logs" / "api_failures.jsonl"
@@ -169,8 +194,9 @@ def run_model(spec: ModelSpec, tasks: List[Dict[str, Any]], dataset_root: Path, 
                     return rec
             except Exception:
                 pass
+        started_at = time.strftime("%Y-%m-%dT%H:%M:%S")
         res = _call(provider, spec, limiter, eval_cfg["retry"], system, prompt, image_path, task, log_path, lock)
-        rec = {"task_id": task["task_id"], "run_id": rid, "cache_key": key, "provider": spec.provider,
+        rec = {"task_id": task["task_id"], "run_id": rid, "cache_key": key, "provider": spec.provider, "started_at": started_at,
                "model": spec.model, "simulated": provider.simulated, "blind": blind, "prompt_version": PROMPT_VERSION,
                "request": {"user_prompt": prompt, "image_path": None if blind else task["image_path"],
                            "image_sha256": image_sha, "params": spec.params},
@@ -199,31 +225,50 @@ def run_model(spec: ModelSpec, tasks: List[Dict[str, Any]], dataset_root: Path, 
                "expected_behavior": task["expected_behavior"], "variant": task["variant"], "view": task["view"],
                "base_scene_id": task["base_scene_id"], "scene_id": task["scene_id"], "qgroup_id": task["qgroup_id"],
                "split": task["split"], "answer_type": task["answer_type"], "reference_answer": task["reference_answer"],
+               "n_options": len(task["options"]),
+               "sample_weight": float(((subset or {}).get("weights") or {}).get(task["task_id"], 1.0)),
                "min_visibility": task["evidence"].get("min_visibility"),
                "scene_object_count": task["evidence"].get("scene_object_count"),
                "ablation_level": (task.get("ablation") or {}).get("level"),
                "ablation_involves_target": (task.get("ablation") or {}).get("involves_target"),
                "latency_s": rec.get("latency_s"), "usage": rec.get("usage"),
                "served_by_fallback": bool((rec.get("provider_meta") or {}).get("served_by_fallback"))}
-        if rec["status"] == "error" or row["served_by_fallback"]:
+        parsed = None if rec["status"] == "error" else parse_response(rec.get("response_text"), task)
+        failure = classify_failure(rec["status"], row["served_by_fallback"], parsed)
+        row.update({"api_status": rec["status"], "failure_type": failure, "model_version": rec.get("model_version"),
+                    "finish_reason": rec.get("finish_reason"), "timestamp": rec.get("timestamp"),
+                    "attempts": rec.get("attempts"), "error": rec.get("error")})
+        if failure:
             row.update({"answer": None, "abstain": False, "confidence": None, "parse_status": "no_response",
-                        "outcome": "no_response", "correct": False, "answer_raw": None, "reasoning_summary": None})
+                        "outcome": "no_response", "correct": False, "reasoning_summary": None,
+                        "answer_raw": (parsed or {}).get("answer_raw")})
         else:
-            parsed = parse_response(rec.get("response_text"), task)
-            if rec["status"] == "refusal" and parsed["answer"] is None and not parsed["abstain"]:
-                parsed["parse_status"] = "refusal"
             row.update(parsed)
             row.update(score(task, parsed))
         predictions.append(row)
     write_jsonl(results_root / "predictions" / f"{rid}.jsonl", predictions)
 
     versions = sorted({str(r.get("model_version")) for r in records.values() if r.get("model_version")})
+    failures = {}
+    for row in predictions:
+        if row["failure_type"]:
+            failures[row["failure_type"]] = failures.get(row["failure_type"], 0) + 1
+    n_failed = sum(failures.values())
+    import platform as _platform
+    from .. import __version__ as _version
     manifest = {
-        "run_id": rid, "status": "completed", "provider": spec.provider, "model": spec.model,
+        "run_id": rid, "status": "completed" if n_failed == 0 else ("failed" if n_failed == len(tasks) else "incomplete"),
+        "failures": failures, "n_failed": n_failed, "n_scored": len(tasks) - n_failed,
+        "subset": {k: subset.get(k) for k in ("name", "split", "size", "seed", "task_ids_sha256", "file")} if subset
+        else {"name": "all tasks of the split", "file": None},
+        "visiprobe_version": _version, "python": _platform.python_version(),
+        "provider": spec.provider, "model": spec.model,
         "model_versions_reported": versions, "params": spec.params, "simulated": provider.simulated, "blind": blind,
         "prompt_version": PROMPT_VERSION, "prompt_fingerprint": prompt_fingerprint(),
         "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
-        "dataset": dataset_info or {}, "split": eval_cfg.get("split"), "n_tasks": len(tasks),
+        "dataset": dataset_info or {}, "split": "+".join(sorted({str(t.get("split")) for t in tasks})),
+        "task_splits": {s: sum(1 for t in tasks if t.get("split") == s) for s in sorted({str(t.get("split")) for t in tasks})},
+        "n_tasks": len(tasks),
         "task_ids_sha256": hashlib.sha256("\n".join(t["task_id"] for t in tasks).encode()).hexdigest()[:16],
         "counts": counts, "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "tokens": {"input": sum((r.get("usage") or {}).get("input_tokens") or 0 for r in records.values()),

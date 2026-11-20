@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03769",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "f907ab3bff2bf07bed42",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:02:04",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object P99 is partially hidden. Which of the listed objects is hiding part of it from the camera?\nOptions:\n1) A57\n2) L11\n3) P60\n4) F01",
+  "image_path": "images/s0138_v1.png",
+  "image_sha256": "91ed482f56910ad4953bb9e555c46cf35398ef67b8a679c0c4a5855285296e11",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:02:12",
+ "status": "ok",
+ "response_text": "{\"answer\": \"L11\", \"confidence\": 0.85, \"abstain\": false, \"reasoning_summary\": \"Box L11 sits stacked on top of P99, covering P99's top face and upper part from the camera's view.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1359,
+  "output_tokens": 220
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjiAgZ67sLE2feAGtjq",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 3.353,
+ "attempts": 1,
+ "error": null
+}

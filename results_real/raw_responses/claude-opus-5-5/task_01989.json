@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01989",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "92d1e0f2db41af71a050",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:23",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object D79 is partially hidden. Which of the listed objects is hiding part of it from the camera?\nOptions:\n1) X83\n2) T93\n3) Z62\n4) S60",
+  "image_path": "images/s0072_v1.png",
+  "image_sha256": "287bc57ef6bbc2b7b6dd0e12df6521198afa8e89b7b667f1845d3f56937e877a",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:29",
+ "status": "ok",
+ "response_text": "{\"answer\": \"Z62\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The green crate tagged Z62 sits on top of box D79 and covers part of D79's top face from the camera's view.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1360,
+  "output_tokens": 77
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjRrGbLnAXP2VehEZPy",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.131,
+ "attempts": 1,
+ "error": null
+}

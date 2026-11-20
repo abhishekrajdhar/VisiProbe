@@ -43,11 +43,27 @@ class AnthropicProvider(Provider):
     def available(self) -> Optional[str]:
         if self._import_error:
             return self._import_error
+        # The SDK resolves credentials lazily (API key, auth token, an `ant auth login` profile, or workload
+        # identity), so constructing a client proves nothing. Look for a credential source explicitly.
+        import os
+        sources = [os.environ.get("ANTHROPIC_API_KEY"), os.environ.get("ANTHROPIC_AUTH_TOKEN"),
+                   os.environ.get("ANTHROPIC_IDENTITY_TOKEN_FILE") or os.environ.get("ANTHROPIC_IDENTITY_TOKEN")]
+        profile_dir = Path.home() / ".config" / "anthropic"
+        has_profile = profile_dir.is_dir() and any(profile_dir.iterdir())
+        if not any(sources) and not has_profile:
+            return "no Anthropic credentials found (set ANTHROPIC_API_KEY, or run `ant auth login`)"
         try:
             self._get_client()
         except Exception as exc:
-            return f"no Anthropic credentials found ({type(exc).__name__}: {exc})"[:300]
+            return f"Anthropic client could not be created ({type(exc).__name__}: {exc})"[:300]
         return None
+
+    def check_model(self) -> Dict[str, Any]:
+        try:
+            info = self._get_client().models.retrieve(self.spec.model)
+            return {"ok": True, "detail": {"id": info.id, "display_name": getattr(info, "display_name", None)}}
+        except Exception as exc:
+            return {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:300]}
 
     def generate(self, system: str, prompt: str, image_path: Optional[Path], task: Optional[Dict[str, Any]] = None
                  ) -> ProviderResponse:

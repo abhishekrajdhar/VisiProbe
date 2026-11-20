@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00472",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "38f4f65970a0ba5d8b76",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:55:46",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object D66? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": "images/s0017_a_full.png",
+  "image_sha256": "55dc5c0d8746b022e7c920fd76aaf0fabc9c0d60e7f36dfc2a5ea8f19e19e540",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:55:50",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.95, \"abstain\": true, \"reasoning_summary\": \"No tag reading D66 appears anywhere in the image; the visible tags are G62, U44, H75, U35, G51, R89, X17, Z41, E27, J28, J70, L44, R21, S94 and B54.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1360,
+  "output_tokens": 178
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjE7ypLv6NfNvzRGUoG",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.374,
+ "attempts": 1,
+ "error": null
+}

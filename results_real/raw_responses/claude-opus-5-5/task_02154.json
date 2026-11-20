@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02154",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "a4c50e054fbb67b83b89",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:51",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects Z77 and F42, the other between objects C38 and T81. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between Z77 and F42\n2) between C38 and T81",
+  "image_path": "images/s0078_v1.png",
+  "image_sha256": "5c96a4ebde93b8e8ffda449dfcfc459214f7a0f4bf3aa88ef07a00d406381a75",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:57",
+ "status": "ok",
+ "response_text": "{\"answer\": \"between Z77 and F42\", \"confidence\": 0.88, \"abstain\": false, \"reasoning_summary\": \"On the floor grid, Z77 at the front left sits several metres from F42 on the right, whereas C38 and T81 are only about a metre apart.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1386,
+  "output_tokens": 154
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjTsMd2jNmKkxxH7jhD",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.075,
+ "attempts": 1,
+ "error": null
+}

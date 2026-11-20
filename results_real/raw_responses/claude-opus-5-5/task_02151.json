@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02151",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "958ece38b92114a98a60",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:49",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How much of object Z77 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.\nOptions:\n1) none of it (fully visible)\n2) less than half of it\n3) more than half of it",
+  "image_path": "images/s0078_v1.png",
+  "image_sha256": "5c96a4ebde93b8e8ffda449dfcfc459214f7a0f4bf3aa88ef07a00d406381a75",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:55",
+ "status": "ok",
+ "response_text": "{\"answer\": \"none of it (fully visible)\", \"confidence\": 0.93, \"reasoning_summary\": \"The red robot Z77 in the foreground is shown completely, and no other object stands between it and the camera.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1383,
+  "output_tokens": 71
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjTm5MgyhgGmoYDHRPq",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.262,
+ "attempts": 1,
+ "error": null
+}

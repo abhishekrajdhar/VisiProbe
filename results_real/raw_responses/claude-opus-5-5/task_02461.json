@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02461",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "3f48b225eb6ed6ce9aaf",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:59:23",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object B09?\nOptions:\n1) yellow\n2) green\n3) red\n4) white",
+  "image_path": "images/s0090_a_part.png",
+  "image_sha256": "54c5518364396879e49f30d12d575a8c78191290e12cbad0c14b4e75f50343ba",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:59:27",
+ "status": "ok",
+ "response_text": "{\"answer\": \"red\", \"confidence\": 0.97, \"abstain\": false, \"reasoning_summary\": \"The B09 tag sits on a red barrel beside the S33 panel.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1336,
+  "output_tokens": 61
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjWC45A8Q9QBvJrb3Vj",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.467,
+ "attempts": 1,
+ "error": null
+}

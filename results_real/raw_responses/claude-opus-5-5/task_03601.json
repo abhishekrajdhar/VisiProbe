@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03601",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "24c9db7c951e4a3411cc",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:48",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged W01?\nOptions:\n1) safety bollard\n2) cardboard box\n3) wooden pallet\n4) mobile robot",
+  "image_path": "images/s0132_v1.png",
+  "image_sha256": "6df4c0b838fece73fca73aba77828086e3288bee1d23ea58c4aa9d0555c9ada3",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:52",
+ "status": "ok",
+ "response_text": "{\"answer\": \"mobile robot\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The W01 tag sits on a low dark wheeled base with a purple top and an orange beacon, which looks like a mobile robot.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1352,
+  "output_tokens": 84
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjgqjFr72mLhRLKKAJF",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.926,
+ "attempts": 1,
+ "error": null
+}

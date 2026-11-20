@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02598",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "54cdf495b0c9b0ed4ece",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:07:21",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: J79 or H73?\nOptions:\n1) J79\n2) H73",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:07:27",
+ "status": "ok",
+ "response_text": "{\"answer\": \"J79\", \"confidence\": 0.5, \"abstain\": false, \"reasoning_summary\": \"The image was withheld for this control condition, so there was no visual evidence and this is an uninformed guess at chance level.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 459,
+  "output_tokens": 105
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk7WpRF798eE4rfsgzQ",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.504,
+ "attempts": 1,
+ "error": null
+}

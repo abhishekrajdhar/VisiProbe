@@ -27,20 +27,20 @@
   }
  },
  "questions": {
-  "candidates_generated": 2287,
-  "passed_validation": 1975,
-  "rejected": 312,
-  "validation_success_rate": 0.8636,
-  "selected_for_benchmark": 340,
+  "candidates_generated": 2285,
+  "passed_validation": 1976,
+  "rejected": 309,
+  "validation_success_rate": 0.8648,
+  "selected_for_benchmark": 339,
   "removed_by_language_prior_rebalance": 0,
-  "final_benchmark_tasks": 340,
+  "final_benchmark_tasks": 339,
   "rejections_by_stage": {
-   "observability": 184,
+   "observability": 181,
    "validation": 126,
    "generation": 2
   },
   "rejection_reasons": {
-   "ambiguous_partial_visibility": 166,
+   "ambiguous_partial_visibility": 163,
    "gap_floor_not_visible": 126,
    "too_few_visible_pixels": 39,
    "contact_region_partly_hidden": 26,
@@ -57,8 +57,8 @@
    },
    "occlusion_reasoning": {
     "candidates": 774,
-    "passed": 724,
-    "rejected": 50,
+    "passed": 727,
+    "rejected": 47,
     "in_benchmark": 91
    },
    "physical_reasoning": {
@@ -74,10 +74,10 @@
     "in_benchmark": 21
    },
    "spatial_reasoning": {
-    "candidates": 328,
-    "passed": 306,
+    "candidates": 326,
+    "passed": 304,
     "rejected": 22,
-    "in_benchmark": 84
+    "in_benchmark": 83
    }
   },
   "by_template": {
@@ -124,10 +124,10 @@
     "in_benchmark": 15
    },
    "left_of": {
-    "candidates": 144,
-    "passed": 144,
+    "candidates": 142,
+    "passed": 142,
     "rejected": 0,
-    "in_benchmark": 19
+    "in_benchmark": 18
    },
    "nearest_to_entrance": {
     "candidates": 28,
@@ -191,8 +191,8 @@
    },
    "which_is_behind": {
     "candidates": 110,
-    "passed": 92,
-    "rejected": 18,
+    "passed": 95,
+    "rejected": 15,
     "in_benchmark": 15
    },
    "which_partially_hidden": {
@@ -216,10 +216,10 @@
     "in_benchmark": 113
    },
    "hard": {
-    "candidates": 851,
-    "passed": 689,
-    "rejected": 162,
-    "in_benchmark": 112
+    "candidates": 849,
+    "passed": 690,
+    "rejected": 159,
+    "in_benchmark": 111
    },
    "medium": {
     "candidates": 800,
@@ -230,45 +230,45 @@
   }
  },
  "benchmark": {
-  "tasks": 340,
+  "tasks": 339,
   "images_with_tasks": 60,
   "by_category": {
    "occlusion_reasoning": 91,
    "recognition_control": 21,
    "geometric_reasoning": 76,
    "physical_reasoning": 68,
-   "spatial_reasoning": 84
+   "spatial_reasoning": 83
   },
   "by_difficulty": {
    "easy": 113,
    "medium": 115,
-   "hard": 112
+   "hard": 111
   },
   "by_evidence_condition": {
-   "fully_observable": 101,
+   "fully_observable": 100,
    "unobservable": 29,
    "partially_observable": 210
   },
   "by_expected_behavior": {
-   "answer": 311,
+   "answer": 310,
    "abstain": 29
   },
   "by_variant": {
    "ablation": 94,
-   "camera": 246
+   "camera": 245
   },
   "by_split": {
-   "test": 282,
+   "test": 281,
    "dev": 58
   },
-  "cross_view_question_groups": 60,
+  "cross_view_question_groups": 59,
   "min_evidence_visibility_histogram": {
    "0.00-0.02": 28,
    "0.02-0.25": 0,
    "0.25-0.50": 54,
-   "0.50-0.75": 101,
-   "0.75-0.90": 56,
-   "0.90-1.00": 101
+   "0.50-0.75": 102,
+   "0.75-0.90": 55,
+   "0.90-1.00": 100
   }
  },
  "checks": {
@@ -293,27 +293,27 @@
    "pass_rate": 1.0
   },
   "evidence.image_matches_scene_geometry": {
-   "run": 2040,
+   "run": 2041,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.mask_recount_matches_annotation": {
-   "run": 2101,
+   "run": 2102,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.named_objects_tagged": {
-   "run": 2040,
+   "run": 2041,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.observability_class_reproduced": {
-   "run": 2101,
+   "run": 2102,
    "failed": 0,
    "pass_rate": 1.0
   },
   "evidence.visibility_confirmed_by_ray_casting": {
-   "run": 2040,
+   "run": 2041,
    "failed": 0,
    "pass_rate": 1.0
   },
@@ -323,51 +323,51 @@
    "pass_rate": 1.0
   },
   "ground_truth.independent_recomputation": {
-   "run": 2101,
+   "run": 2102,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.category_matches_template": {
-   "run": 2101,
+   "run": 2102,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.labels_resolve": {
-   "run": 2101,
+   "run": 2102,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.no_answer_leak_in_stem": {
-   "run": 1148,
+   "run": 1151,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.options_unique": {
-   "run": 2101,
+   "run": 2102,
    "failed": 0,
    "pass_rate": 1.0
   },
   "question.single_reference_answer": {
-   "run": 2101,
+   "run": 2102,
    "failed": 0,
    "pass_rate": 1.0
   },
   "scene.references_exist": {
-   "run": 2101,
+   "run": 2102,
    "failed": 0,
    "pass_rate": 1.0
   },
   "scene.scene_valid": {
-   "run": 2101,
+   "run": 2102,
    "failed": 0,
    "pass_rate": 1.0
   }
  },
  "independent_verification_methods": {
-  "monte_carlo_ray_casting": 724,
+  "monte_carlo_ray_casting": 727,
   "pybullet_contacts": 388,
   "dense_boundary_sampling": 188,
-  "mask_centroids+backprojected_camera_x": 144,
+  "mask_centroids+backprojected_camera_x": 142,
   "pybullet_support_closure": 135,
   "pybullet_contacts+removal_test": 96,
   "scene_object_class": 76,
@@ -508,18 +508,18 @@
     "flagged": false
    },
    "left_of": {
-    "n": 19,
+    "n": 18,
     "held_out_prior_accuracy": 0.5,
-    "best_strategy": "position",
+    "best_strategy": "answer",
     "chance_accuracy": 0.5,
     "gain_over_chance": 0.0,
-    "best_blind_accuracy": 0.5263,
+    "best_blind_accuracy": 0.5,
     "frequent_answers": {
-     "yes": 10,
-     "no": 9
+     "no": 9,
+     "yes": 9
     },
     "correct_option_position_distribution": {
-     "0": 10,
+     "0": 9,
      "1": 9
     },
     "flagged": false
@@ -741,9 +741,9 @@
     "flagged": false
    }
   },
-  "best_blind_accuracy_overall": 0.5241,
-  "held_out_prior_accuracy_overall": 0.4322,
-  "chance_accuracy_overall": 0.3529,
+  "best_blind_accuracy_overall": 0.5226,
+  "held_out_prior_accuracy_overall": 0.4319,
+  "chance_accuracy_overall": 0.3525,
   "note": "held_out_prior_accuracy is what an image-blind guesser achieves after learning each template's most frequent answer, or most frequent correct option position (the better of the two), on half of the base scenes and applying it to the other half (20 random halvings). best_blind_accuracy is the in-sample upper bound of the same idea.",
   "flagged_templates": []
  }

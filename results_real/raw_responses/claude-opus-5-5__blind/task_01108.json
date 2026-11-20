@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01108",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "26ecb6ae7de0f997fa90",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:04:28",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object U61, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) N78\n2) T31\n3) the floor\n4) C19\n5) U88",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:04:34",
+ "status": "ok",
+ "response_text": "{\"answer\": \"the floor\", \"confidence\": 0.22, \"abstain\": false, \"reasoning_summary\": \"No image was provided, so this is a prior-based guess that U61 stands directly on the floor, not visual evidence.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 494,
+  "output_tokens": 223
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjtgtn5BeG6Bs2ircBi",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 3.1,
+ "attempts": 1,
+ "error": null
+}

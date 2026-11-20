@@ -264,3 +264,53 @@ def test_stratified_sample_is_deterministic_and_balanced(tmp_path):
     assert {t["category"] for t in a} == {"spatial_reasoning", "occlusion_reasoning", "physical_reasoning"}
     assert any(t["expected_behavior"] == "abstain" for t in a)
     assert R.stratified_sample(tasks, None, 7) is tasks
+
+
+def test_echoed_option_line_for_count_questions():
+    """A count answer given as the echoed option line ("3) 2") is read only when number and text agree."""
+    from visiprobe.evaluation.parsing import match_option
+    counts = ["0", "1", "2", "3", "4"]
+    assert match_option("3) 2", counts, "integer") == "2"          # option 3 is "2": consistent
+    assert match_option("1) 0", counts, "integer") == "0"
+    assert match_option("3) 1", counts, "integer") is None         # option 3 is not "1": ambiguous, rejected
+    assert match_option("2)", counts, "integer") is None           # option 2, or the count 2? rejected
+    assert match_option("2", counts, "integer") == "2"             # a bare digit is the count itself
+    assert match_option("9) 2", counts, "integer") is None
+    open_ended = ["0", "1", "2 or more"]
+    assert match_option("3) 2 or more", open_ended, "integer") == "2 or more"
+
+
+def test_primary_analysis_matches_its_definition_and_the_per_capability_metric():
+    """Pooled chance-corrected recognition-minus-reasoning gap: hand-computed value, and agreement with metrics.py."""
+    from visiprobe.evaluation.metrics import compute_metrics
+    from visiprobe.evaluation.primary import primary_analysis
+    rows = []
+    for scene in range(30):
+        for j in range(2):          # recognition control: 4 options, always right
+            rows.append({"category": "recognition_control", "correct": True, "n_options": 4})
+        for j in range(5):          # one reasoning capability: 2 options, right 3 times in 5
+            rows.append({"category": "spatial_reasoning", "correct": j < 3, "n_options": 2})
+        for r in rows[-7:]:
+            r.update({"base_scene_id": f"s{scene:03d}", "expected_behavior": "answer", "outcome": "correct_answer" if r["correct"] else "wrong_answer",
+                      "sample_weight": 1.0})
+    rows.append(dict(rows[0], outcome="no_response", correct=False))            # a failed call is excluded, not scored wrong
+    rows.append(dict(rows[0], expected_behavior="abstain", outcome="correct_abstain"))   # unobservable tasks are excluded
+    p = primary_analysis(rows, n_boot=300)
+    assert p["n_recognition"] == 60 and p["n_reasoning"] == 150 and p["n_failed_calls_excluded"] == 1
+    assert p["recognition"]["chance_corrected"] == 1.0
+    assert p["reasoning"]["chance_corrected"] == pytest.approx((0.6 - 0.5) / 0.5, abs=1e-4)
+    assert p["difference"] == pytest.approx(0.8, abs=1e-4)
+    assert p["difference_ci95"] == [0.8, 0.8] and p["interval_above_zero"]       # every scene is identical here
+    assert p["design_weighted_sensitivity"]["difference"] == p["difference"]      # all weights are 1
+    # with a single reasoning capability the pooled analysis must equal the per-capability one in metrics.py
+    full = [dict(r, parse_status="ok", confidence=0.9, abstain=False, evidence_condition="fully_observable", difficulty="easy",
+                 template="t", view="v0", variant="camera", scene_id=r["base_scene_id"] + "_v0", qgroup_id=str(i), task_id=str(i),
+                 min_visibility=1.0, scene_object_count=5, answer="x", reference_answer="x", answer_type="label")
+            for i, r in enumerate(rows[:-2])]
+    for i, r in enumerate(full):                                                  # make scenes differ so the interval has width
+        if r["category"] == "spatial_reasoning" and i % 11 == 0:
+            r["correct"], r["outcome"] = (not r["correct"]), ("wrong_answer" if r["correct"] else "correct_answer")
+    m = compute_metrics(full, 0.8, 300)["recognition_vs_capability"]["spatial_reasoning"]
+    q = primary_analysis(full, n_boot=300)
+    assert q["difference"] == pytest.approx(m["chance_corrected_difference"], abs=1e-4)
+    assert q["difference_ci95"] == m["chance_corrected_difference_ci95"]

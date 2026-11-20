@@ -154,7 +154,11 @@ def finalize_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
     candidates: List[Dict[str, Any]] = []
     for m in ok:
         candidates += read_jsonl(root / "questions" / "by_scene" / f"{m['base_scene_id']}.jsonl")
-    selected = [t for t in candidates if t.get("selected")]
+    selected, seen_ids = [], set()
+    for t in candidates:                 # a task id identifies (image, template, objects): never keep two copies
+        if t.get("selected") and t["task_id"] not in seen_ids:
+            seen_ids.add(t["task_id"])
+            selected.append(t)
     dropped = set(rebalance(selected, float(cfg["validation"].get("max_prior_gain", 0.10))))
     final = sorted((t for t in selected if t["task_id"] not in dropped), key=lambda t: t["task_id"])
     public = []
@@ -317,7 +321,13 @@ def validation_report_markdown(r: Dict[str, Any]) -> str:
 
 
 def load_tasks(root, split: Optional[str] = None) -> List[Dict[str, Any]]:
-    tasks = read_jsonl(Path(root) / "questions" / "tasks.jsonl")
+    tasks, seen = [], set()
+    for t in read_jsonl(Path(root) / "questions" / "tasks.jsonl"):
+        key = t.get("source_id") or t["task_id"]
+        if key in seen:                  # datasets built before duplicate proposals were filtered contain a few
+            continue
+        seen.add(key)
+        tasks.append(t)
     return [t for t in tasks if split in (None, "all") or t["split"] == split]
 
 

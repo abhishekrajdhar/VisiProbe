@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02025",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "09f6c0c7a116050efc1f",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:31",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object A14? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) B29\n2) nothing\n3) X27\n4) L09",
+  "image_path": "images/s0073_v2.png",
+  "image_sha256": "59c7ff7f436f3eb7914e0e3270662b8a906c223730850d89ba15516aaa801231",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:35",
+ "status": "ok",
+ "response_text": "{\"answer\": \"nothing\", \"confidence\": 0.85, \"abstain\": false, \"reasoning_summary\": \"A14 sits on the bottom shelf of rack L68 with clear space above it, and no box is stacked on its top face.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1364,
+  "output_tokens": 131
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjSHuSaYwqmKDE2DiCV",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.976,
+ "attempts": 1,
+ "error": null
+}

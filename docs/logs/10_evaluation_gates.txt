@@ -1,0 +1,4 @@
+$ visiprobe evaluate --config configs/v3.yaml --eval-config configs/eval.yaml --subset protocol/subsets/test_pilot_300_seed7.json
+REFUSED: held-out (test split) tasks can only be sent to a real model under a frozen protocol.
+Freeze one with `visiprobe freeze-protocol` and pass it with --protocol. Use the dev split for debugging.
+exit code: 2

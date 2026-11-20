@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03330",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "7a83e4cdb3ffcee242ac",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:09",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object S22?\nOptions:\n1) blue\n2) purple\n3) white\n4) red",
+  "image_path": "images/s0122_a_part.png",
+  "image_sha256": "369398a02cdb6910512db832830603be4b38f5a6b10cf534bf2258ad1ef62692",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:13",
+ "status": "ok",
+ "response_text": "{\"answer\": \"white\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The S22 tag sits on a white cylindrical barrel located behind C79 and Z69.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1336,
+  "output_tokens": 68
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjdtkVw2HuwxxxabRNH",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.365,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01666",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "2d150e62df9f984d17dc",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:05:25",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object E08 is partially hidden. Which of the listed objects is hiding part of it from the camera?\nOptions:\n1) C40\n2) P04\n3) F75\n4) L55",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:05:30",
+ "status": "ok",
+ "response_text": "{\"answer\": \"C40\", \"confidence\": 0.25, \"abstain\": false, \"reasoning_summary\": \"The image was withheld for this control condition, so this is an uninformed guess among four options with no visual evidence.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 483,
+  "output_tokens": 103
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjxth4AAjQigFekiMrj",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.099,
+ "attempts": 1,
+ "error": null
+}

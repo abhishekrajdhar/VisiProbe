@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01920",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "c83d9f81fcaf94d6aed0",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:03",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects X04 and C10, the other between objects S95 and E18. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between X04 and C10\n2) between S95 and E18",
+  "image_path": "images/s0070_a_full.png",
+  "image_sha256": "c29a119e22ce1e71c6b5adaef38ee957b4b61016fe8b1a4d2be772509b16761c",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:09",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.9, \"abstain\": true, \"reasoning_summary\": \"No tag labelled S95 appears anywhere in the image, so the second route cannot be evaluated.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1384,
+  "output_tokens": 134
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjQQqrRQBYe1ifqzAgp",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.714,
+ "attempts": 1,
+ "error": null
+}

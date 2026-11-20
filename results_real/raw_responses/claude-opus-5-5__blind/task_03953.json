@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03953",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "d6b3cdc594090ec7ecee",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:09:51",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object S31 and object J11, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:09:57",
+ "status": "ok",
+ "response_text": "{\"answer\": \"between 0.5 m and 1 m\", \"confidence\": 0.3, \"abstain\": false, \"reasoning_summary\": \"No image was provided (control condition), so this is a prior-based guess favoring a moderate clearance option rather than visual evidence.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 535,
+  "output_tokens": 89
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEkJa8AFK8pbALZp5GNv",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.753,
+ "attempts": 1,
+ "error": null
+}

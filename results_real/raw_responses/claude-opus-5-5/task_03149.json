@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03149",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "934b9cf7c493aa3f2876",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:00:43",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How much of object D38 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.\nOptions:\n1) none of it (fully visible)\n2) less than half of it\n3) more than half of it",
+  "image_path": "images/s0115_v0.png",
+  "image_sha256": "842c6f279f7a1109705634817a7366316b7bef1725e099ab27962395551e542e",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:00:49",
+ "status": "ok",
+ "response_text": "{\"answer\": \"less than half of it\", \"confidence\": 0.75, \"reasoning_summary\": \"D38's front face is mostly visible; only its top is partly covered by the yellow crate U03 and its lower edge slightly by C79 in front.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1382,
+  "output_tokens": 185
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjc7NDkAdX1EwVDwWQL",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.649,
+ "attempts": 1,
+ "error": null
+}

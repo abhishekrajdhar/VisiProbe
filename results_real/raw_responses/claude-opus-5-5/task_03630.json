@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03630",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "0b43d2fa83eebc21b777",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:50",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object A22 to the left of object M16?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0133_v1.png",
+  "image_sha256": "b016d5d65b3a1895f5f0da08c2aa3d8204914bb11437bd109324409c578cd68b",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:54",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.95, \"reasoning_summary\": \"The A22 crate sits in the centre of the image at roughly x=477, while M16 is on the top shelf at the left at roughly x=213, so A22 is to the right of M16.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 118
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjgx8V57yr76qArPB9d",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.919,
+ "attempts": 1,
+ "error": null
+}

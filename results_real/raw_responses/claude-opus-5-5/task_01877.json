@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01877",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "b205458750b83448827a",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:00",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object S76 is nearer to the camera than object V76. Is any part of V76 hidden behind S76 in this image?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0068_v1.png",
+  "image_sha256": "7689d668e566e71db5f5f032eca1b330a1cdae293724c91c9ec1e00bfd5394fb",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:07",
+ "status": "ok",
+ "response_text": "{\"answer\": \"2) no\", \"confidence\": 0.85, \"abstain\": false, \"reasoning_summary\": \"V76 sits on top of B24, and its outline ends above S76's top edge, so S76 covers part of B24 but none of V76.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1354,
+  "output_tokens": 188
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjQC4AdVN9A4e1Swk1G",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.712,
+ "attempts": 1,
+ "error": null
+}

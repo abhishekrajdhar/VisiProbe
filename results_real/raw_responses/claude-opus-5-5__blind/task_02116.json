@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02116",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "167a8570c36c4f40ba63",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:06:21",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged T44? Compare distances along the floor.\nOptions:\n1) G71\n2) W68\n3) B75\n4) Y36",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:06:27",
+ "status": "ok",
+ "response_text": "{\"answer\": \"G71\", \"confidence\": 0.25, \"abstain\": false, \"reasoning_summary\": \"The image was withheld for this control condition, so this is an uninformed guess among the four options rather than a reading of floor-grid distances to T44.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 487,
+  "output_tokens": 109
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk36HvUaZiH42BnfDwX",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.497,
+ "attempts": 1,
+ "error": null
+}

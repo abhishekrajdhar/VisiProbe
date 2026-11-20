@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01294",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "d5c8bf19680fdcc27823",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:04:46",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects M85 and M38 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:04:53",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.6, \"abstain\": false, \"reasoning_summary\": \"The image was withheld, so this is a prior-based guess that two tagged warehouse objects are usually separated by a gap rather than touching.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 458,
+  "output_tokens": 132
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjv8TCmgYfT6WSM9JVn",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.029,
+ "attempts": 1,
+ "error": null
+}

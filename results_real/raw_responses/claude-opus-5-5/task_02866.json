@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02866",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "0f65ee328c7e97589b19",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:00:08",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object C81 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0105_a_full.png",
+  "image_sha256": "4d41cd40981b79fac6e51d57d216abf64c9e45ba41d8cb0c31cc3a7613f3d6f1",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:00:12",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.95, \"abstain\": true, \"reasoning_summary\": \"No tag reading C81 appears anywhere in the image; the only visible tags are K94, U99, Z10, R88, H73, X58 and L08.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 127
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjZRaFmYb9YL1X7N6Dv",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.063,
+ "attempts": 1,
+ "error": null
+}

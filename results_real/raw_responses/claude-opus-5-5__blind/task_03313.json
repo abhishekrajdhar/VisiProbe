@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03313",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "ff75bbebcf04d377a4da",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:08:40",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object N19 is partially hidden. Which of the listed objects is hiding part of it from the camera?\nOptions:\n1) Y60\n2) D85\n3) W51\n4) L89",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:08:47",
+ "status": "ok",
+ "response_text": "{\"answer\": \"Y60\", \"confidence\": 0.25, \"abstain\": false, \"reasoning_summary\": \"The image was withheld for this control condition, so this is an uninformed guess among four options with no visual evidence used.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 484,
+  "output_tokens": 105
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEkDNjAXxAFce9DgWvaf",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.105,
+ "attempts": 1,
+ "error": null
+}

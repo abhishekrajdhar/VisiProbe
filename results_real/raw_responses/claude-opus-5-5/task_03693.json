@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03693",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "c42b1fbefdf7f8194136",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:57",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged H35?\nOptions:\n1) barrel\n2) partition screen\n3) cardboard box\n4) plastic crate",
+  "image_path": "images/s0136_a_full.png",
+  "image_sha256": "53a08a3c1218cf20bd063a66bbc221252a7a9839b1dbc34961312b2cf8434758",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:02:01",
+ "status": "ok",
+ "response_text": "{\"answer\": \"barrel\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The H35 tag sits on a red cylindrical drum, which is a barrel, standing in front of the D55 barrel.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1348,
+  "output_tokens": 79
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjhWCHhqGdu7mG2m6sY",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.926,
+ "attempts": 1,
+ "error": null
+}

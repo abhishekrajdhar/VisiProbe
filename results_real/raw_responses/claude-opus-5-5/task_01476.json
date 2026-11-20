@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01476",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "44eeb123e57122e4ee9c",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:23",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects R75 and U16 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0053_v2.png",
+  "image_sha256": "e1d7cba9b9bd44a310971ccda3cee6cedc9ca28c61ff67faa1405c39f0b4243a",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:28",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.85, \"abstain\": false, \"reasoning_summary\": \"Box R75 appears to rest directly on the top of barrel U16, with no visible gap between them.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1334,
+  "output_tokens": 107
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjMMJwFT4C3CKyYTjCo",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.077,
+ "attempts": 1,
+ "error": null
+}

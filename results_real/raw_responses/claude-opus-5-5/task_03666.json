@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03666",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "24a326ec95cc1bdb7350",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:52",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object V84 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0135_a_full.png",
+  "image_sha256": "c760ed0f6388713accdfe0ff48b1a6d387cbb2a66b1f3e845c3f36232c5e5f23",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:57",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.95, \"abstain\": true, \"reasoning_summary\": \"No tag reading V84 appears anywhere in the image; the visible tags are R72, T31, E37, T79, Z14, R62, H60 and L36.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 129
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjhAvfmWm5Ph1fLwqrR",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.524,
+ "attempts": 1,
+ "error": null
+}

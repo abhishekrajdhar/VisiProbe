@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02871",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "4fa46fd9b30bfdafc0a8",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:00:09",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: X85 or U99?\nOptions:\n1) X85\n2) U99",
+  "image_path": "images/s0105_v0.png",
+  "image_sha256": "20708bd16d407127b0906bd297ab42e9c913d36b49bd1fa75c5477adea727fb2",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:00:15",
+ "status": "ok",
+ "response_text": "{\"answer\": \"U99\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"U99's base sits higher in the image (around y\u2248320) than the base of C81, which carries X85 (around y\u2248385), so U99 is farther from the camera.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1335,
+  "output_tokens": 173
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjZY6R7nnsnyLUkSsuq",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 3.442,
+ "attempts": 1,
+ "error": null
+}

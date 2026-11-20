@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01542",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "6a750eca7c24c6e4cba9",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:26",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object C46 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0056_v0.png",
+  "image_sha256": "071a9fd168cd8fe605d08ee00325721971f2e995c7bc07ec2b37f1894bc2a8bc",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:31",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.93, \"abstain\": false, \"reasoning_summary\": \"The C46 box sits on top of the wooden pallet C37, not directly on the floor.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 66
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjMa7ss2v3j1XBy66oN",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.562,
+ "attempts": 1,
+ "error": null
+}

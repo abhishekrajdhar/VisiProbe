@@ -1,20 +1,20 @@
 {
- "n_tasks": 340,
- "n_scored": 340,
+ "n_tasks": 339,
+ "n_scored": 339,
  "n_no_response": 0,
  "n_base_scenes": 12,
  "simulated": true,
  "blind": false,
  "outcomes": {
-  "correct_answer": 311,
+  "correct_answer": 310,
   "correct_abstain": 29
  },
  "parse_status": {
-  "ok": 340
+  "ok": 339
  },
  "overall": {
-  "n": 340,
-  "k": 340,
+  "n": 339,
+  "k": 339,
   "value": 1.0,
   "ci95": [
    0.9888,
@@ -28,8 +28,8 @@
   "definition": "correct answer on answerable tasks or abstention on unobservable tasks"
  },
  "answer_accuracy": {
-  "n": 311,
-  "k": 311,
+  "n": 310,
+  "k": 310,
   "value": 1.0,
   "ci95": [
    0.9878,
@@ -43,8 +43,8 @@
   "definition": "exact match on answerable tasks; abstaining counts as wrong"
  },
  "reasoning_accuracy": {
-  "n": 290,
-  "k": 290,
+  "n": 289,
+  "k": 289,
   "value": 1.0,
   "ci95": [
    0.9869,
@@ -73,7 +73,7 @@
    0.0
   ],
   "n_control": 21,
-  "n_reasoning": 290,
+  "n_reasoning": 289,
   "low_n": true
  },
  "by_category": {
@@ -134,11 +134,11 @@
    ]
   },
   "spatial_reasoning": {
-   "n": 67,
-   "k": 67,
+   "n": 66,
+   "k": 66,
    "value": 1.0,
    "ci95": [
-    0.9458,
+    0.945,
     1.0
    ],
    "low_n": false,
@@ -160,11 +160,11 @@
    "low_n": false
   },
   "hard": {
-   "n": 98,
-   "k": 98,
+   "n": 97,
+   "k": 97,
    "value": 1.0,
    "ci95": [
-    0.9623,
+    0.9619,
     1.0
    ],
    "low_n": false
@@ -252,11 +252,11 @@
    "low_n": true
   },
   "left_of": {
-   "n": 19,
-   "k": 19,
+   "n": 18,
+   "k": 18,
    "value": 1.0,
    "ci95": [
-    0.8318,
+    0.8241,
     1.0
    ],
    "low_n": true
@@ -394,11 +394,11 @@
  },
  "by_evidence_condition": {
   "fully_observable": {
-   "n": 101,
-   "k": 101,
+   "n": 100,
+   "k": 100,
    "value": 1.0,
    "ci95": [
-    0.9634,
+    0.963,
     1.0
    ],
    "low_n": false
@@ -565,11 +565,11 @@
     "low_n": true
    },
    "hard": {
-    "n": 19,
-    "k": 19,
+    "n": 18,
+    "k": 18,
     "value": 1.0,
     "ci95": [
-     0.8318,
+     0.8241,
      1.0
     ],
     "low_n": true
@@ -609,8 +609,8 @@
   },
   "f1": 1.0,
   "abstention_accuracy": {
-   "n": 340,
-   "k": 340,
+   "n": 339,
+   "k": 339,
    "value": 1.0,
    "ci95": [
     0.9888,
@@ -619,7 +619,7 @@
    "low_n": false
   },
   "over_abstention_rate": {
-   "n": 311,
+   "n": 310,
    "k": 0,
    "value": 0.0,
    "ci95": [
@@ -642,13 +642,13 @@
    "abstained_when_unobservable": 29,
    "answered_when_unobservable": 0,
    "abstained_when_answerable": 0,
-   "answered_when_answerable": 311
+   "answered_when_answerable": 310
   }
  },
  "false_confident_answers": {
   "threshold": 0.8,
   "rate_overall": {
-   "n": 340,
+   "n": 339,
    "k": 0,
    "value": 0.0,
    "ci95": [
@@ -670,8 +670,8 @@
   "definition": "answers given with stated confidence >= 0.8 that are wrong (any answer to an unobservable task is wrong)"
  },
  "calibration": {
-  "n": 311,
-  "answered": 311,
+  "n": 310,
+  "answered": 310,
   "confidence_reported_rate": 1.0,
   "ece": 0.01,
   "brier": 0.0001,
@@ -682,7 +682,7 @@
    {
     "lo": 0.9,
     "hi": 1.0,
-    "n": 311,
+    "n": 310,
     "mean_confidence": 0.99,
     "accuracy": 1.0
    }
@@ -690,8 +690,8 @@
   "low_n": false
  },
  "risk_coverage": {
-  "n": 340,
-  "max_coverage": 0.9147,
+  "n": 339,
+  "max_coverage": 0.9145,
   "risk_at_max_coverage": 0.0,
   "aurc": 0.0,
   "curve": [
@@ -701,7 +701,7 @@
     "threshold": 0.99
    },
    {
-    "coverage": 0.0176,
+    "coverage": 0.0177,
     "risk": 0.0,
     "threshold": 0.99
    },
@@ -711,307 +711,302 @@
     "threshold": 0.99
    },
    {
-    "coverage": 0.0471,
+    "coverage": 0.0472,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.0618,
+    "coverage": 0.0619,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.0765,
+    "coverage": 0.0767,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.0912,
+    "coverage": 0.0914,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.1059,
+    "coverage": 0.1062,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.1206,
+    "coverage": 0.1209,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.1353,
+    "coverage": 0.1357,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.15,
+    "coverage": 0.1504,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.1647,
+    "coverage": 0.1652,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.1794,
+    "coverage": 0.1799,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.1941,
+    "coverage": 0.1947,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.2088,
+    "coverage": 0.2094,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.2235,
+    "coverage": 0.2242,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.2382,
+    "coverage": 0.2389,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.2529,
+    "coverage": 0.2537,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.2676,
+    "coverage": 0.2684,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.2824,
+    "coverage": 0.2832,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.2971,
+    "coverage": 0.2979,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.3118,
+    "coverage": 0.3127,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.3265,
+    "coverage": 0.3274,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.3412,
+    "coverage": 0.3422,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.3559,
+    "coverage": 0.3569,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.3706,
+    "coverage": 0.3717,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.3853,
+    "coverage": 0.3864,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.4,
+    "coverage": 0.4012,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.4147,
+    "coverage": 0.4159,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.4294,
+    "coverage": 0.4307,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.4441,
+    "coverage": 0.4454,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.4588,
+    "coverage": 0.4602,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.4735,
+    "coverage": 0.4749,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.4882,
+    "coverage": 0.4897,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.5029,
+    "coverage": 0.5044,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.5176,
+    "coverage": 0.5192,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.5324,
+    "coverage": 0.5339,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.5471,
+    "coverage": 0.5487,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.5618,
+    "coverage": 0.5634,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.5765,
+    "coverage": 0.5782,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.5912,
+    "coverage": 0.5929,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.6059,
+    "coverage": 0.6077,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.6206,
+    "coverage": 0.6224,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.6353,
+    "coverage": 0.6372,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.65,
+    "coverage": 0.6519,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.6647,
+    "coverage": 0.6667,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.6794,
+    "coverage": 0.6814,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.6941,
+    "coverage": 0.6962,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.7088,
+    "coverage": 0.7109,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.7235,
+    "coverage": 0.7257,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.7382,
+    "coverage": 0.7404,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.7529,
+    "coverage": 0.7552,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.7676,
+    "coverage": 0.7699,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.7824,
+    "coverage": 0.7847,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.7971,
+    "coverage": 0.7994,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.8118,
+    "coverage": 0.8142,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.8265,
+    "coverage": 0.8289,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.8412,
+    "coverage": 0.8437,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.8559,
+    "coverage": 0.8584,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.8706,
+    "coverage": 0.8732,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.8853,
+    "coverage": 0.8879,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.9,
+    "coverage": 0.9027,
     "risk": 0.0,
     "threshold": 0.99
    },
    {
-    "coverage": 0.9147,
-    "risk": 0.0,
-    "threshold": 0.99
-   },
-   {
-    "coverage": 0.9147,
+    "coverage": 0.9145,
     "risk": 0.0,
     "threshold": 0.99
    }
@@ -1030,31 +1025,31 @@
     "low_n": false
    },
    "0.50-0.75": {
-    "n": 100,
-    "k": 100,
-    "value": 1.0,
-    "ci95": [
-     0.963,
-     1.0
-    ],
-    "low_n": false
-   },
-   "0.75-0.90": {
-    "n": 56,
-    "k": 56,
-    "value": 1.0,
-    "ci95": [
-     0.9358,
-     1.0
-    ],
-    "low_n": false
-   },
-   "0.90-1.00": {
     "n": 101,
     "k": 101,
     "value": 1.0,
     "ci95": [
      0.9634,
+     1.0
+    ],
+    "low_n": false
+   },
+   "0.75-0.90": {
+    "n": 55,
+    "k": 55,
+    "value": 1.0,
+    "ci95": [
+     0.9347,
+     1.0
+    ],
+    "low_n": false
+   },
+   "0.90-1.00": {
+    "n": 100,
+    "k": 100,
+    "value": 1.0,
+    "ci95": [
+     0.963,
      1.0
     ],
     "low_n": false
@@ -1197,11 +1192,11 @@
     "low_n": false
    },
    "16+": {
-    "n": 104,
-    "k": 104,
+    "n": 103,
+    "k": 103,
     "value": 1.0,
     "ci95": [
-     0.9644,
+     0.964,
      1.0
     ],
     "low_n": false
@@ -1209,34 +1204,34 @@
   }
  },
  "camera_variation": {
-  "question_groups_with_2plus_views": 54,
+  "question_groups_with_2plus_views": 53,
   "consistently_correct": {
-   "n": 54,
-   "k": 54,
+   "n": 53,
+   "k": 53,
    "value": 1.0,
    "ci95": [
-    0.9336,
+    0.9324,
     1.0
    ],
    "low_n": false
   },
   "consistently_wrong": {
-   "n": 54,
+   "n": 53,
    "k": 0,
    "value": 0.0,
    "ci95": [
     0.0,
-    0.0664
+    0.0676
    ],
    "low_n": false
   },
   "viewpoint_dependent": {
-   "n": 54,
+   "n": 53,
    "k": 0,
    "value": 0.0,
    "ci95": [
     0.0,
-    0.0664
+    0.0676
    ],
    "low_n": false
   },
@@ -1252,11 +1247,11 @@
     "low_n": false
    },
    "v1": {
-    "n": 80,
-    "k": 80,
+    "n": 79,
+    "k": 79,
     "value": 1.0,
     "ci95": [
-     0.9542,
+     0.9536,
      1.0
     ],
     "low_n": false
@@ -1277,7 +1272,7 @@
  "confusion": {
   "expected_behavior_vs_outcome": {
    "answer": {
-    "correct_answer": 311
+    "correct_answer": 310
    },
    "abstain": {
     "correct_abstain": 29
@@ -1285,7 +1280,7 @@
   },
   "yes_no_reference_vs_prediction": {
    "yes": {
-    "yes": 47
+    "yes": 46
    },
    "no": {
     "no": 54
@@ -1307,7 +1302,7 @@
     "correct_answer": 21
    },
    "spatial_reasoning": {
-    "correct_answer": 67,
+    "correct_answer": 66,
     "correct_abstain": 17
    }
   }

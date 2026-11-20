@@ -218,22 +218,182 @@ summary = {
     "revalidate_last_line": (LOGS / "06_revalidate_from_disk.txt").read_text(errors="replace").strip().splitlines()[-1],
     "scenes": rep["scenes"], "questions": {k: v for k, v in rep["questions"].items() if not k.startswith("by_")},
     "benchmark": rep["benchmark"], "language_prior_audit": {k: v for k, v in rep["language_prior_audit"].items() if k != "templates"},
+    "duplicate_tasks": len(tasks) - len({t["source_id"] for t in tasks}),
+    "duplicate_image_question_pairs": len(tasks) - len({(t["image_path"], t["question"]) for t in tasks}),
     "validator_selftest": st, "evaluation_config": EVAL, "real_model_keys_present": have,
     "leaderboard": json.loads(board.read_text())["leaderboard"] if board.exists() else None,
     "archives_mb": {p.name: round(p.stat().st_size / 1e6, 1) for p in sorted(OUT.glob("visiprobe_*.zip"))},
 }
 (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
-print(json.dumps({k: summary[k] for k in ("total_minutes", "pytest_last_line", "smoke_last_line", "revalidate_last_line", "archives_mb")}, indent=1))
+print(json.dumps({k: summary[k] for k in ("total_minutes", "pytest_last_line", "smoke_last_line", "revalidate_last_line", "duplicate_tasks", "archives_mb")}, indent=1))
 print("failed steps:", [k for k, v in STEPS.items() if v["exit_code"] != 0] or "none")"""),
 ]
 
 
-def build() -> Path:
+V3_TASKS_SHA256 = "e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d"
+
+CELLS_EVAL = [
+    ("md", """# VisiProbe: real-model evaluation on Kaggle
+
+Evaluates real multimodal models on the **verified v3 build** (150 scenes, 745 images, 4,065 tasks). Nothing is
+generated or changed here; the dataset is read from the output of the `visiprobe-full-build` notebook and refused if
+its task file does not match the frozen hash.
+
+**Attach before running**
+1. *Add input > Notebooks*: `visiprobe-full-build` (provides `visiprobe_dataset.zip`).
+2. *Add input > Datasets*: `visiprobe-src` (the source tree, including `protocol/`).
+3. *Add-ons > Secrets*: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` (any subset), each switched on for
+   this notebook. Keys are read into environment variables and never written to disk or printed.
+
+**What runs**
+1. `check-providers`: one small real request per model (credentials, model id, image transmission, parsing, cache,
+   failure log). Models that do not pass are not evaluated.
+2. A 60-task **development** subset, for debugging the parser and settings. Costs 60 requests per model.
+   Results go to `results_real_dev/`.
+3. Only if `RUN_TEST_PILOT = True` **and** a frozen protocol file exists in the source: the 300-task held-out pilot,
+   the same 300 tasks with the image withheld, the failure taxonomy and the report. Results go to `results_real/`.
+
+Simulated models are never run here. Accelerator: off."""),
+    ("code", """import glob, hashlib, json, os, shutil, subprocess, sys, time
+from pathlib import Path
+
+RUN_TEST_PILOT = False               # set True only after the dev run looks clean and the protocol is frozen
+PROTOCOL = "protocol/eval_protocol_v1.json"
+DEV_SUBSET = "protocol/subsets/dev_debug_60_seed7.json"
+TEST_SUBSET = "protocol/subsets/test_pilot_300_seed7.json"
+EXPECTED_TASKS_SHA256 = "%s"
+
+ON_KAGGLE = Path("/kaggle/working").exists()
+OUT = Path("/kaggle/working") if ON_KAGGLE else Path(os.environ.get("VISIPROBE_NB_OUT", "visiprobe_eval_out")).resolve()
+WORK = (Path("/kaggle/temp") if ON_KAGGLE else OUT / "_work") / "VisiProbe"
+LOGS = OUT / "logs"
+LOGS.mkdir(parents=True, exist_ok=True)
+T_START = time.time()
+
+if not (WORK / "pyproject.toml").exists():
+    WORK.parent.mkdir(parents=True, exist_ok=True)
+    local = os.environ.get("VISIPROBE_SRC")
+    if local:
+        shutil.copytree(local, WORK, ignore=shutil.ignore_patterns(".venv*", ".git", "dataset*", "results*", "kaggle_run", "dist", "__pycache__", "*.egg-info"))
+    else:
+        found = glob.glob("/kaggle/input/**/pyproject.toml", recursive=True)
+        if not found:
+            raise SystemExit("Source not found: attach the 'visiprobe-src' dataset")
+        shutil.copytree(Path(found[0]).parent, WORK)
+os.chdir(WORK)
+
+DATA = WORK / "dataset_v3"
+if not (DATA / "questions" / "tasks.jsonl").exists():
+    local_data = os.environ.get("VISIPROBE_DATASET_V3")
+    if local_data:
+        os.symlink(local_data, DATA)
+    else:
+        zips = glob.glob("/kaggle/input/**/visiprobe_dataset.zip", recursive=True)
+        if not zips:
+            raise SystemExit("v3 dataset not found: attach the 'visiprobe-full-build' notebook output")
+        shutil.unpack_archive(zips[0], str(DATA))
+sha = hashlib.sha256((DATA / "questions" / "tasks.jsonl").read_bytes()).hexdigest()
+if sha != EXPECTED_TASKS_SHA256:
+    raise SystemExit(f"Refusing to evaluate: tasks.jsonl sha256 {sha[:16]} is not the verified v3 build ({EXPECTED_TASKS_SHA256[:16]})")
+print("verified v3 dataset:", DATA, "| outputs:", OUT)
+
+STEPS = {}
+PY = sys.executable
+VP = f"{PY} -m visiprobe.cli"
+RES = OUT / "results_real_dev"        # smoke checks and the development run
+PILOT = OUT / "results_real"         # held-out pilot only
+COMMON = f"--config configs/v3.yaml --eval-config configs/eval.yaml --results {RES}"
+COMMON_PILOT = f"--config configs/v3.yaml --eval-config configs/eval.yaml --results {PILOT}"
+def run(name, cmd, tail=20):
+    t0 = time.time()
+    log = LOGS / f"{name}.txt"
+    with open(log, "w") as fh:
+        proc = subprocess.run(cmd, shell=True, stdout=fh, stderr=subprocess.STDOUT, cwd=WORK)
+    STEPS[name] = {"seconds": round(time.time() - t0, 1), "exit_code": proc.returncode}
+    lines = [l for l in log.read_text(errors="replace").splitlines() if "pybullet build time" not in l]
+    print("\\n".join(lines[-tail:]))
+    print(f"--- [{name}] exit {proc.returncode} in {STEPS[name]['seconds']} s")
+    return proc.returncode""" % V3_TASKS_SHA256),
+    ("code", """if os.environ.get("VISIPROBE_SKIP_INSTALL") != "1":
+    run("00_install", f"{PY} -m pip install -q -e . 'anthropic>=1.0'", tail=3)
+try:
+    from kaggle_secrets import UserSecretsClient
+    secrets = UserSecretsClient()
+    for name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
+        try:
+            os.environ[name] = secrets.get_secret(name)
+        except Exception:
+            pass
+except Exception:
+    pass
+HAVE = [k for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY") if os.environ.get(k)]
+print("credentials present for:", HAVE or "NONE - attach Kaggle Secrets to this notebook")"""),
+    ("md", """## 1. Provider smoke checks (one real request per model)"""),
+    ("code", """rc_check = run("01_check_providers", f"{VP} check-providers --eval-config configs/eval.yaml --results {RES}", tail=40)
+checks = json.loads((RES / "provider_checks.json").read_text())["checks"] if (RES / "provider_checks.json").exists() else {}
+PASSED = [k for k, v in checks.items() if v.get("passed")]
+print("models that passed:", PASSED or "none")"""),
+    ("md", """## 2. Development subset (60 tasks): debug the parser and settings here, never on the test split"""),
+    ("code", """if PASSED:
+    models = ",".join(PASSED)
+    run("02_dev_run", f"{VP} evaluate {COMMON} --subset {DEV_SUBSET} --models {models}", tail=12)
+    run("03_dev_metrics", f"{VP} metrics --eval-config configs/eval.yaml --results {RES}", tail=12)
+    for name in PASSED:
+        p = RES / "predictions" / f"{name}.jsonl"
+        if p.exists():
+            rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+            from collections import Counter
+            print(name, "| outcomes:", dict(Counter(r["outcome"] for r in rows)), "| parse:", dict(Counter(r["parse_status"] for r in rows)),
+                  "| failures:", dict(Counter(r["failure_type"] for r in rows if r["failure_type"])))
+            for r in [r for r in rows if r["parse_status"] not in ("ok",)][:5]:
+                print("   unparsed:", r["task_id"], "|", r["parse_status"], "|", str(r.get("answer_raw"))[:120])
+else:
+    print("No model passed the smoke check: nothing was evaluated.")"""),
+    ("md", """## 3. Held-out pilot (300 tasks), only under a frozen protocol
+
+Freeze the protocol locally after reviewing the dev run, commit it, and rebuild the `visiprobe-src` dataset:
+
+```
+visiprobe freeze-protocol --config configs/v3.yaml --eval-config configs/eval.yaml \\
+    --subset protocol/subsets/test_pilot_300_seed7.json --out protocol/eval_protocol_v1.json
+```"""),
+    ("code", """if RUN_TEST_PILOT and PASSED and (WORK / PROTOCOL).exists():
+    models = ",".join(PASSED)
+    # The pilot gets its own results folder, so development predictions never appear in its tables. The gate
+    # looks for a passing check in the folder being written to, so the one-request check is repeated there.
+    P = COMMON_PILOT
+    run("04_check_providers_pilot", f"{VP} check-providers --eval-config configs/eval.yaml --results {PILOT} --models {models}", tail=20)
+    run("05_test_pilot", f"{VP} evaluate {P} --subset {TEST_SUBSET} --protocol {PROTOCOL} --models {models}", tail=12)
+    run("06_test_pilot_blind", f"{VP} evaluate {P} --subset {TEST_SUBSET} --protocol {PROTOCOL} --models {models} --blind", tail=12)
+    run("07_report", f"{VP} report {P}", tail=3)
+    run("08_metrics", f"{VP} metrics --eval-config configs/eval.yaml --results {PILOT}", tail=14)
+else:
+    why = "RUN_TEST_PILOT is False" if not RUN_TEST_PILOT else "no model passed the smoke check" if not PASSED else f"{PROTOCOL} is missing"
+    print("Held-out pilot NOT run:", why)"""),
+    ("code", """summary = {"steps": STEPS, "credentials_present_for": HAVE, "provider_checks": {k: {"passed": v.get("passed"), "steps": {s: d.get("ok") for s, d in v.get("steps", {}).items()},
+                                                                               "model_version_reported": (v.get("steps", {}).get("request") or {}).get("model_version_reported"),
+                                                                               "usage": (v.get("steps", {}).get("request") or {}).get("usage")} for k, v in checks.items()},
+           "ran_test_pilot": bool(RUN_TEST_PILOT and PASSED and (WORK / PROTOCOL).exists()), "total_minutes": round((time.time() - T_START) / 60, 1)}
+for folder in ("results_real_dev", "results_real"):
+    board = OUT / folder / "metrics" / "summary.json"
+    if board.exists():
+        data = json.loads(board.read_text())
+        summary[folder] = {"leaderboard": data["leaderboard"], "not_run": data.get("not_run"),
+                           "runs": {k: {x: v.get(x) for x in ("status", "model", "model_versions_reported", "n_tasks", "n_scored", "failures", "tokens", "subset")} for k, v in data["runs"].items()}}
+        shutil.make_archive(str(OUT / folder), "zip", root_dir=str(OUT / folder))
+        shutil.rmtree(OUT / folder / "raw_responses", ignore_errors=True)       # kept inside the zip
+(OUT / "eval_summary.json").write_text(json.dumps(summary, indent=1, default=str))
+print(json.dumps({k: summary[k] for k in ("credentials_present_for", "ran_test_pilot", "total_minutes")}, indent=1))
+print("failed steps:", [k for k, v in STEPS.items() if v["exit_code"] != 0] or "none")"""),
+]
+
+
+def _write(cells, name: str) -> Path:
     nb = nbf.v4.new_notebook()
     nb.metadata = {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                    "language_info": {"name": "python"}}
-    nb.cells = [nbf.v4.new_markdown_cell(src) if kind == "md" else nbf.v4.new_code_cell(src) for kind, src in CELLS]
-    out = Path(__file__).resolve().parent.parent / "notebooks" / "visiprobe_kaggle.ipynb"
+    nb.cells = [nbf.v4.new_markdown_cell(src) if kind == "md" else nbf.v4.new_code_cell(src) for kind, src in cells]
+    out = Path(__file__).resolve().parent.parent / "notebooks" / name
     out.parent.mkdir(exist_ok=True)
     nbf.write(nb, str(out))
     nbf.validate(nbf.read(str(out), as_version=4))
@@ -241,10 +401,15 @@ def build() -> Path:
     return out
 
 
-def dry_run() -> None:
+def build() -> Path:
+    _write(CELLS_EVAL, "visiprobe_eval_kaggle.ipynb")
+    return _write(CELLS, "visiprobe_kaggle.ipynb")
+
+
+def dry_run(cells=None) -> None:
     """Execute the code cells in one namespace, exactly as Jupyter would, without Jupyter."""
     ns: dict = {"__name__": "__main__"}
-    for i, (kind, src) in enumerate(CELLS):
+    for i, (kind, src) in enumerate(cells or CELLS):
         if kind == "code":
             print(f"\n===== cell {i} =====")
             exec(compile(src, f"<cell {i}>", "exec"), ns)
@@ -254,3 +419,5 @@ if __name__ == "__main__":
     build()
     if "--dry-run" in sys.argv:
         dry_run()
+    if "--dry-run-eval" in sys.argv:
+        dry_run(CELLS_EVAL)

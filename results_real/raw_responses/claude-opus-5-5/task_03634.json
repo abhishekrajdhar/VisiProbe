@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03634",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "49e9945783acf3f2bfd7",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:50",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: W86, Z71, V84, Y98?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": "images/s0133_v2.png",
+  "image_sha256": "2567d83e21894b3db00b7fa7e38c2db7a4285cac6a83d7678b205f128121027d",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:02:03",
+ "status": "ok",
+ "response_text": "{\"answer\":\"5\",\"confidence\":0.4,\"abstain\":false,\"reasoning_summary\":\"Y98 is behind T54 and W86 is behind G91 on the shelf, Z71's top is covered by X48, and V84 is overlapped by X22 and by Y05's orange cylinder, so I count all four as partly hidden; counting stacked boxes as hiding the box below is a judgement call, so confidence is limited.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1363,
+  "output_tokens": 808
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjh4XhXJkAJZz4APRRH",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 9.772,
+ "attempts": 1,
+ "error": null
+}

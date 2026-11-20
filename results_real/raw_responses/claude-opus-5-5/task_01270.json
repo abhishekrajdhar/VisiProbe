@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01270",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "1f0896bc0239ac67c4d3",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:04",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object T12?\nOptions:\n1) white\n2) red\n3) yellow\n4) green",
+  "image_path": "images/s0046_v0.png",
+  "image_sha256": "652fc5a30af3ce161a8d64fcb06ec85b7dddc33937d99c6fa082e52a4304de14",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:08",
+ "status": "ok",
+ "response_text": "{\"answer\": \"white\", \"confidence\": 0.93, \"abstain\": false, \"reasoning_summary\": \"The tag T12 sits on a white/light grey open crate on the left side of the scene.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1336,
+  "output_tokens": 65
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjKutT5qG8CF1aVDmJk",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.758,
+ "attempts": 1,
+ "error": null
+}

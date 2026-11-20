@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01982",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "791a3ebd5d3f9b393108",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:06:00",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged X83?\nOptions:\n1) mobile robot\n2) partition screen\n3) plastic crate\n4) wooden pallet",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:06:07",
+ "status": "ok",
+ "response_text": "{\"answer\": \"wooden pallet\", \"confidence\": 0.28, \"abstain\": false, \"reasoning_summary\": \"The image was withheld, so I could not check tag X83; this is a guess based only on wooden pallets being common in a warehouse.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 475,
+  "output_tokens": 147
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk1YYSB9T7dJ6jCje8j",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.451,
+ "attempts": 1,
+ "error": null
+}

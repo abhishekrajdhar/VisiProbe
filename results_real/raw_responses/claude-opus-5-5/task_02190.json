@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02190",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "7fe0843422a4f6b90a47",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:53",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged W11?\nOptions:\n1) barrel\n2) wooden pallet\n3) mobile robot\n4) partition screen",
+  "image_path": "images/s0080_a_full.png",
+  "image_sha256": "e77a8502d5801a940ff05f9d26e5c91247cd94050922b4c58676d635355dfe3f",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:58",
+ "status": "ok",
+ "response_text": "{\"answer\": \"barrel\", \"confidence\": 0.97, \"abstain\": false, \"reasoning_summary\": \"The W11 tag sits directly on a yellow cylindrical drum to the right of the stacked boxes.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1349,
+  "output_tokens": 74
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjTypKJFWSa3wMXPRvY",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.794,
+ "attempts": 1,
+ "error": null
+}

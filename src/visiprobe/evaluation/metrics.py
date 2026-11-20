@@ -132,6 +132,7 @@ def compute_metrics(preds: List[Dict[str, Any]], confident: float = 0.8, n_boot:
         "simulated": bool(preds and preds[0].get("simulated")), "blind": bool(preds and preds[0].get("blind")),
         "outcomes": dict(Counter(r["outcome"] for r in preds)),
         "parse_status": dict(Counter(r["parse_status"] for r in preds)),
+        "failures": dict(Counter(r.get("failure_type") for r in preds if r.get("failure_type"))),
     }
     out["overall"] = {**acc(rows), "ci95_cluster_bootstrap": _boot_acc(rows, n_boot),
                       "definition": "correct answer on answerable tasks or abstention on unobservable tasks"}
@@ -156,6 +157,71 @@ def compute_metrics(preds: List[Dict[str, Any]], confident: float = 0.8, n_boot:
             if boot:
                 table[name]["ci95_cluster_bootstrap"] = _boot_acc(sub, n_boot)
         return table
+
+    # ---- chance levels differ between capabilities (2 to 5 options), so raw accuracies are not directly comparable
+    def chance_of(sub):
+        return sum(1.0 / max(r.get("n_options") or 2, 1) for r in sub) / len(sub) if sub else None
+
+    def corrected(sub):
+        if not sub:
+            return {"n": 0, "accuracy": None, "chance": None, "chance_corrected": None}
+        a, c = sum(r["correct"] for r in sub) / len(sub), chance_of(sub)
+        return {"n": len(sub), "accuracy": round(a, 4), "chance": round(c, 4),
+                "chance_corrected": round((a - c) / (1 - c), 4) if c < 1 else None, "low_n": len(sub) < MIN_N}
+
+    def kappa(correct, n, chance_sum):
+        if not n:
+            return np.nan
+        c = chance_sum / n
+        return (correct / n - c) / (1 - c) if c < 1 else np.nan
+
+    out["chance_corrected"] = {"reasoning": corrected(reasoning), "recognition_control": corrected(control),
+                               "by_category": {c: corrected([r for r in answerable if r["category"] == c])
+                                               for c in sorted({r["category"] for r in answerable})},
+                               "definition": "(accuracy - chance) / (1 - chance), chance = mean of 1 / number of options"}
+    versus = {}
+    for cat in CATEGORIES:
+        sub = [r for r in answerable if r["category"] in (cat, CONTROL_CATEGORY)]
+        n_cat = sum(1 for r in sub if r["category"] == cat)
+        if not control or not n_cat:
+            continue
+        is_c = lambda r: r["category"] == CONTROL_CATEGORY  # noqa: E731
+        cols = [lambda r: float(r["correct"] and is_c(r)), lambda r: float(is_c(r)),
+                lambda r: (1.0 / (r.get("n_options") or 2)) if is_c(r) else 0.0,
+                lambda r: float(r["correct"] and not is_c(r)), lambda r: float(not is_c(r)),
+                lambda r: 0.0 if is_c(r) else (1.0 / (r.get("n_options") or 2))]
+        raw = sum(r["correct"] for r in control) / len(control) - sum(r["correct"] for r in sub if r["category"] == cat) / n_cat
+        k_c, k_r = corrected(control)["chance_corrected"], corrected([r for r in sub if r["category"] == cat])["chance_corrected"]
+        versus[cat] = {
+            "n_control": len(control), "n_capability": n_cat, "low_n": min(len(control), n_cat) < MIN_N,
+            "difference": round(raw, 4),
+            "difference_ci95": cluster_bootstrap(sub, lambda t: (t[0] / t[1] - t[3] / t[4]) if t[1] and t[4] else np.nan, cols, n_boot),
+            "chance_corrected_difference": round(k_c - k_r, 4) if k_c is not None and k_r is not None else None,
+            "chance_corrected_difference_ci95": cluster_bootstrap(sub, lambda t: kappa(t[0], t[1], t[2]) - kappa(t[3], t[4], t[5]), cols, n_boot)}
+    out["recognition_vs_capability"] = versus
+
+    # ---- failures are never scored; this is the accuracy if every failed call is counted as wrong
+    out["strict_overall"] = {**prop(sum(1 for r in rows if r["correct"]), len(preds)),
+                             "definition": "correct / all tasks sent, counting failed calls as wrong"}
+    wsum = sum(r.get("sample_weight", 1.0) for r in rows)
+    out["overall_weighted"] = {"value": round(sum(r.get("sample_weight", 1.0) for r in rows if r["correct"]) / wsum, 4) if wsum else None,
+                               "uses_design_weights": any(abs(r.get("sample_weight", 1.0) - 1.0) > 1e-9 for r in rows),
+                               "definition": "overall score re-weighted to the benchmark's mix of capability x answerability"}
+    answered = [r for r in answerable if not r["abstain"] and r["outcome"] != "invalid"]
+    out["coverage"] = {"on_answerable": prop(len(answered), len(answerable)),
+                       "selective_accuracy": prop(sum(1 for r in answered if r["correct"]), len(answered)),
+                       "definition": "share of answerable tasks that received an answer, and accuracy among those"}
+    out["by_view"] = by("view", answerable)
+    out["by_observability"] = {
+        "fully_observable": acc([r for r in answerable if r["evidence_condition"] == "fully_observable"]),
+        "partially_observable": acc([r for r in answerable if r["evidence_condition"] == "partially_observable"]),
+        "unobservable_abstained": prop(sum(1 for r in unobs if r["abstain"]), len(unobs)),
+        "full_minus_partial_ci95": cluster_bootstrap(
+            answerable, lambda t: (t[0] / t[1] - t[2] / t[3]) if t[1] and t[3] else np.nan,
+            [lambda r: float(r["correct"] and r["evidence_condition"] == "fully_observable"),
+             lambda r: float(r["evidence_condition"] == "fully_observable"),
+             lambda r: float(r["correct"] and r["evidence_condition"] == "partially_observable"),
+             lambda r: float(r["evidence_condition"] == "partially_observable")], n_boot)}
 
     out["by_category"] = by("category", answerable, boot=True)
     out["by_difficulty"] = by("difficulty", answerable)
@@ -300,11 +366,19 @@ def compare_models(a: List[Dict[str, Any]], b: List[Dict[str, Any]], n_boot: int
 
 def leaderboard_row(run_id: str, m: Dict[str, Any], run: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     cat = m["by_category"]
+    run = run or {}
 
     def v(d):
         return d.get("value") if d else None
     return {
-        "run_id": run_id, "model": (run or {}).get("model", run_id), "provider": (run or {}).get("provider"),
+        "run_id": run_id, "model": run.get("model", run_id), "provider": run.get("provider"),
+        "kind": "simulated" if m["simulated"] else "real",
+        "status": run.get("status") or ("completed" if not m["n_no_response"] else "incomplete"),
+        "failures": m.get("failures", {}), "n_tasks": m["n_tasks"],
+        "strict_overall": m["strict_overall"]["value"], "overall_weighted": m["overall_weighted"]["value"],
+        "reasoning_chance_corrected": m["chance_corrected"]["reasoning"]["chance_corrected"],
+        "recognition_chance_corrected": m["chance_corrected"]["recognition_control"]["chance_corrected"],
+        "coverage": m["coverage"]["on_answerable"]["value"],
         "simulated": m["simulated"], "blind": m["blind"], "n_scored": m["n_scored"], "n_no_response": m["n_no_response"],
         "overall": v(m["overall"]), "overall_ci95": m["overall"].get("ci95_cluster_bootstrap") or m["overall"].get("ci95"),
         "answer_accuracy": v(m["answer_accuracy"]), "reasoning_accuracy": v(m["reasoning_accuracy"]),
@@ -331,14 +405,40 @@ def summarize(results_root: Path, eval_cfg: Dict[str, Any]) -> Dict[str, Any]:
         m = compute_metrics(rows, float(eval_cfg.get("confident_threshold", 0.8)), n_boot)
         metrics[rid] = m
         write_json(results_root / "metrics" / f"{rid}.json", m)
-        board.append(leaderboard_row(rid, m, runs.get(rid)))
+        row = leaderboard_row(rid, m, runs.get(rid))
+        # where the scored tasks come from: development results must never be read as held-out results
+        row["task_split"] = "+".join(sorted({str(r.get("split")) for r in rows}))
+        row["held_out"] = row["task_split"] == "test"
+        row["subset"] = ((runs.get(rid) or {}).get("subset") or {}).get("name")
+        board.append(row)
     board.sort(key=lambda r: (r["blind"], -(r["overall"] or 0)))
     names = [r["run_id"] for r in board if not r["blind"]]
-    comparisons = {f"{a}__vs__{b}": compare_models(preds[a], preds[b], n_boot)
-                   for i, a in enumerate(names) for b in names[i + 1:]}
+    comparisons = {}
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            c = compare_models(preds[a], preds[b], n_boot)
+            ids_a, ids_b = {r["task_id"] for r in preds[a]}, {r["task_id"] for r in preds[b]}
+            c["same_task_set"] = ids_a == ids_b            # a comparison on different subsets must say so
+            c["tasks_only_in_a"], c["tasks_only_in_b"] = len(ids_a - ids_b), len(ids_b - ids_a)
+            comparisons[f"{a}__vs__{b}"] = c
+    # image versus image-withheld control for the same model: how much of the score needs the picture
+    image_vs_blind = {}
+    for name in names:
+        twin = f"{name}__blind"
+        if twin in preds:
+            keep = lambda rs: [r for r in rs if r["expected_behavior"] == "answer"]  # noqa: E731
+            entry = {"all_answerable": compare_models(keep(preds[name]), keep(preds[twin]), n_boot)}
+            for cat in sorted({r["category"] for r in preds[name]}):
+                entry[cat] = compare_models([r for r in keep(preds[name]) if r["category"] == cat],
+                                            [r for r in keep(preds[twin]) if r["category"] == cat], n_boot)
+            image_vs_blind[name] = entry
+    not_run = [{"run_id": k, "reason": v.get("reason"), "provider": v.get("provider"), "model": v.get("model")}
+               for k, v in runs.items() if v.get("status") == "skipped" and k not in preds]
     real = [r for r in board if not r["simulated"]]
-    summary = {"leaderboard": board, "comparisons": comparisons, "runs": runs,
+    summary = {"leaderboard": board, "comparisons": comparisons, "image_vs_blind": image_vs_blind, "not_run": not_run,
+               "runs": runs,
                "contains_real_model_results": bool(real),
+               "real_runs_not_held_out": [r["run_id"] for r in real if not r["held_out"]],
                "all_simulated": bool(board) and not real,
                "warning": None if real else "Every run in this summary comes from the SIMULATED mock provider. "
                                             "These numbers test the software only; they are not experimental findings."}

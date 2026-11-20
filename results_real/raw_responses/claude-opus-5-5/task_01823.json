@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01823",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "51f62eeaf8bb992fe611",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:56",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object P01?\nOptions:\n1) red\n2) green\n3) white\n4) purple",
+  "image_path": "images/s0066_v1.png",
+  "image_sha256": "1ef05dfcd5194ce08956d561b9398d0cc1504c9baf017691667226fd2e91a1fb",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:01",
+ "status": "ok",
+ "response_text": "{\"answer\": \"red\", \"confidence\": 0.97, \"abstain\": false, \"reasoning_summary\": \"The P01 tag sits on a red box stacked on top of box B13.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1335,
+  "output_tokens": 60
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjPrk4GHBHWSwCweTs6",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.277,
+ "attempts": 1,
+ "error": null
+}

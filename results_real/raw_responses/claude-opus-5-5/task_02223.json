@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02223",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "b8dfcc09a0d09494bf87",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:59:04",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: K59 or F54?\nOptions:\n1) K59\n2) F54",
+  "image_path": "images/s0081_v0.png",
+  "image_sha256": "2368e1f3893ef14612a4ca98b7ad97ca6fbc1b5ad0b0c92bbd64d83d8a24b1ce",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:59:08",
+ "status": "ok",
+ "response_text": "{\"answer\": \"F54\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"F54 sits higher in the image, farther back on the floor grid than K59, which is in the foreground at right.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1335,
+  "output_tokens": 73
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjUkf5m8T7DoqqRUkfL",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.542,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03737",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "4c8e794863ba1ac2b3e2",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:02:01",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How much of object X82 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.\nOptions:\n1) none of it (fully visible)\n2) less than half of it\n3) more than half of it",
+  "image_path": "images/s0137_v1.png",
+  "image_sha256": "babf5cb9f3819e8dcef8973c5f970d8cdb7ce239d90734c0070834e19b3e1dcf",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:02:04",
+ "status": "ok",
+ "response_text": "{\"answer\": \"none of it (fully visible)\", \"confidence\": 0.85, \"abstain\": false, \"reasoning_summary\": \"The X82 box sits on top of barrel D27 in front of the shelf, and no other object overlaps its outline from the camera's view.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1382,
+  "output_tokens": 134
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjhj3hk57ooTviMjLZR",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.069,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02025",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "72c2a8a3d2e327248fe1",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:06:09",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object A14? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) B29\n2) nothing\n3) X27\n4) L09",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:06:16",
+ "status": "ok",
+ "response_text": "{\"answer\": \"B29\", \"confidence\": 0.25, \"abstain\": false, \"reasoning_summary\": \"The image was withheld for this control condition, so this is a guess from the question text alone with no visual evidence about what sits on A14.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 488,
+  "output_tokens": 181
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk2D4S81da4twLWkxkr",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.667,
+ "attempts": 1,
+ "error": null
+}

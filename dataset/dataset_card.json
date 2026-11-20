@@ -7,13 +7,13 @@
  "base_seed": 20261120,
  "base_scenes": 12,
  "images": 60,
- "tasks": 340,
+ "tasks": 339,
  "categories": {
   "occlusion_reasoning": 91,
   "recognition_control": 21,
   "geometric_reasoning": 76,
   "physical_reasoning": 68,
-  "spatial_reasoning": 84
+  "spatial_reasoning": 83
  },
  "render_backend": "numpy",
  "image_size": [

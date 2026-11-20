@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03988",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "2636ab0908de5e458f13",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:02:25",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object N28? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": "images/s0147_a_full.png",
+  "image_sha256": "aab3eb545f9d1de16329aa139b463ac8852ec33b0e3bf842f8ba6669f0c6ce3f",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:02:28",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.95, \"abstain\": true, \"reasoning_summary\": \"No tag reading N28 appears anywhere in the image; the visible tags are R63, E57, D85, G29, U17, L46, F35 and U01.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1360,
+  "output_tokens": 130
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjjVc8D3iAnT5GQCmHk",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.795,
+ "attempts": 1,
+ "error": null
+}

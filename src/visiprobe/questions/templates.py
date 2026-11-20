@@ -959,7 +959,10 @@ CONTROL_CATEGORY = "recognition_control"
 
 
 def propose(template: str, gv: GTView, rng: np.random.Generator, cfg: dict) -> List[Candidate]:
-    cands = TEMPLATES[template].propose(gv, rng, cfg)
-    for c in cands:
+    out, seen = [], set()
+    for c in TEMPLATES[template].propose(gv, rng, cfg):
         c.template = template
-    return cands
+        if c.key() not in seen:          # the same object tuple proposed twice would become two identical tasks
+            seen.add(c.key())
+            out.append(c)
+    return out

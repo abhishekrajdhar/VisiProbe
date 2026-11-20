@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00331",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "115323511195c3cd2f09",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:55:36",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How much of object W41 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.\nOptions:\n1) none of it (fully visible)\n2) less than half of it\n3) more than half of it",
+  "image_path": "images/s0011_v2.png",
+  "image_sha256": "e9efb7459df70de5eb7e294313a2a8f2121ac4a90aa274456a2869e71ece45c9",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:55:41",
+ "status": "ok",
+ "response_text": "{\"answer\": \"none of it (fully visible)\", \"confidence\": 0.93, \"abstain\": false, \"reasoning_summary\": \"The W41 box on the right side stands alone on open floor with no objects between it and the camera, so its whole outline is visible.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1382,
+  "output_tokens": 110
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjDTCS6NzzYKPqEsm3G",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.063,
+ "attempts": 1,
+ "error": null
+}

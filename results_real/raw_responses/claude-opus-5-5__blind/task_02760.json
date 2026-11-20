@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02760",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "f33f67f096a376367182",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:07:35",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged T08 drive straight through the gap between object T79 and object S02, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:07:41",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.55, \"abstain\": false, \"reasoning_summary\": \"No image was provided, so this is a guess from the question text alone: a 0.10 m margin on each side is strict, which slightly favours no.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 542,
+  "output_tokens": 148
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk8WgFj1m2Hv3hkmStk",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.165,
+ "attempts": 1,
+ "error": null
+}

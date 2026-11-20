@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03472",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "ae2537f7bcdc8614aaeb",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:27",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object W80 to the left of object T29?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0127_v1.png",
+  "image_sha256": "a2941340fa684982d7193d76ad9b907486d7b52f4912eda6dd3e44b673d370e6",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:31",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.96, \"abstain\": false, \"reasoning_summary\": \"The blue barrel tagged W80 sits at about x\u2248200, to the left of the blue barrel tagged T29 at about x\u2248330.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 83
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjfHtZZB7Jn87iwjX6s",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.724,
+ "attempts": 1,
+ "error": null
+}

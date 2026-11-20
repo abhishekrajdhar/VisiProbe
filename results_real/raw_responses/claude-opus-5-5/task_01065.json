@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01065",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "b056668b836d6005b039",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:56:48",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object A06?\nOptions:\n1) blue\n2) green\n3) yellow\n4) white",
+  "image_path": "images/s0038_v2.png",
+  "image_sha256": "304b475414884711b4b00a224f1aff0a29d9f1706ab4ee6a239bfe9971fa73d1",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:56:50",
+ "status": "ok",
+ "response_text": "{\"answer\": \"white\", \"confidence\": 0.96, \"abstain\": false, \"reasoning_summary\": \"The A06 tag sits on a large cylindrical drum in the left foreground, and the drum is white with grey bands.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1337,
+  "output_tokens": 75
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjJauRhfd2Viw9MRuv2",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.856,
+ "attempts": 1,
+ "error": null
+}

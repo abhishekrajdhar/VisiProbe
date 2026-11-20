@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01877",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "80d19f31a91873af5adb",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:05:40",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object S76 is nearer to the camera than object V76. Is any part of V76 hidden behind S76 in this image?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:05:47",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.55, \"abstain\": false, \"reasoning_summary\": \"The image was withheld, so this is a guess from the question text: being nearer to the camera does not by itself mean S76 overlaps V76.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 478,
+  "output_tokens": 165
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjz78guc43tzAWxZzk3",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.19,
+ "attempts": 1,
+ "error": null
+}

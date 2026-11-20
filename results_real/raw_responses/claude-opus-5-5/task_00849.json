@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00849",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "92032e89c8dd7edc01a0",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:56:26",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object G10?\nOptions:\n1) purple\n2) blue\n3) red\n4) green",
+  "image_path": "images/s0030_v2.png",
+  "image_sha256": "354597f627ce1c3b58e3b34742d45b8e966345e9059474be4119fc23ff75fb38",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:56:32",
+ "status": "ok",
+ "response_text": "{\"answer\": \"blue\", \"confidence\": 0.97, \"abstain\": false, \"reasoning_summary\": \"The barrel tagged G10 is clearly coloured blue.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1336,
+  "output_tokens": 59
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjHFvtC7vwEeAvBSthA",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.583,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02866",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "fae22f992249e524f979",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:07:44",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object C81 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:07:50",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.5, \"abstain\": false, \"reasoning_summary\": \"No image was provided, so this is a prior-based guess that most warehouse objects sit directly on the floor.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 464,
+  "output_tokens": 146
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk9B6KD7niPZ74GFD1Q",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.059,
+ "attempts": 1,
+ "error": null
+}

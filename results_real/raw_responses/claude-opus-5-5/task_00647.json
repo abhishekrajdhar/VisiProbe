@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00647",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "f40c76ddcf9dee738007",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:56:04",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object S81? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) N75\n2) A52\n3) nothing\n4) T92",
+  "image_path": "images/s0023_v0.png",
+  "image_sha256": "26c8f315783918f72802a9b7f046c4bc377f2778e7bcb8abf813671190093110",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:56:14",
+ "status": "ok",
+ "response_text": "{\"answer\": \"nothing\", \"confidence\": 0.6, \"abstain\": false, \"reasoning_summary\": \"S81 is the dark box on the left under the middle shelf, and its top looks clear: T92 sits behind or beside it rather than on it, while N75 and A52 are on the shelves.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1364,
+  "output_tokens": 390
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjFfTvs1sgTVB7Gccjv",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 5.055,
+ "attempts": 1,
+ "error": null
+}

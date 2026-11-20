@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01984",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "3e69c8203a5b12c08f60",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:06:02",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged X83 drive straight through the gap between object S60 and object D79, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:06:08",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.55, \"abstain\": false, \"reasoning_summary\": \"No image was provided, so this is a guess from the question alone: needing 0.10 m clearance on each side at the narrowest point makes a failed fit somewhat more likely.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 542,
+  "output_tokens": 146
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk1f7K8eD6oJ252o1N6",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.446,
+ "attempts": 1,
+ "error": null
+}

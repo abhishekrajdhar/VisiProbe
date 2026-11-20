@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01389",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "265c78dd27105135b5ae",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:14",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object U23?\nOptions:\n1) green\n2) purple\n3) yellow\n4) red",
+  "image_path": "images/s0050_v1.png",
+  "image_sha256": "c44f5276571e172fd4d699d440fa23650c7931d6158ee28b6417b59296a1bcc5",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:17",
+ "status": "ok",
+ "response_text": "{\"answer\": \"purple\", \"confidence\": 0.97, \"abstain\": false, \"reasoning_summary\": \"The U23 tag sits on a barrel that is clearly purple, located in front of the M09 box.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1337,
+  "output_tokens": 70
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjLaSCZYJkd7pAd6HnC",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.298,
+ "attempts": 1,
+ "error": null
+}

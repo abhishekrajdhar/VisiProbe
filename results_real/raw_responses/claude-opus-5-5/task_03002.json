@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03002",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "827bdf1658f2a91b97ad",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:00:23",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: C92, Z33, T02, M37?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": "images/s0110_a_full.png",
+  "image_sha256": "09e443aac49620dc38784afe8bde20ec0ca9749bf53bdd6a2dba41237152484a",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:00:30",
+ "status": "ok",
+ "response_text": "{\"answer\": \"0\", \"confidence\": 0.45, \"abstain\": false, \"reasoning_summary\": \"C92, Z33 (on the J39 barrel), T02 (on the top shelf) and M37 (on U99) all appear in front, with their outlines unobstructed. Each could still be slightly overlapped at an edge, so this is uncertain.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1362,
+  "output_tokens": 440
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjaXisRdEK6CsPmU7zq",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 5.607,
+ "attempts": 1,
+ "error": null
+}

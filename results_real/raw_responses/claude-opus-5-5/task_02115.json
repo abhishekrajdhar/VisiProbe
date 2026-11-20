@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02115",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "0ad6e7a35cc6329d6d0f",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:40",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects G35 and Z77 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0077_a_part.png",
+  "image_sha256": "a09e42e2fd3707f1ccee89941fe473d2ed7068227eea32e7380e69694eac65fa",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:47",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"Box G35 rests on the middle shelf of the shelving unit, which is tagged Z77, so the two objects are in contact.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1335,
+  "output_tokens": 247
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjT6VdmRT3Y1V4Vk6of",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.897,
+ "attempts": 1,
+ "error": null
+}

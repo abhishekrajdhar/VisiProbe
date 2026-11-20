@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01114",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "f12cf04fab41c9335d0a",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:56:50",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is partly hidden behind object N78, as seen from the camera?\nOptions:\n1) R38\n2) U61\n3) C19\n4) T31",
+  "image_path": "images/s0040_v1.png",
+  "image_sha256": "4b04d4a5bfb11f9c6183ffb5c91f927e73302e3a1ff16e6bc73118f60322ab62",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:56:54",
+ "status": "ok",
+ "response_text": "{\"answer\": \"R38\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"R38's post stands behind shelf unit N78 and is partly cut off by its boards, whereas U61, C19 and T31 sit on the shelves in full view.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1355,
+  "output_tokens": 250
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjJor3ADjQ4U7NNbAVb",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.885,
+ "attempts": 1,
+ "error": null
+}

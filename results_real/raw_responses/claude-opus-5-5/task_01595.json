@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01595",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "cdf56859fbf77bfc7f0d",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:42",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object R87 and object P88, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "image_path": "images/s0058_v0.png",
+  "image_sha256": "1c1582bbc7a57cb407cd88c37bd6391f846b2314ce97d919ce9a5e70a248f72e",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:53",
+ "status": "ok",
+ "response_text": "{\"answer\": \"between 0.5 m and 1 m\", \"confidence\": 0.45, \"reasoning_summary\": \"The gap between R87's top-left corner and the right end of P88's bottom shelf is about 37 px, roughly two-thirds of a nearby floor tile, so about 0.6\u20130.7 m.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1411,
+  "output_tokens": 894
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjNZr2hjGS6y4aaw8hG",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 10.952,
+ "attempts": 1,
+ "error": null
+}

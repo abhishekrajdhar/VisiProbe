@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01406",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "4cba65773a8e34781a39",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:04:54",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object C49 is nearer to the camera than object V53. Is any part of V53 hidden behind C49 in this image?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:05:01",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.5, \"abstain\": false, \"reasoning_summary\": \"The image was withheld, so this is a guess from the question text alone: being nearer to the camera does not by itself mean C49 blocks V53.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 478,
+  "output_tokens": 256
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjvgZzcw7jmfzwUpA8H",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 3.364,
+ "attempts": 1,
+ "error": null
+}

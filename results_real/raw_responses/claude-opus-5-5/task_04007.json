@@ -1,0 +1,38 @@
+{
+ "task_id": "task_04007",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "1491abd03c95f3cb0688",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:02:28",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: L46 or D85?\nOptions:\n1) L46\n2) D85",
+  "image_path": "images/s0147_v2.png",
+  "image_sha256": "de38e290179183d2cde93b14244c5cb97f3662b0d1613f9efcc325a9642268d4",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:02:33",
+ "status": "ok",
+ "response_text": "{\"answer\": \"L46\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"L46 sits on floor tiles higher in the image, nearer the back wall, than the G29 stack carrying D85.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1335,
+  "output_tokens": 112
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjjpsVxB2WZn5qDyiwv",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.142,
+ "attempts": 1,
+ "error": null
+}

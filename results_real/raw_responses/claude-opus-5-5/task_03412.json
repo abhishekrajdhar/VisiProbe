@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03412",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "685f5f9401db3661912d",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:20",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is partly hidden behind object V08, as seen from the camera?\nOptions:\n1) F58\n2) Y47\n3) D37\n4) X57",
+  "image_path": "images/s0125_v0.png",
+  "image_sha256": "00d77bc491d950088f0539238d688a6042d30b17e55350750e93022b8e27f78d",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:23",
+ "status": "ok",
+ "response_text": "{\"answer\": \"X57\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"V08 sits stacked on top of X57 and covers part of X57's top face from the camera's view, while F58, Y47 and D37 are far from V08.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1356,
+  "output_tokens": 232
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjec8tcoK8gAFyHxfsP",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 3.297,
+ "attempts": 1,
+ "error": null
+}

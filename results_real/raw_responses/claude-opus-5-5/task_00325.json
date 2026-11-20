@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00325",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "28864df2d26ef3cbc8cd",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:55:35",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object Y91 to the left of object Z22?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0011_v1.png",
+  "image_sha256": "cf3505b6d858cdd6329411872d5b4e5a6980784968506f3f5654740096490b3d",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:55:39",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.97, \"abstain\": false, \"reasoning_summary\": \"Y91 (box at around x=745) appears to the right of Z22 (small box on the green barrel at around x=610) in the image.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1342,
+  "output_tokens": 79
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjDLniYdBNrDoU1BtD3",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.132,
+ "attempts": 1,
+ "error": null
+}

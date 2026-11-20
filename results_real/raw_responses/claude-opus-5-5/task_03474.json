@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03474",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "1c0daa26490013ba4ce7",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:28",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects D35 and N41, the other between objects V50 and A96. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between D35 and N41\n2) between V50 and A96",
+  "image_path": "images/s0127_v1.png",
+  "image_sha256": "a2941340fa684982d7193d76ad9b907486d7b52f4912eda6dd3e44b673d370e6",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:33",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.9, \"abstain\": true, \"reasoning_summary\": \"No tag labelled A96 appears anywhere in the image, so the V50\u2013A96 gap cannot be measured or compared.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1384,
+  "output_tokens": 149
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjfQKm5tjoNYjVaDiBG",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.257,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03298",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "79ac43e30375cd1f3d2b",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:08:36",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object X44 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:08:42",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.55, \"abstain\": false, \"reasoning_summary\": \"The image was withheld, so this guess rests only on the assumption that most tagged warehouse objects sit directly on the floor.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 464,
+  "output_tokens": 149
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEkD3SZCEDvoJqToFue2",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.899,
+ "attempts": 1,
+ "error": null
+}

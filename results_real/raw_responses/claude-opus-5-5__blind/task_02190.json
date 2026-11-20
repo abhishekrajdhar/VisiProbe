@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02190",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "b2c037bb66a8fcdc5baf",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:06:32",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged W11?\nOptions:\n1) barrel\n2) wooden pallet\n3) mobile robot\n4) partition screen",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:06:37",
+ "status": "ok",
+ "response_text": "{\"answer\": \"wooden pallet\", \"confidence\": 0.3, \"abstain\": false, \"reasoning_summary\": \"No image was provided, so this is a guess based only on wooden pallets being among the most common tagged objects in a warehouse.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 473,
+  "output_tokens": 129
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk3sAAqavNp25jHM1wm",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.715,
+ "attempts": 1,
+ "error": null
+}

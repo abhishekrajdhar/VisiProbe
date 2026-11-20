@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01731",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "8e683a406b5e57848cc1",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:57:53",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: W23 or C25?\nOptions:\n1) W23\n2) C25",
+  "image_path": "images/s0063_v0.png",
+  "image_sha256": "9f58ecdc35b0ff9f4d413d744661e1fab01c993c4ec4f0d3ae5abb7d025874c7",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:57:57",
+ "status": "ok",
+ "response_text": "{\"answer\": \"C25\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"C25 sits on top of H15, which is higher in the image and deeper into the scene than W23, the robot in the foreground.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1335,
+  "output_tokens": 78
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjPXyCfhgHcLcdgkCpH",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.7,
+ "attempts": 1,
+ "error": null
+}

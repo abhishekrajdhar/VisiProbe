@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03482",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "3d1ca0e677f2c8795dd5",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:29",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged H67?\nOptions:\n1) safety bollard\n2) shelf rack\n3) wooden pallet\n4) mobile robot",
+  "image_path": "images/s0128_a_full.png",
+  "image_sha256": "d33fb6a8b35eb95932094a9fa6d9846aeb9bb76f36138284edd18ab3f3fd0607",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:34",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.95, \"abstain\": true, \"reasoning_summary\": \"No tag reading H67 appears anywhere in the image; the visible tags include B98, A60, T79, L82, E10 and D78, but none is H67.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1352,
+  "output_tokens": 160
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjfWmD8ZaHRBABnFt68",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.868,
+ "attempts": 1,
+ "error": null
+}

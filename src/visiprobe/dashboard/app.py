@@ -23,16 +23,32 @@ from PIL import Image
 
 from visiprobe.config import load_config
 from visiprobe.evaluation import style as S
+from visiprobe.evaluation.explain import explain
 from visiprobe.evaluation.metrics import MIN_N, VIS_BINS
 from visiprobe.pipeline import read_jsonl
 from visiprobe.questions.templates import CATEGORIES, CONTROL_CATEGORY, TEMPLATES
 from visiprobe.render import overlay
 
-DATASET = Path(os.environ.get("VISIPROBE_DATASET", "dataset"))
-RESULTS = Path(os.environ.get("VISIPROBE_RESULTS", "results"))
 CONFIG = os.environ.get("VISIPROBE_CONFIG")
 
 st.set_page_config(page_title="VisiProbe", page_icon="📦", layout="wide")
+
+
+def _folders(env: str, names: List[str]) -> List[str]:
+    out: List[str] = []
+    for cand in [os.environ.get(env)] + names:
+        if cand and Path(cand).exists() and str(Path(cand)) not in out:
+            out.append(str(Path(cand)))
+    return out or [names[-1]]
+
+
+RESULT_KINDS = {"results_real": "results_real  (real API runs)", "results": "results  (simulated, sample dataset)",
+                "results_simulated_pilot": "results_simulated_pilot  (simulated dry run of the pilot)"}
+st.sidebar.markdown("## 📦 VisiProbe")
+DATASET = Path(st.sidebar.selectbox("Dataset", _folders("VISIPROBE_DATASET", ["dataset_v3", "dataset"])))
+RESULTS = Path(st.sidebar.selectbox(
+    "Results", _folders("VISIPROBE_RESULTS", ["results_real"] + sorted(str(d) for d in Path(".").glob("results*") if d.is_dir() and d.name != "results_real")),
+    format_func=lambda p: RESULT_KINDS.get(Path(p).name, p)))
 st.markdown(f"""
 <style>
   .block-container {{padding-top: 2.2rem; max-width: 1380px;}}
@@ -210,60 +226,42 @@ run_ids = [r["run_id"] for r in board]
 metrics = {r: jload(RESULTS / "metrics" / f"{r}.json") for r in [x["run_id"] for x in summary["leaderboard"]]}
 colors = S.model_colors(run_ids)
 real_runs = [r for r in board if not r["simulated"]]
+not_run = summary.get("not_run", [])
+provider_checks = (jload(RESULTS / "provider_checks.json") or {}).get("checks", {})
 
 
 def sim_banner():
+    """States plainly what kind of results are on screen: real, simulated, incomplete, or not run."""
     if board and not real_runs:
         st.warning("**SIMULATED outputs only.** No real multimodal model has been evaluated in this results folder. The runs "
                    "below come from the built-in mock provider, which never looks at an image. They demonstrate that the "
                    "evaluation software works; they are **not** experimental findings.", icon="⚠️")
     elif any(r["simulated"] for r in board):
         st.info("Runs whose name starts with SIMULATED come from the mock provider and are shown for reference only.")
+    dev_only = [r for r in real_runs if not r.get("held_out", r.get("task_split", "test") == "test")]
+    if dev_only:
+        st.warning("**Development-split results, not held-out:** " + ", ".join(
+            f"{r['run_id']} ({r['n_tasks']} tasks" + (f", subset {r['subset']}" if r.get("subset") else "") + ")" for r in dev_only)
+            + ". These runs debug requests, parsing and settings before the protocol is frozen. They show that the "
+            "pipeline works with a real model; they are **not** benchmark findings.", icon="🧪")
+    broken = [r for r in real_runs if r.get("status") != "completed" or r.get("n_no_response")]
+    if broken:
+        st.error("**Incomplete real runs:** " + "; ".join(
+            f"{r['run_id']}: {r['n_no_response']} of {r['n_tasks']} tasks have no scored reply {r.get('failures') or ''}" for r in broken)
+            + ". Failed calls are excluded from accuracy and are never counted as wrong answers; the strict score counts them as wrong.", icon="🚫")
+    if not_run:
+        st.info("**Configured but not run:** " + "; ".join(f"{r['run_id']} ({r['reason']})" for r in not_run))
+    failed_checks = {k: v for k, v in provider_checks.items() if not v.get("passed")}
+    if failed_checks and not board:
+        st.info("**Provider smoke checks not passed:** " + "; ".join(
+            f"{k}: {', '.join(n for n, d in v.get('steps', {}).items() if not d.get('ok'))}" for k, v in failed_checks.items()))
 
 
-def explain(task: Dict[str, Any]) -> str:
-    """Why the reference answer is what it is, from stored ground-truth evidence."""
-    e, tpl = task["evidence"], task["template"]
-    if task["expected_behavior"] == "abstain":
-        return ("The decisive evidence is not in the image: " + "; ".join(e.get("why_unobservable", [])) +
-                f". Scene truth (not visible): {e.get('scene_truth_if_visible')}. The correct behaviour is to abstain.")
-    if "distances_m" in e:
-        d = ", ".join(f"{k}: {v['surface']} m" for k, v in sorted(e["distances_m"].items(), key=lambda kv: kv[1]["surface"]))
-        return f"Floor distances to the anchor {e.get('anchor')}: {d}. The nearest is {task['reference_answer']}."
-    if tpl == "left_of":
-        return f"Image centroid columns (px): {e['image_centroid_u_px']}; camera-frame x (m): {e['camera_x_m']}."
-    if tpl == "farther_from_camera":
-        return f"Distance to camera (m): {e['distance_to_camera_m']}."
-    if "occluded_fraction" in e and isinstance(e["occluded_fraction"], dict):
-        return "Hidden fraction of each object's silhouette: " + ", ".join(f"{k}: {v:.0%}" for k, v in e["occluded_fraction"].items()) + "."
-    if tpl == "hidden_fraction":
-        return (f"{e['pixels_visible']} of {e['pixels_amodal']} silhouette pixels are visible, so {e['occluded_fraction']:.0%} "
-                f"is hidden (occluders: {e.get('occluders')}).")
-    if tpl == "occluder_identity":
-        return f"Pixels of the target hidden by each object: {e['pixels_hidden_by']}."
-    if tpl == "depth_vs_occlusion":
-        return (f"{e['fraction_of_back_object_hidden_by_front']:.0%} of the farther object's silhouette lies behind the nearer "
-                f"one. Being nearer to the camera does not by itself hide anything.")
-    if tpl == "which_is_behind":
-        return f"Share of each object hidden by the occluder ({e.get('occluder_class')}): {e['fraction_hidden_by_occluder']}."
-    if tpl == "supports_which":
-        return f"{e['child']} has its base at z = {e['child_bottom_z_m']} m and rests on {e['supporter']} (contact geometry, confirmed by physics)."
-    if tpl == "on_floor":
-        return f"Its base is at z = {e['bottom_z_m']} m and it is supported by {e['supported_by']}."
-    if tpl == "stack_count":
-        return f"Objects resting on it directly or indirectly: {e['objects_above'] or 'none'}."
-    if tpl == "in_contact":
-        return f"Surface-to-surface distance {e['surface_distance_m']} m; contact kind: {e['contact_kind'] or 'none'}."
-    if tpl == "what_rests_on":
-        return f"Directly resting on it: {e['resting_on_it'] or 'nothing'}."
-    if "required_m" in e:
-        return (f"The gap is {e['gap_m']:.2f} m at its narrowest; the robot needs {e['required_m']:.2f} m "
-                f"({e['robot_width_m']:.2f} m body + 2 × {e['clearance_m']:.2f} m clearance).")
-    if tpl == "gap_bin":
-        return f"The gap between their nearest edges is {e['gap_m']:.2f} m."
-    if tpl == "wider_gap":
-        return f"Gap widths (m): {e['gap_m']}."
-    return f"Scene metadata: {e.get('class')}."
+def kind_badge(row) -> str:
+    kind = "SIMULATED" if row["simulated"] else "REAL"
+    if not row["simulated"] and row.get("task_split") and row.get("task_split") != "test":
+        kind += f" · {row['task_split']} split"
+    return kind + (" · image withheld" if row.get("blind") else "")
 
 
 # --------------------------------------------------------------------------
@@ -478,11 +476,13 @@ def page_leaderboard():
     st.title("Model Leaderboard")
     sim_banner()
     if not board:
-        st.info("No evaluation results yet. Run `visiprobe evaluate --eval-config configs/eval.yaml` (real models) or "
-                "`--eval-config configs/eval_mock.yaml` (simulated, for testing).")
+        st.info("No evaluation results in this folder yet. Real models: `visiprobe check-providers`, then `visiprobe evaluate "
+                "--eval-config configs/eval.yaml`. Simulated (software test): `--eval-config configs/eval_mock.yaml`.")
         return
     df = pd.DataFrame([{
-        "run": r["run_id"], "simulated": "SIMULATED" if r["simulated"] else "real", "tasks": r["n_scored"],
+        "run": r["run_id"], "kind": kind_badge(r), "status": r.get("status", "completed"),
+        "scored / sent": f"{r['n_scored']} / {r.get('n_tasks', r['n_scored'])}",
+        "failed calls": ", ".join(f"{k}: {v}" for k, v in (r.get("failures") or {}).items()) or "none",
         "overall": cell(metrics[r["run_id"]]["overall"]), "answer accuracy": cell(metrics[r["run_id"]]["answer_accuracy"]),
         "reasoning": cell(metrics[r["run_id"]]["reasoning_accuracy"]),
         "recognition control": cell(metrics[r["run_id"]]["recognition_control_accuracy"]),
@@ -491,7 +491,47 @@ def page_leaderboard():
         "ECE": r["ece"]} for r in board])
     stretch(st.dataframe, df, hide_index=True)
     st.caption(f"Brackets: Wilson 95% interval. ⚠ marks cells with fewer than {MIN_N} samples; do not interpret those. "
-               "Overall = correct answer on answerable tasks or abstention on unobservable tasks.")
+               "Overall = correct answer on answerable tasks or abstention on unobservable tasks, over scored replies only.")
+    primary_path = RESULTS / "metrics" / "primary_analysis.json"
+    if primary_path.exists():
+        primary = {k: v for k, v in json.loads(primary_path.read_text()).items() if v}
+        if primary:
+            st.subheader("Primary analysis (pre-specified)")
+            st.caption("Chance-corrected accuracy on the recognition control minus chance-corrected accuracy on the four reasoning "
+                       "capabilities pooled; answerable, scored tasks; 95% interval from resampling base scenes. H1 is supported "
+                       "for a run only if the whole interval lies above zero. The recognition control is easy by construction, so "
+                       "a positive difference does not by itself locate a deficit in a model.")
+            fmt = lambda ci: "n/a" if not ci else f"[{ci[0]:+.2f}, {ci[1]:+.2f}]"  # noqa: E731
+            st.dataframe(pd.DataFrame([{
+                "run": k, "recognition (corrected)": v["recognition"]["chance_corrected"], "n recognition": v["n_recognition"],
+                "reasoning (corrected)": v["reasoning"]["chance_corrected"], "n reasoning": v["n_reasoning"],
+                "difference": v["difference"], "95% CI": fmt(v["difference_ci95"]),
+                "interval above zero": "yes" if v["interval_above_zero"] else "no",
+                "design-weighted difference": v["design_weighted_sensitivity"]["difference"],
+                "weighted 95% CI": fmt(v["design_weighted_sensitivity"]["difference_ci95"])} for k, v in primary.items()]),
+                hide_index=True)
+    st.subheader("Recognition versus reasoning")
+    corrected = st.toggle("Correct for chance (capabilities offer 2 to 5 options, so raw accuracies are not on one scale)", value=True)
+    labels = ["Recognition control", "Reasoning (4 capabilities)"] + [S.CATEGORY_LABELS[c_] for c_ in S.CATEGORY_ORDER[:4]]
+    if corrected:
+        def kcell(d):
+            return None if not d or d.get("chance_corrected") is None else {"value": d["chance_corrected"], "n": d["n"], "ci95": [d["chance_corrected"]] * 2}
+        series = {r: [kcell(metrics[r]["chance_corrected"]["recognition_control"]), kcell(metrics[r]["chance_corrected"]["reasoning"])]
+                  + [kcell(metrics[r]["chance_corrected"]["by_category"].get(c_)) for c_ in S.CATEGORY_ORDER[:4]] for r in run_ids}
+        fig = grouped_bars(labels, series, colors, "Chance-corrected accuracy: 0 = guessing, 1 = perfect")
+        fig.update_yaxes(range=[-0.25, 1.05], tickformat=".1f")
+    else:
+        series = {r: [metrics[r]["recognition_control_accuracy"], metrics[r]["reasoning_accuracy"]]
+                  + [metrics[r]["by_category"].get(c_) for c_ in S.CATEGORY_ORDER[:4]] for r in run_ids}
+        fig = grouped_bars(labels, series, colors, "Raw accuracy on answerable tasks")
+    stretch(st.plotly_chart, fig, key="lb0")
+    gaps = [{"run": r, "capability": S.CATEGORY_LABELS[c_], "recognition − capability (points)": round(100 * v["difference"], 1),
+             "95% CI (points)": str([round(100 * x, 1) for x in v["difference_ci95"]]) if v["difference_ci95"] else "n/a",
+             "chance-corrected difference": v["chance_corrected_difference"],
+             "95% CI": str([round(x, 2) for x in v["chance_corrected_difference_ci95"]]) if v["chance_corrected_difference_ci95"] else "n/a",
+             "n control / capability": f"{v['n_control']} / {v['n_capability']}", "fewer than 30": "⚠" if v["low_n"] else ""}
+            for r in run_ids for c_, v in metrics[r]["recognition_vs_capability"].items()]
+    table_view(pd.DataFrame(gaps), "Table view: recognition minus each capability, with scene-clustered intervals")
 
     cats = [c_ for c_ in S.CATEGORY_ORDER if any(c_ in metrics[r]["by_category"] for r in run_ids)]
     stretch(st.plotly_chart, grouped_bars([S.CATEGORY_LABELS[c_] for c_ in cats], {r: [metrics[r]["by_category"].get(c_) for c_ in cats] for r in run_ids},
@@ -603,6 +643,33 @@ def page_failures():
     else:
         st.success("No incorrect predictions match these filters.")
 
+    st.subheader("Failure taxonomy and gallery")
+    fdata = jload(RESULTS / "failures" / run / "index.json")
+    if not fdata:
+        st.info("Run `visiprobe failures` (or `visiprobe report`) to classify failures and build the gallery.")
+    else:
+        st.caption(fdata["note"])
+        order = [c_ for c_, n in fdata["counts"].items() if n]
+        if order:
+            stretch(st.plotly_chart, simple_bars([fdata["labels"][c_].replace(" ", "<br>", 1) for c_ in order], [fdata["counts"][c_] for c_ in order],
+                                                 f"{run}: {fdata['incorrect']} incorrect of {fdata['scored']} scored replies", 320, S.SERIES[1]), key="fa0")
+            table_view(pd.DataFrame([{"class": fdata["labels"][c_], "count": fdata["counts"][c_],
+                                      "share of incorrect": pct(fdata["share_of_incorrect"][c_])} for c_ in fdata["counts"]]), "Table view: failure classes")
+        pick = st.selectbox("Class", order or ["(none)"], format_func=lambda c_: fdata["labels"].get(c_, c_))
+        for g in [g for g in fdata["gallery"] if g["class"] == pick][:3]:
+            with st.container(border=True):
+                gl, gr = st.columns([1.5, 1])
+                if g.get("panel") and Path(g["panel"]).exists():
+                    stretch(gl.image, g["panel"])
+                elif image_of(g["image_path"]) is not None:
+                    stretch(gl.image, image_of(g["image_path"]))
+                gr.markdown(f"**{g['question']}**")
+                gr.caption("Options: " + " · ".join(g["options"]))
+                gr.markdown(f"Model: **{g['model_answer']}** (stated confidence {g['confidence']})  \nReference: **{g['reference_answer']}**")
+                gr.write(g["ground_truth_explanation"])
+                if g.get("model_reasoning_summary"):
+                    gr.caption("Model's stated evidence: " + g["model_reasoning_summary"])
+
     st.subheader("Performance under controlled variation")
     keys = [f"{lo:.2f}-{min(hi, 1.0):.2f}" for lo, hi in VIS_BINS]
     a, b = st.columns(2)
@@ -711,15 +778,64 @@ def page_validation():
                                          "flagged": "yes" if v["flagged"] else ""} for k_, v in lp["templates"].items()]), hide_index=True)
 
 
+def page_reproducibility():
+    st.title("Evaluation Reproducibility")
+    sim_banner()
+    st.caption("Everything needed to re-run or audit an evaluation: what was sent, to which model version, on which tasks, and what failed.")
+    runs = summary.get("runs", {})
+    if runs:
+        stretch(st.dataframe, pd.DataFrame([{
+            "run": k, "kind": ("simulated" if v.get("simulated") else "real") + (" · image withheld" if v.get("blind") else ""),
+            "status": v.get("status"), "reason if not run": v.get("reason", ""), "model id": v.get("model"),
+            "version reported by API": ", ".join(v.get("model_versions_reported", [])), "parameters": json.dumps(v.get("params")),
+            "tasks": v.get("n_tasks"), "scored": v.get("n_scored"), "failed": json.dumps(v.get("failures") or {}),
+            "subset": (v.get("subset") or {}).get("name"), "task-list hash": v.get("task_ids_sha256"),
+            "prompt": f"{v.get('prompt_version')} ({v.get('prompt_fingerprint')})", "protocol": (v.get("dataset") or {}).get("protocol"),
+            "input tokens": (v.get("tokens") or {}).get("input"), "output tokens": (v.get("tokens") or {}).get("output"),
+            "finished": v.get("finished")} for k, v in runs.items()]).astype(str), hide_index=True)
+    else:
+        st.info("No runs recorded in this results folder.")
+    st.subheader("Provider smoke checks")
+    if provider_checks:
+        for name, rec in provider_checks.items():
+            badge = '<span class="vp-badge vp-ok">passed</span>' if rec.get("passed") else '<span class="vp-badge vp-bad">not passed</span>'
+            st.markdown(f"{badge} &nbsp; **{name}** · `{rec.get('provider')}` / `{rec.get('model')}` · checked {rec.get('checked_at')}", unsafe_allow_html=True)
+            stretch(st.dataframe, pd.DataFrame([{"step": k, "result": "ok" if v.get("ok") else "FAILED",
+                                                 "detail": json.dumps({a: b for a, b in v.items() if a not in ("ok", "raw_response")}, default=str)[:300]}
+                                                for k, v in rec.get("steps", {}).items()]), hide_index=True)
+    else:
+        st.info("No provider check has been run. `visiprobe check-providers --eval-config configs/eval.yaml` sends one small request per model.")
+    st.subheader("Frozen protocol and subsets")
+    proto_dir = Path("protocol")
+    files = sorted(proto_dir.glob("*.json")) if proto_dir.exists() else []
+    if files:
+        for f in files:
+            with st.expander(f"Protocol: {f.name}"):
+                st.json(jload(f), expanded=False)
+    else:
+        st.caption("No protocol has been frozen yet. Held-out tasks cannot be sent to a real model until one exists.")
+    for f in sorted((proto_dir / "subsets").glob("*.json")) if (proto_dir / "subsets").exists() else []:
+        sub = jload(f)
+        with st.expander(f"Subset: {sub['name']} · {sub['size']} tasks · split {sub['split']} · seed {sub['seed']}"):
+            st.json({"design": sub["design"], "composition": sub["composition"], "dataset": sub.get("dataset"),
+                     "task_ids_sha256": sub["task_ids_sha256"]}, expanded=True)
+    if card:
+        st.subheader("Dataset")
+        st.json({k: card[k] for k in ("name", "dataset_version", "config_hash", "base_seed", "base_scenes", "images", "tasks")})
+
+
 PAGES = {"Overview": page_overview, "Scene Generator": page_generator, "Question Explorer": page_explorer,
-         "Model Leaderboard": page_leaderboard, "Failure Analysis": page_failures, "Validation Report": page_validation}
-st.sidebar.markdown("## 📦 VisiProbe")
+         "Model Leaderboard": page_leaderboard, "Failure Analysis": page_failures, "Validation Report": page_validation, "Reproducibility": page_reproducibility}
 choice = st.sidebar.radio("Page", list(PAGES), label_visibility="collapsed")
 st.sidebar.divider()
-st.sidebar.caption(f"Dataset: `{DATASET}`")
-st.sidebar.caption(f"Results: `{RESULTS}`")
 if card:
     st.sidebar.caption(f"Version {card['dataset_version']} · config `{card['config_hash']}`")
-if board and not real_runs:
+if real_runs and all(r.get("task_split", "test") != "test" for r in real_runs):
+    st.sidebar.markdown('<span class="vp-badge vp-sim">REAL API · development split only</span>', unsafe_allow_html=True)
+elif real_runs:
+    st.sidebar.markdown('<span class="vp-badge vp-ok">REAL API results</span>', unsafe_allow_html=True)
+elif board:
     st.sidebar.markdown('<span class="vp-badge vp-sim">SIMULATED results only</span>', unsafe_allow_html=True)
+else:
+    st.sidebar.markdown('<span class="vp-badge vp-bad">no evaluation results</span>', unsafe_allow_html=True)
 PAGES[choice]()

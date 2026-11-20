@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02458",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "fb18363073f53794bb48",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:07:00",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 1.20 m wide must drive straight through the gap between object B09 and object K33, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:07:07",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.5, \"abstain\": false, \"reasoning_summary\": \"The image was withheld, so this is a guess from the question alone: the robot needs at least 1.40 m of clearance (1.20 m body plus 0.10 m per side), and with no gap to measure either option is about equally likely.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 553,
+  "output_tokens": 229
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEk5y9e7jfZTPx17Uhci",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.961,
+ "attempts": 1,
+ "error": null
+}

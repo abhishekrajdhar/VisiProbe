@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02093",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "eb8ac790fdd1ec267668",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:58:38",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged G96?\nOptions:\n1) plastic crate\n2) cardboard box\n3) wooden pallet\n4) shelf rack",
+  "image_path": "images/s0076_v0.png",
+  "image_sha256": "4dd9763a41374f9d6f0496058846c499c80b74f6604dee06601b34cd13390086",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:58:43",
+ "status": "ok",
+ "response_text": "{\"answer\": \"shelf rack\", \"confidence\": 0.75, \"reasoning_summary\": \"The G96 tag sits directly on the lower orange shelf beam of the blue rack, with no box, crate or pallet beneath it, and the rack has no other tag.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1352,
+  "output_tokens": 279
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjSmJi7Et5FHc7LYz2T",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 3.566,
+ "attempts": 1,
+ "error": null
+}

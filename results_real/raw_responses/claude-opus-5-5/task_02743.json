@@ -1,0 +1,38 @@
+{
+ "task_id": "task_02743",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "d4639c009c3415e8ee86",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:59:54",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged P45?\nOptions:\n1) cardboard box\n2) plastic crate\n3) wooden pallet\n4) barrel",
+  "image_path": "images/s0100_v1.png",
+  "image_sha256": "1c592b84d92ae5de560f23bce6433364fc07bafa1b108c4988ed01c7accb9daf",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:59:59",
+ "status": "ok",
+ "response_text": "{\"answer\": \"cardboard box\", \"confidence\": 0.85, \"abstain\": false, \"reasoning_summary\": \"The P45 tag's leader line ends with a dot on a small brown box sitting on top of barrel X27, and that box looks like cardboard.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1350,
+  "output_tokens": 161
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjYVQQrxkYLmwVuu75c",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.248,
+ "attempts": 1,
+ "error": null
+}

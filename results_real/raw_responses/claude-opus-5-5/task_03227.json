@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03227",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "10d0fb569b01365fa23c",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:00:55",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is partly hidden behind object G84, as seen from the camera?\nOptions:\n1) R54\n2) K50\n3) Y01\n4) S02",
+  "image_path": "images/s0118_a_part.png",
+  "image_sha256": "694bc518bd1762a72346fa152db8b2bb96395a566a4439ec6c58ecb865faa9ee",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:01",
+ "status": "ok",
+ "response_text": "{\"answer\": \"S02\", \"confidence\": 0.6, \"abstain\": false, \"reasoning_summary\": \"The G84 box appears to stand on the S02 pallet, so G84 likely covers part of the pallet behind it, while R54, K50 and Y01 lie well away from G84 in the image.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1356,
+  "output_tokens": 420
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjcmrjDKKZEQciYTfWW",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 5.687,
+ "attempts": 1,
+ "error": null
+}

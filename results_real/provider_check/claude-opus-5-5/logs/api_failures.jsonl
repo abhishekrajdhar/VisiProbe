@@ -1,0 +1,1 @@
+{"time": "2026-11-21T00:54:49", "run": "claude-opus-5-5__invalid_model_probe", "task_id": "probe_0001", "attempt": 1, "retryable": false, "status": 404, "error": "HTTP 404: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: visiprobe-nonexistent-model-000'}, 'request_id': 'req_011ChEj9n48sG2WmF23fJr2q'}"}

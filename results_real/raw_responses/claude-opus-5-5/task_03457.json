@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03457",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "bfdf6dccef4a81c5d2e6",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:26",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: X13, T29, V50, X68?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": "images/s0127_a_part.png",
+  "image_sha256": "368d833e4e312223f0349389385d79c9335c41c68c648a7588c4f2e17cfba434",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:32",
+ "status": "ok",
+ "response_text": "{\"answer\": \"2\", \"confidence\": 0.6, \"abstain\": false, \"reasoning_summary\": \"X68, the box stacked on Y90, has its lower front partly covered by H56 in front of it. X13, T29 and V50 are front-row objects with nothing blocking them.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1361,
+  "output_tokens": 319
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjfBYpRwvC8T4cNir1V",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 4.192,
+ "attempts": 1,
+ "error": null
+}

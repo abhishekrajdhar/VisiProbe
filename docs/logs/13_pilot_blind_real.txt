@@ -1,0 +1,9 @@
+$ visiprobe evaluate --config configs/v3.yaml --eval-config configs/eval.yaml --models claude-opus-5-5 --subset protocol/subsets/test_pilot_300_seed7.json --protocol protocol/eval_protocol_v1.json --blind
+# started 2026-11-21T01:02:40
+Evaluating 1 model(s) on 300 tasks (subset 'test_pilot_300_seed7') [BLIND control]
+  [claude-opus-5-5__blind] 100/300 (cached 0, errors 0)
+  [claude-opus-5-5__blind] 200/300 (cached 0, errors 0)
+  [claude-opus-5-5__blind] 300/300 (cached 0, errors 0)
+  - claude-opus-5-5: completed, 300 calls, 0 cached, 0 failed 
+exit code: 0
+# finished 2026-11-21T01:10:13

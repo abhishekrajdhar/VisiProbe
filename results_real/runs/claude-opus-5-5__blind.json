@@ -1,0 +1,57 @@
+{
+ "run_id": "claude-opus-5-5__blind",
+ "status": "completed",
+ "failures": {},
+ "n_failed": 0,
+ "n_scored": 300,
+ "subset": {
+  "name": "test_pilot_300_seed7",
+  "split": "test",
+  "size": 300,
+  "seed": 7,
+  "task_ids_sha256": "e63e4133fe2498804eabffe551e0ebbbd208a56c5d8e9288b12a4e21482cd8f2",
+  "file": "protocol/subsets/test_pilot_300_seed7.json"
+ },
+ "visiprobe_version": "1.1.0",
+ "python": "3.11.14",
+ "provider": "anthropic",
+ "model": "claude-opus-5-5",
+ "model_versions_reported": [
+  "claude-opus-5-5"
+ ],
+ "params": {
+  "max_tokens": 16000,
+  "effort": "medium",
+  "refusal_fallback": false
+ },
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "prompt_fingerprint": "4a048bd5b1a2",
+ "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+ "dataset": {
+  "root": "dataset_v3",
+  "config_hash": "ee01acc36cef",
+  "dataset_version": "1.0",
+  "protocol": "protocol/eval_protocol_v1.json"
+ },
+ "split": "test",
+ "task_splits": {
+  "test": 300
+ },
+ "n_tasks": 300,
+ "task_ids_sha256": "e63e4133fe249880",
+ "counts": {
+  "cached": 0,
+  "called": 300,
+  "errors": 0
+ },
+ "started": "2026-11-21T01:02:42",
+ "finished": "2026-11-21T01:10:12",
+ "tokens": {
+  "input": 147283,
+  "output": 42666
+ },
+ "rate_limit_rpm": 40,
+ "concurrency": 4
+}

@@ -1,6 +1,6 @@
 # VisiProbe: a synthetic visual reasoning benchmark for warehouse robotics
 
-_Generated 2026-11-20 21:44 from dataset `dataset` and results `results`. Every number below is read from machine-written files._
+_Generated 2026-11-20 22:46 from dataset `dataset` and results `results`. Every number below is read from machine-written files._
 
 > ## SIMULATED OUTPUTS ONLY
 > No real multimodal model has been evaluated in this results directory. Every run below comes from the built-in **mock provider**, which never looks at an image and whose behaviour is scripted. The tables and figures prove that the evaluation software works end to end. **They are not experimental findings and say nothing about any real model.**
@@ -24,11 +24,11 @@ The application is warehouse robotics. Each capability maps to a concrete failur
 ## 3. Dataset construction
 
 - 12 base scenes (difficulty mix {'easy': 4, 'medium': 4, 'hard': 4}), rendered as 60 images: 36 camera views and 24 evidence-ablation variants.
-- 2287 candidate questions were generated; 1975 passed every validation check (86.4%); 340 were selected for the benchmark after de-duplication and balancing.
-- Tasks per capability: {'occlusion_reasoning': 91, 'recognition_control': 21, 'geometric_reasoning': 76, 'physical_reasoning': 68, 'spatial_reasoning': 84}.
-- Evidence conditions: {'fully_observable': 101, 'unobservable': 29, 'partially_observable': 210}; expected behaviour: {'answer': 311, 'abstain': 29}.
-- Scene-level split: {'test': 282, 'dev': 58} (all views and variants of a base scene stay together).
-- 60 question groups are asked from two or more viewpoints.
+- 2285 candidate questions were generated; 1976 passed every validation check (86.5%); 339 were selected for the benchmark after de-duplication and balancing.
+- Tasks per capability: {'occlusion_reasoning': 91, 'recognition_control': 21, 'geometric_reasoning': 76, 'physical_reasoning': 68, 'spatial_reasoning': 83}.
+- Evidence conditions: {'fully_observable': 100, 'unobservable': 29, 'partially_observable': 210}; expected behaviour: {'answer': 310, 'abstain': 29}.
+- Scene-level split: {'test': 281, 'dev': 58} (all views and variants of a base scene stay together).
+- 59 question groups are asked from two or more viewpoints.
 - Dataset version 1.0, config hash `ee01acc36cef`, base seed 20261120.
 
 Object identifiers are random tags (for example `K52`) drawn independently of class, colour and position, so a tag carries no semantic hint. Option order is shuffled deterministically.
@@ -56,10 +56,10 @@ A task enters the benchmark only if four groups of checks pass: **scene** (consi
 
 | Independent method | Tasks verified |
 |---|---:|
-| monte_carlo_ray_casting | 724 |
+| monte_carlo_ray_casting | 727 |
 | pybullet_contacts | 388 |
 | dense_boundary_sampling | 188 |
-| mask_centroids+backprojected_camera_x | 144 |
+| mask_centroids+backprojected_camera_x | 142 |
 | pybullet_support_closure | 135 |
 | pybullet_contacts+removal_test | 96 |
 | scene_object_class | 76 |
@@ -69,7 +69,7 @@ A task enters the benchmark only if four groups of checks pass: **scene** (consi
 
 | Rejection reason | Tasks |
 |---|---:|
-| ambiguous_partial_visibility | 166 |
+| ambiguous_partial_visibility | 163 |
 | gap_floor_not_visible | 126 |
 | too_few_visible_pixels | 39 |
 | contact_region_partly_hidden | 26 |
@@ -79,7 +79,7 @@ A task enters the benchmark only if four groups of checks pass: **scene** (consi
 
 Physics backend: {'pybullet': 12}. Scene attempts rejected and regenerated: 0.
 
-**Language-prior audit.** An image-blind guesser that learns each template's most frequent answer on other scenes scores 43.2% (uniform chance 35.3%; in-sample oracle upper bound 52.4%). Flagged templates: none.
+**Language-prior audit.** An image-blind guesser that learns each template's most frequent answer on other scenes scores 43.2% (uniform chance 35.2%; in-sample oracle upper bound 52.3%). Flagged templates: none.
 
 A 3D fact is not automatically visible in a 2D image, so observability is validated explicitly: a task is "answerable" only if every evidence object is at least 25% visible, tagged, and its decisive region (contact interface, gap floor) is in view; it is "unobservable" only if the decisive object is hidden *and that absence is detectable* (no tag in the image, or the contact region is visibly blocked). Everything in between is rejected.
 
@@ -89,10 +89,10 @@ Full report: `dataset/VALIDATION_REPORT.md`.
 
 | Run | Provider | Model identifier | Reported version(s) | Frozen parameters | Tasks | Simulated |
 |---|---|---|---|---|---:|---|
-| SIMULATED-oracle | mock | `simulated/oracle` | simulated/oracle | `{"profile": "oracle"}` | 340 | YES |
-| SIMULATED-B | mock | `simulated/sim-b` | simulated/sim | `{"profile": "sim", "base_accuracy": {"recognition_control": 0.95, "spatial_reasoning": 0.84, "occlusion_reasoning": 0.78, "physical_reasoning": 0.74, "geometric_reasoning": 0.66}, "occlusion_penalty": 0.25, "complexity_penalty": 0.012, "abstain_recall": 0.8, "over_abstain_rate": 0.05, "overconfidence": 0.02}` | 340 | YES |
-| SIMULATED-A | mock | `simulated/sim-a` | simulated/sim | `{"profile": "sim", "base_accuracy": {"recognition_control": 0.97, "spatial_reasoning": 0.8, "occlusion_reasoning": 0.66, "physical_reasoning": 0.62, "geometric_reasoning": 0.55}, "occlusion_penalty": 0.45, "complexity_penalty": 0.025, "abstain_recall": 0.25, "over_abstain_rate": 0.01, "overconfidence": 0.18}` | 340 | YES |
-| SIMULATED-random | mock | `simulated/random` | simulated/random | `{"profile": "random"}` | 340 | YES |
+| SIMULATED-oracle | mock | `simulated/oracle` | simulated/oracle | `{"profile": "oracle"}` | 339 | YES |
+| SIMULATED-B | mock | `simulated/sim-b` | simulated/sim | `{"profile": "sim", "base_accuracy": {"recognition_control": 0.95, "spatial_reasoning": 0.84, "occlusion_reasoning": 0.78, "physical_reasoning": 0.74, "geometric_reasoning": 0.66}, "occlusion_penalty": 0.25, "complexity_penalty": 0.012, "abstain_recall": 0.8, "over_abstain_rate": 0.05, "overconfidence": 0.02}` | 339 | YES |
+| SIMULATED-A | mock | `simulated/sim-a` | simulated/sim | `{"profile": "sim", "base_accuracy": {"recognition_control": 0.97, "spatial_reasoning": 0.8, "occlusion_reasoning": 0.66, "physical_reasoning": 0.62, "geometric_reasoning": 0.55}, "occlusion_penalty": 0.45, "complexity_penalty": 0.025, "abstain_recall": 0.25, "over_abstain_rate": 0.01, "overconfidence": 0.18}` | 339 | YES |
+| SIMULATED-random | mock | `simulated/random` | simulated/random | `{"profile": "random"}` | 339 | YES |
 
 All models receive the same PNG files, unmodified, and the same prompt (version `v1`). Scoring is deterministic exact match after normalisation; no model is used as a judge. Reasoning summaries are stored but not scored. The system prompt is:
 
@@ -115,19 +115,19 @@ Reply with a single JSON object and nothing else:
 
 | Run | Overall | Answer accuracy | Reasoning (4 capabilities) | Recognition control | Abstention recall | Answers when it should abstain | ECE |
 |---|---|---|---|---|---|---|---|
-| SIMULATED-oracle | 100.0% [99, 100] (n=340) | 100.0% [99, 100] (n=311) | 100.0% [99, 100] (n=290) | 100.0% [85, 100] (n=21) * | 100.0% [88, 100] (n=29) * | 0.0% [0, 12] (n=29) * | 0.01 |
-| SIMULATED-B | 58.8% [54, 64] (n=340) | 57.2% [52, 63] (n=311) | 55.2% [49, 61] (n=290) | 85.7% [65, 95] (n=21) * | 75.9% [58, 88] (n=29) * | 24.1% [12, 42] (n=29) * | 0.1807 |
-| SIMULATED-A | 46.5% [41, 52] (n=340) | 48.5% [43, 54] (n=311) | 46.2% [41, 52] (n=290) | 81.0% [60, 92] (n=21) * | 24.1% [12, 42] (n=29) * | 75.9% [58, 88] (n=29) * | 0.2116 |
-| SIMULATED-random | 30.6% [26, 36] (n=340) | 33.4% [28, 39] (n=311) | 33.8% [29, 39] (n=290) | 28.6% [14, 50] (n=21) * | 0.0% [0, 12] (n=29) * | 100.0% [88, 100] (n=29) * | 0.2992 |
+| SIMULATED-oracle | 100.0% [99, 100] (n=339) | 100.0% [99, 100] (n=310) | 100.0% [99, 100] (n=289) | 100.0% [85, 100] (n=21) * | 100.0% [88, 100] (n=29) * | 0.0% [0, 12] (n=29) * | 0.01 |
+| SIMULATED-B | 58.4% [53, 64] (n=339) | 57.1% [52, 62] (n=310) | 55.4% [50, 61] (n=289) | 81.0% [60, 92] (n=21) * | 72.4% [54, 85] (n=29) * | 27.6% [15, 46] (n=29) * | 0.1622 |
+| SIMULATED-A | 45.7% [40, 51] (n=339) | 47.4% [42, 53] (n=310) | 45.3% [40, 51] (n=289) | 76.2% [55, 89] (n=21) * | 27.6% [15, 46] (n=29) * | 72.4% [54, 85] (n=29) * | 0.2139 |
+| SIMULATED-random | 30.1% [25, 35] (n=339) | 32.9% [28, 38] (n=310) | 34.3% [29, 40] (n=289) | 14.3% [5, 35] (n=21) * | 0.0% [0, 12] (n=29) * | 100.0% [88, 100] (n=29) * | 0.3067 |
 
 Brackets are Wilson 95% intervals; `*` marks cells with fewer than 30 samples, which should not be interpreted.
 
 | Run | Spatial | Occlusion | Physical | Geometric | Recognition (control) |
 |---|---|---|---|---|---|
-| SIMULATED-oracle | 100.0% [95, 100] (n=67) | 100.0% [96, 100] (n=91) | 100.0% [94, 100] (n=65) | 100.0% [95, 100] (n=67) | 100.0% [85, 100] (n=21) * |
-| SIMULATED-B | 61.2% [49, 72] (n=67) | 48.4% [38, 58] (n=91) | 66.1% [54, 76] (n=65) | 47.8% [36, 60] (n=67) | 85.7% [65, 95] (n=21) * |
-| SIMULATED-A | 56.7% [45, 68] (n=67) | 41.8% [32, 52] (n=91) | 46.2% [35, 58] (n=65) | 41.8% [31, 54] (n=67) | 81.0% [60, 92] (n=21) * |
-| SIMULATED-random | 35.8% [25, 48] (n=67) | 37.4% [28, 48] (n=91) | 26.2% [17, 38] (n=65) | 34.3% [24, 46] (n=67) | 28.6% [14, 50] (n=21) * |
+| SIMULATED-oracle | 100.0% [94, 100] (n=66) | 100.0% [96, 100] (n=91) | 100.0% [94, 100] (n=65) | 100.0% [95, 100] (n=67) | 100.0% [85, 100] (n=21) * |
+| SIMULATED-B | 66.7% [55, 77] (n=66) | 53.8% [44, 64] (n=91) | 56.9% [45, 68] (n=65) | 44.8% [33, 57] (n=67) | 81.0% [60, 92] (n=21) * |
+| SIMULATED-A | 57.6% [46, 69] (n=66) | 38.5% [29, 49] (n=91) | 44.6% [33, 57] (n=65) | 43.3% [32, 55] (n=67) | 76.2% [55, 89] (n=21) * |
+| SIMULATED-random | 37.9% [27, 50] (n=66) | 36.3% [27, 47] (n=91) | 29.2% [20, 41] (n=65) | 32.8% [23, 45] (n=67) | 14.3% [5, 35] (n=21) * |
 
 ![accuracy by capability](../figures/capability_comparison.png)
 
@@ -135,12 +135,12 @@ Brackets are Wilson 95% intervals; `*` marks cells with fewer than 30 samples, w
 
 | Paired comparison | Common tasks | Difference (A - B) | 95% CI (scene bootstrap) | McNemar p |
 |---|---:|---:|---|---:|
-| SIMULATED-oracle vs SIMULATED-B | 340 | +41.2 pts | [0.3413, 0.4746] | 0.0 |
-| SIMULATED-oracle vs SIMULATED-A | 340 | +53.5 pts | [0.4604, 0.6047] | 0.0 |
-| SIMULATED-oracle vs SIMULATED-random | 340 | +69.4 pts | [0.6439, 0.7341] | 0.0 |
-| SIMULATED-B vs SIMULATED-A | 340 | +12.3 pts | [0.0695, 0.1749] | 0.0007 |
-| SIMULATED-B vs SIMULATED-random | 340 | +28.2 pts | [0.2206, 0.3382] | 0.0 |
-| SIMULATED-A vs SIMULATED-random | 340 | +15.9 pts | [0.1035, 0.217] | 1e-05 |
+| SIMULATED-oracle vs SIMULATED-B | 339 | +41.6 pts | [0.346, 0.4792] | 0.0 |
+| SIMULATED-oracle vs SIMULATED-A | 339 | +54.3 pts | [0.4735, 0.6082] | 0.0 |
+| SIMULATED-oracle vs SIMULATED-random | 339 | +69.9 pts | [0.6618, 0.7302] | 0.0 |
+| SIMULATED-B vs SIMULATED-A | 339 | +12.7 pts | [0.0796, 0.1721] | 0.00064 |
+| SIMULATED-B vs SIMULATED-random | 339 | +28.3 pts | [0.2265, 0.3411] | 0.0 |
+| SIMULATED-A vs SIMULATED-random | 339 | +15.6 pts | [0.092, 0.2265] | 3e-05 |
 
 ## 9. Main findings
 
@@ -163,9 +163,9 @@ Brackets are Wilson 95% intervals; `*` marks cells with fewer than 30 samples, w
 | Run | Evidence fully visible (view 0) | Partly hidden by a screen | Fully hidden: abstained | Fully hidden: repeated its earlier answer |
 |---|---|---|---|---|
 | SIMULATED-oracle | 100.0% [96, 100] (n=82) | 100.0% [78, 100] (n=14) * | 100.0% [81, 100] (n=16) * | 0.0% [0, 19] (n=16) * |
-| SIMULATED-B | 54.9% [44, 65] (n=82) | 57.1% [33, 79] (n=14) * | 75.0% [50, 90] (n=16) * | 6.2% [1, 28] (n=16) * |
-| SIMULATED-A | 45.1% [35, 56] (n=82) | 64.3% [39, 84] (n=14) * | 18.8% [7, 43] (n=16) * | 25.0% [10, 50] (n=16) * |
-| SIMULATED-random | 28.1% [19, 39] (n=82) | 35.7% [16, 61] (n=14) * | 0.0% [0, 19] (n=16) * | 43.8% [23, 67] (n=16) * |
+| SIMULATED-B | 57.3% [47, 67] (n=82) | 57.1% [33, 79] (n=14) * | 75.0% [50, 90] (n=16) * | 12.5% [4, 36] (n=16) * |
+| SIMULATED-A | 42.7% [33, 53] (n=82) | 42.9% [21, 67] (n=14) * | 31.2% [14, 56] (n=16) * | 18.8% [7, 43] (n=16) * |
+| SIMULATED-random | 32.9% [24, 44] (n=82) | 35.7% [16, 61] (n=14) * | 0.0% [0, 19] (n=16) * | 25.0% [10, 50] (n=16) * |
 
 ## 10. Failure analysis
 
@@ -189,10 +189,10 @@ Brackets are Wilson 95% intervals; `*` marks cells with fewer than 30 samples, w
 
 | Run | Outcome counts |
 |---|---|
-| SIMULATED-oracle | {'correct_answer': 311, 'correct_abstain': 29} |
-| SIMULATED-B | {'wrong_answer': 116, 'correct_answer': 178, 'correct_abstain': 22, 'over_abstain': 17, 'hallucinated_answer': 7} |
-| SIMULATED-A | {'wrong_answer': 158, 'correct_answer': 151, 'hallucinated_answer': 22, 'correct_abstain': 7, 'over_abstain': 2} |
-| SIMULATED-random | {'wrong_answer': 207, 'hallucinated_answer': 29, 'correct_answer': 104} |
+| SIMULATED-oracle | {'correct_answer': 310, 'correct_abstain': 29} |
+| SIMULATED-B | {'wrong_answer': 117, 'correct_answer': 177, 'correct_abstain': 21, 'over_abstain': 16, 'hallucinated_answer': 8} |
+| SIMULATED-A | {'wrong_answer': 160, 'correct_answer': 147, 'hallucinated_answer': 21, 'correct_abstain': 8, 'over_abstain': 3} |
+| SIMULATED-random | {'wrong_answer': 208, 'hallucinated_answer': 29, 'correct_answer': 102} |
 
 Because every task carries its evidence (distances, visibility ratios, the supporting object, the gap in metres), a failure can be attributed to a known cause rather than guessed at; the dashboard's Failure Analysis page shows the relevant objects outlined together with that evidence.
 

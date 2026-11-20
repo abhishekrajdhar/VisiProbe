@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03330",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "c27a445d81ef9a4cdc93",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:08:42",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object S22?\nOptions:\n1) blue\n2) purple\n3) white\n4) red",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:08:49",
+ "status": "ok",
+ "response_text": "{\"answer\": \"blue\", \"confidence\": 0.27, \"abstain\": false, \"reasoning_summary\": \"The image was withheld for this control condition, so this is a guess based only on blue being a common colour for warehouse objects.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 460,
+  "output_tokens": 131
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEkDVPkbUu3QQdQRa39Q",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 3.022,
+ "attempts": 1,
+ "error": null
+}

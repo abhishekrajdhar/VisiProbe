@@ -1,7 +1,7 @@
 {
- "tasks_rechecked": 340,
- "reproduced": 340,
+ "tasks_rechecked": 339,
+ "reproduced": 339,
  "not_reproduced": 0,
  "differences": []
 }
-Re-validated from disk in 17s: 340/340 verdicts reproduced
+Re-validated from disk in 17s: 339/339 verdicts reproduced

@@ -1,0 +1,51 @@
+$ visiprobe evaluate --config configs/v3.yaml --eval-config configs/eval.yaml --results results_real_dev --subset protocol/subsets/dev_debug_60_seed7.json
+# 2026-11-21. Console output of the first run (the run that made the API calls):
+Evaluating 3 model(s) on 60 tasks (subset 'dev_debug_60_seed7')
+  [claude-opus-5-5] 60/60 (cached 0, errors 0)
+  - claude-opus-5-5: completed, 60 calls, 0 cached, 0 failed
+  - gpt-6.2-astra: NOT RUN (environment variable OPENAI_API_KEY is not set)
+  - gemini-4-carbon: NOT RUN (neither GEMINI_API_KEY nor GOOGLE_API_KEY is set)
+
+$ visiprobe evaluate ... --results results_real_dev --subset protocol/subsets/dev_debug_60_seed7.json --models claude-opus-5-5 --blind
+Evaluating 1 model(s) on 60 tasks (subset 'dev_debug_60_seed7') [BLIND control]
+  [claude-opus-5-5__blind] 60/60 (cached 0, errors 0)
+  - claude-opus-5-5: completed, 60 calls, 0 cached, 0 failed
+
+# DEVELOPMENT SPLIT. These 60 tasks exist to debug requests and parsing. Accuracy on them is not a benchmark finding
+# and is deliberately not printed here.
+
+# Read back from the stored files:
+run                                 : claude-opus-5-5
+model id sent / reported by the API : claude-opus-5-5 / ['claude-opus-5-5']
+request parameters                  : {"max_tokens": 16000, "effort": "medium", "refusal_fallback": false}
+task split of the 60 tasks          : {'dev': 60}
+requests that carried an image      : 60 of 60
+first / last response timestamp     : 2026-11-21T00:40:23 / 2026-11-21T00:41:58
+api_status                          : {'ok': 60}
+finish_reason                       : {'end_turn': 60}
+attempts per request                : {1: 60}
+failure_type                        : {'None': 60}
+parse_status (current parser)       : {'ok': 60}
+reply shapes                        : {'a single JSON object': 58, 'one sentence, then a fenced json block': 2}
+tokens (input / output)             : 82245 / 10988
+
+run                                 : claude-opus-5-5__blind
+model id sent / reported by the API : claude-opus-5-5 / ['claude-opus-5-5']
+request parameters                  : {"max_tokens": 16000, "effort": "medium", "refusal_fallback": false}
+task split of the 60 tasks          : {'dev': 60}
+requests that carried an image      : 0 of 60
+first / last response timestamp     : 2026-11-21T00:51:03 / 2026-11-21T00:52:33
+api_status                          : {'ok': 60}
+finish_reason                       : {'end_turn': 60}
+attempts per request                : {1: 60}
+failure_type                        : {'None': 60}
+parse_status (current parser)       : {'ok': 60}
+reply shapes                        : {'a single JSON object': 60}
+tokens (input / output)             : 29685 / 8513
+
+# Parser audit
+with image     : parser versus an independent json.loads of each raw reply: 0 disagreements on answer, abstain flag
+                 or confidence; 4 replies had no "abstain" key and gave an answer (read as not abstaining).
+image withheld : before the fix 59 of 60 parsed; task_01758 (options 0,1,2,3,4) was answered "3) 2" and was unmatched.
+                 Rule added before freezing: an echoed option line counts when number and text name the same option.
+                 After the fix 60 of 60 parse; no answer or outcome of the with-image run changed.

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_01108",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "341836b40f6cddd51b81",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:56:50",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object U61, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) N78\n2) T31\n3) the floor\n4) C19\n5) U88",
+  "image_path": "images/s0040_v0.png",
+  "image_sha256": "9dae28df5bd352c1816e32061862f9c1622c33b1d3f65c17046d25c8e10f590b",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:56:52",
+ "status": "ok",
+ "response_text": "{\"answer\": \"N78\", \"confidence\": 0.85, \"abstain\": false, \"reasoning_summary\": \"Box U61 sits on the middle shelf of the blue-and-orange shelving unit tagged N78, so the shelf bears its weight rather than the floor.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1370,
+  "output_tokens": 149
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjJhQ6pfhRHdjmzoPns",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.935,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03298",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "f8a06dbdd565dd1b6ec7",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:03",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object X44 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0121_a_full.png",
+  "image_sha256": "93ffe4b9c25bb5207161e61b721d366429b8378a8e3d58ac6c19fdc2b5b69af5",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:07",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.9, \"abstain\": true, \"reasoning_summary\": \"No tag reading X44 is visible anywhere in the image (only X84, N19, L89, etc.), so the object cannot be identified.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 142
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjdT5ABhX2GidToCAUU",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.735,
+ "attempts": 1,
+ "error": null
+}

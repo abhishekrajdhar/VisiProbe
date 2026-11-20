@@ -66,6 +66,19 @@ def test_selection_avoids_near_duplicates(built):
     assert len({t["task_id"] for t in selected}) == len(selected)
 
 
+def test_no_template_proposes_the_same_candidate_twice(built, cfg):
+    import numpy as np
+    from visiprobe.questions.generate import propose_all
+    for ctx in built["contexts"]:
+        for seed in range(6):
+            for scope in ("base", "view"):
+                cands = propose_all(scope, ctx.gv, np.random.default_rng(seed), cfg)
+                keys = [(c.template, c.key()) for c in cands]
+                assert len(keys) == len(set(keys)), [k for k in keys if keys.count(k) > 1][:3]
+    ids = [t["task_id"] for t in built["tasks"]]
+    assert len(ids) == len(set(ids))
+
+
 def test_base_questions_are_shared_across_cameras(built):
     """View-invariant questions keep the same options and the same answer from every camera."""
     groups = {}

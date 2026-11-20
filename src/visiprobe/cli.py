@@ -14,6 +14,27 @@ from typing import Any, Dict, List, Optional
 from .config import config_hash, dataset_root, load_config
 
 
+def load_dotenv(path: str = ".env") -> List[str]:
+    """Read KEY=VALUE lines from a local .env file into the environment (existing variables win).
+
+    Returns the names that were set. Values are never printed or written anywhere.
+    """
+    names: List[str] = []
+    p = Path(path)
+    if not p.exists():
+        return names
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key, value = key.strip().removeprefix("export ").strip(), value.strip().strip('"').strip("'")
+        if key and value and key not in os.environ:
+            os.environ[key] = value
+            names.append(key)
+    return names
+
+
 def _cfg(args) -> Dict[str, Any]:
     over: Dict[str, Any] = {}
     if getattr(args, "root", None):
@@ -91,34 +112,147 @@ def _load_eval(args):
 
 def cmd_evaluate(args) -> int:
     from .dataset import load_tasks
+    from .evaluation import protocol as proto
     from .evaluation.metrics import summarize
+    from .evaluation.provider_check import has_passing_check
+    from .evaluation.providers import get_provider
     from .evaluation.runner import model_specs, run_model, stratified_sample
+    from .evaluation.subsets import load_subset
     cfg, ecfg = _cfg(args), _load_eval(args)
     root = dataset_root(cfg)
-    split = args.split or ecfg.get("split", "test")
-    tasks = load_tasks(root, split)
-    if not tasks:
-        print(f"No tasks found for split '{split}' in {root}. Run `visiprobe generate` first.")
-        return 1
-    max_tasks = args.max_tasks if args.max_tasks is not None else ecfg.get("max_tasks")
-    tasks = stratified_sample(tasks, max_tasks, int(ecfg.get("sample_seed", 7)))
     only = args.models.split(",") if args.models else None
     specs = model_specs(ecfg, only)
     if not specs:
         print("No models selected. Enable some in the eval config or pass --models name1,name2.")
         return 1
+    subset = None
+    if args.subset:
+        tasks, subset = load_subset(Path(args.subset), root, load_tasks(root, "all"))
+        subset["file"] = args.subset
+        split = subset["split"]
+    else:
+        split = args.split or ecfg.get("split", "test")
+        tasks = load_tasks(root, split)
+        if not tasks:
+            print(f"No tasks found for split '{split}' in {root}. Run `visiprobe generate` first.")
+            return 1
+        max_tasks = args.max_tasks if args.max_tasks is not None else ecfg.get("max_tasks")
+        tasks = stratified_sample(tasks, max_tasks, int(ecfg.get("sample_seed", 7)))
+
+    real = [s for s in specs if not get_provider(s).simulated]
+    touches_test = any(t["split"] == "test" for t in tasks)
+    # ---- guards for real providers: smoke test first, and held-out tasks only under a frozen protocol
+    if real and not args.allow_unchecked:
+        blocked = [(s.name, why) for s in real if get_provider(s).available() is None
+                   for why in [has_passing_check(s, Path(ecfg["results_root"]))] if why]
+        if blocked:
+            for name, why in blocked:
+                print(f"REFUSED {name}: {why}")
+            print("Run `visiprobe check-providers` with the same eval config first (one small request per model).")
+            return 2
+    if real and touches_test:
+        if not args.protocol:
+            print("REFUSED: held-out (test split) tasks can only be sent to a real model under a frozen protocol.\n"
+                  "Freeze one with `visiprobe freeze-protocol` and pass it with --protocol. Use the dev split for debugging.")
+            return 2
+        problems = proto.verify(Path(args.protocol), root, ecfg, specs, subset)
+        if problems:
+            print("REFUSED: the configuration differs from the frozen protocol:")
+            for line in problems:
+                print("  - " + line)
+            return 2
     card = json.loads((root / "dataset_card.json").read_text()) if (root / "dataset_card.json").exists() else {}
-    info = {"root": str(root), "config_hash": card.get("config_hash"), "dataset_version": card.get("dataset_version")}
-    print(f"Evaluating {len(specs)} model(s) on {len(tasks)} tasks (split {split}){' [BLIND control]' if args.blind else ''}")
+    info = {"root": str(root), "config_hash": card.get("config_hash"), "dataset_version": card.get("dataset_version"),
+            "protocol": args.protocol}
+    label = f"subset '{subset['name']}'" if subset else f"split {split}"
+    print(f"Evaluating {len(specs)} model(s) on {len(tasks)} tasks ({label}){' [BLIND control]' if args.blind else ''}")
     for spec in specs:
-        man = run_model(spec, tasks, root, ecfg, blind=args.blind, dataset_info=info)
+        man = run_model(spec, tasks, root, ecfg, blind=args.blind, dataset_info=info, subset=subset)
         if man["status"] == "skipped":
-            print(f"  - {spec.name}: SKIPPED ({man['reason']})")
+            print(f"  - {spec.name}: NOT RUN ({man['reason']})")
         else:
             flag = " [SIMULATED]" if man["simulated"] else ""
-            print(f"  - {spec.name}{flag}: done, {man['counts']['called']} calls, {man['counts']['cached']} cached, "
-                  f"{man['counts']['errors']} errors")
+            print(f"  - {spec.name}{flag}: {man['status']}, {man['counts']['called']} calls, {man['counts']['cached']} cached, "
+                  f"{man['n_failed']} failed {man['failures'] or ''}")
     summarize(Path(ecfg["results_root"]), ecfg)
+    return 0
+
+
+def cmd_check_providers(args) -> int:
+    from .evaluation.provider_check import check_providers
+    from .evaluation.runner import model_specs
+    ecfg = _load_eval(args)
+    specs = model_specs(ecfg, args.models.split(",") if args.models else None)
+    if not specs:
+        print("No models selected.")
+        return 1
+    res = check_providers(specs, ecfg)
+    ok_all = True
+    for spec in specs:
+        rec = res["checks"][spec.name]
+        tag = " [SIMULATED]" if rec["simulated"] else ""
+        print(f"\n{spec.name}{tag}  provider={rec['provider']}  model={rec['model']}  ->  {'PASSED' if rec['passed'] else 'NOT PASSED'}")
+        for step, v in rec["steps"].items():
+            extra = {k: v[k] for k in ("detail", "api_status", "error", "model_version_reported", "usage", "latency_s", "expected", "got",
+                                       "parse_status", "counts", "run_status", "last_error") if v.get(k) not in (None, "")}
+            print(f"   {'ok  ' if v.get('ok') else 'FAIL'} {step:<20} {json.dumps(extra, default=str)[:230]}")
+        if rec["steps"].get("response_parsing", {}).get("raw_response"):
+            print("        raw reply: " + rec["steps"]["response_parsing"]["raw_response"][:200].replace("\n", " "))
+        ok_all &= rec["passed"]
+    print(f"\nWritten to {Path(ecfg['results_root']) / 'provider_checks.json'}")
+    return 0 if ok_all else 2
+
+
+def cmd_subset(args) -> int:
+    from .dataset import load_tasks
+    from .evaluation.subsets import build_subset, write_subset
+    cfg = _cfg(args)
+    root = dataset_root(cfg)
+    out = Path(args.out)
+    if out.exists():
+        print(f"{out} already exists; frozen subsets are never overwritten. Choose a new name.")
+        return 1
+    subset = build_subset(load_tasks(root, "all"), args.split, args.size, args.seed, out.stem)
+    write_subset(subset, root, out)
+    c = subset["composition"]
+    print(f"{out}: {subset['size']} tasks from split '{args.split}', {c['base_scenes']} scenes, seed {args.seed}")
+    for key in ("by_category", "by_difficulty", "by_evidence_condition", "by_view", "by_role"):
+        print(f"  {key}: {c[key]}")
+    print(f"  task ids sha256: {subset['task_ids_sha256'][:16]}")
+    return 0
+
+
+def cmd_freeze_protocol(args) -> int:
+    from .evaluation import protocol as proto
+    from .evaluation.runner import model_specs
+    cfg, ecfg = _cfg(args), _load_eval(args)
+    specs = model_specs(ecfg, args.models.split(",") if args.models else None)
+    try:
+        p = proto.freeze(dataset_root(cfg), ecfg, specs, Path(args.subset) if args.subset else None, Path(args.out), args.notes or "")
+    except FileExistsError as exc:
+        print(str(exc))
+        return 1
+    print(f"Frozen protocol written to {args.out}  (sha256 {p['protocol_sha256'][:16]})")
+    print(f"  dataset tasks sha256 {p['dataset']['tasks_sha256'][:16]}, prompt {p['prompt']['version']} ({p['prompt']['fingerprint']})")
+    for name, m in p["models"].items():
+        print(f"  model {name}: {m['provider']} / {m['model']} / {json.dumps(m['params'])}")
+    if p["subset"]:
+        print(f"  subset {p['subset']['name']}: {p['subset']['size']} tasks, split {p['subset']['split']}")
+    return 0
+
+
+def cmd_failures(args) -> int:
+    from .evaluation.failures import LABELS, analyse_failures
+    from .evaluation.runner import load_predictions
+    cfg, ecfg = _cfg(args), _load_eval(args)
+    runs = [r for r in load_predictions(Path(ecfg["results_root"])) if not r.endswith("__blind")]
+    for run in runs:
+        res = analyse_failures(dataset_root(cfg), Path(ecfg["results_root"]), run, args.per_class)
+        tag = " [SIMULATED]" if res["simulated"] else ""
+        print(f"{run}{tag}: {res['incorrect']} incorrect of {res['scored']} scored")
+        for cls, n in res["counts"].items():
+            if n:
+                print(f"   {LABELS[cls]:<32} {n}")
     return 0
 
 
@@ -141,6 +275,11 @@ def cmd_report(args) -> int:
     from .evaluation.figures import make_figures
     from .evaluation.report import write_report
     cfg, ecfg = _cfg(args), _load_eval(args)
+    from .evaluation.failures import analyse_failures
+    from .evaluation.runner import load_predictions
+    for run in load_predictions(Path(ecfg["results_root"])):
+        if not run.endswith("__blind"):
+            analyse_failures(dataset_root(cfg), Path(ecfg["results_root"]), run)
     figs = make_figures(dataset_root(cfg), Path(ecfg["results_root"]))
     path = write_report(cfg, ecfg, figs)
     print(f"Wrote {path} and {len(figs)} figures")
@@ -256,13 +395,35 @@ def main(argv: Optional[List[str]] = None) -> int:
     p = sub.add_parser("selftest", help="fault injection: check that the validator catches deliberately broken data")
     common(p); p.add_argument("--scenes", type=int, default=3); p.set_defaults(fn=cmd_selftest)
 
+    def eval_args(p):
+        p.add_argument("--models", help="comma-separated model names from the eval config (default: all enabled)")
+        p.add_argument("--split", choices=["test", "dev", "all"], default=None)
+        p.add_argument("--max-tasks", type=int, default=None, help="quick stratified sample (use --subset for a frozen one)")
+        p.add_argument("--subset", default=None, help="frozen subset file written by `visiprobe subset`")
+        p.add_argument("--protocol", default=None, help="frozen protocol file; required to send test-split tasks to a real model")
+        p.add_argument("--allow-unchecked", action="store_true", help="skip the provider smoke-test requirement (not recommended)")
+        p.add_argument("--blind", action="store_true", help="language-prior control: withhold the image")
+
     p = sub.add_parser("evaluate", help="run the models of an eval config on the benchmark")
-    common(p, True)
-    p.add_argument("--models", help="comma-separated model names from the eval config (default: all enabled)")
-    p.add_argument("--split", choices=["test", "dev", "all"], default=None)
-    p.add_argument("--max-tasks", type=int, default=None, help="stratified subset size")
-    p.add_argument("--blind", action="store_true", help="language-prior control: withhold the image")
+    common(p, True); eval_args(p)
     p.set_defaults(fn=cmd_evaluate)
+
+    p = sub.add_parser("check-providers", help="one small real request per model: credentials, model id, image, parsing, cache, failure log")
+    common(p, True); p.add_argument("--models"); p.set_defaults(fn=cmd_check_providers)
+
+    p = sub.add_parser("subset", help="build a frozen, stratified evaluation subset")
+    common(p)
+    p.add_argument("--split", choices=["test", "dev"], required=True); p.add_argument("--size", type=int, default=300)
+    p.add_argument("--seed", type=int, default=7); p.add_argument("--out", required=True)
+    p.set_defaults(fn=cmd_subset)
+
+    p = sub.add_parser("freeze-protocol", help="record dataset, prompt, models, parameters and subset before held-out evaluation")
+    common(p, True)
+    p.add_argument("--models"); p.add_argument("--subset", default=None); p.add_argument("--out", required=True)
+    p.add_argument("--notes", default=""); p.set_defaults(fn=cmd_freeze_protocol)
+
+    p = sub.add_parser("failures", help="classify incorrect predictions and build the failure gallery")
+    common(p, True); p.add_argument("--per-class", type=int, default=3); p.set_defaults(fn=cmd_failures)
 
     p = sub.add_parser("metrics", help="recompute metrics from stored predictions")
     common(p, True); p.set_defaults(fn=cmd_metrics)
@@ -289,11 +450,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     common(p, True)
     p.add_argument("--start", type=int, default=0); p.add_argument("--count", type=int, default=None)
     p.add_argument("--workers", type=int, default=1); p.add_argument("--backend", default=None)
-    p.add_argument("--no-finalize", action="store_true"); p.add_argument("--models"); p.add_argument("--split", default=None)
-    p.add_argument("--max-tasks", type=int, default=None); p.add_argument("--blind", action="store_true")
+    p.add_argument("--no-finalize", action="store_true"); eval_args(p)
     p.set_defaults(fn=cmd_all)
 
     args = ap.parse_args(argv)
+    load_dotenv()
     return int(args.fn(args) or 0)
 
 

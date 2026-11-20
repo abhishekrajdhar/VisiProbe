@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03587",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "f0b64d1c999259e85431",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:01:46",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 0.70 m wide must drive straight through the gap between object Z93 and object M44, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0132_a_full.png",
+  "image_sha256": "a40c466912c0ae3715b152216b8fb4fc9f32edba69ca802f2ef3730ed706f6e1",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:01:50",
+ "status": "ok",
+ "response_text": "Object Z93 has no tag anywhere in the image, so the gap cannot be measured and I am abstaining.\n\n{\"answer\": null, \"confidence\": 0.9, \"abstain\": true, \"reasoning_summary\": \"The visible tags are U40, R92, M44, U27, C51, Y70 and W01; none reads Z93, so the gap cannot be measured.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1430,
+  "output_tokens": 121
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjgcqcwkb31Dz6ySLT3",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.782,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,38 @@
+{
+ "task_id": "probe_0001",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "9897dca0a82d7a01d98c",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T00:54:48",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which tag is on the red rectangle?\nOptions:\n1) A35\n2) W67\n3) F12\n4) M42",
+  "image_path": "images/probe.png",
+  "image_sha256": "d9687e72f1b22fd8153aaab6c42b18cd9c3a8dbabae4847da7717a88252ac8fb",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T00:54:49",
+ "status": "ok",
+ "response_text": "{\"answer\": \"A35\", \"confidence\": 0.98, \"abstain\": false, \"reasoning_summary\": \"The white tag reading \\\"A35\\\" sits directly on the red rectangle on the left, while F12 is on the blue rectangle.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 844,
+  "output_tokens": 80
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEj9gFdheCzYFfZD6RpE",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.35,
+ "attempts": 1,
+ "error": null
+}

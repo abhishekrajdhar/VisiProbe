@@ -234,3 +234,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 kaggle_run/
+dataset_v3/
+results_real_dev/
+.env
+results_simulated_pilot/

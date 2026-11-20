@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03870",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "319365edb5104f37a444",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:09:47",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object X05? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:09:53",
+ "status": "ok",
+ "response_text": "{\"answer\": \"1\", \"confidence\": 0.35, \"abstain\": false, \"reasoning_summary\": \"The image was withheld, so this is a prior-based guess: a question about stacking suggests at least one object sits on X05, and a single item is the most common case.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 484,
+  "output_tokens": 179
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEkJEwz6sfD6QgVkumLR",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.859,
+ "attempts": 1,
+ "error": null
+}

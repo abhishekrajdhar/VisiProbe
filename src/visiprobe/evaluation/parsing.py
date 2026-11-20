@@ -81,6 +81,12 @@ def match_option(raw: Any, options: List[str], answer_type: str) -> Optional[str
         tok = _WORD_NUM.get(s, s)
         m = re.fullmatch(r"(?:at least |>=\s*)?(\d+)\s*(?:\+|or more|or greater)?(?:\s*(?:objects?|items?|boxes))?", tok)
         if not m:
+            # An option line echoed back with its number, e.g. "3) 2" for options 0,1,2,3,4. Accepted only when the
+            # number and the text point at the same option, so the reading cannot be ambiguous. (Seen from a real
+            # model on the development subset, 2026-11-21.)
+            echo = re.fullmatch(r"(\d+)\)\s*(.+)", s)
+            if echo and 1 <= int(echo.group(1)) <= len(options) and _norm(options[int(echo.group(1)) - 1]) == _norm(echo.group(2)):
+                return options[int(echo.group(1)) - 1]
             return None
         if m.group(1) in normed:
             return normed[m.group(1)]

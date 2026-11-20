@@ -14,10 +14,16 @@ The project was built in milestones, each finished with working, executed code b
 | 5 | Independent validation | `validation/independent.py`, `validation/validator.py` | 6-scene trial; later fault injection |
 | 6 | Dataset pipeline | `pipeline.py`, `dataset.py` | sample dataset, re-validation from disk |
 | 7 | Evaluation | `evaluation/*` | simulated providers; oracle must score 100% |
-| 8 | Report, figures, dashboard | `evaluation/report.py`, `figures.py`, `dashboard/app.py` | all six pages opened in a browser, no exceptions |
+| 8 | Report, figures, dashboard | `evaluation/report.py`, `figures.py`, `dashboard/app.py` | all seven pages opened in a browser, no exceptions |
 | 9 | Blender backend | `render/blender_backend.py`, `blender_script.py` | Eevee and Cycles, silhouette agreement ≥ 99.98% |
 | 10 | Fault injection | `validation/selftest.py` | exposed a gap (stale images), which was then closed |
-| 11 | Tests, notebook, docs | `tests/`, `notebooks/`, `docs/` | 81 tests passing |
+| 11 | Tests, notebook, docs | `tests/`, `notebooks/`, `docs/` | 110 tests passing |
+| 12 | Full build on Kaggle (v1) | 150 scenes, 4,103 tasks | all steps exit 0; prior audit showed skewed answers |
+| 13 | Answer balancing, corrected audit, rebuild (v2) | 150 scenes, 4,065 rows | blind prior 39.2% vs. 35.7% chance; 4 duplicate rows found by comparing with the local build |
+| 14 | Duplicate filter, rebuild (v3) | 150 scenes, 4,065 distinct tasks | 0 duplicates, 4,164 of 4,164 verdicts reproduced, blind prior 39.0% vs. 35.6% chance |
+| 15 | Pre-evaluation audit and evaluation hardening (1.1.0) | `docs/AUDIT_PHASE2.md`; `evaluation/provider_check.py`, `subsets.py`, `protocol.py`, `failures.py`; rewritten provider clients | 20 new tests against a local imitation of each provider API; simulated rehearsal of the 300-task pilot on v3 |
+| 16 | First real requests (Anthropic only) | provider check, 60-task dev subset | check passed 7 of 7 steps; 60 of 60 calls succeeded and parsed; parser unchanged. Found and fixed: dev runs were not labelled as development-split in manifest, report and dashboard. OpenAI and Gemini: no credentials, not run. |
+| 17 | Protocol v1 frozen; held-out pilot (Anthropic only) | `protocol/eval_protocol_v1.json`, `results_real/` | 300 test tasks with and without the image, 600 calls, 0 failed; pinned code unchanged at report time; results and limits in the README |
 
 ## Data flow
 

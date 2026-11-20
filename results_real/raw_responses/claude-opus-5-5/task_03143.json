@@ -1,0 +1,38 @@
+{
+ "task_id": "task_03143",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "2a2895de7702978051fb",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:00:41",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object C79 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0115_a_full.png",
+  "image_sha256": "38ccc991ebf778c024cb21757a0878973f426048033e594a7d2815d7c6a22311",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:00:49",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.72, \"abstain\": false, \"reasoning_summary\": \"The purple crate C79 sits behind M53 at floor level, with no object visible beneath it; its lower edge meets the floor near M53, though M53 partly hides its base.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 299
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjbzwzrGNRW5sbPLQgW",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 4.004,
+ "attempts": 1,
+ "error": null
+}

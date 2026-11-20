@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00896",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "b641ac4aee5423b44113",
+ "provider": "anthropic",
+ "started_at": "2026-11-21T01:04:13",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged K09?\nOptions:\n1) barrel\n2) wooden pallet\n3) plastic crate\n4) shelf rack",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-21T01:04:18",
+ "status": "ok",
+ "response_text": "{\"answer\": \"wooden pallet\", \"confidence\": 0.28, \"abstain\": false, \"reasoning_summary\": \"No image was provided, so this is a guess based only on wooden pallets being the most common tagged object in warehouses; no visual evidence was used.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 474,
+  "output_tokens": 131
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChEjsaq7mHnXYnXtqrHyh",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.967,
+ "attempts": 1,
+ "error": null
+}
