@@ -1,0 +1,28 @@
+{
+ "who": "The analysis author, an AI model (Claude Fable 5.2). The reference system is a model of the same family (Claude Opus 5.5).",
+ "blinded": false,
+ "what_was_seen": "For each item: the image exactly as given to every system, then the same image with the measured gap and the named objects outlined, together with the reference answer, the measurements in this report and the reference model's reply.",
+ "status": "Not a human review and not blinded. A same-family model may share the reference model's perceptual habits. These notes say where a blinded human review is needed; they do not replace it.",
+ "verdict_meanings": {
+  "defensible": "the reference can be read from the image with room to spare; the model's answer is an error",
+  "borderline": "the evidence is in view, but the margin is small enough that careful viewers could differ; needs human review",
+  "ambiguous": "the decisive margin cannot be read from this image to the needed precision; ambiguity confirmed by measurement and by eye",
+  "reference_not_defensible": "the stored reference depends on something the image does not show"
+ },
+ "items": {
+  "task_01570": {"verdict": "defensible", "note": "Gap between two boxes seen side-on, fully in view, a little over one grid cell; the robot is in view at a similar distance. The model put the gap at about 0.75 m against a true 1.11 m."},
+  "task_01984": {"verdict": "defensible", "note": "Gap seen side-on and fully in view, clearly wider than one grid cell; the robot stands in front in full view. The model put the gap at about 0.7 m against a true 1.22 m and the robot's narrow side at 0.7 to 0.8 m against 0.62 m."},
+  "task_01413": {"verdict": "defensible", "note": "Diagonal gap of about one grid cell with a wide margin. Its far end is the hidden back corner of the nearer box and has to be inferred from the box's shape. The model put the gap at about 0.7 m against a true 1.14 m."},
+  "task_02011": {"verdict": "defensible", "note": "Wide margin (1.38 m against 0.82 m). The gap is corner to corner between two boxes that are not side by side and runs close to the line of sight, so it is an unusual thing to call a gap; the robot is small and far away. The model put the gap at about 0.5 m."},
+  "task_02522": {"verdict": "defensible", "note": "Margin of 43%, gap floor in view. Harder than the tier rule says: cluttered scene, one of the two objects is a small distant box tagged by a leader line, and the robot is 59% visible behind a box. Worth including in the human review."},
+  "task_00295": {"verdict": "borderline", "note": "Stated width. Gap fully in view, diagonal, 0.91 m against a needed 0.70 m: the difference is about 18 pixels. The model's own reply calls it a borderline call."},
+  "task_02732": {"verdict": "borderline", "note": "Stated width. Gap fully in view, about one grid cell, 1.06 m against a needed 0.90 m: a 15 cm difference."},
+  "task_00204": {"verdict": "ambiguous", "note": "The gap runs almost straight away from the camera and its near end is behind the nearer stack of boxes, which overlaps the farther box in the image. 0.95 m against a needed 0.82 m is a difference of about 7 pixels. The robot is half hidden by a screen. The model read the boxes as nearly touching."},
+  "task_00210": {"verdict": "ambiguous", "note": "Same gap as task_00204 from the same camera, with the robot in full view. The same 7-pixel margin on a gap seen end-on and partly hidden."},
+  "task_00738": {"verdict": "ambiguous", "note": "Stated width. The gap between a barrel and a box runs close to the line of sight; 0.97 m against a needed 0.80 m is about 6.5 pixels. In the image the two look almost side by side."},
+  "task_03493": {"verdict": "reference_not_defensible", "note": "The gap is in plain view, but the robot whose width must be read is 33% visible: only a sliver of its top shows behind three objects, and neither end of its narrow side can be seen. The stored reference (no) uses the robot's true width. The model abstained, which is the answer the image supports."},
+  "task_02131": {"verdict": "borderline", "note": "Gap size question. 0.61 m, 22% above the 0.5 m bin edge; the robot at one end is cut by the image border."},
+  "task_02366": {"verdict": "ambiguous", "note": "Gap size question. 2.27 m, 13% above the 2 m bin edge, on a gap that runs straight away from the camera, with one end behind a shelf."},
+  "task_02907": {"verdict": "ambiguous", "note": "Gap size question. 2.26 m, 13% above the 2 m bin edge, on a gap that runs straight away from the camera."}
+ }
+}

@@ -1,0 +1,716 @@
+{
+ "items": {
+  "Q001": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0007",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_00200",
+   "template": "robot_passage"
+  },
+  "Q002": {
+   "acceptable_answers": [
+    "less than 0.5 m"
+   ],
+   "base_scene_id": "s0110",
+   "expected_behavior": "answer",
+   "reference_answer": "less than 0.5 m",
+   "task_id": "task_03022",
+   "template": "gap_bin"
+  },
+  "Q003": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0083",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_02294",
+   "template": "wider_gap"
+  },
+  "Q004": {
+   "acceptable_answers": [
+    "no"
+   ],
+   "base_scene_id": "s0148",
+   "expected_behavior": "answer",
+   "reference_answer": "no",
+   "task_id": "task_04029",
+   "template": "robot_passage"
+  },
+  "Q005": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0058",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_01586",
+   "template": "gap_bin"
+  },
+  "Q006": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0101",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_02756",
+   "template": "robot_passage"
+  },
+  "Q007": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0080",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02201",
+   "template": "robot_passage"
+  },
+  "Q008": {
+   "acceptable_answers": [
+    "between 0.5 m and 1 m"
+   ],
+   "base_scene_id": "s0023",
+   "expected_behavior": "answer",
+   "reference_answer": "between 0.5 m and 1 m",
+   "task_id": "task_00638",
+   "template": "gap_bin"
+  },
+  "Q009": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0033",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_00919",
+   "template": "robot_passage"
+  },
+  "Q010": {
+   "acceptable_answers": [
+    "no"
+   ],
+   "base_scene_id": "s0101",
+   "expected_behavior": "answer",
+   "reference_answer": "no",
+   "task_id": "task_02760",
+   "template": "robot_passage"
+  },
+  "Q011": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0073",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02005",
+   "template": "robot_passage"
+  },
+  "Q012": {
+   "acceptable_answers": [
+    "between Z77 and F42"
+   ],
+   "base_scene_id": "s0078",
+   "expected_behavior": "answer",
+   "reference_answer": "between Z77 and F42",
+   "task_id": "task_02154",
+   "template": "wider_gap"
+  },
+  "Q013": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0141",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_03835",
+   "template": "robot_passage"
+  },
+  "Q014": {
+   "acceptable_answers": [
+    "between 0.5 m and 1 m"
+   ],
+   "base_scene_id": "s0077",
+   "expected_behavior": "answer",
+   "reference_answer": "between 0.5 m and 1 m",
+   "task_id": "task_02131",
+   "template": "gap_bin"
+  },
+  "Q015": {
+   "acceptable_answers": [
+    "between S95 and E18"
+   ],
+   "base_scene_id": "s0070",
+   "expected_behavior": "answer",
+   "reference_answer": "between S95 and E18",
+   "task_id": "task_01931",
+   "template": "wider_gap"
+  },
+  "Q016": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0092",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02522",
+   "template": "robot_passage"
+  },
+  "Q017": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0141",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_03840",
+   "template": "robot_passage"
+  },
+  "Q018": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0072",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_01974",
+   "template": "robot_passage"
+  },
+  "Q019": {
+   "acceptable_answers": [
+    "more than 2 m"
+   ],
+   "base_scene_id": "s0102",
+   "expected_behavior": "answer",
+   "reference_answer": "more than 2 m",
+   "task_id": "task_02789",
+   "template": "gap_bin"
+  },
+  "Q020": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0057",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_01559",
+   "template": "robot_passage"
+  },
+  "Q021": {
+   "acceptable_answers": [
+    "no"
+   ],
+   "base_scene_id": "s0032",
+   "expected_behavior": "answer",
+   "reference_answer": "no",
+   "task_id": "task_00880",
+   "template": "passage_numeric"
+  },
+  "Q022": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0090",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_02458",
+   "template": "passage_numeric"
+  },
+  "Q023": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0092",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_02512",
+   "template": "robot_passage"
+  },
+  "Q024": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0018",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_00523",
+   "template": "passage_numeric"
+  },
+  "Q025": {
+   "acceptable_answers": [
+    "between 1 m and 2 m"
+   ],
+   "base_scene_id": "s0117",
+   "expected_behavior": "answer",
+   "reference_answer": "between 1 m and 2 m",
+   "task_id": "task_03197",
+   "template": "gap_bin"
+  },
+  "Q026": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0051",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_01413",
+   "template": "robot_passage"
+  },
+  "Q027": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0072",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_01984",
+   "template": "robot_passage"
+  },
+  "Q028": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0090",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02462",
+   "template": "passage_numeric"
+  },
+  "Q029": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0010",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_00295",
+   "template": "passage_numeric"
+  },
+  "Q030": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0007",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_00204",
+   "template": "robot_passage"
+  },
+  "Q031": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0100",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02732",
+   "template": "passage_numeric"
+  },
+  "Q032": {
+   "acceptable_answers": [
+    "more than 2 m"
+   ],
+   "base_scene_id": "s0106",
+   "expected_behavior": "answer",
+   "reference_answer": "more than 2 m",
+   "task_id": "task_02907",
+   "template": "gap_bin"
+  },
+  "Q033": {
+   "acceptable_answers": [
+    "between 0.5 m and 1 m"
+   ],
+   "base_scene_id": "s0105",
+   "expected_behavior": "answer",
+   "reference_answer": "between 0.5 m and 1 m",
+   "task_id": "task_02885",
+   "template": "gap_bin"
+  },
+  "Q034": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0057",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_01563",
+   "template": "robot_passage"
+  },
+  "Q035": {
+   "acceptable_answers": [
+    "no"
+   ],
+   "base_scene_id": "s0122",
+   "expected_behavior": "answer",
+   "reference_answer": "no",
+   "task_id": "task_03335",
+   "template": "passage_numeric"
+  },
+  "Q036": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0091",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_02486",
+   "template": "passage_numeric"
+  },
+  "Q037": {
+   "acceptable_answers": [
+    "between 0.5 m and 1 m"
+   ],
+   "base_scene_id": "s0058",
+   "expected_behavior": "answer",
+   "reference_answer": "between 0.5 m and 1 m",
+   "task_id": "task_01595",
+   "template": "gap_bin"
+  },
+  "Q038": {
+   "acceptable_answers": [
+    "more than 2 m"
+   ],
+   "base_scene_id": "s0086",
+   "expected_behavior": "answer",
+   "reference_answer": "more than 2 m",
+   "task_id": "task_02366",
+   "template": "gap_bin"
+  },
+  "Q039": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0121",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_03302",
+   "template": "robot_passage"
+  },
+  "Q040": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0091",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02494",
+   "template": "passage_numeric"
+  },
+  "Q041": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0128",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_03483",
+   "template": "robot_passage"
+  },
+  "Q042": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0090",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02466",
+   "template": "passage_numeric"
+  },
+  "Q043": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0111",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_03029",
+   "template": "passage_numeric"
+  },
+  "Q044": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0141",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_03831",
+   "template": "robot_passage"
+  },
+  "Q045": {
+   "acceptable_answers": [
+    "between F56 and S75"
+   ],
+   "base_scene_id": "s0107",
+   "expected_behavior": "answer",
+   "reference_answer": "between F56 and S75",
+   "task_id": "task_02933",
+   "template": "wider_gap"
+  },
+  "Q046": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0026",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_00738",
+   "template": "passage_numeric"
+  },
+  "Q047": {
+   "acceptable_answers": [
+    "no"
+   ],
+   "base_scene_id": "s0128",
+   "expected_behavior": "answer",
+   "reference_answer": "no",
+   "task_id": "task_03493",
+   "template": "robot_passage"
+  },
+  "Q048": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0070",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_01920",
+   "template": "wider_gap"
+  },
+  "Q049": {
+   "acceptable_answers": [
+    "between 1 m and 2 m"
+   ],
+   "base_scene_id": "s0145",
+   "expected_behavior": "answer",
+   "reference_answer": "between 1 m and 2 m",
+   "task_id": "task_03953",
+   "template": "gap_bin"
+  },
+  "Q050": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0107",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_02922",
+   "template": "wider_gap"
+  },
+  "Q051": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0125",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_03402",
+   "template": "passage_numeric"
+  },
+  "Q052": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0093",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_02539",
+   "template": "robot_passage"
+  },
+  "Q053": {
+   "acceptable_answers": [
+    "between 0.5 m and 1 m"
+   ],
+   "base_scene_id": "s0058",
+   "expected_behavior": "answer",
+   "reference_answer": "between 0.5 m and 1 m",
+   "task_id": "task_01590",
+   "template": "gap_bin"
+  },
+  "Q054": {
+   "acceptable_answers": [
+    "less than 0.5 m"
+   ],
+   "base_scene_id": "s0081",
+   "expected_behavior": "answer",
+   "reference_answer": "less than 0.5 m",
+   "task_id": "task_02218",
+   "template": "gap_bin"
+  },
+  "Q055": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0073",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_02001",
+   "template": "robot_passage"
+  },
+  "Q056": {
+   "acceptable_answers": [
+    "between S95 and E18"
+   ],
+   "base_scene_id": "s0070",
+   "expected_behavior": "answer",
+   "reference_answer": "between S95 and E18",
+   "task_id": "task_01924",
+   "template": "wider_gap"
+  },
+  "Q057": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0072",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_01978",
+   "template": "robot_passage"
+  },
+  "Q058": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0091",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02489",
+   "template": "passage_numeric"
+  },
+  "Q059": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0057",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_01570",
+   "template": "robot_passage"
+  },
+  "Q060": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0127",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_03474",
+   "template": "wider_gap"
+  },
+  "Q061": {
+   "acceptable_answers": [
+    "no"
+   ],
+   "base_scene_id": "s0093",
+   "expected_behavior": "answer",
+   "reference_answer": "no",
+   "task_id": "task_02546",
+   "template": "robot_passage"
+  },
+  "Q062": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0080",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02195",
+   "template": "robot_passage"
+  },
+  "Q063": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0073",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_02011",
+   "template": "robot_passage"
+  },
+  "Q064": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0070",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_01938",
+   "template": "wider_gap"
+  },
+  "Q065": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0007",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_00210",
+   "template": "robot_passage"
+  },
+  "Q066": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0143",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_03898",
+   "template": "wider_gap"
+  },
+  "Q067": {
+   "acceptable_answers": [
+    "more than 2 m"
+   ],
+   "base_scene_id": "s0025",
+   "expected_behavior": "answer",
+   "reference_answer": "more than 2 m",
+   "task_id": "task_00701",
+   "template": "gap_bin"
+  },
+  "Q068": {
+   "acceptable_answers": [
+    "yes"
+   ],
+   "base_scene_id": "s0017",
+   "expected_behavior": "answer",
+   "reference_answer": "yes",
+   "task_id": "task_00482",
+   "template": "robot_passage"
+  },
+  "Q069": {
+   "acceptable_answers": [
+    "no"
+   ],
+   "base_scene_id": "s0101",
+   "expected_behavior": "answer",
+   "reference_answer": "no",
+   "task_id": "task_02766",
+   "template": "robot_passage"
+  },
+  "Q070": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0080",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_02191",
+   "template": "robot_passage"
+  },
+  "Q071": {
+   "acceptable_answers": [
+    "ABSTAIN"
+   ],
+   "base_scene_id": "s0132",
+   "expected_behavior": "abstain",
+   "reference_answer": "ABSTAIN",
+   "task_id": "task_03587",
+   "template": "passage_numeric"
+  }
+ },
+ "seed": 20261122,
+ "subset": "test_pilot_300_seed7.json"
+}

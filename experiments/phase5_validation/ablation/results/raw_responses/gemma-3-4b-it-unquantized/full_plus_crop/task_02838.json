@@ -1,0 +1,91 @@
+{
+ "task_id": "task_02838",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:29:35",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object W64 and object T01, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0104_a_full.png",
+   "task_02838__crop.png"
+  ],
+  "image_sha256": [
+   "a5c3a045f8877eb07ef4604e7696dfc3c03f273d3bb500ded37dd119226ccc67",
+   "a8b4a6d05866959350a067773207b2278538308a2885b94c1ba94fe29ff492f3"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0104_a_full.png",
+   "source_sha256": "a5c3a045f8877eb07ef4604e7696dfc3c03f273d3bb500ded37dd119226ccc67",
+   "crop": {
+    "box": [
+     0,
+     125,
+     543,
+     690
+    ],
+    "objects_in_crop": [
+     "W64",
+     "T01"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.4439
+   },
+   "crop_sha256": "a8b4a6d05866959350a067773207b2278538308a2885b94c1ba94fe29ff492f3",
+   "crop_size": [
+    543,
+    565
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"between 0.5 m and 1 m\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of W64 and T01 is approximately 0.8 meters, which falls within the 0.5-1 m range.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 14.002,
+ "usage": {
+  "input_tokens": 917,
+  "output_tokens": 77
+ },
+ "provider_meta": {
+  "generation_seconds": 13.955,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    543,
+    565
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "8d28718af29473c2",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

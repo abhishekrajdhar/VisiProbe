@@ -1,0 +1,83 @@
+{
+ "task_id": "task_03656",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:14:55",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object K19?\nOptions:\n1) blue\n2) purple\n3) green\n4) red",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "task_03656__crop.png"
+  ],
+  "image_sha256": [
+   "bbcffe61fe67166afae523bdba8625a142e986b81d41c47a57562c6e4eddc68c"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "crop",
+   "source_image": "images/s0134_v1.png",
+   "source_sha256": "d5d1898323c83e37a730d1437079afd15296f3966baa8585f5c16c06c82eaca5",
+   "crop": {
+    "box": [
+     207,
+     390,
+     373,
+     623
+    ],
+    "objects_in_crop": [
+     "K19"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.056
+   },
+   "crop_sha256": "bbcffe61fe67166afae523bdba8625a142e986b81d41c47a57562c6e4eddc68c",
+   "crop_size": [
+    166,
+    233
+   ],
+   "position_source": "scene annotation (oracle)"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"red\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object K19 is clearly red.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 7.491,
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 42
+ },
+ "provider_meta": {
+  "generation_seconds": 7.475,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    166,
+    233
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "ea7a53b77b9a06ac",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

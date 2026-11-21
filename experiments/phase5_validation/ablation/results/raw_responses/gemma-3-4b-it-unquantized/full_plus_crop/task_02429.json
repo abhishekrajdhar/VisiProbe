@@ -1,0 +1,90 @@
+{
+ "task_id": "task_02429",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:27:40",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged R32? Compare distances along the floor.\nOptions:\n1) U15\n2) B96\n3) X64\n4) R90\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0089_a_full.png",
+   "task_02429__crop.png"
+  ],
+  "image_sha256": [
+   "ecdc09a249757b6e15061639b4886b506cfae0f39575866f5e79b256c5216b2b",
+   "ccec3370cfd09069f092f69a8fa24616aae8672fd6d2af8549612b73ebdf96a9"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0089_a_full.png",
+   "source_sha256": "ecdc09a249757b6e15061639b4886b506cfae0f39575866f5e79b256c5216b2b",
+   "crop": {
+    "box": [
+     562,
+     110,
+     755,
+     308
+    ],
+    "objects_in_crop": [
+     "R32"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0553
+   },
+   "crop_sha256": "ccec3370cfd09069f092f69a8fa24616aae8672fd6d2af8549612b73ebdf96a9",
+   "crop_size": [
+    193,
+    198
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"B96\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"I measured the distance between the center of object B96 and the edge of the doorway R32.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 12.761,
+ "usage": {
+  "input_tokens": 878,
+  "output_tokens": 59
+ },
+ "provider_meta": {
+  "generation_seconds": 12.721,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    193,
+    198
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "c42aada1a050580c",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

@@ -1,0 +1,112 @@
+{
+ "task_id": "task_03664",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:48:33",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects E58 and N55, the other between objects K19 and R52. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between E58 and N55\n2) between K19 and R52\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0134_v2.png",
+   "task_03664__crop.png"
+  ],
+  "image_sha256": [
+   "b96302b8bb059d18cc8fca646e8eccfc8c9ccabc37c4d04ddf593f8c1962558e",
+   "801d876720022d33a6764a1ec41ae34413214b8d5fb28caa22db6a791c1e67e0"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0134_v2.png",
+   "source_sha256": "b96302b8bb059d18cc8fca646e8eccfc8c9ccabc37c4d04ddf593f8c1962558e",
+   "crop": {
+    "box": [
+     255,
+     77,
+     960,
+     537
+    ],
+    "objects_in_crop": [
+     "E58",
+     "N55",
+     "K19",
+     "R52"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.4692
+   },
+   "crop_sha256": "801d876720022d33a6764a1ec41ae34413214b8d5fb28caa22db6a791c1e67e0",
+   "crop_size": [
+    705,
+    460
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"between E58 and N55\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The gap between E58 and N55 is wider than the gap between K19 and R52.\"}",
+ "finish_reason": "stop",
+ "latency_s": 21.467,
+ "usage": {
+  "input_tokens": 1665,
+  "output_tokens": 60
+ },
+ "provider_meta": {
+  "generation_seconds": 21.409,
+  "peak_vram_mb": 7538,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    705,
+    460
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ],
+   [
+    1,
+    32,
+    50
+   ]
+  ],
+  "pixel_values_shape": [
+   5136,
+   1176
+  ],
+  "prompt_sha256": "29cc92cad1fad9a9",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

@@ -1,0 +1,52 @@
+{
+ "task_id": "task_03114",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:12:04",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object X47 and object B85, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0114_a_full__x1.500.png"
+  ],
+  "image_sha256": [
+   "c6f2adaeb2dc623b3b22bc52453a98c8f25b9cae493ca5d95a5b1da47050263d"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0114_a_full.png",
+   "source_sha256": "7e1772914ef2749b6595584faa37c9159f1f21aafb50353cdb015a09b834323e",
+   "method": "upscale",
+   "resample": "bicubic",
+   "factor": 1.5,
+   "size": [
+    1440,
+    1080
+   ],
+   "sha256": "c6f2adaeb2dc623b3b22bc52453a98c8f25b9cae493ca5d95a5b1da47050263d",
+   "note": "interpolation adds encoder pixels, not scene detail"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "error",
+ "response_text": null,
+ "error": "CUDA out of memory during generation (1 image(s), 2355 input tokens): CUDA out of memory. Tried to allocate 966.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 900.81 MiB is free. Including non-PyTorch memory, this proces"
+}

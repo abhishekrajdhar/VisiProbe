@@ -1,0 +1,109 @@
+{
+ "task_id": "task_03130",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:45:09",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object B85?\nOptions:\n1) red\n2) green\n3) yellow\n4) blue\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0114_v1.png",
+   "task_03130__crop.png"
+  ],
+  "image_sha256": [
+   "8236d2bcf0bcbd67df7c8df5faa2acaf37c8b9413f742cdf5ec6b244f6c8f977",
+   "ca2e6ac63f393a2a89ab2865ce1a89faa6ad82cf4b1689641c6ad9b3338a7ffe"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0114_v1.png",
+   "source_sha256": "8236d2bcf0bcbd67df7c8df5faa2acaf37c8b9413f742cdf5ec6b244f6c8f977",
+   "crop": {
+    "box": [
+     375,
+     284,
+     504,
+     412
+    ],
+    "objects_in_crop": [
+     "B85"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0239
+   },
+   "crop_sha256": "ca2e6ac63f393a2a89ab2865ce1a89faa6ad82cf4b1689641c6ad9b3338a7ffe",
+   "crop_size": [
+    129,
+    128
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": 4, \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The main color of object B85 is blue.\"}",
+ "finish_reason": "stop",
+ "latency_s": 14.773,
+ "usage": {
+  "input_tokens": 1247,
+  "output_tokens": 38
+ },
+ "provider_meta": {
+  "generation_seconds": 14.741,
+  "peak_vram_mb": 7509,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    129,
+    128
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ],
+   [
+    1,
+    10,
+    10
+   ]
+  ],
+  "pixel_values_shape": [
+   3636,
+   1176
+  ],
+  "prompt_sha256": "09f1dbe76efdac7b",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

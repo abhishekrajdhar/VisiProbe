@@ -1,0 +1,84 @@
+{
+ "task_id": "task_02838",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:12:09",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object W64 and object T01, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "task_02838__crop.png"
+  ],
+  "image_sha256": [
+   "a8b4a6d05866959350a067773207b2278538308a2885b94c1ba94fe29ff492f3"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "crop",
+   "source_image": "images/s0104_a_full.png",
+   "source_sha256": "a5c3a045f8877eb07ef4604e7696dfc3c03f273d3bb500ded37dd119226ccc67",
+   "crop": {
+    "box": [
+     0,
+     125,
+     543,
+     690
+    ],
+    "objects_in_crop": [
+     "W64",
+     "T01"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.4439
+   },
+   "crop_sha256": "a8b4a6d05866959350a067773207b2278538308a2885b94c1ba94fe29ff492f3",
+   "crop_size": [
+    543,
+    565
+   ],
+   "position_source": "scene annotation (oracle)"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"between 0.5 m and 1 m\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of T01 and W64 is approximately 0.7 m, which falls within the 0.5 m to 1 m range.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.984,
+ "usage": {
+  "input_tokens": 631,
+  "output_tokens": 79
+ },
+ "provider_meta": {
+  "generation_seconds": 9.963,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    543,
+    565
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "95bbf43ed4c60d8b",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

@@ -1,0 +1,83 @@
+{
+ "task_id": "task_02846",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:12:27",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged C25?\nOptions:\n1) mobile robot\n2) wooden pallet\n3) shelf rack\n4) cardboard box",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "task_02846__crop.png"
+  ],
+  "image_sha256": [
+   "2dd10231e8f7534a29e903534bc13bb4e934d63e161a078ed0f5e6ce6000e95f"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "crop",
+   "source_image": "images/s0104_v0.png",
+   "source_sha256": "8976bb813c536c4090d40bbf14e6abd8ab4413d042c6e77aebb46c7f87b54965",
+   "crop": {
+    "box": [
+     751,
+     344,
+     894,
+     473
+    ],
+    "objects_in_crop": [
+     "C25"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0267
+   },
+   "crop_sha256": "2dd10231e8f7534a29e903534bc13bb4e934d63e161a078ed0f5e6ce6000e95f",
+   "crop_size": [
+    143,
+    129
+   ],
+   "position_source": "scene annotation (oracle)"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"wooden pallet\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The tag 'C25' is directly attached to a rectangular object that appears to be a wooden pallet.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.505,
+ "usage": {
+  "input_tokens": 576,
+  "output_tokens": 57
+ },
+ "provider_meta": {
+  "generation_seconds": 8.49,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    143,
+    129
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "eb57813220a94657",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

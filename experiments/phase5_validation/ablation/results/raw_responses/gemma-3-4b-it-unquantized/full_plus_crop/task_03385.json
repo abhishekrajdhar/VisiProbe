@@ -1,0 +1,91 @@
+{
+ "task_id": "task_03385",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:32:33",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 0.90 m wide must drive straight through the gap between object T07 and object D42, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0124_v0.png",
+   "task_03385__crop.png"
+  ],
+  "image_sha256": [
+   "b41dcd876d65efbe167008e953b6a942f5ed46907aa4ef96f8af650105bdef14",
+   "950eae6355bd6862bd3c244c58bef38f4a8f3aac28cbe250b393ad7df7d32772"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0124_v0.png",
+   "source_sha256": "b41dcd876d65efbe167008e953b6a942f5ed46907aa4ef96f8af650105bdef14",
+   "crop": {
+    "box": [
+     354,
+     94,
+     854,
+     554
+    ],
+    "objects_in_crop": [
+     "T07",
+     "D42"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.3328
+   },
+   "crop_sha256": "950eae6355bd6862bd3c244c58bef38f4a8f3aac28cbe250b393ad7df7d32772",
+   "crop_size": [
+    500,
+    460
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"no\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of T07 and D42 is measured to be 0.80 m.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 12.812,
+ "usage": {
+  "input_tokens": 924,
+  "output_tokens": 58
+ },
+ "provider_meta": {
+  "generation_seconds": 12.767,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    500,
+    460
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "7790619a074dd0a9",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

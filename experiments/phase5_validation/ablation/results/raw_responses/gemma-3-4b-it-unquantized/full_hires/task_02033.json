@@ -1,0 +1,40 @@
+{
+ "task_id": "task_02033",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:02:54",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object X44?\nOptions:\n1) blue\n2) purple\n3) red\n4) yellow",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0074_a_part.png"
+  ],
+  "image_sha256": [
+   "f15c0e64f67fc28ae49be3a10f995fb59ec219e6230c5a1ec6bc72ba05ba7b72"
+  ],
+  "processor_call": {
+   "do_pan_and_scan": true
+  },
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0074_a_part.png",
+   "source_sha256": "f15c0e64f67fc28ae49be3a10f995fb59ec219e6230c5a1ec6bc72ba05ba7b72",
+   "method": "pan_and_scan",
+   "processor_call": {
+    "do_pan_and_scan": true
+   },
+   "note": "the processor adds enlarged sub-views of the image; the image file is unchanged"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "error",
+ "response_text": null,
+ "error": "CUDA out of memory during generation (1 image(s), 1112 input tokens): CUDA out of memory. Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 26.81 MiB is free. Including non-PyTorch memory, this process"
+}

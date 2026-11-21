@@ -1,0 +1,92 @@
+{
+ "task_id": "task_00139",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:17:07",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged G82 drive straight through the gap between object W51 and object T56, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0004_v2.png",
+   "task_00139__crop.png"
+  ],
+  "image_sha256": [
+   "55cba4c1019361f0805a2e8983ab6cb75ac0032c6217fe467112d67c7faed69c",
+   "f32620be5a8147b546bcba60a79893e09f77f95b147edc84746c71df45f66525"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0004_v2.png",
+   "source_sha256": "55cba4c1019361f0805a2e8983ab6cb75ac0032c6217fe467112d67c7faed69c",
+   "crop": {
+    "box": [
+     0,
+     209,
+     918,
+     720
+    ],
+    "objects_in_crop": [
+     "G82",
+     "W51",
+     "T56"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.6787
+   },
+   "crop_sha256": "f32620be5a8147b546bcba60a79893e09f77f95b147edc84746c71df45f66525",
+   "crop_size": [
+    918,
+    511
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"yes\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of W51 and T56 is approximately 1.5 meters, allowing the robot to pass through with sufficient clearance.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 13.26,
+ "usage": {
+  "input_tokens": 915,
+  "output_tokens": 65
+ },
+ "provider_meta": {
+  "generation_seconds": 13.207,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    918,
+    511
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "5bce453607e61d2e",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

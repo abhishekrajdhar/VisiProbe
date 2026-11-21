@@ -1,0 +1,109 @@
+{
+ "task_id": "task_02836",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:42:37",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged W64? Compare distances along the floor.\nOptions:\n1) Z75\n2) C25\n3) E55\n4) R38\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0104_a_full.png",
+   "task_02836__crop.png"
+  ],
+  "image_sha256": [
+   "a5c3a045f8877eb07ef4604e7696dfc3c03f273d3bb500ded37dd119226ccc67",
+   "b303cf7104e9c1179bb203b24741bd84f3c97f06598b63a9d795334e48bbae45"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0104_a_full.png",
+   "source_sha256": "a5c3a045f8877eb07ef4604e7696dfc3c03f273d3bb500ded37dd119226ccc67",
+   "crop": {
+    "box": [
+     147,
+     364,
+     330,
+     516
+    ],
+    "objects_in_crop": [
+     "W64"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0402
+   },
+   "crop_sha256": "b303cf7104e9c1179bb203b24741bd84f3c97f06598b63a9d795334e48bbae45",
+   "crop_size": [
+    183,
+    152
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"E55\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The tag for E55 is closest to the tag for W64 among the given options.\"}",
+ "finish_reason": "stop",
+ "latency_s": 16.163,
+ "usage": {
+  "input_tokens": 1276,
+  "output_tokens": 51
+ },
+ "provider_meta": {
+  "generation_seconds": 16.128,
+  "peak_vram_mb": 7510,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    183,
+    152
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ],
+   [
+    1,
+    10,
+    14
+   ]
+  ],
+  "pixel_values_shape": [
+   3676,
+   1176
+  ],
+  "prompt_sha256": "3cbae498dceda597",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

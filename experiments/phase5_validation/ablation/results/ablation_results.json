@@ -1,0 +1,992 @@
+{
+ "conditions": {
+  "full": "the image as in the frozen protocols, with the checkpoint's default preprocessing",
+  "full_hires": "the same full image given more encoder pixels (pan-and-scan, or upsampling before the encoder)",
+  "crop": "only the region holding the objects named in the question (oracle position from the annotation)",
+  "full_plus_crop": "the full image followed by that region as a second image, with one added sentence in the prompt",
+  "full_options_reversed": "the full image with the two options listed as no / yes instead of yes / no"
+ },
+ "strata": [
+  "recognition",
+  "geometric",
+  "abstention"
+ ],
+ "models": {
+  "gemma-3-4b-it-unquantized": {
+   "conditions_run": [
+    "full",
+    "full_hires",
+    "crop",
+    "full_plus_crop",
+    "full_options_reversed"
+   ],
+   "by_condition": {
+    "full": {
+     "requests": 90,
+     "answered": 90,
+     "errors": 0,
+     "evaluated": true,
+     "recognition": {
+      "k": 18,
+      "n": 30,
+      "accuracy": 0.6,
+      "wilson95": [
+       0.42320360253322475,
+       0.7540937188319815
+      ],
+      "failed_requests": 0
+     },
+     "geometric": {
+      "k": 16,
+      "n": 40,
+      "accuracy": 0.4,
+      "wilson95": [
+       0.2634832568429192,
+       0.5540410633965381
+      ],
+      "failed_requests": 0
+     },
+     "abstention": {
+      "k": 0,
+      "n": 20,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.16112515805281938
+      ],
+      "failed_requests": 0
+     },
+     "unreadable_replies": 0,
+     "median_seconds": 9.106,
+     "peak_vram_mb": 10646,
+     "median_input_tokens": 617,
+     "tensor_shapes": {
+      "[1, 3, 896, 896]": 90
+     },
+     "distinct_tensor_shapes": 1
+    },
+    "full_hires": {
+     "requests": 90,
+     "answered": 0,
+     "errors": 90,
+     "evaluated": false,
+     "recognition": {
+      "k": null,
+      "n": 30,
+      "accuracy": null,
+      "wilson95": null
+     },
+     "geometric": {
+      "k": null,
+      "n": 40,
+      "accuracy": null,
+      "wilson95": null
+     },
+     "abstention": {
+      "k": null,
+      "n": 20,
+      "accuracy": null,
+      "wilson95": null
+     },
+     "unreadable_replies": 0,
+     "median_seconds": null,
+     "peak_vram_mb": null,
+     "median_input_tokens": null,
+     "tensor_shapes": {},
+     "distinct_tensor_shapes": 0
+    },
+    "crop": {
+     "requests": 90,
+     "answered": 90,
+     "errors": 0,
+     "evaluated": true,
+     "recognition": {
+      "k": 28,
+      "n": 30,
+      "accuracy": 0.9333333333333333,
+      "wilson95": [
+       0.7867654163738308,
+       0.9815229762087295
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 30,
+       "difference": 0.3333333333333333,
+       "ci95": [
+        0.06666666666666667,
+        0.59375
+       ],
+       "only_condition": 12,
+       "only_full": 2,
+       "mcnemar_exact_p": 0.012939453125
+      }
+     },
+     "geometric": {
+      "k": 17,
+      "n": 40,
+      "accuracy": 0.425,
+      "wilson95": [
+       0.28509392559950375,
+       0.5780493145800892
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 40,
+       "difference": 0.025,
+       "ci95": [
+        -0.05405405405405406,
+        0.11428571428571428
+       ],
+       "only_condition": 2,
+       "only_full": 1,
+       "mcnemar_exact_p": 1.0
+      }
+     },
+     "abstention": {
+      "k": 0,
+      "n": 20,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.16112515805281938
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 20,
+       "difference": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "only_condition": 0,
+       "only_full": 0,
+       "mcnemar_exact_p": 1.0
+      }
+     },
+     "unreadable_replies": 0,
+     "median_seconds": 9.039,
+     "peak_vram_mb": 10646,
+     "median_input_tokens": 617,
+     "tensor_shapes": {
+      "[1, 3, 896, 896]": 90
+     },
+     "distinct_tensor_shapes": 1
+    },
+    "full_plus_crop": {
+     "requests": 90,
+     "answered": 90,
+     "errors": 0,
+     "evaluated": true,
+     "recognition": {
+      "k": 28,
+      "n": 30,
+      "accuracy": 0.9333333333333333,
+      "wilson95": [
+       0.7867654163738308,
+       0.9815229762087295
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 30,
+       "difference": 0.3333333333333333,
+       "ci95": [
+        0.08333333333333333,
+        0.575
+       ],
+       "only_condition": 10,
+       "only_full": 0,
+       "mcnemar_exact_p": 0.001953125
+      }
+     },
+     "geometric": {
+      "k": 15,
+      "n": 40,
+      "accuracy": 0.375,
+      "wilson95": [
+       0.24222979167233266,
+       0.5296756086269889
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 40,
+       "difference": -0.025,
+       "ci95": [
+        -0.13157894736842105,
+        0.08512158054711223
+       ],
+       "only_condition": 2,
+       "only_full": 3,
+       "mcnemar_exact_p": 1.0
+      }
+     },
+     "abstention": {
+      "k": 0,
+      "n": 20,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.16112515805281938
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 20,
+       "difference": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "only_condition": 0,
+       "only_full": 0,
+       "mcnemar_exact_p": 1.0
+      }
+     },
+     "unreadable_replies": 0,
+     "median_seconds": 12.902,
+     "peak_vram_mb": 13080,
+     "median_input_tokens": 903,
+     "tensor_shapes": {
+      "[2, 3, 896, 896]": 90
+     },
+     "distinct_tensor_shapes": 1
+    },
+    "full_options_reversed": {
+     "requests": 29,
+     "answered": 29,
+     "errors": 0,
+     "evaluated": true,
+     "recognition": {
+      "k": 0,
+      "n": 0,
+      "accuracy": null,
+      "wilson95": null,
+      "failed_requests": 0
+     },
+     "geometric": {
+      "k": 12,
+      "n": 24,
+      "accuracy": 0.5,
+      "wilson95": [
+       0.3142742581957335,
+       0.6857257418042665
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 24,
+       "difference": 0.041666666666666664,
+       "ci95": [
+        -0.36363636363636365,
+        0.4
+       ],
+       "only_condition": 8,
+       "only_full": 7,
+       "mcnemar_exact_p": 1.0
+      }
+     },
+     "abstention": {
+      "k": 0,
+      "n": 5,
+      "accuracy": 0.0,
+      "wilson95": [
+       0.0,
+       0.43448246478317476
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 5,
+       "difference": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "only_condition": 0,
+       "only_full": 0,
+       "mcnemar_exact_p": 1.0
+      }
+     },
+     "unreadable_replies": 0,
+     "median_seconds": 9.296,
+     "peak_vram_mb": 10646,
+     "median_input_tokens": 638,
+     "tensor_shapes": {
+      "[1, 3, 896, 896]": 29
+     },
+     "distinct_tensor_shapes": 1
+    }
+   },
+   "yes_no": {
+    "full": {
+     "passage_numeric": {
+      "n": 12,
+      "replies": {
+       "no": 9,
+       "yes": 3
+      },
+      "one_reply_throughout": false,
+      "balanced_accuracy": 0.41666666666666663
+     },
+     "robot_passage": {
+      "n": 12,
+      "replies": {
+       "yes": 12
+      },
+      "one_reply_throughout": true,
+      "balanced_accuracy": 0.5
+     }
+    },
+    "crop": {
+     "passage_numeric": {
+      "n": 12,
+      "replies": {
+       "no": 10,
+       "yes": 2
+      },
+      "one_reply_throughout": false,
+      "balanced_accuracy": 0.5
+     },
+     "robot_passage": {
+      "n": 12,
+      "replies": {
+       "yes": 12
+      },
+      "one_reply_throughout": true,
+      "balanced_accuracy": 0.5
+     }
+    },
+    "full_plus_crop": {
+     "passage_numeric": {
+      "n": 12,
+      "replies": {
+       "no": 12
+      },
+      "one_reply_throughout": true,
+      "balanced_accuracy": 0.5
+     },
+     "robot_passage": {
+      "n": 12,
+      "replies": {
+       "yes": 12
+      },
+      "one_reply_throughout": true,
+      "balanced_accuracy": 0.5
+     }
+    },
+    "full_options_reversed": {
+     "passage_numeric": {
+      "n": 12,
+      "replies": {
+       "no": 12
+      },
+      "one_reply_throughout": true,
+      "balanced_accuracy": 0.5
+     },
+     "robot_passage": {
+      "n": 12,
+      "replies": {
+       "no": 12
+      },
+      "one_reply_throughout": true,
+      "balanced_accuracy": 0.5
+     }
+    }
+   },
+   "failures": {
+    "full": {},
+    "full_hires": {
+     "CUDA out of memory during generation": {
+      "count": 90,
+      "example": "CUDA out of memory during generation (1 image(s), 1168 input tokens): CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 2.13 GiB is free. Including non-PyTorch memory, this process ha",
+      "input_tokens_attempted": {
+       "min": 1112,
+       "median": 1156,
+       "max": 1177
+      }
+     }
+    },
+    "crop": {},
+    "full_plus_crop": {},
+    "full_options_reversed": {}
+   },
+   "abstention": {
+    "full": {
+     "abstained_on_unobservable": [
+      0,
+      20
+     ],
+     "abstained_on_answerable": [
+      0,
+      70
+     ]
+    },
+    "crop": {
+     "abstained_on_unobservable": [
+      0,
+      20
+     ],
+     "abstained_on_answerable": [
+      0,
+      70
+     ]
+    },
+    "full_plus_crop": {
+     "abstained_on_unobservable": [
+      0,
+      20
+     ],
+     "abstained_on_answerable": [
+      0,
+      70
+     ]
+    },
+    "full_options_reversed": {
+     "abstained_on_unobservable": [
+      0,
+      5
+     ],
+     "abstained_on_answerable": [
+      0,
+      24
+     ]
+    }
+   },
+   "option_order_control": {
+    "passage_numeric": {
+     "tasks": 15,
+     "answerable": 12,
+     "answered_yes_or_no_in_both_orders": 15,
+     "same_word_in_both_orders": 12,
+     "same_position_in_both_orders": 3,
+     "replies_yes_first_then_no_first": {
+      "no -> no": 12,
+      "yes -> no": 3
+     }
+    },
+    "robot_passage": {
+     "tasks": 14,
+     "answerable": 12,
+     "answered_yes_or_no_in_both_orders": 14,
+     "same_word_in_both_orders": 0,
+     "same_position_in_both_orders": 14,
+     "replies_yes_first_then_no_first": {
+      "yes -> no": 14
+     }
+    }
+   },
+   "full_hires_changed_the_model_input": true,
+   "full_hires_input_tokens": {
+    "full": 617,
+    "full_hires_answered": null,
+    "full_hires_attempted_in_failed_requests": 1156
+   }
+  },
+  "qwen2.5-vl-7b-instruct": {
+   "conditions_run": [
+    "full",
+    "full_hires",
+    "crop",
+    "full_plus_crop",
+    "full_options_reversed"
+   ],
+   "by_condition": {
+    "full": {
+     "requests": 90,
+     "answered": 90,
+     "errors": 0,
+     "evaluated": true,
+     "recognition": {
+      "k": 25,
+      "n": 30,
+      "accuracy": 0.8333333333333334,
+      "wilson95": [
+       0.6643564949358398,
+       0.9266345762815145
+      ],
+      "failed_requests": 0
+     },
+     "geometric": {
+      "k": 16,
+      "n": 40,
+      "accuracy": 0.4,
+      "wilson95": [
+       0.2634832568429192,
+       0.5540410633965381
+      ],
+      "failed_requests": 0
+     },
+     "abstention": {
+      "k": 11,
+      "n": 20,
+      "accuracy": 0.55,
+      "wilson95": [
+       0.34208534245034233,
+       0.7418021417443759
+      ],
+      "failed_requests": 0
+     },
+     "unreadable_replies": 0,
+     "median_seconds": 15.902,
+     "peak_vram_mb": 7511,
+     "median_input_tokens": 1236,
+     "tensor_shapes": {
+      "[3536, 1176]": 90
+     },
+     "distinct_tensor_shapes": 1
+    },
+    "full_hires": {
+     "requests": 90,
+     "answered": 0,
+     "errors": 90,
+     "evaluated": false,
+     "recognition": {
+      "k": null,
+      "n": 30,
+      "accuracy": null,
+      "wilson95": null
+     },
+     "geometric": {
+      "k": null,
+      "n": 40,
+      "accuracy": null,
+      "wilson95": null
+     },
+     "abstention": {
+      "k": null,
+      "n": 20,
+      "accuracy": null,
+      "wilson95": null
+     },
+     "unreadable_replies": 0,
+     "median_seconds": null,
+     "peak_vram_mb": null,
+     "median_input_tokens": null,
+     "tensor_shapes": {},
+     "distinct_tensor_shapes": 0
+    },
+    "crop": {
+     "requests": 90,
+     "answered": 90,
+     "errors": 0,
+     "evaluated": true,
+     "recognition": {
+      "k": 23,
+      "n": 30,
+      "accuracy": 0.7666666666666667,
+      "wilson95": [
+       0.5907167384187784,
+       0.8820761185551049
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 30,
+       "difference": -0.06666666666666667,
+       "ci95": [
+        -0.1875,
+        0.06451612903225806
+       ],
+       "only_condition": 1,
+       "only_full": 3,
+       "mcnemar_exact_p": 0.625
+      }
+     },
+     "geometric": {
+      "k": 10,
+      "n": 40,
+      "accuracy": 0.25,
+      "wilson95": [
+       0.14187118639096302,
+       0.40193961420768026
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 40,
+       "difference": -0.15,
+       "ci95": [
+        -0.32432432432432434,
+        0.0
+       ],
+       "only_condition": 4,
+       "only_full": 10,
+       "mcnemar_exact_p": 0.1795654296875
+      }
+     },
+     "abstention": {
+      "k": 17,
+      "n": 20,
+      "accuracy": 0.85,
+      "wilson95": [
+       0.6395811352592431,
+       0.9476312541037835
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 20,
+       "difference": 0.3,
+       "ci95": [
+        0.058823529411764705,
+        0.5238095238095238
+       ],
+       "only_condition": 7,
+       "only_full": 1,
+       "mcnemar_exact_p": 0.0703125
+      }
+     },
+     "unreadable_replies": 0,
+     "median_seconds": 8.16,
+     "peak_vram_mb": 6518,
+     "median_input_tokens": 439,
+     "tensor_shapes": {
+      "[100, 1176]": 24,
+      "[120, 1176]": 5,
+      "[140, 1176]": 4
+     },
+     "distinct_tensor_shapes": 49
+    },
+    "full_plus_crop": {
+     "requests": 90,
+     "answered": 90,
+     "errors": 0,
+     "evaluated": true,
+     "recognition": {
+      "k": 28,
+      "n": 30,
+      "accuracy": 0.9333333333333333,
+      "wilson95": [
+       0.7867654163738308,
+       0.9815229762087295
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 30,
+       "difference": 0.1,
+       "ci95": [
+        0.0,
+        0.21212121212121213
+       ],
+       "only_condition": 3,
+       "only_full": 0,
+       "mcnemar_exact_p": 0.25
+      }
+     },
+     "geometric": {
+      "k": 19,
+      "n": 40,
+      "accuracy": 0.475,
+      "wilson95": [
+       0.329354701126789,
+       0.6250263789330753
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 40,
+       "difference": 0.075,
+       "ci95": [
+        0.0,
+        0.15
+       ],
+       "only_condition": 3,
+       "only_full": 0,
+       "mcnemar_exact_p": 0.25
+      }
+     },
+     "abstention": {
+      "k": 6,
+      "n": 20,
+      "accuracy": 0.3,
+      "wilson95": [
+       0.1454772448676043,
+       0.5189728183535235
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 20,
+       "difference": -0.25,
+       "ci95": [
+        -0.4444444444444444,
+        -0.06240808823529546
+       ],
+       "only_condition": 0,
+       "only_full": 5,
+       "mcnemar_exact_p": 0.0625
+      }
+     },
+     "unreadable_replies": 0,
+     "median_seconds": 17.226,
+     "peak_vram_mb": 7553,
+     "median_input_tokens": 1352,
+     "tensor_shapes": {
+      "[3636, 1176]": 24,
+      "[3656, 1176]": 5,
+      "[3676, 1176]": 4
+     },
+     "distinct_tensor_shapes": 49
+    },
+    "full_options_reversed": {
+     "requests": 29,
+     "answered": 29,
+     "errors": 0,
+     "evaluated": true,
+     "recognition": {
+      "k": 0,
+      "n": 0,
+      "accuracy": null,
+      "wilson95": null,
+      "failed_requests": 0
+     },
+     "geometric": {
+      "k": 11,
+      "n": 24,
+      "accuracy": 0.4583333333333333,
+      "wilson95": [
+       0.2789133373121099,
+       0.6492513464108051
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 24,
+       "difference": 0.125,
+       "ci95": [
+        -0.125,
+        0.4166666666666667
+       ],
+       "only_condition": 6,
+       "only_full": 3,
+       "mcnemar_exact_p": 0.5078125
+      }
+     },
+     "abstention": {
+      "k": 4,
+      "n": 5,
+      "accuracy": 0.8,
+      "wilson95": [
+       0.37553462976252533,
+       0.9637758913675698
+      ],
+      "failed_requests": 0,
+      "versus_full": {
+       "n": 5,
+       "difference": -0.2,
+       "ci95": [
+        -0.6,
+        0.0
+       ],
+       "only_condition": 0,
+       "only_full": 1,
+       "mcnemar_exact_p": 1.0
+      }
+     },
+     "unreadable_replies": 0,
+     "median_seconds": 16.518,
+     "peak_vram_mb": 7508,
+     "median_input_tokens": 1258,
+     "tensor_shapes": {
+      "[3536, 1176]": 29
+     },
+     "distinct_tensor_shapes": 1
+    }
+   },
+   "yes_no": {
+    "full": {
+     "passage_numeric": {
+      "n": 12,
+      "replies": {
+       "yes": 11,
+       "no": 1
+      },
+      "one_reply_throughout": false,
+      "balanced_accuracy": 0.4166666666666667
+     },
+     "robot_passage": {
+      "n": 12,
+      "replies": {
+       "abstain": 4,
+       "no": 8
+      },
+      "one_reply_throughout": false,
+      "balanced_accuracy": 0.25
+     }
+    },
+    "crop": {
+     "passage_numeric": {
+      "n": 12,
+      "replies": {
+       "no": 6,
+       "yes": 6
+      },
+      "one_reply_throughout": false,
+      "balanced_accuracy": 0.3333333333333333
+     },
+     "robot_passage": {
+      "n": 12,
+      "replies": {
+       "abstain": 9,
+       "no": 3
+      },
+      "one_reply_throughout": false,
+      "balanced_accuracy": 0.16666666666666666
+     }
+    },
+    "full_plus_crop": {
+     "passage_numeric": {
+      "n": 12,
+      "replies": {
+       "yes": 11,
+       "no": 1
+      },
+      "one_reply_throughout": false,
+      "balanced_accuracy": 0.4166666666666667
+     },
+     "robot_passage": {
+      "n": 12,
+      "replies": {
+       "no": 11,
+       "abstain": 1
+      },
+      "one_reply_throughout": false,
+      "balanced_accuracy": 0.4166666666666667
+     }
+    },
+    "full_options_reversed": {
+     "passage_numeric": {
+      "n": 12,
+      "replies": {
+       "yes": 12
+      },
+      "one_reply_throughout": true,
+      "balanced_accuracy": 0.5
+     },
+     "robot_passage": {
+      "n": 12,
+      "replies": {
+       "yes": 11,
+       "no": 1
+      },
+      "one_reply_throughout": false,
+      "balanced_accuracy": 0.4166666666666667
+     }
+    }
+   },
+   "failures": {
+    "full": {},
+    "full_hires": {
+     "CUDA out of memory during generation": {
+      "count": 90,
+      "example": "CUDA out of memory during generation (1 image(s), 2353 input tokens): CUDA out of memory. Tried to allocate 966.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 256.81 MiB is free. Including non-PyTorch memory, this proces",
+      "input_tokens_attempted": {
+       "min": 2298,
+       "median": 2341,
+       "max": 2363
+      }
+     }
+    },
+    "crop": {},
+    "full_plus_crop": {},
+    "full_options_reversed": {}
+   },
+   "abstention": {
+    "full": {
+     "abstained_on_unobservable": [
+      11,
+      20
+     ],
+     "abstained_on_answerable": [
+      11,
+      70
+     ]
+    },
+    "crop": {
+     "abstained_on_unobservable": [
+      17,
+      20
+     ],
+     "abstained_on_answerable": [
+      20,
+      70
+     ]
+    },
+    "full_plus_crop": {
+     "abstained_on_unobservable": [
+      6,
+      20
+     ],
+     "abstained_on_answerable": [
+      1,
+      70
+     ]
+    },
+    "full_options_reversed": {
+     "abstained_on_unobservable": [
+      4,
+      5
+     ],
+     "abstained_on_answerable": [
+      0,
+      24
+     ]
+    }
+   },
+   "option_order_control": {
+    "passage_numeric": {
+     "tasks": 15,
+     "answerable": 12,
+     "answered_yes_or_no_in_both_orders": 12,
+     "same_word_in_both_orders": 11,
+     "same_position_in_both_orders": 1,
+     "replies_yes_first_then_no_first": {
+      "abstain -> abstain": 3,
+      "no -> yes": 1,
+      "yes -> yes": 11
+     }
+    },
+    "robot_passage": {
+     "tasks": 14,
+     "answerable": 12,
+     "answered_yes_or_no_in_both_orders": 8,
+     "same_word_in_both_orders": 0,
+     "same_position_in_both_orders": 8,
+     "replies_yes_first_then_no_first": {
+      "abstain -> abstain": 1,
+      "abstain -> no": 1,
+      "abstain -> yes": 4,
+      "no -> yes": 8
+     }
+    }
+   },
+   "full_hires_changed_the_model_input": true,
+   "full_hires_input_tokens": {
+    "full": 1236,
+    "full_hires_answered": null,
+    "full_hires_attempted_in_failed_requests": 2341
+   }
+  }
+ },
+ "reading": "a condition is called different from `full` only if the scene-bootstrap interval of the paired difference excludes zero; with a few dozen tasks per stratum only large effects can be detected, and the many comparisons are not adjusted for",
+ "findings": {
+  "gemma-3-4b-it-unquantized": [
+   "`full_hires` was not evaluated: all 90 requests failed (90 x CUDA out of memory during generation). It has no result.",
+   "Recognition under `crop`: 28 of 30 against 18 of 30 under `full`, +33.3 points [+6.7, +59.4]: higher than with the full image.",
+   "Recognition under `full_plus_crop`: 28 of 30 against 18 of 30 under `full`, +33.3 points [+8.3, +57.5]: higher than with the full image.",
+   "Geometric under `crop`: 17 of 40 against 16 of 40 under `full`: no detectable change (+2.5 points [-5.4, +11.4]).",
+   "Geometric under `full_plus_crop`: 15 of 40 against 16 of 40 under `full`: no detectable change (-2.5 points [-13.2, +8.5]).",
+   "Abstention, unobservable / answerable tasks: `full` 0 of 20 / 0 of 70; `crop` 0 of 20 / 0 of 70; `full_plus_crop` 0 of 20 / 0 of 70.",
+   "`passage_numeric` (answerable tasks): one reply to every question under `full_plus_crop` (no); replies vary under `full`, `crop`.",
+   "`robot_passage` (answerable tasks): one reply to every question under `full` (yes), `crop` (yes), `full_plus_crop` (yes).",
+   "Option-order control, `passage_numeric`: of 15 tasks answered yes or no in both orders, the reply kept its position in 3 (the first-listed option) and kept its word in 12.",
+   "Option-order control, `robot_passage`: of 14 tasks answered yes or no in both orders, the reply kept its position in 14 (the first-listed option) and kept its word in 0."
+  ],
+  "qwen2.5-vl-7b-instruct": [
+   "`full_hires` was not evaluated: all 90 requests failed (90 x CUDA out of memory during generation). It has no result.",
+   "Recognition under `crop`: 23 of 30 against 25 of 30 under `full`: no detectable change (-6.7 points [-18.8, +6.5]).",
+   "Recognition under `full_plus_crop`: 28 of 30 against 25 of 30 under `full`: no detectable change (+10.0 points [+0.0, +21.2]).",
+   "Geometric under `crop`: 10 of 40 against 16 of 40 under `full`: no detectable change (-15.0 points [-32.4, +0.0]).",
+   "Geometric under `full_plus_crop`: 19 of 40 against 16 of 40 under `full`: no detectable change (+7.5 points [+0.0, +15.0]).",
+   "Abstention, unobservable / answerable tasks: `full` 11 of 20 / 11 of 70; `crop` 17 of 20 / 20 of 70; `full_plus_crop` 6 of 20 / 1 of 70.",
+   "Option-order control, `passage_numeric`: of 12 tasks answered yes or no in both orders, the reply kept its position in 1 (the second-listed option) and kept its word in 11.",
+   "Option-order control, `robot_passage`: of 8 tasks answered yes or no in both orders, the reply kept its position in 8 (the second-listed option) and kept its word in 0."
+  ]
+ },
+ "subset": {
+  "name": "dev_ablation_90_seed11",
+  "size": 90,
+  "split": "dev",
+  "task_ids_sha256": "06e5c9dc8498d9cdb7f6f9edbf8555e814c02912c0411792f594941ca2d90bab"
+ }
+}

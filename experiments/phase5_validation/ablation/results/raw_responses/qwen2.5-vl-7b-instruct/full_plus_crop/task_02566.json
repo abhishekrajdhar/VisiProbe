@@ -1,0 +1,109 @@
+{
+ "task_id": "task_02566",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:40:50",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object U06?\nOptions:\n1) red\n2) green\n3) blue\n4) yellow\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0094_a_part.png",
+   "task_02566__crop.png"
+  ],
+  "image_sha256": [
+   "11ac36065e1e82f57fd6cd98bd17b932f72e44068484b8444a5906019598d32c",
+   "e1f761c947d0534be40515805f43f464f32a6462c70acc46fb60767b8ebd40be"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0094_a_part.png",
+   "source_sha256": "11ac36065e1e82f57fd6cd98bd17b932f72e44068484b8444a5906019598d32c",
+   "crop": {
+    "box": [
+     571,
+     280,
+     699,
+     459
+    ],
+    "objects_in_crop": [
+     "U06"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0331
+   },
+   "crop_sha256": "e1f761c947d0534be40515805f43f464f32a6462c70acc46fb60767b8ebd40be",
+   "crop_size": [
+    128,
+    179
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": 3, \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The main color of object U06 is blue.\"}",
+ "finish_reason": "stop",
+ "latency_s": 15.02,
+ "usage": {
+  "input_tokens": 1252,
+  "output_tokens": 40
+ },
+ "provider_meta": {
+  "generation_seconds": 14.984,
+  "peak_vram_mb": 7509,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    128,
+    179
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ],
+   [
+    1,
+    12,
+    10
+   ]
+  ],
+  "pixel_values_shape": [
+   3656,
+   1176
+  ],
+  "prompt_sha256": "d36d7e29ad245a96",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

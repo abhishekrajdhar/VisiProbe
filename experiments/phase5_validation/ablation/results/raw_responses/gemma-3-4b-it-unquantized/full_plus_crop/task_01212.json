@@ -1,0 +1,90 @@
+{
+ "task_id": "task_01212",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:21:53",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged N67?\nOptions:\n1) cardboard box\n2) plastic crate\n3) barrel\n4) shelf rack\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0044_a_part.png",
+   "task_01212__crop.png"
+  ],
+  "image_sha256": [
+   "87509aa06254291c8088909f7249556b3d1414119f605c0e2320843150265c57",
+   "46a4559572be05c3d66fb0e2f7adce3cffba786db638be3efa77e7bfa521c05d"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0044_a_part.png",
+   "source_sha256": "87509aa06254291c8088909f7249556b3d1414119f605c0e2320843150265c57",
+   "crop": {
+    "box": [
+     737,
+     311,
+     866,
+     459
+    ],
+    "objects_in_crop": [
+     "N67"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0276
+   },
+   "crop_sha256": "46a4559572be05c3d66fb0e2f7adce3cffba786db638be3efa77e7bfa521c05d",
+   "crop_size": [
+    129,
+    148
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"barrel\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The image shows a close-up of object N67, which is clearly labeled as a 'barrel'.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 12.528,
+ "usage": {
+  "input_tokens": 861,
+  "output_tokens": 56
+ },
+ "provider_meta": {
+  "generation_seconds": 12.488,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    129,
+    148
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "5b91e540be3b841b",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

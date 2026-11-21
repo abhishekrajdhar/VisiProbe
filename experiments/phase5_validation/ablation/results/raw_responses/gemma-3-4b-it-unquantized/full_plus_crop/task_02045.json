@@ -1,0 +1,90 @@
+{
+ "task_id": "task_02045",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:25:58",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object X44?\nOptions:\n1) blue\n2) purple\n3) red\n4) yellow\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0074_v1.png",
+   "task_02045__crop.png"
+  ],
+  "image_sha256": [
+   "f9039662bd34f318275bc0f6748b9bbf85b9f57fc2ad34033cec74a8b8159247",
+   "7db4409575262984eca7619ba1a1190b5c9baa2cd8ab9342810b973cb9d859eb"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0074_v1.png",
+   "source_sha256": "f9039662bd34f318275bc0f6748b9bbf85b9f57fc2ad34033cec74a8b8159247",
+   "crop": {
+    "box": [
+     715,
+     274,
+     843,
+     402
+    ],
+    "objects_in_crop": [
+     "X44"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0237
+   },
+   "crop_sha256": "7db4409575262984eca7619ba1a1190b5c9baa2cd8ab9342810b973cb9d859eb",
+   "crop_size": [
+    128,
+    128
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"blue\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object X44 is clearly a blue cylinder in the image.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 11.901,
+ "usage": {
+  "input_tokens": 859,
+  "output_tokens": 47
+ },
+ "provider_meta": {
+  "generation_seconds": 11.862,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    128,
+    128
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "76c85f660385689f",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

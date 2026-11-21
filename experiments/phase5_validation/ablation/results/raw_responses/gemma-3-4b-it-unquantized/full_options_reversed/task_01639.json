@@ -1,0 +1,68 @@
+{
+ "task_id": "task_01639",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_options_reversed",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:37:39",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 0.80 m wide must drive straight through the gap between object F23 and object B78, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) no\n2) yes",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0059_v2.png"
+  ],
+  "image_sha256": [
+   "67466b8a8ea436330f88d78cdec2da4372498084255fc8e1ae4e2cfaa7a79cf1"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_options_reversed",
+   "source_image": "images/s0059_v2.png",
+   "source_sha256": "67466b8a8ea436330f88d78cdec2da4372498084255fc8e1ae4e2cfaa7a79cf1",
+   "options_as_listed": [
+    "no",
+    "yes"
+   ]
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"no\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of F23 and B78 is 0.80 m, which is less than the required 1.0 m.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.278,
+ "usage": {
+  "input_tokens": 638,
+  "output_tokens": 67
+ },
+ "provider_meta": {
+  "generation_seconds": 9.247,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "030021e661989696",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

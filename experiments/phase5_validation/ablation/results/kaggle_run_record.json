@@ -1,0 +1,99 @@
+{
+ "what": "Kaggle run of notebooks/visiprobe_ablation_kaggle.ipynb (kernel abhishekrajdhardubey/visiprobe-image-ablation), started from the Kaggle editor; facts extracted from the kernel log",
+ "development_tasks_only": true,
+ "gpu": "GPU(s): 0, Tesla T4, 15360 MiB, 580.178.04",
+ "versions": {
+  "visiprobe": "1.3.0",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "accelerate": "1.15.0",
+  "bitsandbytes": "0.50.2",
+  "huggingface_hub": "1.33.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.1.3",
+  "python": "3.13.16",
+  "installed_now": [
+   "bitsandbytes"
+  ]
+ },
+ "torch_sees": {
+  "cuda_available": true,
+  "torch": "2.11.0+cu130",
+  "cuda_runtime": "13.0",
+  "device_count": 2,
+  "devices": [
+   {
+    "index": 0,
+    "name": "Tesla T4",
+    "total_memory_mb": 14912,
+    "compute_capability": "7.5"
+   },
+   {
+    "index": 1,
+    "name": "Tesla T4",
+    "total_memory_mb": 14912,
+    "compute_capability": "7.5"
+   }
+  ],
+  "bf16_supported_natively": false,
+  "bf16_usable": true,
+  "cuda_smoke": true
+ },
+ "hf_token_present": true,
+ "preflight": {
+  "expected_version": "1.3.0",
+  "source_version": "1.3.0",
+  "ablation_code_present": true,
+  "subset": "dev_ablation_90_seed11",
+  "subset_tasks": 90,
+  "subset_ids_sha256": "06e5c9dc8498d9cd",
+  "subset_ids_hash_matches": true,
+  "all_tasks_are_development_tasks": true,
+  "tasks_also_in_the_held_out_subset": 0,
+  "ok": true
+ },
+ "steps": {
+  "00_install_visiprobe": {
+   "exit_code": 0,
+   "seconds": 7.1
+  },
+  "01_pip": {
+   "exit_code": 0,
+   "seconds": 3.2
+  },
+  "10_smoke_gemma-3-4b-it-unquantized": {
+   "exit_code": 0,
+   "seconds": 173.1
+  },
+  "20_ablation_gemma-3-4b-it-unquantized": {
+   "exit_code": 0,
+   "seconds": 3068.5
+  },
+  "10_smoke_qwen2.5-vl-7b-instruct": {
+   "exit_code": 0,
+   "seconds": 300.9
+  },
+  "20_ablation_qwen2.5-vl-7b-instruct": {
+   "exit_code": 0,
+   "seconds": 4443.2
+  },
+  "30_ablation_report": {
+   "exit_code": 0,
+   "seconds": 1.0
+  }
+ },
+ "hours": 2.24,
+ "smoke_step": [
+  "smoke gemma-3-4b-it-unquantized / full: 3 ok, 0 failed | input tokens 629 | encoder tensor ['[1, 3, 896, 896]'] | peak VRAM 10646 MB | 9.4 s",
+  "smoke gemma-3-4b-it-unquantized / full_hires: 0 ok, 3 failed | input tokens None | encoder tensor [] | peak VRAM 0 MB | None s | CUDA out of memory during generation (1 image(s), 1168 input tokens): CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 14.56 GiB of",
+  "smoke gemma-3-4b-it-unquantized / crop: 3 ok, 0 failed | input tokens 629 | encoder tensor ['[1, 3, 896, 896]'] | peak VRAM 10646 MB | 9.3 s",
+  "smoke gemma-3-4b-it-unquantized / full_plus_crop: 3 ok, 0 failed | input tokens 915 | encoder tensor ['[2, 3, 896, 896]'] | peak VRAM 13080 MB | 13.8 s",
+  "smoke gemma-3-4b-it-unquantized / full_options_reversed: 1 ok, 0 failed | input tokens 629 | encoder tensor ['[1, 3, 896, 896]'] | peak VRAM 10646 MB | 9.3 s",
+  "smoke qwen2.5-vl-7b-instruct / full: 3 ok, 0 failed | input tokens 1248 | encoder tensor ['[3536, 1176]'] | peak VRAM 7511 MB | 16.6 s",
+  "smoke qwen2.5-vl-7b-instruct / full_hires: 0 ok, 3 failed | input tokens None | encoder tensor [] | peak VRAM 0 MB | None s | CUDA out of memory during generation (1 image(s), 2353 input tokens): CUDA out of memory. Tried to allocate 966.00 MiB. GPU 0 has a total capacity of 14.56 GiB",
+  "smoke qwen2.5-vl-7b-instruct / crop: 3 ok, 0 failed | input tokens 496 | encoder tensor ['[160, 1176]', '[520, 1176]', '[884, 1176]'] | peak VRAM 5883 MB | 9.0 s",
+  "smoke qwen2.5-vl-7b-instruct / full_plus_crop: 3 ok, 0 failed | input tokens 1409 | encoder tensor ['[3696, 1176]', '[4056, 1176]', '[4420, 1176]'] | peak VRAM 7524 MB | 17.8 s",
+  "smoke qwen2.5-vl-7b-instruct / full_options_reversed: 1 ok, 0 failed | input tokens 1248 | encoder tensor ['[3536, 1176]'] | peak VRAM 7508 MB | 15.7 s"
+ ],
+ "note": "the smoke step asked one task per stratum under every condition before the full run; `full_hires` already failed there for both models and the full run went ahead as designed, because only a failure of the plain `full` request stops a model"
+}

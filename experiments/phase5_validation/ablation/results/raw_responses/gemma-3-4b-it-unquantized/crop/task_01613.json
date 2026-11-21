@@ -1,0 +1,83 @@
+{
+ "task_id": "task_01613",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:07:49",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged J26? Compare distances along the floor.\nOptions:\n1) J54\n2) B78\n3) H74\n4) Y31",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "task_01613__crop.png"
+  ],
+  "image_sha256": [
+   "9b19f35f5b6dc9badcc73a632cda31057a67cedcd903645698dcc8ab7f6a23a4"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "crop",
+   "source_image": "images/s0059_a_full.png",
+   "source_sha256": "2be618ce9b7be98a281613f6eab1d54bcf6da217a0068f57e30bc672dc3e22c8",
+   "crop": {
+    "box": [
+     590,
+     68,
+     783,
+     263
+    ],
+    "objects_in_crop": [
+     "J26"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0544
+   },
+   "crop_sha256": "9b19f35f5b6dc9badcc73a632cda31057a67cedcd903645698dcc8ab7f6a23a4",
+   "crop_size": [
+    193,
+    195
+   ],
+   "position_source": "scene annotation (oracle)"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"J54\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The distance between J26 and J54 is less than the distances to the other objects.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.605,
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 56
+ },
+ "provider_meta": {
+  "generation_seconds": 8.59,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    193,
+    195
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "e229f1c703676ace",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

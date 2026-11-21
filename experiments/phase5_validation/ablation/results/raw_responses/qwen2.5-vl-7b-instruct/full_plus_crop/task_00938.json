@@ -1,0 +1,109 @@
+{
+ "task_id": "task_00938",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:30:03",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object M41?\nOptions:\n1) yellow\n2) green\n3) blue\n4) purple\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0034_a_part.png",
+   "task_00938__crop.png"
+  ],
+  "image_sha256": [
+   "60f8c1f0e6c929cce0a41276dcbc0791f64d4eacfb711962f14c6401275d680b",
+   "d41cbe799cdcf26287c61d211c33624af459b2745dd1663c05a989de173695ee"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0034_a_part.png",
+   "source_sha256": "60f8c1f0e6c929cce0a41276dcbc0791f64d4eacfb711962f14c6401275d680b",
+   "crop": {
+    "box": [
+     638,
+     359,
+     786,
+     552
+    ],
+    "objects_in_crop": [
+     "M41"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0413
+   },
+   "crop_sha256": "d41cbe799cdcf26287c61d211c33624af459b2745dd1663c05a989de173695ee",
+   "crop_size": [
+    148,
+    193
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": 4, \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The main color of object M41 is purple.\"}",
+ "finish_reason": "stop",
+ "latency_s": 14.809,
+ "usage": {
+  "input_tokens": 1257,
+  "output_tokens": 38
+ },
+ "provider_meta": {
+  "generation_seconds": 14.775,
+  "peak_vram_mb": 7510,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    148,
+    193
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ],
+   [
+    1,
+    14,
+    10
+   ]
+  ],
+  "pixel_values_shape": [
+   3676,
+   1176
+  ],
+  "prompt_sha256": "9dde173769321eb7",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

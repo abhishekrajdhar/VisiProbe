@@ -1,0 +1,97 @@
+{
+ "task_id": "task_01753",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:17:40",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged U75?\nOptions:\n1) barrel\n2) shelf rack\n3) safety bollard\n4) mobile robot",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "task_01753__crop.png"
+  ],
+  "image_sha256": [
+   "bee5d820f7eb128ce9012f3141d0cd8fdcdeab60ec296bb14ac9262e8ac9761a"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "crop",
+   "source_image": "images/s0064_a_part.png",
+   "source_sha256": "4be2d5cd12bbabf46c941cc08b63db230065e448573d3c765a55cc3b5fe86c38",
+   "crop": {
+    "box": [
+     529,
+     212,
+     658,
+     359
+    ],
+    "objects_in_crop": [
+     "U75"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0274
+   },
+   "crop_sha256": "bee5d820f7eb128ce9012f3141d0cd8fdcdeab60ec296bb14ac9262e8ac9761a",
+   "crop_size": [
+    129,
+    147
+   ],
+   "position_source": "scene annotation (oracle)"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"1) barrel\", \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The object tagged U75 is cylindrical and has a shape consistent with a barrel.\"}",
+ "finish_reason": "stop",
+ "latency_s": 6.819,
+ "usage": {
+  "input_tokens": 338,
+  "output_tokens": 46
+ },
+ "provider_meta": {
+  "generation_seconds": 6.813,
+  "peak_vram_mb": 5839,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    129,
+    147
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    10,
+    10
+   ]
+  ],
+  "pixel_values_shape": [
+   100,
+   1176
+  ],
+  "prompt_sha256": "7593898f32633506",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

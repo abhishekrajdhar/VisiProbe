@@ -1,0 +1,91 @@
+{
+ "task_id": "task_01500",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:23:10",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object X87 and object D53, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0054_v2.png",
+   "task_01500__crop.png"
+  ],
+  "image_sha256": [
+   "ddb10b99259fa13e54ef00e4582198fff28b5e1a4590999dca2dececedbb1995",
+   "66b840c8a69c734119b03a192d429d117c5ac58441ab3bad64851eabec8d1f71"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0054_v2.png",
+   "source_sha256": "ddb10b99259fa13e54ef00e4582198fff28b5e1a4590999dca2dececedbb1995",
+   "crop": {
+    "box": [
+     116,
+     253,
+     504,
+     505
+    ],
+    "objects_in_crop": [
+     "X87",
+     "D53"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.1415
+   },
+   "crop_sha256": "66b840c8a69c734119b03a192d429d117c5ac58441ab3bad64851eabec8d1f71",
+   "crop_size": [
+    388,
+    252
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"between 0.5 m and 1 m\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The image shows the distance between the edges of objects X87 and D53 is approximately 0.75 meters.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 13.539,
+ "usage": {
+  "input_tokens": 917,
+  "output_tokens": 69
+ },
+ "provider_meta": {
+  "generation_seconds": 13.499,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    388,
+    252
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "34d3a3b45d75d935",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

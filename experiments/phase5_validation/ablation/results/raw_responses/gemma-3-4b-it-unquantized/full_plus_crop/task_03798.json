@@ -1,0 +1,91 @@
+{
+ "task_id": "task_03798",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:34:29",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 0.50 m wide must drive straight through the gap between object S25 and object R09, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0139_v2.png",
+   "task_03798__crop.png"
+  ],
+  "image_sha256": [
+   "0f5b5a6becb348d80be7cba43c6fcf884d8dfed853ae4bd74df0ddc2d4890df2",
+   "2b3c4327bc2efab1e91ce3ce9ef7d75e0e90ba4dd98fbac270ec968d8d300053"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0139_v2.png",
+   "source_sha256": "0f5b5a6becb348d80be7cba43c6fcf884d8dfed853ae4bd74df0ddc2d4890df2",
+   "crop": {
+    "box": [
+     154,
+     354,
+     465,
+     587
+    ],
+    "objects_in_crop": [
+     "S25",
+     "R09"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.1048
+   },
+   "crop_sha256": "2b3c4327bc2efab1e91ce3ce9ef7d75e0e90ba4dd98fbac270ec968d8d300053",
+   "crop_size": [
+    311,
+    233
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"no\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The distance between S25 and R09 is measured as 1.30 m.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 12.567,
+ "usage": {
+  "input_tokens": 924,
+  "output_tokens": 54
+ },
+ "provider_meta": {
+  "generation_seconds": 12.525,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    311,
+    233
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "0e24cd59742ae225",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

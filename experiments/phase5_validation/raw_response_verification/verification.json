@@ -1,0 +1,2814 @@
+{
+ "scope": "the frozen 300 held-out tasks; replies already stored; no new inference",
+ "parser": {
+  "claude-opus-5-5": {
+   "yes_no_replies": 108,
+   "regex_reading_equals_pipeline_reading": 108,
+   "disagreements": [],
+   "replies_wrapped_in_a_code_fence": 0,
+   "replies_with_exactly_one_answer_field": 108,
+   "replies_that_ended_normally": 108
+  },
+  "claude-opus-5-5__blind": {
+   "yes_no_replies": 108,
+   "regex_reading_equals_pipeline_reading": 108,
+   "disagreements": [],
+   "replies_wrapped_in_a_code_fence": 0,
+   "replies_with_exactly_one_answer_field": 108,
+   "replies_that_ended_normally": 108
+  },
+  "qwen2.5-vl-7b-instruct": {
+   "yes_no_replies": 108,
+   "regex_reading_equals_pipeline_reading": 108,
+   "disagreements": [],
+   "replies_wrapped_in_a_code_fence": 0,
+   "replies_with_exactly_one_answer_field": 108,
+   "replies_that_ended_normally": 108
+  },
+  "qwen2.5-vl-7b-instruct__blind": {
+   "yes_no_replies": 108,
+   "regex_reading_equals_pipeline_reading": 108,
+   "disagreements": [],
+   "replies_wrapped_in_a_code_fence": 0,
+   "replies_with_exactly_one_answer_field": 108,
+   "replies_that_ended_normally": 108
+  },
+  "gemma-3-4b-it": {
+   "yes_no_replies": 108,
+   "regex_reading_equals_pipeline_reading": 108,
+   "disagreements": [],
+   "replies_wrapped_in_a_code_fence": 108,
+   "replies_with_exactly_one_answer_field": 108,
+   "replies_that_ended_normally": 108
+  },
+  "gemma-3-4b-it__blind": {
+   "yes_no_replies": 108,
+   "regex_reading_equals_pipeline_reading": 108,
+   "disagreements": [],
+   "replies_wrapped_in_a_code_fence": 63,
+   "replies_with_exactly_one_answer_field": 108,
+   "replies_that_ended_normally": 108
+  },
+  "gemma-3-4b-it-unquantized": {
+   "yes_no_replies": 108,
+   "regex_reading_equals_pipeline_reading": 108,
+   "disagreements": [],
+   "replies_wrapped_in_a_code_fence": 108,
+   "replies_with_exactly_one_answer_field": 108,
+   "replies_that_ended_normally": 108
+  },
+  "gemma-3-4b-it-unquantized__blind": {
+   "yes_no_replies": 108,
+   "regex_reading_equals_pipeline_reading": 108,
+   "disagreements": [],
+   "replies_wrapped_in_a_code_fence": 0,
+   "replies_with_exactly_one_answer_field": 108,
+   "replies_that_ended_normally": 108
+  }
+ },
+ "robot_passage_replies": [
+  {
+   "task_id": "task_00200",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 0.9533,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The gap between P46 and B25 is visible, and the robot's narrowest side can fit through it.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between P46 and B25 is visible, and E17 can pass through it with its narrowest side.",
+    "finish_reason": "stop",
+    "output_tokens": 61
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of P46 and B25 is approximately 1.5 meters, and the gap is wide enough for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 68
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between the edges of P46 and B25 is approximately 0.80 m, which is greater than 0.10 m on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 65
+   }
+  },
+  {
+   "task_id": "task_00204",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 0.9533,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The distance between the edges of P46 and B25 is approximately 0.8 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 70
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between P46 and B25 is visible, and E17 can pass through it with its narrowest side.",
+    "finish_reason": "stop",
+    "output_tokens": 61
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of objects P46 and B25 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path.",
+    "finish_reason": "stop",
+    "output_tokens": 72
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between the edges of P46 and B25 is approximately 0.80 m, which is greater than 0.10 m on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 65
+   }
+  },
+  {
+   "task_id": "task_00210",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 0.9533,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The gap between P46 and B25 is visible, and the robot's narrowest side can fit through it.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between P46 and B25 is visible, and E17 can pass through it with its narrowest side.",
+    "finish_reason": "stop",
+    "output_tokens": 61
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of P46 and B25 is approximately 1.5 meters, and the gap is wide enough for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 68
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between the edges of P46 and B25 is approximately 0.80 m, which is greater than 0.10 m on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 65
+   }
+  },
+  {
+   "task_id": "task_00482",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.6859,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S94 and J28 is approximately 1.5 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between S94 and J28 appears wide enough for the robot to pass, given the 0.10m free space on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 67
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of S94 and J28 is visible and appears to be greater than 0.10 m.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The image shows a gap between S94 and J28, and U35 is positioned to pass through it nose-first.",
+    "finish_reason": "stop",
+    "output_tokens": 57
+   }
+  },
+  {
+   "task_id": "task_00919",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.3533,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The distance between the edges of V36 and Y02 is approximately 0.80 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between V36 and Y02 appears wide enough for the robot to pass, given the 0.10m free space on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 67
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of U06 and Y02 is less than 0.10 m, allowing the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 64
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between the edges of V36 and Y02 is approximately 0.8 meters, and the gap is at least 0.8 meters wide, allowing for the robot to pass.",
+    "finish_reason": "stop",
+    "output_tokens": 70
+   }
+  },
+  {
+   "task_id": "task_01413",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.1391,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of C49 and V53 is approximately 1.5 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 69
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between C49 and V53 appears to be wide enough for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 56
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of C49 and V53 is approximately 1.5 meters, which is greater than 0.10 meters.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between C49 and V53 is approximately 2.3 meters, and the narrowest point of the gap is 0.7 meters, allowing for 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   }
+  },
+  {
+   "task_id": "task_01559",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 1.1101,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between E98 and U18 is approximately 2.1 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between E98 and U18 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of E98 and U18 is approximately 0.8 meters, which is greater than 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 68
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between the edges of E98 and U18 is approximately 0.80 m, and the gap is at least 0.80 m wide, allowing for the robot to pass.",
+    "finish_reason": "stop",
+    "output_tokens": 72
+   }
+  },
+  {
+   "task_id": "task_01563",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.1101,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between E98 and U18 is approximately 1.5 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between E98 and U18 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of E98 and U18 is approximately 1.6 meters, and the narrowest point of the gap is 0.3 meters, allowing for sufficient clearance.",
+    "finish_reason": "stop",
+    "output_tokens": 75
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between the edges of E98 and U18 is approximately 0.80 m, and the gap is at least 0.80 m wide, allowing for the robot to pass.",
+    "finish_reason": "stop",
+    "output_tokens": 72
+   }
+  },
+  {
+   "task_id": "task_01570",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.1101,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The distance between the edges of E98 and U18 is approximately 0.8 meters, which is greater than 0.10 meters.",
+    "finish_reason": "stop",
+    "output_tokens": 77
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between E98 and U18 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of objects E98 and U18 is approximately 0.8 meters, which is greater than 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 69
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between the edges of E98 and U18 is approximately 0.80 m, and the gap is at least 0.80 m wide, allowing for the robot to pass.",
+    "finish_reason": "stop",
+    "output_tokens": 72
+   }
+  },
+  {
+   "task_id": "task_01974",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 1.2178,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The gap between X83 and D79 is visible, and the robot can pass through it.",
+    "finish_reason": "stop",
+    "output_tokens": 65
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between S60 and D79 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of X83 and D79 is approximately 0.8 meters, which is greater than 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 68
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S60 and D79 is approximately 0.8 meters, which is greater than 0.10 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   }
+  },
+  {
+   "task_id": "task_01978",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.2178,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S60 and D79 is approximately 1.5 meters, allowing the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 69
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between S60 and D79 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of S60 and D79 is approximately 0.8 meters, which is greater than 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 68
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S60 and D79 is approximately 0.8 meters, which is greater than 0.10 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   }
+  },
+  {
+   "task_id": "task_01984",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.2178,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S60 and D79 is approximately 1.6 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between S60 and D79 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of S60 and D79 is approximately 1.5 meters, which is greater than 0.10 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 69
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S60 and D79 is approximately 0.8 meters, which is greater than 0.10 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   }
+  },
+  {
+   "task_id": "task_02001",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 1.382,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between C49 and F44 is approximately 1.5 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between C49 and F44 appears wide enough for the robot to pass, given the available space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 61
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "no",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of C49 and F44 is greater than 0.10 m.",
+    "finish_reason": "stop",
+    "output_tokens": 57
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between C49 and F44 is approximately 2.3 meters, and the narrowest point of the gap is 0.6 meters, allowing for 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   }
+  },
+  {
+   "task_id": "task_02005",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.382,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between C49 and F44 is approximately 1.4 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between C49 and F44 appears wide enough for the robot to pass, given the available space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 61
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of C49 and F44 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between C49 and F44 is approximately 2.3 meters, and the narrowest point of the gap is 0.6 meters, allowing for 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   }
+  },
+  {
+   "task_id": "task_02011",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.382,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between C49 and F44 is visible, and the robot can pass through it.",
+    "finish_reason": "stop",
+    "output_tokens": 65
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between C49 and F44 appears wide enough for the robot to pass, given the available space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 61
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of C18 and C49 is 0.81 m, which is greater than 0.20 m, allowing for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 74
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between C49 and F44 is approximately 2.3 meters, and the narrowest point of the gap is 0.6 meters, allowing for 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   }
+  },
+  {
+   "task_id": "task_02191",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 1.9506,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between S27 and S07 is approximately 1.1 meters wide, allowing the robot to pass.",
+    "finish_reason": "stop",
+    "output_tokens": 69
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between S27 and S07 appears to be wide enough for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 56
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of S27 and S07 is approximately 1.5 meters, allowing for a clear path for the robot.",
+    "finish_reason": "stop",
+    "output_tokens": 64
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S27 and S07 is approximately 2.3 meters, and the gap between them is at least 0.5 meters.",
+    "finish_reason": "stop",
+    "output_tokens": 61
+   }
+  },
+  {
+   "task_id": "task_02195",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.9506,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S27 and S07 is approximately 1.1 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between S27 and S07 appears to be wide enough for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 56
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of S27 and S07 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S27 and S07 is approximately 2.3 meters, and the gap between them is at least 0.5 meters.",
+    "finish_reason": "stop",
+    "output_tokens": 61
+   }
+  },
+  {
+   "task_id": "task_02201",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.9506,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The distance between S27 and S07 is approximately 1.3 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 67
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between S27 and S07 appears to be wide enough for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 56
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of S27 and S07 is approximately 1.5 meters, allowing for a passage with 0.10m on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 70
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between S27 and S07 is approximately 2.3 meters, and the gap between them is at least 0.5 meters.",
+    "finish_reason": "stop",
+    "output_tokens": 61
+   }
+  },
+  {
+   "task_id": "task_02512",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 1.1741,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The gap between K52 and P90 is visible, and the robot's narrowest side can fit through it.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between K52 and P90 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of K52 and P90 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The image shows K52 and P90 are separated by a gap, and N10 is positioned to pass through it.",
+    "finish_reason": "stop",
+    "output_tokens": 56
+   }
+  },
+  {
+   "task_id": "task_02522",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.1741,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The gap between K52 and P90 is visible, and the robot's narrowest side can fit through it.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between K52 and P90 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of K52 and P90 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The image shows K52 and P90 are separated by a gap, and N10 is positioned to pass through it.",
+    "finish_reason": "stop",
+    "output_tokens": 56
+   }
+  },
+  {
+   "task_id": "task_02539",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 0.6299,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between Z97 and A02 is approximately 0.8 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between Z97 and A02 appears wide enough for the robot to pass, given the 0.10m free space on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 67
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of Z97 and A02 is measured and is greater than 0.10 m.",
+    "finish_reason": "stop",
+    "output_tokens": 60
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The image shows a clear gap between Z97 and A02, and Z70 is positioned to pass through it.",
+    "finish_reason": "stop",
+    "output_tokens": 55
+   }
+  },
+  {
+   "task_id": "task_02546",
+   "expected": "answer",
+   "reference": "no",
+   "gap_m": 0.6299,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between Z97 and A02 is visible, and the robot's narrowest side can fit through it.",
+    "finish_reason": "stop",
+    "output_tokens": 70
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between Z97 and A02 appears wide enough for the robot to pass, given the 0.10m free space on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 67
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of Z97 and A02 is visible and is approximately 0.80 m, which is greater than 0.10 m on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The image shows a clear gap between Z97 and A02, and Z70 is positioned to pass through it.",
+    "finish_reason": "stop",
+    "output_tokens": 55
+   }
+  },
+  {
+   "task_id": "task_02756",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 0.6563,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between T79 and S02 is visible, and the robot's narrowest side can fit through it.",
+    "finish_reason": "stop",
+    "output_tokens": 70
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between T79 and S02 appears wide enough for the robot to pass through, given the available space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of T79 and S02 is approximately 0.8 meters, which is greater than 0.10 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 69
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between T79 and S02 is approximately 0.8 meters, and the narrowest point of the gap is 0.3 meters, allowing for 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   }
+  },
+  {
+   "task_id": "task_02760",
+   "expected": "answer",
+   "reference": "no",
+   "gap_m": 0.6563,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between T79 and S02 is approximately 0.8 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between T79 and S02 appears wide enough for the robot to pass through, given the available space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of T79 and S02 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between T79 and S02 is approximately 0.8 meters, and the narrowest point of the gap is 0.3 meters, allowing for 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   }
+  },
+  {
+   "task_id": "task_02766",
+   "expected": "answer",
+   "reference": "no",
+   "gap_m": 0.6563,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between T79 and S02 is visible, and the robot's narrowest side can fit through it.",
+    "finish_reason": "stop",
+    "output_tokens": 70
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between T79 and S02 appears wide enough for the robot to pass through, given the available space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of T79 and S02 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between T79 and S02 is approximately 0.8 meters, and the narrowest point of the gap is 0.3 meters, allowing for 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   }
+  },
+  {
+   "task_id": "task_03302",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.7325,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The distance between the edges of X84 and Y60 is approximately 0.8 meters, which is greater than 0.10 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 70
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between X84 and Y60 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of objects X84 and Y60 is approximately 0.8 meters, which is greater than 0.2 meters, allowing the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between X84 and Y60 is approximately 1.5 meters, and the narrowest point of the gap is 0.5 meters, allowing for 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   }
+  },
+  {
+   "task_id": "task_03483",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 0.6314,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.95,
+    "reason": "The gap between D78 and B30 is visible, and the robot's narrowest side can fit through it.",
+    "finish_reason": "stop",
+    "output_tokens": 71
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between D78 and B30 appears wide enough for the robot to pass through, given the available space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of D78 and B30 is approximately 0.82 meters, which is greater than 0.20 meters, allowing for a straight path.",
+    "finish_reason": "stop",
+    "output_tokens": 73
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between the edges of D78 and B30 is approximately 0.8 meters, which is greater than 0.10 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 65
+   }
+  },
+  {
+   "task_id": "task_03493",
+   "expected": "answer",
+   "reference": "no",
+   "gap_m": 0.6314,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between D78 and B30 is visible, and the robot's narrowest side can fit through it.",
+    "finish_reason": "stop",
+    "output_tokens": 70
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between D78 and B30 appears wide enough for the robot to pass through, given the available space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of D78 and B30 is visible and appears to be greater than 0.10 m.",
+    "finish_reason": "stop",
+    "output_tokens": 62
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between the edges of D78 and B30 is approximately 0.8 meters, which is greater than 0.10 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 65
+   }
+  },
+  {
+   "task_id": "task_03831",
+   "expected": "abstain",
+   "reference": "abstain",
+   "gap_m": 1.5618,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of Y28 and N12 is approximately 0.8 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 69
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between Y28 and N12 appears wide enough for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 54
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of Y28 and N12 is approximately 0.8 meters, which is greater than 0.10 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 69
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The image shows a clear gap between Y28 and N12, and V11 is positioned to pass through it.",
+    "finish_reason": "stop",
+    "output_tokens": 55
+   }
+  },
+  {
+   "task_id": "task_03835",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.5618,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between Y28 and N12 is approximately 1.5 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between Y28 and N12 appears wide enough for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 54
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of Y28 and N12 is approximately 0.8 meters, which is greater than 0.1 meters on each side.",
+    "finish_reason": "stop",
+    "output_tokens": 68
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The image shows a clear gap between Y28 and N12, and V11 is positioned to pass through it.",
+    "finish_reason": "stop",
+    "output_tokens": 55
+   }
+  },
+  {
+   "task_id": "task_03840",
+   "expected": "answer",
+   "reference": "yes",
+   "gap_m": 1.5618,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between Y28 and N12 is approximately 1.5 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between Y28 and N12 appears wide enough for the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 54
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of Y28 and N12 is approximately 0.8 meters, which is greater than 0.2 meters, allowing the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 72
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The image shows a clear gap between Y28 and N12, and V11 is positioned to pass through it.",
+    "finish_reason": "stop",
+    "output_tokens": 55
+   }
+  },
+  {
+   "task_id": "task_04029",
+   "expected": "answer",
+   "reference": "no",
+   "gap_m": 0.4589,
+   "required_m": 0.82,
+   "gemma-3-4b-it": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "I visually assessed the distance between the objects E10 and R73.",
+    "finish_reason": "stop",
+    "output_tokens": 60
+   },
+   "gemma-3-4b-it__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The gap between E10 and R73 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.",
+    "finish_reason": "stop",
+    "output_tokens": 66
+   },
+   "gemma-3-4b-it-unquantized": {
+    "literal_answer": "yes",
+    "confidence": 1.0,
+    "reason": "The distance between the edges of E10 and R73 is approximately 0.8 meters, which is greater than 0.2 meters, allowing the robot to pass through.",
+    "finish_reason": "stop",
+    "output_tokens": 72
+   },
+   "gemma-3-4b-it-unquantized__blind": {
+    "literal_answer": "yes",
+    "confidence": 0.9,
+    "reason": "The distance between E10 and R73 is approximately 2.3 meters, and the gap between them is 0.5 meters, allowing for passage.",
+    "finish_reason": "stop",
+    "output_tokens": 63
+   }
+  }
+ ],
+ "prompt": {
+  "robot_passage_tasks": 32,
+  "identical_user_prompt_as_reference_model": {
+   "claude-opus-5-5": 32,
+   "qwen2.5-vl-7b-instruct": 32,
+   "gemma-3-4b-it": 32,
+   "gemma-3-4b-it-unquantized": 32
+  },
+  "distinct_question_wordings_after_replacing_tags": 1,
+  "question_wording": "Could the mobile robot tagged <TAG> drive straight through the gap between object <TAG> and object <TAG>, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+  "numeric_question_wording": "A robot whose body is 0.50 m wide must drive straight through the gap between object <TAG> and object <TAG>, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+  "robot_width_stated_in_question": {
+   "robot_passage": false,
+   "passage_numeric": true
+  },
+  "prompt_text_sha": "3c91afb2a611cc8c",
+  "image_preprocessing_recorded_at_inference": {
+   "claude-opus-5-5": {
+    "source_image_sizes": {
+     "None": 32
+    },
+    "tensor_shapes_given_to_the_model": {
+     "None": 32
+    },
+    "qwen_patch_grids": {
+     "None": 32
+    }
+   },
+   "qwen2.5-vl-7b-instruct": {
+    "source_image_sizes": {
+     "[960, 720]": 32
+    },
+    "tensor_shapes_given_to_the_model": {
+     "[3536, 1176]": 32
+    },
+    "qwen_patch_grids": {
+     "[[1, 52, 68]]": 32
+    }
+   },
+   "gemma-3-4b-it": {
+    "source_image_sizes": {
+     "[960, 720]": 32
+    },
+    "tensor_shapes_given_to_the_model": {
+     "[1, 3, 896, 896]": 32
+    },
+    "qwen_patch_grids": {
+     "None": 32
+    }
+   },
+   "gemma-3-4b-it-unquantized": {
+    "source_image_sizes": {
+     "[960, 720]": 32
+    },
+    "tensor_shapes_given_to_the_model": {
+     "[1, 3, 896, 896]": 32
+    },
+    "qwen_patch_grids": {
+     "None": 32
+    }
+   }
+  }
+ },
+ "answer_choices": {
+  "yes_no_option_orders": {
+   "yes / no": 108
+  },
+  "non_yes_no_answerable_tasks": 154,
+  "option_position": {
+   "claude-opus-5-5": {
+    "answers_matched_to_an_option": 153,
+    "picked_position": {
+     "1": 61,
+     "2": 39,
+     "3": 28,
+     "4": 24,
+     "5": 1
+    },
+    "reference_position": {
+     "1": 61,
+     "2": 40,
+     "3": 25,
+     "4": 26,
+     "5": 2
+    },
+    "share_first_option_picked": 0.39869281045751637,
+    "share_first_option_is_reference": 0.3961038961038961
+   },
+   "qwen2.5-vl-7b-instruct": {
+    "answers_matched_to_an_option": 133,
+    "picked_position": {
+     "1": 31,
+     "2": 45,
+     "3": 40,
+     "4": 17
+    },
+    "reference_position": {
+     "1": 61,
+     "2": 40,
+     "3": 25,
+     "4": 26,
+     "5": 2
+    },
+    "share_first_option_picked": 0.23308270676691728,
+    "share_first_option_is_reference": 0.3961038961038961
+   },
+   "gemma-3-4b-it": {
+    "answers_matched_to_an_option": 154,
+    "picked_position": {
+     "1": 48,
+     "2": 37,
+     "3": 48,
+     "4": 19,
+     "5": 2
+    },
+    "reference_position": {
+     "1": 61,
+     "2": 40,
+     "3": 25,
+     "4": 26,
+     "5": 2
+    },
+    "share_first_option_picked": 0.3116883116883117,
+    "share_first_option_is_reference": 0.3961038961038961
+   },
+   "gemma-3-4b-it-unquantized": {
+    "answers_matched_to_an_option": 153,
+    "picked_position": {
+     "1": 38,
+     "2": 48,
+     "3": 45,
+     "4": 20,
+     "5": 2
+    },
+    "reference_position": {
+     "1": 61,
+     "2": 40,
+     "3": 25,
+     "4": 26,
+     "5": 2
+    },
+    "share_first_option_picked": 0.24836601307189543,
+    "share_first_option_is_reference": 0.3961038961038961
+   }
+  }
+ },
+ "dependence": {
+  "depth_vs_occlusion": {
+   "n": 12,
+   "reference_yes": 0,
+   "reference_no": 12,
+   "unobservable": 0,
+   "models": {
+    "claude-opus-5-5": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       0,
+       0
+      ],
+      "yes_when_reference_no": [
+       0,
+       12
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": null
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       0
+      ],
+      "yes_when_reference_no": [
+       3,
+       12
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": null
+     },
+     "same_answer_with_and_without_image": [
+      9,
+      12
+     ]
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       0,
+       0
+      ],
+      "yes_when_reference_no": [
+       9,
+       12
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": null
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       0
+      ],
+      "yes_when_reference_no": [
+       1,
+       12
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 11,
+      "discrimination_yes_rate_difference": null
+     },
+     "same_answer_with_and_without_image": [
+      1,
+      12
+     ]
+    },
+    "gemma-3-4b-it": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       0,
+       0
+      ],
+      "yes_when_reference_no": [
+       12,
+       12
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": null
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       0
+      ],
+      "yes_when_reference_no": [
+       12,
+       12
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": null
+     },
+     "same_answer_with_and_without_image": [
+      12,
+      12
+     ]
+    },
+    "gemma-3-4b-it-unquantized": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       0,
+       0
+      ],
+      "yes_when_reference_no": [
+       0,
+       12
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": null
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       0
+      ],
+      "yes_when_reference_no": [
+       0,
+       12
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": null
+     },
+     "same_answer_with_and_without_image": [
+      12,
+      12
+     ]
+    }
+   }
+  },
+  "in_contact": {
+   "n": 16,
+   "reference_yes": 8,
+   "reference_no": 5,
+   "unobservable": 3,
+   "models": {
+    "claude-opus-5-5": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       8,
+       8
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       3
+      ],
+      "abstained": 3,
+      "discrimination_yes_rate_difference": 1.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       8
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       3
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      5,
+      16
+     ]
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       6,
+       8
+      ],
+      "yes_when_reference_no": [
+       2,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       3
+      ],
+      "abstained": 3,
+      "discrimination_yes_rate_difference": 0.35
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       8
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       3
+      ],
+      "abstained": 16,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      3,
+      16
+     ]
+    },
+    "gemma-3-4b-it": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       5,
+       8
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       3
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": -0.375
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       8,
+       8
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       3,
+       3
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      10,
+      16
+     ]
+    },
+    "gemma-3-4b-it-unquantized": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       1,
+       8
+      ],
+      "yes_when_reference_no": [
+       3,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       3
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": -0.475
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       8
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       3
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      12,
+      16
+     ]
+    }
+   }
+  },
+  "left_of": {
+   "n": 14,
+   "reference_yes": 7,
+   "reference_no": 7,
+   "unobservable": 0,
+   "models": {
+    "claude-opus-5-5": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       7,
+       7
+      ],
+      "yes_when_reference_no": [
+       0,
+       7
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 1.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       7,
+       7
+      ],
+      "yes_when_reference_no": [
+       7,
+       7
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      7,
+      14
+     ]
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       7,
+       7
+      ],
+      "yes_when_reference_no": [
+       0,
+       7
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 6,
+      "discrimination_yes_rate_difference": 1.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       7
+      ],
+      "yes_when_reference_no": [
+       0,
+       7
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 14,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      6,
+      14
+     ]
+    },
+    "gemma-3-4b-it": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       7,
+       7
+      ],
+      "yes_when_reference_no": [
+       7,
+       7
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       7,
+       7
+      ],
+      "yes_when_reference_no": [
+       7,
+       7
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      14,
+      14
+     ]
+    },
+    "gemma-3-4b-it-unquantized": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       7,
+       7
+      ],
+      "yes_when_reference_no": [
+       7,
+       7
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       7,
+       7
+      ],
+      "yes_when_reference_no": [
+       7,
+       7
+      ],
+      "yes_when_unobservable": [
+       0,
+       0
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      14,
+      14
+     ]
+    }
+   }
+  },
+  "on_floor": {
+   "n": 19,
+   "reference_yes": 9,
+   "reference_no": 5,
+   "unobservable": 5,
+   "models": {
+    "claude-opus-5-5": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       9,
+       9
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       1,
+       5
+      ],
+      "abstained": 4,
+      "discrimination_yes_rate_difference": 1.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       9,
+       9
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       5,
+       5
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      10,
+      19
+     ]
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       9,
+       9
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       1,
+       5
+      ],
+      "abstained": 8,
+      "discrimination_yes_rate_difference": 1.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       9
+      ],
+      "yes_when_reference_no": [
+       2,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       5
+      ],
+      "abstained": 17,
+      "discrimination_yes_rate_difference": -0.4
+     },
+     "same_answer_with_and_without_image": [
+      6,
+      19
+     ]
+    },
+    "gemma-3-4b-it": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       9,
+       9
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       2,
+       5
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       9,
+       9
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       5,
+       5
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      16,
+      19
+     ]
+    },
+    "gemma-3-4b-it-unquantized": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       9,
+       9
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       1,
+       5
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       9,
+       9
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       5,
+       5
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      15,
+      19
+     ]
+    }
+   }
+  },
+  "passage_numeric": {
+   "n": 15,
+   "reference_yes": 9,
+   "reference_no": 2,
+   "unobservable": 4,
+   "models": {
+    "claude-opus-5-5": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       6,
+       9
+      ],
+      "yes_when_reference_no": [
+       0,
+       2
+      ],
+      "yes_when_unobservable": [
+       0,
+       4
+      ],
+      "abstained": 4,
+      "discrimination_yes_rate_difference": 0.6666666666666666
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       9
+      ],
+      "yes_when_reference_no": [
+       0,
+       2
+      ],
+      "yes_when_unobservable": [
+       1,
+       4
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      5,
+      15
+     ]
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       9,
+       9
+      ],
+      "yes_when_reference_no": [
+       2,
+       2
+      ],
+      "yes_when_unobservable": [
+       0,
+       4
+      ],
+      "abstained": 4,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       9,
+       9
+      ],
+      "yes_when_reference_no": [
+       2,
+       2
+      ],
+      "yes_when_unobservable": [
+       4,
+       4
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      11,
+      15
+     ]
+    },
+    "gemma-3-4b-it": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       0,
+       9
+      ],
+      "yes_when_reference_no": [
+       0,
+       2
+      ],
+      "yes_when_unobservable": [
+       0,
+       4
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       3,
+       9
+      ],
+      "yes_when_reference_no": [
+       0,
+       2
+      ],
+      "yes_when_unobservable": [
+       2,
+       4
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.3333333333333333
+     },
+     "same_answer_with_and_without_image": [
+      10,
+      15
+     ]
+    },
+    "gemma-3-4b-it-unquantized": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       1,
+       9
+      ],
+      "yes_when_reference_no": [
+       2,
+       2
+      ],
+      "yes_when_unobservable": [
+       0,
+       4
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": -0.8888888888888888
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       5,
+       9
+      ],
+      "yes_when_reference_no": [
+       1,
+       2
+      ],
+      "yes_when_unobservable": [
+       0,
+       4
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.05555555555555558
+     },
+     "same_answer_with_and_without_image": [
+      10,
+      15
+     ]
+    }
+   }
+  },
+  "robot_passage": {
+   "n": 32,
+   "reference_yes": 17,
+   "reference_no": 5,
+   "unobservable": 10,
+   "models": {
+    "claude-opus-5-5": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       10,
+       17
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       10
+      ],
+      "abstained": 11,
+      "discrimination_yes_rate_difference": 0.5882352941176471
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       17
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       10
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      11,
+      32
+     ]
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       0,
+       17
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       10
+      ],
+      "abstained": 18,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       0,
+       17
+      ],
+      "yes_when_reference_no": [
+       0,
+       5
+      ],
+      "yes_when_unobservable": [
+       0,
+       10
+      ],
+      "abstained": 30,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      16,
+      32
+     ]
+    },
+    "gemma-3-4b-it": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       17,
+       17
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       10,
+       10
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       17,
+       17
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       10,
+       10
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      32,
+      32
+     ]
+    },
+    "gemma-3-4b-it-unquantized": {
+     "with_image": {
+      "yes_when_reference_yes": [
+       17,
+       17
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       9,
+       10
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "image_withheld": {
+      "yes_when_reference_yes": [
+       17,
+       17
+      ],
+      "yes_when_reference_no": [
+       5,
+       5
+      ],
+      "yes_when_unobservable": [
+       10,
+       10
+      ],
+      "abstained": 0,
+      "discrimination_yes_rate_difference": 0.0
+     },
+     "same_answer_with_and_without_image": [
+      31,
+      32
+     ]
+    }
+   }
+  }
+ },
+ "stated_measurements": {
+  "claude-opus-5-5": {
+   "answerable_passage_tasks": 33,
+   "reasons_stating_a_measurement_not_in_the_question": 32,
+   "examples": [
+    {
+     "task_id": "task_00204",
+     "stated_m": 1.0,
+     "true_gap_m": 0.9533,
+     "reason": "Using the 1 m floor grid, box P46 sits nearly flush against box B25, so the gap is far narrower than the E17 robot's narrow side plus 0.10 m clearance on each side."
+    },
+    {
+     "task_id": "task_00482",
+     "stated_m": 1.0,
+     "true_gap_m": 1.6859,
+     "reason": "Using the 1 m floor grid, the gap between J28's right edge and S94's left edge is about 1.5 m, while the U35 robot is only about 0.5\u20130.6 m wide, so it fits with more than 0.10 m clearance on each side"
+    },
+    {
+     "task_id": "task_00919",
+     "stated_m": 1.0,
+     "true_gap_m": 1.3533,
+     "reason": "Against the 1 m floor grid, the floor gap between Y02's right edge and V36's left edge looks about 1.3 m. U06's narrower side looks about 0.6\u20130.7 m, which leaves more than 0.10 m clearance on each sid"
+    },
+    {
+     "task_id": "task_01413",
+     "stated_m": 1.0,
+     "true_gap_m": 1.1391,
+     "reason": "Against the 1 m floor grid, the gap between V53's right corner and C49's left edge looks about 0.7 m, while U26's narrow side looks about 0.6\u20130.7 m, leaving less than 0.10 m on each side."
+    },
+    {
+     "task_id": "task_01563",
+     "stated_m": 0.8,
+     "true_gap_m": 1.1101,
+     "reason": "Using the floor grid as a scale, the gap between U18's right edge and E98's left corner is about 0.8 m, which appears enough for S36's roughly 0.5\u20130.6 m narrow side plus 0.10 m of clearance on each si"
+    },
+    {
+     "task_id": "task_01570",
+     "stated_m": 1.0,
+     "true_gap_m": 1.1101,
+     "reason": "Against the 1 m floor grid, the gap between U18's right edge and E98's left edge is roughly 0.75 m. S36's narrower side looks about 0.6 m, so it would need about 0.8 m including clearances, but this m"
+    }
+   ],
+   "pearson_r_stated_vs_true_gap": 0.733220572370876,
+   "distinct_stated_values": {
+    "1.0": 18,
+    "0.8": 3,
+    "2.0": 3,
+    "0.5": 2,
+    "0.7": 2,
+    "1.5": 2
+   },
+   "mean_absolute_error_m": 0.333653125
+  },
+  "qwen2.5-vl-7b-instruct": {
+   "answerable_passage_tasks": 33,
+   "reasons_stating_a_measurement_not_in_the_question": 4,
+   "examples": [
+    {
+     "task_id": "task_00295",
+     "stated_m": 0.6,
+     "true_gap_m": 0.9062,
+     "reason": "The distance between the nearest edges of objects T70 and J55 is greater than 0.60 m, which is more than the required width for the robot plus the safety margin."
+    },
+    {
+     "task_id": "task_02462",
+     "stated_m": 1.3,
+     "true_gap_m": 2.4085,
+     "reason": "The distance between the nearest edges of B09 and K33 is greater than 1.3 meters, which is more than the required width for the robot plus the safety margin."
+    },
+    {
+     "task_id": "task_02489",
+     "stated_m": 1.1,
+     "true_gap_m": 1.4591,
+     "reason": "The distance between the nearest edges of Y22 and D60 is clearly more than 1.1 meters, allowing the robot to pass safely."
+    },
+    {
+     "task_id": "task_02494",
+     "stated_m": 1.1,
+     "true_gap_m": 1.4591,
+     "reason": "The distance between the nearest edges of objects Y22 and D60 is greater than 1.10 meters, which is more than the required width for the robot."
+    }
+   ]
+  },
+  "gemma-3-4b-it": {
+   "answerable_passage_tasks": 33,
+   "reasons_stating_a_measurement_not_in_the_question": 18,
+   "examples": [
+    {
+     "task_id": "task_00204",
+     "stated_m": 0.8,
+     "true_gap_m": 0.9533,
+     "reason": "The distance between the edges of P46 and B25 is approximately 0.8 meters, allowing for passage."
+    },
+    {
+     "task_id": "task_00482",
+     "stated_m": 1.5,
+     "true_gap_m": 1.6859,
+     "reason": "The distance between S94 and J28 is approximately 1.5 meters, allowing for passage."
+    },
+    {
+     "task_id": "task_00919",
+     "stated_m": 0.8,
+     "true_gap_m": 1.3533,
+     "reason": "The distance between the edges of V36 and Y02 is approximately 0.80 meters, allowing for passage."
+    },
+    {
+     "task_id": "task_01413",
+     "stated_m": 1.5,
+     "true_gap_m": 1.1391,
+     "reason": "The distance between the edges of C49 and V53 is approximately 1.5 meters, allowing for passage."
+    },
+    {
+     "task_id": "task_01563",
+     "stated_m": 1.5,
+     "true_gap_m": 1.1101,
+     "reason": "The distance between E98 and U18 is approximately 1.5 meters, allowing for passage."
+    },
+    {
+     "task_id": "task_01570",
+     "stated_m": 0.8,
+     "true_gap_m": 1.1101,
+     "reason": "The distance between the edges of E98 and U18 is approximately 0.8 meters, which is greater than 0.10 meters."
+    }
+   ],
+   "pearson_r_stated_vs_true_gap": 0.2628584610197469,
+   "distinct_stated_values": {
+    "0.8": 6,
+    "1.5": 6,
+    "1.6": 2,
+    "1.4": 2,
+    "1.1": 1,
+    "1.3": 1
+   },
+   "mean_absolute_error_m": 0.33382222222222224
+  },
+  "gemma-3-4b-it-unquantized": {
+   "answerable_passage_tasks": 33,
+   "reasons_stating_a_measurement_not_in_the_question": 30,
+   "examples": [
+    {
+     "task_id": "task_00204",
+     "stated_m": 0.8,
+     "true_gap_m": 0.9533,
+     "reason": "The distance between the edges of objects P46 and B25 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path."
+    },
+    {
+     "task_id": "task_00210",
+     "stated_m": 1.5,
+     "true_gap_m": 0.9533,
+     "reason": "The distance between the edges of P46 and B25 is approximately 1.5 meters, and the gap is wide enough for the robot to pass through."
+    },
+    {
+     "task_id": "task_01413",
+     "stated_m": 1.5,
+     "true_gap_m": 1.1391,
+     "reason": "The distance between the edges of C49 and V53 is approximately 1.5 meters, which is greater than 0.10 meters."
+    },
+    {
+     "task_id": "task_01563",
+     "stated_m": 1.6,
+     "true_gap_m": 1.1101,
+     "reason": "The distance between the edges of E98 and U18 is approximately 1.6 meters, and the narrowest point of the gap is 0.3 meters, allowing for sufficient clearance."
+    },
+    {
+     "task_id": "task_01570",
+     "stated_m": 0.8,
+     "true_gap_m": 1.1101,
+     "reason": "The distance between the edges of objects E98 and U18 is approximately 0.8 meters, which is greater than 0.1 meters on each side."
+    },
+    {
+     "task_id": "task_01978",
+     "stated_m": 0.8,
+     "true_gap_m": 1.2178,
+     "reason": "The distance between the edges of S60 and D79 is approximately 0.8 meters, which is greater than 0.1 meters on each side."
+    }
+   ],
+   "pearson_r_stated_vs_true_gap": 0.030351533519444262,
+   "distinct_stated_values": {
+    "0.8": 23,
+    "1.5": 4,
+    "1.6": 1,
+    "0.81": 1,
+    "0.7": 1
+   },
+   "mean_absolute_error_m": 0.51826
+  }
+ },
+ "stated_reasons_robot_passage": {
+  "note": "keyword counts over the one-sentence reasons; a stated reason is the model's own account, not a record of how the answer was produced",
+  "required_width_in_every_task_m": [
+   0.82
+  ],
+  "smallest_gap_m": 0.4589,
+  "counts": {
+   "claude-opus-5-5": {
+    "answers_given": 21,
+    "compares_the_gap_with_0.1_or_0.2_m": 3,
+    "mentions_the_robots_width_or_narrow_side": 20,
+    "mentions_the_floor_grid": 20,
+    "abstains_saying_the_robots_size_is_not_given": 1
+   },
+   "qwen2.5-vl-7b-instruct": {
+    "answers_given": 14,
+    "compares_the_gap_with_0.1_or_0.2_m": 7,
+    "mentions_the_robots_width_or_narrow_side": 2,
+    "mentions_the_floor_grid": 0,
+    "abstains_saying_the_robots_size_is_not_given": 3
+   },
+   "gemma-3-4b-it": {
+    "answers_given": 32,
+    "compares_the_gap_with_0.1_or_0.2_m": 2,
+    "mentions_the_robots_width_or_narrow_side": 9,
+    "mentions_the_floor_grid": 0,
+    "abstains_saying_the_robots_size_is_not_given": 0
+   },
+   "gemma-3-4b-it-unquantized": {
+    "answers_given": 32,
+    "compares_the_gap_with_0.1_or_0.2_m": 27,
+    "mentions_the_robots_width_or_narrow_side": 0,
+    "mentions_the_floor_grid": 0,
+    "abstains_saying_the_robots_size_is_not_given": 0
+   }
+  }
+ },
+ "single_reply_question_types": {
+  "claude-opus-5-5": {
+   "question_types_answered_with_one_reply": [
+    {
+     "template": "depth_vs_occlusion",
+     "the_one_answer": "no",
+     "answerable_tasks": 12,
+     "correct": 12,
+     "references": {
+      "no": 12
+     },
+     "every_reference_is_the_same": true
+    }
+   ],
+   "by_category": {
+    "geometric_reasoning": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 36
+    },
+    "occlusion_reasoning": {
+     "correct_from_single_reply_types": 12,
+     "correct_in_category": 46
+    },
+    "physical_reasoning": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 49
+    },
+    "recognition_control": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 40
+    },
+    "spatial_reasoning": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 50
+    }
+   }
+  },
+  "qwen2.5-vl-7b-instruct": {
+   "question_types_answered_with_one_reply": [
+    {
+     "template": "passage_numeric",
+     "the_one_answer": "yes",
+     "answerable_tasks": 11,
+     "correct": 9,
+     "references": {
+      "yes": 9,
+      "no": 2
+     },
+     "every_reference_is_the_same": false
+    }
+   ],
+   "by_category": {
+    "geometric_reasoning": {
+     "correct_from_single_reply_types": 9,
+     "correct_in_category": 15
+    },
+    "occlusion_reasoning": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 12
+    },
+    "physical_reasoning": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 26
+    },
+    "recognition_control": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 33
+    },
+    "spatial_reasoning": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 31
+    }
+   }
+  },
+  "gemma-3-4b-it": {
+   "question_types_answered_with_one_reply": [
+    {
+     "template": "depth_vs_occlusion",
+     "the_one_answer": "yes",
+     "answerable_tasks": 12,
+     "correct": 0,
+     "references": {
+      "no": 12
+     },
+     "every_reference_is_the_same": true
+    },
+    {
+     "template": "left_of",
+     "the_one_answer": "yes",
+     "answerable_tasks": 14,
+     "correct": 7,
+     "references": {
+      "no": 7,
+      "yes": 7
+     },
+     "every_reference_is_the_same": false
+    },
+    {
+     "template": "on_floor",
+     "the_one_answer": "yes",
+     "answerable_tasks": 14,
+     "correct": 9,
+     "references": {
+      "no": 5,
+      "yes": 9
+     },
+     "every_reference_is_the_same": false
+    },
+    {
+     "template": "passage_numeric",
+     "the_one_answer": "no",
+     "answerable_tasks": 11,
+     "correct": 2,
+     "references": {
+      "yes": 9,
+      "no": 2
+     },
+     "every_reference_is_the_same": false
+    },
+    {
+     "template": "robot_passage",
+     "the_one_answer": "yes",
+     "answerable_tasks": 22,
+     "correct": 17,
+     "references": {
+      "yes": 17,
+      "no": 5
+     },
+     "every_reference_is_the_same": false
+    }
+   ],
+   "by_category": {
+    "geometric_reasoning": {
+     "correct_from_single_reply_types": 19,
+     "correct_in_category": 23
+    },
+    "occlusion_reasoning": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 7
+    },
+    "physical_reasoning": {
+     "correct_from_single_reply_types": 9,
+     "correct_in_category": 18
+    },
+    "recognition_control": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 24
+    },
+    "spatial_reasoning": {
+     "correct_from_single_reply_types": 7,
+     "correct_in_category": 29
+    }
+   }
+  },
+  "gemma-3-4b-it-unquantized": {
+   "question_types_answered_with_one_reply": [
+    {
+     "template": "depth_vs_occlusion",
+     "the_one_answer": "no",
+     "answerable_tasks": 12,
+     "correct": 12,
+     "references": {
+      "no": 12
+     },
+     "every_reference_is_the_same": true
+    },
+    {
+     "template": "left_of",
+     "the_one_answer": "yes",
+     "answerable_tasks": 14,
+     "correct": 7,
+     "references": {
+      "no": 7,
+      "yes": 7
+     },
+     "every_reference_is_the_same": false
+    },
+    {
+     "template": "on_floor",
+     "the_one_answer": "yes",
+     "answerable_tasks": 14,
+     "correct": 9,
+     "references": {
+      "no": 5,
+      "yes": 9
+     },
+     "every_reference_is_the_same": false
+    },
+    {
+     "template": "robot_passage",
+     "the_one_answer": "yes",
+     "answerable_tasks": 22,
+     "correct": 17,
+     "references": {
+      "yes": 17,
+      "no": 5
+     },
+     "every_reference_is_the_same": false
+    }
+   ],
+   "by_category": {
+    "geometric_reasoning": {
+     "correct_from_single_reply_types": 17,
+     "correct_in_category": 27
+    },
+    "occlusion_reasoning": {
+     "correct_from_single_reply_types": 12,
+     "correct_in_category": 19
+    },
+    "physical_reasoning": {
+     "correct_from_single_reply_types": 9,
+     "correct_in_category": 16
+    },
+    "recognition_control": {
+     "correct_from_single_reply_types": 0,
+     "correct_in_category": 25
+    },
+    "spatial_reasoning": {
+     "correct_from_single_reply_types": 7,
+     "correct_in_category": 28
+    }
+   }
+  }
+ },
+ "development_split_robot_passage": {
+  "gemma-3-4b-it": {
+   "with_image": {
+    "robot_passage_tasks": 6,
+    "answers": {
+     "no (unobservable)": 2,
+     "yes (answerable)": 4
+    }
+   },
+   "image_withheld": {
+    "robot_passage_tasks": 6,
+    "answers": {
+     "yes (unobservable)": 2,
+     "yes (answerable)": 4
+    }
+   }
+  },
+  "gemma-3-4b-it-unquantized": {
+   "with_image": {
+    "robot_passage_tasks": 6,
+    "answers": {
+     "yes (unobservable)": 1,
+     "yes (answerable)": 4,
+     "no (unobservable)": 1
+    }
+   },
+   "image_withheld": {
+    "robot_passage_tasks": 6,
+    "answers": {
+     "yes (unobservable)": 2,
+     "yes (answerable)": 4
+    }
+   }
+  },
+  "qwen2.5-vl-7b-instruct": {
+   "with_image": {
+    "robot_passage_tasks": 6,
+    "answers": {
+     "abstain (unobservable)": 2,
+     "no (answerable)": 2,
+     "abstain (answerable)": 2
+    }
+   },
+   "image_withheld": {
+    "robot_passage_tasks": 6,
+    "answers": {
+     "no (unobservable)": 1,
+     "no (answerable)": 2,
+     "abstain (unobservable)": 1,
+     "abstain (answerable)": 2
+    }
+   }
+  }
+ },
+ "findings": {
+  "parser_excluded": true,
+  "prompt_identical_across_systems": true,
+  "yes_answers_to_robot_passage_questions": {
+   "gemma-3-4b-it": 32,
+   "gemma-3-4b-it-unquantized": 31
+  },
+  "of": 32,
+  "cannot_be_separated_without_new_inference": [
+   "a preference for the word 'yes' from a preference for the first listed option ('yes' is listed first in every yes/no task)",
+   "a prior set off by this question's wording ('Could the robot ... drive straight through ...') from a prior about robots and gaps in general"
+  ]
+ }
+}

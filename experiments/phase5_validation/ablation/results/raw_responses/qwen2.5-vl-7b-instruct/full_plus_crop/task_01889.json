@@ -1,0 +1,109 @@
+{
+ "task_id": "task_01889",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:36:56",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged M19? Compare distances along the floor.\nOptions:\n1) S73\n2) S05\n3) W38\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0069_a_full.png",
+   "task_01889__crop.png"
+  ],
+  "image_sha256": [
+   "4b5e47904dd807dbdfef26fd23bcb9ecbf7f36103267b7f0003f00d50266acda",
+   "07e9c5fa19f655dd2fb564bf31630fb45eca4389891621b22f1a7b0bebcc5c01"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0069_a_full.png",
+   "source_sha256": "4b5e47904dd807dbdfef26fd23bcb9ecbf7f36103267b7f0003f00d50266acda",
+   "crop": {
+    "box": [
+     606,
+     251,
+     734,
+     380
+    ],
+    "objects_in_crop": [
+     "M19"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0239
+   },
+   "crop_sha256": "07e9c5fa19f655dd2fb564bf31630fb45eca4389891621b22f1a7b0bebcc5c01",
+   "crop_size": [
+    128,
+    129
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"W38\", \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The object tagged W38 is closest to the mobile robot tagged M19.\"}",
+ "finish_reason": "stop",
+ "latency_s": 15.61,
+ "usage": {
+  "input_tokens": 1260,
+  "output_tokens": 46
+ },
+ "provider_meta": {
+  "generation_seconds": 15.574,
+  "peak_vram_mb": 7509,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    128,
+    129
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ],
+   [
+    1,
+    10,
+    10
+   ]
+  ],
+  "pixel_values_shape": [
+   3636,
+   1176
+  ],
+  "prompt_sha256": "a26975557dfdf31a",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

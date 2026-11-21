@@ -31,7 +31,8 @@ interactive dashboard.
 | Open-weight models, local inference (Phase 4) | **Run, three configurations.** `Qwen/Qwen2.5-VL-7B-Instruct` (4-bit) and `google/gemma-3-4b-it` (4-bit, and unquantized), each on one Kaggle Tesla T4 with no CPU fallback, answered the identical 300 held-out tasks with and without the image: 300 of 300 in both conditions for each, no failed calls (protocols v3, v4, v5). Gemma first ran in 4-bit because a defect in this repository's loader stopped its unquantized settings; after the fix it was run unquantized as well. Results: [Cross-model results](#cross-model-results-claude-opus-55-qwen25-vl-7b-and-gemma-3-4b). |
 | Cross-model comparison | **Three runs compared with Claude, and Gemma with itself.** Paired statistics (scene-clustered interval and permutation test, exact McNemar, effect sizes, Holm adjustment), a geometric clearance investigation with a failure gallery, report generators and a dashboard page. Gemini (Phase 3) has no result and is shown as not run. |
 | Evaluation protocol (version 1.1.0) | Audited before any real run: [`docs/AUDIT_PHASE2.md`](docs/AUDIT_PHASE2.md). Frozen as `protocol/eval_protocol_v1.json` before any held-out request: dataset hash, prompt, model settings, scoring thresholds, the 300-task subset, the primary analysis, and a hash of every source file that builds requests, parses replies, scores them and computes metrics. `evaluate` refuses to run if any of them differs. |
-| Tests | 136 passing locally (`docs/logs/06_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the 49 tests added since have only been run locally. |
+| Independent validation (Phase 5) | **Done.** An audit that shares no code with the pipeline reproduced 137 of 139 reported numbers from the stored replies, verified the Gemma robot-passage behaviour, re-derived all 71 geometric references, and revised the statistics. Three earlier statements were corrected (see [Independent audit](#independent-audit-phase-5-what-holds-and-what-was-corrected)). An image ablation was then **run on 90 development tasks** (Gemma and Qwen, one Kaggle T4): crop, full plus crop and an option-order control completed; the higher-resolution condition ran out of GPU memory on every request and has no result. **Not run:** the blinded human review (kit built, needs people). Report: [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md). |
+| Tests | 144 passing locally (`docs/logs/15_phase5_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the 57 tests added since have only been run locally. |
 
 Everything in `results/` (and in the Kaggle run's results) comes from simulated models that never look at an image. Those files exist to show that the
 evaluation software works; they are labelled `SIMULATED` in every table, chart and record and must not be read as findings.
@@ -122,17 +123,23 @@ Paired differences from Claude overall (points, 95% interval, scenes resampled):
 +59.3 [+53.3, +65.5]; Gemma unquantized +54.3 [+48.9, +60.1].
 
 - Claude scored higher than every open-weight run overall and on every capability, with one exception: against
-  unquantized Gemma on geometric clearance the paired interval includes zero (+18.0 [-3.9, +39.2]).
+  unquantized Gemma on geometric clearance the paired interval includes zero (+18.0 [-3.9, +39.2]). **That exception is
+  not a sign of comparable ability:** 17 of that run's 27 correct geometric answers are "yes" to every robot-passage
+  question, given with the image and without it (Phase 5 audit).
 - **Recognition without reasoning.** The open-weight runs recognise tagged objects well above chance and answer the
   reasoning questions at or near the guessing level. Chance-corrected recognition minus reasoning: Qwen +0.71
   [+0.50, +0.89], Gemma 4-bit +0.46 [+0.22, +0.70], Gemma unquantized +0.39 [+0.15, +0.62], Claude +0.15 [+0.10, +0.22].
 - **On passability the open-weight models do not judge the gap** (exploratory): they give a constant or near-constant
   answer per question type, so their clearance scores reflect the answer key. Unquantized Gemma passes all seven gaps
   that are too narrow; Claude passes none. Accuracy alone does not show the difference.
-- **Quantization cost Gemma about 5 points here and changed nothing qualitative.** Unquantized against 4-bit on the
-  same tasks: +5.0 [+1.1, +8.9], mostly occlusion. Recognition (25 against 24 of 40), abstention (1 against 0 of 60)
-  and the small gain from the image (about 6 points) are the same. Gemma's processor reduces each image to 896 x 896
-  pixels and 256 tokens, which limits how well it can read the tags and therefore how its reasoning scores can be read.
+- **The two Gemma runs are an inference-configuration comparison, not a quantization effect.** They differ in weight
+  format (4-bit NF4 against bfloat16) and in compute precision (float32 against bfloat16) at once. The unquantized run
+  is +5.0 points [+1.0, +9.2] overall, a net of 15 tasks, of which 12 are one question type whose reference is "no"
+  throughout the subset and to which the two runs give opposite fixed replies. Without that type: +1.0 [-2.6, +4.7].
+  An earlier version of this README called the difference the cost of quantization; that was not supported and is
+  withdrawn ([`PRECISION.md`](experiments/phase5_validation/PRECISION.md)). Gemma's processor reduces each 960 x 720
+  image to one 896 x 896 tensor and 256 tokens, which changes its aspect ratio; whether that matters is what the
+  ablation is designed to test.
 - **This is not evidence about model size.** The systems differ in training, architecture, parameter count, precision
   and quantization, image preprocessing and reasoning budget at once. One response per task, 300 synthetic tasks.
 
@@ -146,6 +153,88 @@ Disclosures: (1) one parser rule was added from development replies before the f
 (2) the interval for the pooled primary difference was implemented after the freeze and before any held-out result
 was read, in a separate module, because the frozen metrics code only produced it per capability; (3) the table on
 the direction of geometric errors was added after reading the errors and is labelled post hoc wherever it appears.
+
+## Independent audit (Phase 5): what holds and what was corrected
+
+The findings above were then audited: every metric recomputed from the raw replies by scripts that import nothing from
+the evaluation code, the most striking behaviour checked against parser and prompt explanations, the geometric
+references re-derived from scene geometry, and the statistics redone with sensitivity analyses. Nothing frozen was
+changed and no held-out task was sent to any model again; the one new run, an image ablation, used development tasks
+only. Full report: [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md); index and
+reproduction commands: [`experiments/phase5_validation/`](experiments/phase5_validation/README.md).
+
+**Holds**
+
+- **The numbers reproduce.** 137 of 139 reported quantities; an independent scorer agrees with the pipeline on all
+  2,400 replies. All four runs used the same 300 task ids, question text and image files, under protocols with
+  identical prompt, parser and metric code.
+- **Pre-specified primary result.** Recognition exceeds reasoning in every system beyond chance variation (table
+  above). For the open-weight runs the true difference is, if anything, larger than the number shown.
+- **Claude scores higher than each open-weight configuration** under every reading of the replies and with any one
+  question type left out (smallest overall difference in any sensitivity analysis: 37.1 points).
+- **Clearance is Claude's weakest capability** (36 of 50), and its passability errors go one way: 10 of 11 are "no"
+  where the reference is "yes". Its stated gap widths are below the true gap in 23 of 26 replies (mean -0.32 m).
+
+**Corrected**
+
+- The Gemma "quantization" statement (see above).
+- **Open-weight geometric scores are mostly base rates.** Both Gemma runs say "yes" to every answerable robot-passage,
+  left-of and on-floor question. Scored so that one reply throughout earns nothing, balanced accuracy on yes/no
+  questions is 0.88 for Claude and between 0.39 and 0.48 for the open-weight runs.
+- **Qwen's recognition score rests on a reading rule.** 24 of its 33 correct recognition answers were given as option
+  numbers. With exact option text only its primary difference is -0.02 [-0.24, +0.22]. The rule predates the held-out
+  run and matches the model's stated reason every time, so the frozen score stands; the dependence is now stated.
+- Three Qwen replies of a bare `null` were on unobservable tasks, not answerable ones (read as abstentions: 48 of 60
+  and 165 of 300). False confident answers for unquantized Gemma are 184, not 183.
+
+**Checked: did Gemma really answer "yes" to every robot-passage question?** Yes: 32 of 32 (4-bit) and 31 of 32
+(unquantized), literally, in well-formed replies. The parser is excluded (a second, independent reading agrees on all
+108 yes/no replies of every run) and the prompt is identical for every system. The reply is the same with the image
+withheld and does not follow the reference, and the model's stated reasons leave the robot's width out of the test. So
+it is a reply fixed by the question's text: a failure to use the image and to apply the requirement, which is a
+narrower statement than wrong geometric reasoning. The stored replies could not say whether the cause was the word
+"yes" or its position as option 1; the ablation below could.
+
+**Are the clearance references defensible?** As geometry, yes: 71 of 71 re-derived independently. Of Claude's 11
+passability errors, an inspection finds 5 on references the image supports, 2 borderline, 3 ambiguous (a 6 to 7 pixel
+margin on a gap seen end-on) and 1 where the reference is not defensible (the robot whose width must be read is a
+third visible; Claude abstained). **That inspection is not blinded and was done by an AI model of the same family as
+Claude.** A blinded human review kit is built and has not been run. No task was removed from v3; proposed changes are
+in [`PROPOSED_V4.md`](experiments/phase5_validation/PROPOSED_V4.md).
+
+**Image ablation on development tasks (exploratory).** 90 development tasks, none in the held-out set, asked with the
+full image, an oracle crop of the named objects, the full image plus the crop, and (yes/no tasks) the full image with
+the two options listed in the other order. Unquantized Gemma 3 4B and 4-bit Qwen2.5-VL-7B on one Kaggle T4; frozen
+question, system prompt, parser and scorer. Results:
+[`ABLATION_RESULTS.md`](experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md).
+
+| | Gemma 3 4B (bfloat16) | Qwen2.5-VL-7B (4-bit) |
+|---|---|---|
+| Recognition: full image / crop / full + crop (of 30) | 18 / 28 / 28 | 25 / 23 / 28 |
+| Geometric: full image / crop / full + crop (of 40) | 16 / 17 / 15 | 16 / 10 / 19 |
+| Correct abstention: full image / crop / full + crop (of 20) | 0 / 0 / 0 | 11 / 17 / 6 |
+| Robot passage, options `yes / no` then `no / yes` | "yes" to all 14, then "no" to all 14 | second-listed option in all 8 answered both times |
+| Higher-resolution full image | not evaluated: out of GPU memory on all 90 requests | not evaluated: out of GPU memory on all 90 requests |
+
+- **Gemma's recognition is limited by what it can resolve, not by what it can recognise:** +33 points [+7, +59] with the
+  named object enlarged. Its geometric answers do not move.
+- **The robot-passage "yes" was the first option.** Same image, same question, options in the other order: Gemma's
+  reply changes from "yes" to "no" on all 14 tasks; Qwen gives the second-listed option whichever word it is. For this
+  question type the reply follows the option's position, not the picture. For the stated-width passage question both
+  models mostly keep the word (12 of 15 and 11 of 12).
+- **The higher-resolution condition has no result.** Gemma's pan-and-scan and a 1.5x upsampling for Qwen were built and
+  ran out of memory on a 16 GB T4 on every request. This is reported as not evaluated, not as a score of zero.
+- The crop is cut at a position taken from the annotation, so none of this is a benchmark score. One run, 12 to 40
+  tasks per cell; differences are stated only where the paired interval excludes zero. The control covers two
+  configurations on development tasks; it was not run for 4-bit Gemma or for Claude.
+
+**Not run**
+
+| Step | State | What it needs |
+|---|---|---|
+| Blinded human review of the 71 geometric tasks | kit built ([`human_review/`](experiments/phase5_validation/human_review/README.md)) | at least two people who have not seen the results |
+| Higher-resolution condition in a configuration that fits a T4 | not run | a new Kaggle session, for example pan-and-scan under 4-bit Gemma with its own full-image baseline |
+| Controlled precision experiment for Gemma | designed, not recommended | a clear reason to want a quantization claim |
 
 ## Quick start
 
@@ -580,7 +669,7 @@ kaggle kernels push -p dist/eval_kernel                        # creates the pri
 
 ## Dashboard
 
-`visiprobe dashboard --config configs/sample.yaml` opens eight pages. The sidebar selects the dataset and the results
+`visiprobe dashboard --config configs/sample.yaml` opens nine pages, including **Independent Audit** (Phase 5). The sidebar selects the dataset and the results
 folder and shows whether the selected results are real, simulated or absent; every page that shows scores carries
 the same label, along with models that were not run and provider checks that did not pass.
 
@@ -621,7 +710,15 @@ the same label, along with models that were not run and provider checks that did
 - **Tag legibility is not guaranteed for every model.** Gemma's default preprocessing leaves the tags only partly
   readable (24 of 40 on the recognition control), so its reasoning scores mix perception with reasoning.
 - **No human baseline.** Whether a person can answer each question from the single image has not been measured. The
-  validator establishes that the evidence is in the image, not that the judgement is easy.
+  validator establishes that the evidence is in the image, not that the judgement is easy. A blinded review kit for the
+  geometric tasks exists and has not been run.
+- **The 300-task subset is unbalanced within question types.** It was stratified by capability, difficulty and evidence
+  condition, not by question type or reference answer: every depth-versus-occlusion reference in it is "no", and
+  robot-passage references are 17 "yes" to 5 "no". A single repeated reply can therefore score far from chance.
+- **"Yes" is always option 1.** In all 1,307 yes/no tasks the options are listed yes, then no, so a preference for the
+  word cannot be separated from a preference for the position.
+- **The held-out 300 have now been examined item by item.** They must not be used to tune prompts, parsers or
+  preprocessing; any such change needs development tasks, a new frozen protocol and a fresh held-out draw.
 - **Abstention is narrow.** See the note under Metacognition: almost all unobservable tasks reduce to noticing that
   a named tag is absent, after being told to look for that.
 - **The recognition control is easy and small** (211 test tasks, type or colour of a tagged object). If models are at

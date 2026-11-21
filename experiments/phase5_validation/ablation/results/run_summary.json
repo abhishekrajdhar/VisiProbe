@@ -1,0 +1,20 @@
+[
+ {
+  "run": "gemma-3-4b-it-unquantized",
+  "rows": 389,
+  "requests": {
+   "requested": 389
+  },
+  "errors": 90,
+  "conditions_not_supported": []
+ },
+ {
+  "run": "qwen2.5-vl-7b-instruct",
+  "rows": 389,
+  "requests": {
+   "requested": 389
+  },
+  "errors": 90,
+  "conditions_not_supported": []
+ }
+]

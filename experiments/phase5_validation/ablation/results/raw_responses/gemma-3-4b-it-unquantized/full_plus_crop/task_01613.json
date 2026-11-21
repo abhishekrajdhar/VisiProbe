@@ -1,0 +1,90 @@
+{
+ "task_id": "task_01613",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:23:23",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged J26? Compare distances along the floor.\nOptions:\n1) J54\n2) B78\n3) H74\n4) Y31\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0059_a_full.png",
+   "task_01613__crop.png"
+  ],
+  "image_sha256": [
+   "2be618ce9b7be98a281613f6eab1d54bcf6da217a0068f57e30bc672dc3e22c8",
+   "9b19f35f5b6dc9badcc73a632cda31057a67cedcd903645698dcc8ab7f6a23a4"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0059_a_full.png",
+   "source_sha256": "2be618ce9b7be98a281613f6eab1d54bcf6da217a0068f57e30bc672dc3e22c8",
+   "crop": {
+    "box": [
+     590,
+     68,
+     783,
+     263
+    ],
+    "objects_in_crop": [
+     "J26"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0544
+   },
+   "crop_sha256": "9b19f35f5b6dc9badcc73a632cda31057a67cedcd903645698dcc8ab7f6a23a4",
+   "crop_size": [
+    193,
+    195
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"H74\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The distance between H74 and J26 is the shortest along the floor.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 12.398,
+ "usage": {
+  "input_tokens": 878,
+  "output_tokens": 54
+ },
+ "provider_meta": {
+  "generation_seconds": 12.357,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    193,
+    195
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "5c625afc2028369e",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

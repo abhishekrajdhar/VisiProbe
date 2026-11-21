@@ -1,0 +1,84 @@
+{
+ "task_id": "task_02297",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:10:13",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 1.50 m wide must drive straight through the gap between object H26 and object F15, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "task_02297__crop.png"
+  ],
+  "image_sha256": [
+   "88c6a0455bf8b286bc296af9db14ea27e8fbf7b1dcab0cbc6ae809833700d50c"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "crop",
+   "source_image": "images/s0084_a_part.png",
+   "source_sha256": "67d2ca18a97ee12131fbbc9388bbb9a6df9b5f7966bbe64e94412e880fd70f3b",
+   "crop": {
+    "box": [
+     295,
+     254,
+     623,
+     441
+    ],
+    "objects_in_crop": [
+     "H26",
+     "F15"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0887
+   },
+   "crop_sha256": "88c6a0455bf8b286bc296af9db14ea27e8fbf7b1dcab0cbc6ae809833700d50c",
+   "crop_size": [
+    328,
+    187
+   ],
+   "position_source": "scene annotation (oracle)"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"yes\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of H26 and F15 is 0.80 m, which is greater than 0.10 m on each side.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.39,
+ "usage": {
+  "input_tokens": 638,
+  "output_tokens": 69
+ },
+ "provider_meta": {
+  "generation_seconds": 9.372,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    328,
+    187
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "6cf2e2a2c4242ca8",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

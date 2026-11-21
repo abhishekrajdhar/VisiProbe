@@ -1,0 +1,99 @@
+{
+ "task_id": "task_01768",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:17:57",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "task_01768__crop.png"
+  ],
+  "image_sha256": [
+   "0fa34ea5b1d172eb27682f34f1e131c4d330c0680a3f497ab64b749053437bc3"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "crop",
+   "source_image": "images/s0064_v1.png",
+   "source_sha256": "c92f30892f3e96f87c72a325c0e3d230206d64588929b93ab405b2ad050e29a1",
+   "crop": {
+    "box": [
+     161,
+     242,
+     732,
+     528
+    ],
+    "objects_in_crop": [
+     "A11",
+     "H64",
+     "K78"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.2363
+   },
+   "crop_sha256": "0fa34ea5b1d172eb27682f34f1e131c4d330c0680a3f497ab64b749053437bc3",
+   "crop_size": [
+    571,
+    286
+   ],
+   "position_source": "scene annotation (oracle)"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.9, \"abstain\": true, \"reasoning_summary\": \"The image does not show the mobile robot tagged A11 or provide enough detail to determine the width of its narrower side.\"}",
+ "finish_reason": "stop",
+ "latency_s": 9.381,
+ "usage": {
+  "input_tokens": 564,
+  "output_tokens": 53
+ },
+ "provider_meta": {
+  "generation_seconds": 9.37,
+  "peak_vram_mb": 5880,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    571,
+    286
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    20,
+    40
+   ]
+  ],
+  "pixel_values_shape": [
+   800,
+   1176
+  ],
+  "prompt_sha256": "c88ab010caa7d16a",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

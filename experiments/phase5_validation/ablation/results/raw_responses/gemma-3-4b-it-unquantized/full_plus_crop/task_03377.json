@@ -1,0 +1,90 @@
+{
+ "task_id": "task_03377",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:32:07",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged N86? Compare distances along the floor.\nOptions:\n1) X97\n2) V93\n3) D42\n4) D10\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0124_a_part.png",
+   "task_03377__crop.png"
+  ],
+  "image_sha256": [
+   "2b77fb829de19d937453d9d2f1344cb37f9b5a5ab8d150cf4451c3a0a7a09051",
+   "f9047de5faa1ba968f5944b3bc4c8c1d829ae80b02b45a1d0fd61e9cc5dbdc39"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0124_a_part.png",
+   "source_sha256": "2b77fb829de19d937453d9d2f1344cb37f9b5a5ab8d150cf4451c3a0a7a09051",
+   "crop": {
+    "box": [
+     270,
+     446,
+     403,
+     596
+    ],
+    "objects_in_crop": [
+     "N86"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0289
+   },
+   "crop_sha256": "f9047de5faa1ba968f5944b3bc4c8c1d829ae80b02b45a1d0fd61e9cc5dbdc39",
+   "crop_size": [
+    133,
+    150
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"D10\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The image shows that object D10 is closest to the location of object N86.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 12.391,
+ "usage": {
+  "input_tokens": 878,
+  "output_tokens": 55
+ },
+ "provider_meta": {
+  "generation_seconds": 12.352,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    133,
+    150
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "dcb0e6ff1fd0bb64",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

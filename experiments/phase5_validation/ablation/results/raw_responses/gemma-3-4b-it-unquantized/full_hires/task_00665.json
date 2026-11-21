@@ -1,0 +1,40 @@
+{
+ "task_id": "task_00665",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:02:46",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged D90 drive straight through the gap between object J82 and object X61, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0024_a_full.png"
+  ],
+  "image_sha256": [
+   "56ec0006468c1f86c34a9861a72964e1088bafb792ba2cd3a5f67464152df7a2"
+  ],
+  "processor_call": {
+   "do_pan_and_scan": true
+  },
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0024_a_full.png",
+   "source_sha256": "56ec0006468c1f86c34a9861a72964e1088bafb792ba2cd3a5f67464152df7a2",
+   "method": "pan_and_scan",
+   "processor_call": {
+    "do_pan_and_scan": true
+   },
+   "note": "the processor adds enlarged sub-views of the image; the image file is unchanged"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "error",
+ "response_text": null,
+ "error": "CUDA out of memory during generation (1 image(s), 1168 input tokens): CUDA out of memory. Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 26.81 MiB is free. Including non-PyTorch memory, this process"
+}

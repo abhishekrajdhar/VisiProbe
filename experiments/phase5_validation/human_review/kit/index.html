@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisiProbe geometric review</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#ffffff; --ink:#1d1d1b; --muted:#66645e; --line:#d9d6ce; --accent:#1f5fae; --ok:#2e7d4f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 16px 80px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  p, li { color: var(--ink); }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 14px 0; }
+  img.scene { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; display:block; cursor: zoom-in; }
+  img.scene.zoom { width: 200%; max-width: none; cursor: zoom-out; }
+  .imgwrap { overflow: auto; }
+  .q { font-size: 17px; margin: 14px 0 10px; }
+  label.opt { display:block; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; cursor: pointer; }
+  label.opt:hover { border-color: var(--accent); }
+  label.opt input { margin-right: 10px; }
+  label.opt.cannot { border-style: dashed; }
+  .row { display:flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  input[type=text], textarea, select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; width: 100%; background:#fff; color: var(--ink); }
+  textarea { min-height: 54px; }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--ok); width: 0; }
+  .dots { display:flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+  .dots button { padding: 2px 0; width: 34px; font-size: 12px; }
+  .dots button.done { background: #e3f0e7; border-color: #9cc6aa; }
+  .dots button.here { outline: 2px solid var(--accent); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Geometric review</h1>
+  <p class="muted">Kit <span id="kitid"></span> · <span id="count"></span> items · your answers stay in this browser until you press <b>Download my answers</b>.</p>
+
+  <section class="card" id="intro">
+    <h2>Before you start</h2>
+    <p>Each item shows one picture of a warehouse and one question. Answer only from what you can see in the picture. These conventions hold for every question:</p>
+    <ul id="conventions"></ul>
+    <p>Click a picture to enlarge it. Take the time you need; there is no time limit. Please do not use any tool to measure the picture other than your eyes and the floor grid, and do not discuss items with other reviewers until everyone has finished.</p>
+    <p><label>Your reviewer name or code<br><input type="text" id="reviewer" placeholder="for example R1"></label></p>
+    <div class="row"><button class="primary" id="start">Start</button><span class="muted" id="resume"></span></div>
+  </section>
+
+  <section class="card hidden" id="item">
+    <div class="row" style="justify-content:space-between"><h2 id="code"></h2><span class="muted" id="pos"></span></div>
+    <div class="bar"><div id="progress"></div></div>
+    <div class="imgwrap" style="margin-top:12px"><img class="scene" id="img" alt="warehouse scene"></div>
+    <p class="q" id="question"></p>
+    <div id="options"></div>
+    <p style="margin:14px 0 6px">How sure are you?</p>
+    <div class="row" id="sure"></div>
+    <p style="margin:14px 0 6px">Anything that made this hard to answer? (optional)</p>
+    <textarea id="note"></textarea>
+    <div class="row" style="margin-top:14px"><button id="prev">Back</button><button class="primary" id="next">Save and next</button><button id="download">Download my answers</button></div>
+    <div class="dots" id="dots"></div>
+  </section>
+</main>
+<script src="items.js"></script>
+<script>
+(function () {
+  var KIT = window.VISIPROBE_KIT, items = KIT.items, key = "visiprobe-review-" + KIT.kit_id;
+  var state = { reviewer: "", answers: {}, at: 0, started: null };
+  try { var saved = JSON.parse(localStorage.getItem(key) || "null"); if (saved) state = saved; } catch (e) {}
+  function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  $("kitid").textContent = KIT.kit_id; $("count").textContent = items.length;
+  KIT.conventions.forEach(function (c) { var li = document.createElement("li"); li.textContent = c; $("conventions").appendChild(li); });
+  $("reviewer").value = state.reviewer || "";
+  var n0 = Object.keys(state.answers).length;
+  if (n0) $("resume").textContent = n0 + " of " + items.length + " already answered in this browser.";
+  var SURE = ["guessing", "fairly sure", "sure"], shownAt = 0;
+
+  function render() {
+    var it = items[state.at], a = state.answers[it.code] || {};
+    $("code").textContent = "Item " + it.code; $("pos").textContent = (state.at + 1) + " of " + items.length;
+    $("img").src = "images/" + it.image; $("img").classList.remove("zoom");
+    $("question").textContent = it.question;
+    var box = $("options"); box.innerHTML = "";
+    it.options.concat(["Cannot be determined from this image"]).forEach(function (o, k) {
+      var l = document.createElement("label"); l.className = "opt" + (k === it.options.length ? " cannot" : "");
+      var r = document.createElement("input"); r.type = "radio"; r.name = "ans"; r.value = k === it.options.length ? "CANNOT_DETERMINE" : o;
+      if (a.answer === r.value) r.checked = true;
+      l.appendChild(r); l.appendChild(document.createTextNode(o)); box.appendChild(l);
+    });
+    var s = $("sure"); s.innerHTML = "";
+    SURE.forEach(function (t) {
+      var l = document.createElement("label"); l.className = "opt"; l.style.margin = "0";
+      var r = document.createElement("input"); r.type = "radio"; r.name = "sure"; r.value = t; if (a.sure === t) r.checked = true;
+      l.appendChild(r); l.appendChild(document.createTextNode(t)); s.appendChild(l);
+    });
+    $("note").value = a.note || "";
+    var done = Object.keys(state.answers).length;
+    $("progress").style.width = (100 * done / items.length) + "%";
+    $("prev").disabled = state.at === 0;
+    var d = $("dots"); d.innerHTML = "";
+    items.forEach(function (x, k) {
+      var b = document.createElement("button"); b.textContent = k + 1;
+      if (state.answers[x.code]) b.className = "done"; if (k === state.at) b.className += " here";
+      b.onclick = function () { keep(); state.at = k; save(); render(); }; d.appendChild(b);
+    });
+    shownAt = Date.now(); window.scrollTo(0, 0);
+  }
+  function keep() {
+    var it = items[state.at], ans = document.querySelector("input[name=ans]:checked"), sure = document.querySelector("input[name=sure]:checked");
+    if (!ans) return false;
+    var prev = state.answers[it.code] || { seconds: 0 };
+    state.answers[it.code] = { answer: ans.value, sure: sure ? sure.value : null, note: $("note").value.trim(), seconds: Math.round(prev.seconds + (Date.now() - shownAt) / 1000) };
+    save(); return true;
+  }
+  $("img").onclick = function () { this.classList.toggle("zoom"); };
+  $("start").onclick = function () {
+    state.reviewer = $("reviewer").value.trim(); if (!state.reviewer) { $("reviewer").focus(); return; }
+    if (!state.started) state.started = new Date().toISOString();
+    save(); $("intro").classList.add("hidden"); $("item").classList.remove("hidden"); render();
+  };
+  $("prev").onclick = function () { keep(); if (state.at > 0) state.at--; save(); render(); };
+  $("next").onclick = function () {
+    if (!keep()) { alert("Please choose an answer, or \"Cannot be determined from this image\"."); return; }
+    if (state.at < items.length - 1) { state.at++; save(); render(); } else { render(); alert("That was the last item. Press \"Download my answers\" and send the file back."); }
+  };
+  $("download").onclick = function () {
+    keep();
+    var out = { kit_id: KIT.kit_id, key_sha256: KIT.key_sha256, reviewer: state.reviewer, started: state.started, finished: new Date().toISOString(),
+                answered: Object.keys(state.answers).length, of: items.length, answers: state.answers };
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+    a.download = "review_" + state.reviewer.replace(/[^A-Za-z0-9_-]/g, "_") + ".json"; a.click();
+  };
+})();
+</script>
+</body>
+</html>

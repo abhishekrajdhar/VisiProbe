@@ -1,0 +1,100 @@
+{
+ "task_id": "task_02165",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:19:10",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects T89 and W47, the other between objects V42 and F54. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between T89 and W47\n2) between V42 and F54",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "task_02165__crop.png"
+  ],
+  "image_sha256": [
+   "fc71ede79c62d3635dc8c3e1769accf3a9aaf77c7f326d800df990875dc02d61"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "crop",
+   "source_image": "images/s0079_a_full.png",
+   "source_sha256": "83b7518a7678561cac8ec5b56d83e0ef537d5bc8b97846a047f4fe5e44d6ed35",
+   "crop": {
+    "box": [
+     125,
+     238,
+     740,
+     605
+    ],
+    "objects_in_crop": [
+     "T89",
+     "W47",
+     "V42",
+     "F54"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.3265
+   },
+   "crop_sha256": "fc71ede79c62d3635dc8c3e1769accf3a9aaf77c7f326d800df990875dc02d61",
+   "crop_size": [
+    615,
+    367
+   ],
+   "position_source": "scene annotation (oracle)"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.5, \"abstain\": true, \"reasoning_summary\": \"The objects T89 and W47 are not visible in the image.\"}",
+ "finish_reason": "stop",
+ "latency_s": 9.123,
+ "usage": {
+  "input_tokens": 638,
+  "output_tokens": 44
+ },
+ "provider_meta": {
+  "generation_seconds": 9.109,
+  "peak_vram_mb": 5894,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    615,
+    367
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    26,
+    44
+   ]
+  ],
+  "pixel_values_shape": [
+   1144,
+   1176
+  ],
+  "prompt_sha256": "ff5ac6a7c0f3e47a",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

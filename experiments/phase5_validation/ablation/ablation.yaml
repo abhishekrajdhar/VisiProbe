@@ -1,0 +1,54 @@
+# Phase 5: image-resolution and crop ablation. Development tasks only; exploratory; not a frozen protocol.
+# Design and comparability notes: DESIGN.md in this folder. Nothing here has been run yet.
+results_root: experiments/phase5_validation/ablation/results
+subset_file: experiments/phase5_validation/ablation/dev_ablation_subset.json
+exclude_subsets: [protocol/subsets/dev_debug_60_seed7.json]   # development tasks already looked at while settings were chosen
+seed: 11
+bootstrap_samples: 5000
+
+# 30 recognition, 40 geometric, 20 unobservable. Yes/no types are drawn with equal numbers of each reference answer.
+design:
+  recognition: 30
+  geometric: {robot_passage: 12, passage_numeric: 12, gap_bin: 12, wider_gap: 4}
+  abstention: {geometric_reasoning: 10, spatial_reasoning: 10}
+
+conditions: [full, full_hires, crop, full_plus_crop, full_options_reversed]
+
+models:
+  # Same checkpoint, revision, dtype and decoding as protocol v5 (experiments/phase4_open_weight/eval_open.yaml).
+  - name: gemma-3-4b-it-unquantized
+    provider: hf_local
+    model: google/gemma-3-4b-it
+    params:
+      revision: 093f9f388b31de276ce2de164bdc2081324b9767
+      model_class: Gemma3ForConditionalGeneration
+      dtype: bfloat16
+      max_new_tokens: 512
+    # Higher resolution for Gemma 3 = the checkpoint's own pan-and-scan, a documented inference-time option: the processor
+    # crops the image into smaller patches and adds them to the base image (transformers docs, model_doc/gemma3). The
+    # documented example passes do_pan_and_scan=True through apply_chat_template; here it goes to the processor call, so
+    # the run records the encoder tensor and input tokens, and the arm counts as applied only if they grew.
+    hires: {method: pan_and_scan, processor_call: {do_pan_and_scan: true}}
+
+  # Same checkpoint, revision, quantization and decoding as protocol v3.
+  - name: qwen2.5-vl-7b-instruct
+    provider: hf_local
+    model: Qwen/Qwen2.5-VL-7B-Instruct
+    params:
+      revision: cc594898137f460bfe9f0759e9844b3ce807cfb5
+      model_class: Qwen2_5_VLForConditionalGeneration
+      dtype: bfloat16
+      quantization: {load_in_4bit: true, bnb_4bit_quant_type: nf4, bnb_4bit_use_double_quant: true, bnb_4bit_compute_dtype: bfloat16, llm_int8_skip_modules: [visual, lm_head]}
+      max_new_tokens: 512
+    # Qwen2.5-VL already receives the 960x720 image at about native size (52 x 68 patches in the frozen run), so "more
+    # pixels" can only mean interpolating before the encoder. 1.5x gives 1440x1080, about 2,000 visual tokens, inside the
+    # model card's default range of 4 to 16,384 tokens per image. Whether it fits a 16 GB T4 is measured, not assumed.
+    hires: {method: upscale, factor: 1.5}
+
+  # Optional and OFF: costs API credit. Same request settings as protocol v1. Enable only on the user's say-so.
+  - name: claude-opus-5-5
+    enabled: false
+    provider: anthropic
+    model: claude-opus-5-5
+    params: {effort: medium, max_tokens: 16000}      # as frozen in protocol v1; no fallback model
+    hires: {method: upscale, long_edge: 1568}

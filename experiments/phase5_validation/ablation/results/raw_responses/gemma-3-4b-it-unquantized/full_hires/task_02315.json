@@ -1,0 +1,40 @@
+{
+ "task_id": "task_02315",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:02:55",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged U66?\nOptions:\n1) cardboard box\n2) mobile robot\n3) wooden pallet\n4) barrel",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0084_v2.png"
+  ],
+  "image_sha256": [
+   "4253d020bca30fb75ad9ad78a02f0e35e104e40eb7d1aab28cc164a302788db7"
+  ],
+  "processor_call": {
+   "do_pan_and_scan": true
+  },
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0084_v2.png",
+   "source_sha256": "4253d020bca30fb75ad9ad78a02f0e35e104e40eb7d1aab28cc164a302788db7",
+   "method": "pan_and_scan",
+   "processor_call": {
+    "do_pan_and_scan": true
+   },
+   "note": "the processor adds enlarged sub-views of the image; the image file is unchanged"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "error",
+ "response_text": null,
+ "error": "CUDA out of memory during generation (1 image(s), 1114 input tokens): CUDA out of memory. Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 26.81 MiB is free. Including non-PyTorch memory, this process"
+}

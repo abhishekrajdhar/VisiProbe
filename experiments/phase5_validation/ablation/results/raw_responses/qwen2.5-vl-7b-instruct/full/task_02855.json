@@ -1,0 +1,78 @@
+{
+ "task_id": "task_02855",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:03:19",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged C25?\nOptions:\n1) mobile robot\n2) wooden pallet\n3) shelf rack\n4) cardboard box",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0104_v1.png"
+  ],
+  "image_sha256": [
+   "d2772a1a3edbdf2266cc02b95a8e97c4c658042e6eafdd7782f851ca1da283a1"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full",
+   "source_image": "images/s0104_v1.png",
+   "source_sha256": "d2772a1a3edbdf2266cc02b95a8e97c4c658042e6eafdd7782f851ca1da283a1"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.7, \"abstain\": true, \"reasoning_summary\": \"The object tagged C25 appears to be a small rectangular object, but there's insufficient visual information to definitively identify it as a mobile robot, wooden pallet, shelf rack, or cardboard box.\"}",
+ "finish_reason": "stop",
+ "latency_s": 17.474,
+ "usage": {
+  "input_tokens": 1196,
+  "output_tokens": 68
+ },
+ "provider_meta": {
+  "generation_seconds": 17.443,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "842d14e4dc894218",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

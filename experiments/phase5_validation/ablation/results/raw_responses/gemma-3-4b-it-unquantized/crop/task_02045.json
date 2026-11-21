@@ -1,0 +1,83 @@
+{
+ "task_id": "task_02045",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:09:37",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object X44?\nOptions:\n1) blue\n2) purple\n3) red\n4) yellow",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "task_02045__crop.png"
+  ],
+  "image_sha256": [
+   "7db4409575262984eca7619ba1a1190b5c9baa2cd8ab9342810b973cb9d859eb"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "crop",
+   "source_image": "images/s0074_v1.png",
+   "source_sha256": "f9039662bd34f318275bc0f6748b9bbf85b9f57fc2ad34033cec74a8b8159247",
+   "crop": {
+    "box": [
+     715,
+     274,
+     843,
+     402
+    ],
+    "objects_in_crop": [
+     "X44"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0237
+   },
+   "crop_sha256": "7db4409575262984eca7619ba1a1190b5c9baa2cd8ab9342810b973cb9d859eb",
+   "crop_size": [
+    128,
+    128
+   ],
+   "position_source": "scene annotation (oracle)"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"blue\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The object labeled 'X44' is clearly blue.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 7.722,
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 46
+ },
+ "provider_meta": {
+  "generation_seconds": 7.707,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    128,
+    128
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "1196057fef13635a",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

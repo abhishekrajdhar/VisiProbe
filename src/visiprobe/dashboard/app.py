@@ -3,8 +3,8 @@
     visiprobe dashboard --config configs/sample.yaml
     # or:  VISIPROBE_DATASET=dataset VISIPROBE_RESULTS=results streamlit run src/visiprobe/dashboard/app.py
 
-Six pages: Overview, Scene Generator, Question Explorer, Model Leaderboard,
-Failure Analysis, Validation Report. Every chart has a table of the same numbers.
+Nine pages: Overview, Scene Generator, Question Explorer, Model Leaderboard, Model Comparison, Independent Audit,
+Failure Analysis, Validation Report, Reproducibility. Every chart has a table of the same numbers.
 """
 from __future__ import annotations
 
@@ -1027,9 +1027,197 @@ def page_comparison():
     render_clearance(clr, gallery, palette)
 
 
+def page_independent_audit():
+    st.title("Independent Audit")
+    st.caption("Phase 5: are the findings valid and defensible? Every number on this page was written by scripts that share no code with the "
+               "evaluation pipeline (`scripts/independent_audit.py`, `verify_passage_answers.py`, `phase5_statistics.py`, `validate_clearance.py`). "
+               "Nothing is computed in the browser, and no frozen protocol or result was changed.")
+    base = Path("experiments/phase5_validation")
+    audit, stats = jload(base / "metric_audit" / "independent_audit.json"), jload(base / "statistics" / "statistics.json")
+    verif, clr = jload(base / "raw_response_verification" / "verification.json"), jload(base / "clearance" / "clearance_validation.json")
+    if not audit:
+        st.info("No audit found. Run `python scripts/independent_audit.py` and the other Phase 5 scripts (see `experiments/phase5_validation/README.md`).")
+        return
+    cmp_ = audit["comparison_with_reported"]
+    n_diff = sum(len(v) for v in audit["discrepancies"].values())
+    c1, c2, c3, c4 = st.columns(4)
+    tile(c1, f"{cmp_['agree']} / {cmp_['checks']}", "reported numbers reproduced", "counts exactly; intervals within tolerance")
+    tile(c2, f"{n_diff} / {8 * audit['n_tasks']}", "replies scored differently", "independent scorer against the pipeline")
+    if clr:
+        r = clr["reference_rederivation"]
+        tile(c3, f"{r['derived_reference_equals_stored']} / {r['tasks_checked']}", "geometric references re-derived", "from raw scene geometry")
+    human = jload(base / "human_review" / "human_review_scores.json")
+    tile(c4, f"{len(human['reviewers'])} reviewers" if human else "not run", "blinded human review", "kit built; needs people" if not human else "scored against the sealed key")
+    for c in cmp_["disagree"]:
+        st.warning(f"**Not reproduced:** {c['quantity']}: audit {c['audit']}, reported {c['reported']}.", icon="⚠️")
+    models = list(audit["models"])
+    tabs = st.tabs(["Metrics", "Yes/no behaviour", "Statistics", "Clearance", "Ablation and open items"])
+
+    with tabs[0]:
+        st.subheader("Four quantities that are easy to confuse")
+        stretch(st.dataframe, pd.DataFrame([{
+            "system": m,
+            "1. wrong answers on answerable tasks (of 240)": audit["models"][m]["1_incorrect_answers_on_answerable_tasks"]["all"],
+            "…of them confident": audit["models"][m]["1_incorrect_answers_on_answerable_tasks"]["of_them_confident"],
+            "2. answers on unanswerable tasks (of 60)": audit["models"][m]["2_answers_on_unanswerable_tasks"]["all"],
+            "…of them confident ": audit["models"][m]["2_answers_on_unanswerable_tasks"]["of_them_confident"],
+            "3. incorrect overall (of 300)": audit["models"][m]["3_incorrect_overall"]["all"],
+            "4. failure to abstain (of 60)": audit["models"][m]["4_failure_to_abstain"]["k"],
+            "needless abstentions": audit["models"][m]["answerable"]["abstained_needlessly"]} for m in models]), hide_index=True)
+        st.subheader("False confident answers: the denominator matters")
+        f = lambda d: "n/a" if not d or d.get("value") is None else f"{100 * d['value']:.1f}% ({d['k']}/{d['n']})"  # noqa: E731
+        stretch(st.dataframe, pd.DataFrame([{
+            "system": m, "count": audit["models"][m]["false_confident_answers"]["count"],
+            "over all 300 tasks": f(audit["models"][m]["false_confident_answers"]["rate_over_all_tasks"]),
+            "over answers given": f(audit["models"][m]["false_confident_answers"]["rate_over_answers_given"]),
+            "share of wrong answers that were confident": f(audit["models"][m]["false_confident_answers"]["rate_over_wrong_answers"]),
+            "answers given with confidence ≥ 0.8": f"{audit['models'][m]['confidence']['answers_given_with_confidence_at_or_above_threshold']} of {audit['models'][m]['confidence']['answers_given']}"}
+            for m in models]), hide_index=True)
+        st.caption("Where nearly every answer is stated with confidence of 0.8 or more, this measure is the error count under another name.")
+        st.subheader("What each score owes to how replies are read")
+        stretch(st.dataframe, pd.DataFrame([{
+            "system": m, "replies read by a rule": audit["models"][m]["reading_rules"]["replies_read_by_a_rule_total"],
+            "overall: exact text only": audit["models"][m]["reading_rules"]["overall_correct_strict"], "overall: as frozen": audit["models"][m]["reading_rules"]["overall_correct_with_rules"],
+            "recognition: exact text only": audit["models"][m]["reading_rules"]["recognition_correct_strict"], "recognition: as frozen": audit["models"][m]["reading_rules"]["recognition_correct_with_rules"],
+            "bare `null` replies (on unobservable tasks)": f"{audit['models'][m]['bare_null_replies']['count']} ({audit['models'][m]['bare_null_replies']['on_unobservable_tasks']})"}
+            for m in models]), hide_index=True)
+        with st.expander("Same tasks, same inputs, same scoring: integrity checks"):
+            st.json(audit["integrity"])
+
+    with tabs[1]:
+        if not verif:
+            st.info("Run `python scripts/verify_passage_answers.py`.")
+        else:
+            fnd = verif["findings"]
+            st.markdown(f"**Claim checked:** Gemma 3 4B (4-bit) answered “yes” to every robot-passage question. **Confirmed from the raw replies:** "
+                        + ", ".join(f"`{m}` {n} of {fnd['of']}" for m, n in fnd["yes_answers_to_robot_passage_questions"].items())
+                        + f". Parser excluded as a cause: **{fnd['parser_excluded']}**. Same prompt for every system: **{fnd['prompt_identical_across_systems']}**.")
+            tpl = st.selectbox("Question type", list(verif["dependence"]), index=list(verif["dependence"]).index("robot_passage"))
+            e = verif["dependence"][tpl]
+            st.caption(f"{e['n']} tasks: reference yes {e['reference_yes']}, no {e['reference_no']}, unobservable {e['unobservable']}. "
+                       "Discrimination: “yes” rate when the reference is yes minus when it is no. 0 means the reply does not depend on the reference.")
+            fr = lambda q: f"{q[0]}/{q[1]}"  # noqa: E731
+            stretch(st.dataframe, pd.DataFrame([{
+                "system": m, "condition": cond.replace("_", " "), "yes when reference yes": fr(e["models"][m][cond]["yes_when_reference_yes"]),
+                "yes when reference no": fr(e["models"][m][cond]["yes_when_reference_no"]), "yes when unobservable": fr(e["models"][m][cond]["yes_when_unobservable"]),
+                "abstained": e["models"][m][cond]["abstained"], "discrimination": e["models"][m][cond]["discrimination_yes_rate_difference"],
+                "same reply with and without image": fr(e["models"][m]["same_answer_with_and_without_image"])}
+                for m in models for cond in ("with_image", "image_withheld")]), hide_index=True)
+            st.subheader("Correct answers that come from one reply repeated")
+            stretch(st.dataframe, pd.DataFrame([{
+                "system": m, "question types answered with one reply": "; ".join(f"{d['template']} ({d['the_one_answer']}: {d['correct']} of {d['answerable_tasks']})"
+                                                                              for d in verif["single_reply_question_types"][m]["question_types_answered_with_one_reply"]) or "none",
+                **{c.replace("_", " "): f"{v['correct_from_single_reply_types']} of {v['correct_in_category']} correct" for c, v in verif["single_reply_question_types"][m]["by_category"].items()}}
+                for m in models]), hide_index=True)
+            st.caption("Not separable from stored replies: a preference for the word “yes” from one for the first option (“yes” is always listed first), and a leading "
+                       "wording from a general prior. The reversed-order control in the ablation addresses the first.")
+
+    with tabs[2]:
+        if not stats:
+            st.info("Run `python scripts/phase5_statistics.py`.")
+        else:
+            st.subheader("Pre-specified: recognition minus reasoning, chance-corrected")
+            stretch(st.dataframe, pd.DataFrame([{
+                "system": m, "configuration": stats["configurations"][m], "recognition": round(g["recognition"], 2), "reasoning": round(g["reasoning"], 2),
+                "difference": round(g["difference"], 2), "95% CI": f"[{g['ci95'][0]:+.2f}, {g['ci95'][1]:+.2f}]",
+                "with exact option text only": f"{sg['difference']:+.2f} [{sg['ci95'][0]:+.2f}, {sg['ci95'][1]:+.2f}]"}
+                for m in models for g, sg in [(stats["systems"][m]["primary_chance_corrected_gap"], stats["sensitivity"]["strict_reading_no_rules"]["primary_gap"][m])]]), hide_index=True)
+            st.subheader("Paired comparison on the identical 300 task ids")
+            key = st.selectbox("Pair", list(stats["pairs"]), format_func=lambda k: k.replace("__vs__", " against "))
+            pair = stats["pairs"][key]
+            stretch(st.dataframe, pd.DataFrame([{
+                "scope": sc.replace("_", " "), "tasks": r["n"], "first": r["a_correct"], "second": r["b_correct"], "difference (points)": round(100 * r["difference"], 1),
+                "95% CI (scenes resampled)": f"[{100 * r['ci95'][0]:+.1f}, {100 * r['ci95'][1]:+.1f}]", "only first / only second": f"{r['only_a']} / {r['only_b']}",
+                "McNemar p": pval(r["mcnemar_exact_p"]), "permutation p": pval(r["permutation_p"]), "Holm p": pval(r["holm_adjusted_p"]) if "holm_adjusted_p" in r else "",
+                "Cohen's g": None if r["cohens_g"] is None else round(r["cohens_g"], 2), "reading": r["verdict"]}
+                for sc in ["overall", "answerable", "reasoning_pooled"] + stats["holm_family"] for r in [pair[sc]]]), hide_index=True)
+            q = pair["leave_one_question_type_out"]
+            w = q["comparison_without_most_influential_type"]
+            st.caption(f"Exploratory: with any one question type left out the overall difference stays between {100 * q['range_of_difference'][0]:+.1f} and "
+                       f"{100 * q['range_of_difference'][1]:+.1f} points. The type that moves it most is `{q['most_influential_type']['left_out']}` "
+                       f"({q['most_influential_type']['net_tasks_in_that_type']:+d} net tasks); without it: {100 * w['difference']:+.1f} "
+                       f"[{100 * w['ci95'][0]:+.1f}, {100 * w['ci95'][1]:+.1f}], {w['verdict']}.")
+            st.subheader("Exploratory: yes/no questions scored so that one reply throughout earns nothing")
+            stretch(st.dataframe, pd.DataFrame([{
+                "system": m, "plain accuracy": round(b["plain_accuracy"], 2), "balanced accuracy": round(b["balanced_accuracy"], 2),
+                "95% CI": f"[{b['ci95'][0]:.2f}, {b['ci95'][1]:.2f}]", "above 0.50": "yes" if b["ci95"][0] > 0.5 else "no",
+                "geometric: passability (yes/no)": f"{g['passability_yes_no'][0]} of {g['passability_yes_no'][1]}",
+                "geometric: gap size and comparison": f"{g['gap_size_and_comparison'][0]} of {g['gap_size_and_comparison'][1]}"}
+                for m in models for b, g in [(stats["systems"][m]["yes_no_balanced_accuracy"], stats["systems"][m]["geometric_split"])]]), hide_index=True)
+            st.info("The two Gemma runs differ in weight format and in compute precision. Their comparison is an inference-configuration comparison, not a "
+                    "quantization effect; see `experiments/phase5_validation/PRECISION.md`.")
+
+    with tabs[3]:
+        if not clr:
+            st.info("Run `python scripts/validate_clearance.py --panels`.")
+        else:
+            st.markdown("**The references are correct as geometry** (re-derived from raw scene geometry). Whether they can be read from the picture is a separate question.")
+            tiers = clr["passability_tiers"]
+            stretch(st.dataframe, pd.DataFrame([{"tier": k.replace("_", " "), "items": t["items"], "reference yes": t["reference_yes"],
+                                                 **{m: f"{t['correct'][m]} of {t['items']}" for m in models}} for k, t in tiers.items()]), hide_index=True)
+            st.caption("Tier rules were fixed after the reference model's errors were known (post hoc for that model): " + "; ".join(f"{k.replace('_', ' ')}: {v}" for k, v in clr["tier_rules"].items()))
+            errs = clr["reference_model_errors"]["passability"] + clr["reference_model_errors"]["gap_size"]
+            items = {x["task_id"]: x for x in clr["items"]}
+            notes = (clr.get("visual_inspection") or {}).get("items", {})
+            st.subheader(f"The reference model's {len(errs)} geometric errors")
+            if clr.get("visual_inspection"):
+                st.warning(f"Inspection verdicts are **not blinded and not human**: {clr['visual_inspection']['who']} {clr['visual_inspection']['status']}", icon="⚠️")
+            stretch(st.dataframe, pd.DataFrame([{
+                "task": t, "type": x["template"], "reference": x.get("derived_reference"), "model": x["model_answers"][models[0]]["answer"],
+                "gap (m)": x.get("derived_gap_m"), "needed (m)": x.get("derived_required_m"), "margin (px)": x.get("margin_px"),
+                "gap floor in view": f"{100 * x['gap_floor_visible_fraction']:.0f}%", "angle to line of sight": x.get("gap_angle_to_line_of_sight_deg"),
+                "robot visible": None if x.get("robot_visibility") is None else f"{100 * x['robot_visibility']:.0f}%", "tier": (x.get("tier") or "").replace("_", " "),
+                "inspection verdict": notes.get(t, {}).get("verdict", "not inspected").replace("_", " ")} for t in errs for x in [items[t]]]), hide_index=True)
+            pick = st.selectbox("Item", errs, format_func=lambda t: f"{t} · {items[t]['template']} · {notes.get(t, {}).get('verdict', '').replace('_', ' ')}")
+            panel = base / "clearance" / "panels" / f"{items[pick]['template']}__{pick}.png"
+            if panel.exists():
+                stretch(st.image, load_image(str(panel), panel.stat().st_mtime), caption="Left: the image as given to every system. Right: measured gap (magenta), the two objects (yellow), the robot (cyan).")
+            st.markdown(f"**Question.** {items[pick]['question']}")
+            if pick in notes:
+                st.markdown(f"**Inspection note ({notes[pick]['verdict'].replace('_', ' ')}).** {notes[pick]['note']}")
+            if items[pick].get("reference_model_reason"):
+                st.markdown(f"**Reference model's stated reason.** {items[pick]['reference_model_reason']}")
+            sg = clr["reference_model_stated_gaps"]
+            st.caption(f"Exploratory: in {sg['replies_stating_a_gap_width']} passability replies that state a gap width, the stated width is below the true gap in "
+                       f"{sg['below_the_true_gap']} and above it in {sg['above_the_true_gap']} (mean {sg['mean_difference_m']:+.2f} m).")
+
+    with tabs[4]:
+        abl = jload(base / "ablation" / "results" / "ablation_results.json")
+        subset = jload(base / "ablation" / "dev_ablation_subset.json")
+        st.subheader("Image-resolution and crop ablation")
+        if subset:
+            st.caption(f"Development tasks only: `{subset['name']}`, {subset['size']} tasks, {subset['composition']['by_stratum']}.")
+        if not abl:
+            st.error("**Not run.** Designed, coded and tested with a stand-in backend; no model has been asked anything. See `experiments/phase5_validation/ablation/DESIGN.md`.", icon="🚫")
+        else:
+            for run, sentences in (abl.get("findings") or {}).items():
+                st.markdown(f"**{run}**\n\n" + "\n".join(f"- {x}" for x in sentences))
+            for run, m in abl["models"].items():
+                show = lambda e, s_: ("not evaluated" if not e.get("evaluated", True) else "n/a" if not e[s_]["n"] else f"{100 * e[s_]['accuracy']:.0f}% ({e[s_]['k']}/{e[s_]['n']})")  # noqa: E731
+                stretch(st.dataframe, pd.DataFrame([{"model": run, "condition": c, "answered / requests": f"{e.get('answered', e['requests'] - e['errors'])} / {e['requests']}",
+                                                     **{s_: show(e, s_) for s_ in abl["strata"]}, "median input tokens": e["median_input_tokens"], "peak VRAM (MB)": e["peak_vram_mb"],
+                                                     "why requests failed": "; ".join(f"{k['count']} x {kind}" for kind, k in (m.get("failures") or {}).get(c, {}).items())}
+                                                    for c, e in m["by_condition"].items()]), hide_index=True)
+                if m.get("option_order_control"):
+                    stretch(st.dataframe, pd.DataFrame([{"model": run, "option-order control": tpl, "tasks": q["tasks"], "answered yes or no in both orders": q["answered_yes_or_no_in_both_orders"],
+                                                         "same word in both orders": q["same_word_in_both_orders"], "same position in both orders": q["same_position_in_both_orders"],
+                                                         "replies (yes-first -> no-first)": ", ".join(f"{k}: {n}" for k, n in q["replies_yes_first_then_no_first"].items())}
+                                                        for tpl, q in m["option_order_control"].items()]), hide_index=True)
+            st.caption("Exploratory, development tasks only. The crop uses the annotation to find the objects, so it is not a benchmark score. A condition whose requests all failed is "
+                       "shown as not evaluated, never as 0%. " + abl["reading"][0].upper() + abl["reading"][1:] + ".")
+        st.subheader("Blinded human review")
+        if human:
+            st.json({k: human[k] for k in ("reviewers", "per_reviewer", "between_reviewers", "summary")})
+        else:
+            st.error("**Not run.** The kit (71 geometric tasks, no references, no model replies) is built in `experiments/phase5_validation/human_review/kit/`. It needs people.", icon="🚫")
+        st.subheader("Documents")
+        st.markdown("- Final research report: `docs/FINAL_REPORT.md`\n- Proposed benchmark version 4 (v3 unchanged): `experiments/phase5_validation/PROPOSED_V4.md`\n"
+                    "- Precision note: `experiments/phase5_validation/PRECISION.md`\n- Reproduction commands: `experiments/phase5_validation/README.md`")
+
+
 PAGES = {"Overview": page_overview, "Scene Generator": page_generator, "Question Explorer": page_explorer,
-         "Model Leaderboard": page_leaderboard, "Model Comparison": page_comparison, "Failure Analysis": page_failures,
-         "Validation Report": page_validation, "Reproducibility": page_reproducibility}
+         "Model Leaderboard": page_leaderboard, "Model Comparison": page_comparison, "Independent Audit": page_independent_audit,
+         "Failure Analysis": page_failures, "Validation Report": page_validation, "Reproducibility": page_reproducibility}
 choice = st.sidebar.radio("Page", list(PAGES), label_visibility="collapsed")
 st.sidebar.divider()
 if card:

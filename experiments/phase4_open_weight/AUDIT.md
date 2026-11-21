@@ -233,3 +233,30 @@ The user asked for the loader defect to be fixed and an unquantized Gemma run to
 - Analysis code added after open-weight results existed, all in files no protocol pins: the table of answers given per
   passability question type (labelled as added after the results were seen), the image-withheld abstention table,
   and report layout. No statistic, flag or decision rule was changed.
+
+## 11. Corrections from the Phase 5 independent audit (2026-11-21)
+
+Added after an audit that re-scored every raw reply with code that shares nothing with the evaluation pipeline
+(`scripts/independent_audit.py`; report in `experiments/phase5_validation/metric_audit/AUDIT_METRICS.md`). Nothing above
+this section has been edited, and no result file has changed.
+
+1. **Qwen's three bare `null` replies were on unobservable tasks, not answerable ones.** Section 5 of this log
+   says that reading them as abstentions "would also be incorrect, since those questions" are answerable. That is
+   wrong. The tasks are `task_01886`, `task_02404` and `task_03482`; all three expect abstention. Under the frozen
+   parser they are still scored incorrect, because the required JSON object is missing. Read as abstentions they would
+   give Qwen 48 of 60 correct abstentions and 165 of 300 overall. The frozen score (45 and 162) stands as the primary
+   one; both readings are in the statistical report.
+2. **False confident answers, unquantized Gemma: 184, not 183.** The pipeline's definition counted only replies it could
+   match to an option. One confident answer that matched no option is wrong and confident and was left out.
+3. **"Quantization cost Gemma about 5 points" is withdrawn.** The two Gemma runs differ in weight format and in compute
+   precision, so the difference cannot be assigned to quantization. And 12 of the net 15 tasks are one question type
+   whose reference is "no" throughout the subset, to which the two runs give opposite fixed replies. Without that type
+   the difference is +1.0 point [-2.6, +4.7]. See `experiments/phase5_validation/PRECISION.md`.
+4. **The geometric comparison between the reference model and Gemma cannot be read as a comparison of ability.** Section
+   10 reported it as not distinguishable (+18.0 [-3.9, +39.2]). Most of Gemma's correct geometric answers are "yes" to
+   every robot-passage question, given with the image and without it. See
+   `experiments/phase5_validation/raw_response_verification/RAW_RESPONSE_VERIFICATION.md`.
+5. **Qwen's recognition score depends on a reading rule.** 24 of its 33 correct recognition answers were given as an
+   option number or an echoed option line. The rule that reads them was in the parser before any held-out request and
+   the model's stated reason names the same option in all 24, so the score stands; with exact option text only it would
+   be 11 of 40.

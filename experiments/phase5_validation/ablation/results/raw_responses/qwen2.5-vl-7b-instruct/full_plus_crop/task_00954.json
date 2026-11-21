@@ -1,0 +1,110 @@
+{
+ "task_id": "task_00954",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:30:53",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object S78 and object M16, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0034_v2.png",
+   "task_00954__crop.png"
+  ],
+  "image_sha256": [
+   "48cff82c35807377d082cbde46f68362e6326ac347d1d917b9a6faa65641d5ef",
+   "f7c2259c141d678fbd547ad220d7f56632f692e4bbc069290a5293d941c828a0"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0034_v2.png",
+   "source_sha256": "48cff82c35807377d082cbde46f68362e6326ac347d1d917b9a6faa65641d5ef",
+   "crop": {
+    "box": [
+     498,
+     283,
+     749,
+     506
+    ],
+    "objects_in_crop": [
+     "S78",
+     "M16"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.081
+   },
+   "crop_sha256": "f7c2259c141d678fbd547ad220d7f56632f692e4bbc069290a5293d941c828a0",
+   "crop_size": [
+    251,
+    223
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"between 1 m and 2 m\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The distance between the nearest edges of S78 and M16 is clearly more than 1m but less than 2m.\"}",
+ "finish_reason": "stop",
+ "latency_s": 18.606,
+ "usage": {
+  "input_tokens": 1351,
+  "output_tokens": 64
+ },
+ "provider_meta": {
+  "generation_seconds": 18.555,
+  "peak_vram_mb": 7512,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    251,
+    223
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ],
+   [
+    1,
+    16,
+    18
+   ]
+  ],
+  "pixel_values_shape": [
+   3824,
+   1176
+  ],
+  "prompt_sha256": "654434ca57069f60",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

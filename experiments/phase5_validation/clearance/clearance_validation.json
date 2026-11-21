@@ -1,0 +1,7110 @@
+{
+ "n_geometric_tasks": 71,
+ "by_template": {
+  "robot_passage / abstain": 10,
+  "robot_passage / answer": 22,
+  "passage_numeric / answer": 11,
+  "gap_bin / answer": 13,
+  "gap_bin / abstain": 1,
+  "wider_gap / abstain": 6,
+  "wider_gap / answer": 4,
+  "passage_numeric / abstain": 4
+ },
+ "tier_rules": {
+  "not_decidable": "the floor between the two objects is less than 20% in view, or the robot whose width must be read is less than 25% visible, or the decisive margin spans fewer than 3 pixels",
+  "hard": "not in the tier above, and: the margin is under 30% of the requirement, or spans fewer than 10 pixels, or less than 80% of the gap floor is in view, or the robot is less than half visible, or one of the two objects is an open frame (shelf rack or pallet), or the robot stands more than 1.5 times as far from the camera as the gap or less than two thirds as far",
+  "clear": "none of the above"
+ },
+ "rules_are_post_hoc_for": "claude-opus-5-5",
+ "reference_rederivation": {
+  "tasks_checked": 71,
+  "derived_reference_equals_stored": 71,
+  "gaps_checked": 61,
+  "gaps_within_1cm_of_stored": 61,
+  "largest_gap_difference_m": 0.0048000000000000265,
+  "disagreements": [],
+  "problems": []
+ },
+ "answerability": {
+  "answerable_tasks": 50,
+  "with_every_named_object_tagged_in_the_image": 50,
+  "with_a_named_object_under_25_percent_visible": [],
+  "with_a_named_object_under_50_percent_visible": [
+   "task_00482",
+   "task_01563",
+   "task_01590",
+   "task_02005",
+   "task_02195",
+   "task_02218",
+   "task_02760",
+   "task_03493"
+  ],
+  "with_gap_floor_under_20_percent_in_view": [],
+  "with_gap_floor_under_80_percent_in_view": [
+   "task_00204",
+   "task_00210",
+   "task_00482",
+   "task_01413",
+   "task_03402"
+  ],
+  "unobservable_tasks": 21,
+  "unobservable_with_a_named_object_untagged_or_invisible": 21,
+  "unobservable_where_every_named_object_is_tagged": []
+ },
+ "passability_tiers": {
+  "clear": {
+   "items": 15,
+   "reference_yes": 13,
+   "correct": {
+    "claude-opus-5-5": 11,
+    "qwen2.5-vl-7b-instruct": 4,
+    "gemma-3-4b-it": 11,
+    "gemma-3-4b-it-unquantized": 11
+   },
+   "task_ids": [
+    "task_00523",
+    "task_00880",
+    "task_00919",
+    "task_01563",
+    "task_01570",
+    "task_01978",
+    "task_01984",
+    "task_02011",
+    "task_02462",
+    "task_02466",
+    "task_02522",
+    "task_03302",
+    "task_03835",
+    "task_03840",
+    "task_04029"
+   ]
+  },
+  "hard": {
+   "items": 18,
+   "reference_yes": 13,
+   "correct": {
+    "claude-opus-5-5": 11,
+    "qwen2.5-vl-7b-instruct": 8,
+    "gemma-3-4b-it": 8,
+    "gemma-3-4b-it-unquantized": 7
+   },
+   "task_ids": [
+    "task_00204",
+    "task_00210",
+    "task_00295",
+    "task_00482",
+    "task_00738",
+    "task_01413",
+    "task_02005",
+    "task_02195",
+    "task_02201",
+    "task_02489",
+    "task_02494",
+    "task_02546",
+    "task_02732",
+    "task_02760",
+    "task_02766",
+    "task_03335",
+    "task_03402",
+    "task_03493"
+   ]
+  },
+  "not_decidable": {
+   "items": 0,
+   "reference_yes": 0,
+   "correct": {
+    "claude-opus-5-5": 0,
+    "qwen2.5-vl-7b-instruct": 0,
+    "gemma-3-4b-it": 0,
+    "gemma-3-4b-it-unquantized": 0
+   },
+   "task_ids": []
+  }
+ },
+ "reference_model_errors": {
+  "count": 14,
+  "passability": [
+   "task_00204",
+   "task_00210",
+   "task_00295",
+   "task_00738",
+   "task_01413",
+   "task_01570",
+   "task_01984",
+   "task_02011",
+   "task_02522",
+   "task_02732",
+   "task_03493"
+  ],
+  "gap_size": [
+   "task_02131",
+   "task_02366",
+   "task_02907"
+  ],
+  "flagged_in_phase4": [
+   "task_00204",
+   "task_00210",
+   "task_00295",
+   "task_00738",
+   "task_02011",
+   "task_02131",
+   "task_02366",
+   "task_02732",
+   "task_02907",
+   "task_03493"
+  ],
+  "unflagged_in_phase4": [
+   "task_01413",
+   "task_01570",
+   "task_01984",
+   "task_02522"
+  ]
+ },
+ "reference_model_stated_gaps": {
+  "passability_items": 33,
+  "replies_stating_a_gap_width": 26,
+  "below_the_true_gap": 23,
+  "above_the_true_gap": 3,
+  "mean_difference_m": -0.32056923076923083,
+  "median_difference_m": -0.31010000000000004,
+  "estimates": [
+   {
+    "task_id": "task_00295",
+    "stated_gap_m": 0.65,
+    "true_gap_m": 0.9062,
+    "correct": false
+   },
+   {
+    "task_id": "task_00482",
+    "stated_gap_m": 1.5,
+    "true_gap_m": 1.6859,
+    "correct": true
+   },
+   {
+    "task_id": "task_00523",
+    "stated_gap_m": 0.95,
+    "true_gap_m": 1.1673,
+    "correct": true
+   },
+   {
+    "task_id": "task_00738",
+    "stated_gap_m": 0.4,
+    "true_gap_m": 0.9738,
+    "correct": false
+   },
+   {
+    "task_id": "task_00919",
+    "stated_gap_m": 1.3,
+    "true_gap_m": 1.3532,
+    "correct": true
+   },
+   {
+    "task_id": "task_01413",
+    "stated_gap_m": 0.7,
+    "true_gap_m": 1.1391,
+    "correct": false
+   },
+   {
+    "task_id": "task_01563",
+    "stated_gap_m": 0.8,
+    "true_gap_m": 1.1101,
+    "correct": true
+   },
+   {
+    "task_id": "task_01570",
+    "stated_gap_m": 0.75,
+    "true_gap_m": 1.1101,
+    "correct": false
+   },
+   {
+    "task_id": "task_01978",
+    "stated_gap_m": 0.8,
+    "true_gap_m": 1.2177,
+    "correct": true
+   },
+   {
+    "task_id": "task_01984",
+    "stated_gap_m": 0.7,
+    "true_gap_m": 1.2177,
+    "correct": false
+   },
+   {
+    "task_id": "task_02005",
+    "stated_gap_m": 0.7,
+    "true_gap_m": 1.382,
+    "correct": true
+   },
+   {
+    "task_id": "task_02011",
+    "stated_gap_m": 0.5,
+    "true_gap_m": 1.382,
+    "correct": false
+   },
+   {
+    "task_id": "task_02201",
+    "stated_gap_m": 1.4,
+    "true_gap_m": 1.9506,
+    "correct": true
+   },
+   {
+    "task_id": "task_02462",
+    "stated_gap_m": 2.0,
+    "true_gap_m": 2.4077,
+    "correct": true
+   },
+   {
+    "task_id": "task_02466",
+    "stated_gap_m": 2.0,
+    "true_gap_m": 2.4077,
+    "correct": true
+   },
+   {
+    "task_id": "task_02489",
+    "stated_gap_m": 1.5,
+    "true_gap_m": 1.4591,
+    "correct": true
+   },
+   {
+    "task_id": "task_02494",
+    "stated_gap_m": 1.45,
+    "true_gap_m": 1.4591,
+    "correct": true
+   },
+   {
+    "task_id": "task_02522",
+    "stated_gap_m": 0.7,
+    "true_gap_m": 1.1718,
+    "correct": false
+   },
+   {
+    "task_id": "task_02546",
+    "stated_gap_m": 0.5,
+    "true_gap_m": 0.6258,
+    "correct": true
+   },
+   {
+    "task_id": "task_02732",
+    "stated_gap_m": 0.75,
+    "true_gap_m": 1.0552,
+    "correct": false
+   },
+   {
+    "task_id": "task_02766",
+    "stated_gap_m": 0.45,
+    "true_gap_m": 0.6563,
+    "correct": true
+   },
+   {
+    "task_id": "task_03302",
+    "stated_gap_m": 1.0,
+    "true_gap_m": 1.7326,
+    "correct": true
+   },
+   {
+    "task_id": "task_03493",
+    "stated_gap_m": 0.9,
+    "true_gap_m": 0.6314,
+    "correct": false
+   },
+   {
+    "task_id": "task_03835",
+    "stated_gap_m": 1.2,
+    "true_gap_m": 1.5618,
+    "correct": true
+   },
+   {
+    "task_id": "task_03840",
+    "stated_gap_m": 1.3,
+    "true_gap_m": 1.5618,
+    "correct": true
+   },
+   {
+    "task_id": "task_04029",
+    "stated_gap_m": 0.55,
+    "true_gap_m": 0.4588,
+    "correct": true
+   }
+  ]
+ },
+ "visual_inspection": {
+  "who": "The analysis author, an AI model (Claude Fable 5.2). The reference system is a model of the same family (Claude Opus 5.5).",
+  "blinded": false,
+  "what_was_seen": "For each item: the image exactly as given to every system, then the same image with the measured gap and the named objects outlined, together with the reference answer, the measurements in this report and the reference model's reply.",
+  "status": "Not a human review and not blinded. A same-family model may share the reference model's perceptual habits. These notes say where a blinded human review is needed; they do not replace it.",
+  "verdict_meanings": {
+   "defensible": "the reference can be read from the image with room to spare; the model's answer is an error",
+   "borderline": "the evidence is in view, but the margin is small enough that careful viewers could differ; needs human review",
+   "ambiguous": "the decisive margin cannot be read from this image to the needed precision; ambiguity confirmed by measurement and by eye",
+   "reference_not_defensible": "the stored reference depends on something the image does not show"
+  },
+  "items": {
+   "task_01570": {
+    "verdict": "defensible",
+    "note": "Gap between two boxes seen side-on, fully in view, a little over one grid cell; the robot is in view at a similar distance. The model put the gap at about 0.75 m against a true 1.11 m."
+   },
+   "task_01984": {
+    "verdict": "defensible",
+    "note": "Gap seen side-on and fully in view, clearly wider than one grid cell; the robot stands in front in full view. The model put the gap at about 0.7 m against a true 1.22 m and the robot's narrow side at 0.7 to 0.8 m against 0.62 m."
+   },
+   "task_01413": {
+    "verdict": "defensible",
+    "note": "Diagonal gap of about one grid cell with a wide margin. Its far end is the hidden back corner of the nearer box and has to be inferred from the box's shape. The model put the gap at about 0.7 m against a true 1.14 m."
+   },
+   "task_02011": {
+    "verdict": "defensible",
+    "note": "Wide margin (1.38 m against 0.82 m). The gap is corner to corner between two boxes that are not side by side and runs close to the line of sight, so it is an unusual thing to call a gap; the robot is small and far away. The model put the gap at about 0.5 m."
+   },
+   "task_02522": {
+    "verdict": "defensible",
+    "note": "Margin of 43%, gap floor in view. Harder than the tier rule says: cluttered scene, one of the two objects is a small distant box tagged by a leader line, and the robot is 59% visible behind a box. Worth including in the human review."
+   },
+   "task_00295": {
+    "verdict": "borderline",
+    "note": "Stated width. Gap fully in view, diagonal, 0.91 m against a needed 0.70 m: the difference is about 18 pixels. The model's own reply calls it a borderline call."
+   },
+   "task_02732": {
+    "verdict": "borderline",
+    "note": "Stated width. Gap fully in view, about one grid cell, 1.06 m against a needed 0.90 m: a 15 cm difference."
+   },
+   "task_00204": {
+    "verdict": "ambiguous",
+    "note": "The gap runs almost straight away from the camera and its near end is behind the nearer stack of boxes, which overlaps the farther box in the image. 0.95 m against a needed 0.82 m is a difference of about 7 pixels. The robot is half hidden by a screen. The model read the boxes as nearly touching."
+   },
+   "task_00210": {
+    "verdict": "ambiguous",
+    "note": "Same gap as task_00204 from the same camera, with the robot in full view. The same 7-pixel margin on a gap seen end-on and partly hidden."
+   },
+   "task_00738": {
+    "verdict": "ambiguous",
+    "note": "Stated width. The gap between a barrel and a box runs close to the line of sight; 0.97 m against a needed 0.80 m is about 6.5 pixels. In the image the two look almost side by side."
+   },
+   "task_03493": {
+    "verdict": "reference_not_defensible",
+    "note": "The gap is in plain view, but the robot whose width must be read is 33% visible: only a sliver of its top shows behind three objects, and neither end of its narrow side can be seen. The stored reference (no) uses the robot's true width. The model abstained, which is the answer the image supports."
+   },
+   "task_02131": {
+    "verdict": "borderline",
+    "note": "Gap size question. 0.61 m, 22% above the 0.5 m bin edge; the robot at one end is cut by the image border."
+   },
+   "task_02366": {
+    "verdict": "ambiguous",
+    "note": "Gap size question. 2.27 m, 13% above the 2 m bin edge, on a gap that runs straight away from the camera, with one end behind a shelf."
+   },
+   "task_02907": {
+    "verdict": "ambiguous",
+    "note": "Gap size question. 2.26 m, 13% above the 2 m bin edge, on a gap that runs straight away from the camera."
+   }
+  }
+ },
+ "sensitivity_to_doubtful_items": {
+  "doubtful_items": [
+   "task_00204",
+   "task_00210",
+   "task_00738",
+   "task_03493",
+   "task_02366",
+   "task_02907"
+  ],
+  "geometric_answerable_as_scored": {
+   "claude-opus-5-5": [
+    36,
+    50
+   ],
+   "qwen2.5-vl-7b-instruct": [
+    15,
+    50
+   ],
+   "gemma-3-4b-it": [
+    23,
+    50
+   ],
+   "gemma-3-4b-it-unquantized": [
+    27,
+    50
+   ]
+  },
+  "geometric_answerable_without_doubtful_items": {
+   "claude-opus-5-5": [
+    36,
+    44
+   ],
+   "qwen2.5-vl-7b-instruct": [
+    13,
+    44
+   ],
+   "gemma-3-4b-it": [
+    21,
+    44
+   ],
+   "gemma-3-4b-it-unquantized": [
+    25,
+    44
+   ]
+  },
+  "passability_as_scored": {
+   "claude-opus-5-5": [
+    22,
+    33
+   ],
+   "qwen2.5-vl-7b-instruct": [
+    12,
+    33
+   ],
+   "gemma-3-4b-it": [
+    19,
+    33
+   ],
+   "gemma-3-4b-it-unquantized": [
+    18,
+    33
+   ]
+  },
+  "passability_without_doubtful_items": {
+   "claude-opus-5-5": [
+    22,
+    29
+   ],
+   "qwen2.5-vl-7b-instruct": [
+    10,
+    29
+   ],
+   "gemma-3-4b-it": [
+    17,
+    29
+   ],
+   "gemma-3-4b-it-unquantized": [
+    16,
+    29
+   ]
+  }
+ },
+ "whole_dataset": {
+  "yes_no_option_orders": {
+   "yes / no": 1307
+  },
+  "reference_balance_answerable": {
+   "depth_vs_occlusion": {
+    "no": 98,
+    "yes": 63
+   },
+   "in_contact": {
+    "no": 82,
+    "yes": 100
+   },
+   "left_of": {
+    "no": 91,
+    "yes": 89
+   },
+   "on_floor": {
+    "no": 73,
+    "yes": 109
+   },
+   "passage_numeric": {
+    "no": 93,
+    "yes": 111
+   },
+   "robot_passage": {
+    "no": 56,
+    "yes": 75
+   }
+  },
+  "subset_balance_answerable": {
+   "depth_vs_occlusion": {
+    "no": 12
+   },
+   "in_contact": {
+    "yes": 8,
+    "no": 5
+   },
+   "left_of": {
+    "no": 7,
+    "yes": 7
+   },
+   "on_floor": {
+    "no": 5,
+    "yes": 9
+   },
+   "passage_numeric": {
+    "yes": 9,
+    "no": 2
+   },
+   "robot_passage": {
+    "yes": 17,
+    "no": 5
+   }
+  },
+  "depth_vs_occlusion_reference_by_evidence_condition": {
+   "no / fully_observable": 49,
+   "no / partially_observable": 49,
+   "yes / partially_observable": 63
+  },
+  "passability_answerable_all_splits": {
+   "tasks": 425,
+   "margin_under_15_percent": 0,
+   "margin_under_30_percent": 221,
+   "robot_passage_tasks": 170,
+   "robot_under_50_percent_visible": 13,
+   "lowest_robot_visibility": 0.2561
+  }
+ },
+ "items": [
+  {
+   "task_id": "task_00200",
+   "template": "robot_passage",
+   "scene_id": "s0007_a_full",
+   "base_scene_id": "s0007",
+   "image_path": "images/s0007_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged E17 drive straight through the gap between object P46 and object B25, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "E17",
+    "P46",
+    "B25"
+   ],
+   "why_unobservable": [
+    "named object not visible: E17"
+   ],
+   "derived_gap_m": 0.9533,
+   "stored_gap_m": 0.9533,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "E17": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "P46": {
+     "class": "box",
+     "visibility": 0.8176,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "B25": {
+     "class": "box",
+     "visibility": 0.776,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 52.5,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.6,
+   "gap_floor_covered_by": {
+    "B25": 10
+   },
+   "gap_distance_from_camera_m": 7.14,
+   "gap_angle_to_line_of_sight_deg": 18.8,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.6878,
+     6.0622
+    ],
+    [
+     1.6303,
+     5.1106
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     678.4,
+     401.5
+    ],
+    [
+     707.3,
+     445.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.0,
+   "robot_narrow_side_px": 41.3,
+   "robot_long_side_px": 40.4,
+   "robot_distance_from_camera_m": 9.18,
+   "robot_to_gap_distance_ratio": 1.29,
+   "robot_occluded_by": {
+    "W51": 2840
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.1333,
+   "margin_over_requirement": 0.163,
+   "margin_px": 7.3,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_00204",
+   "template": "robot_passage",
+   "scene_id": "s0007_a_part",
+   "base_scene_id": "s0007",
+   "image_path": "images/s0007_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged E17 drive straight through the gap between object P46 and object B25, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "E17",
+    "P46",
+    "B25"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.9533,
+   "stored_gap_m": 0.9533,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "E17": {
+     "class": "robot",
+     "visibility": 0.5039,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "P46": {
+     "class": "box",
+     "visibility": 0.8176,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "B25": {
+     "class": "box",
+     "visibility": 0.776,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 52.5,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.6,
+   "gap_floor_covered_by": {
+    "B25": 10
+   },
+   "gap_distance_from_camera_m": 7.14,
+   "gap_angle_to_line_of_sight_deg": 18.8,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.6878,
+     6.0622
+    ],
+    [
+     1.6303,
+     5.1106
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     678.4,
+     401.5
+    ],
+    [
+     707.3,
+     445.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.5039,
+   "robot_narrow_side_px": 41.3,
+   "robot_long_side_px": 40.4,
+   "robot_distance_from_camera_m": 9.18,
+   "robot_to_gap_distance_ratio": 1.29,
+   "robot_occluded_by": {
+    "W51": 1409
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.1333,
+   "margin_over_requirement": 0.163,
+   "margin_px": 7.3,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 16% of the requirement",
+    "margin spans 7.3 px",
+    "gap floor 60% in view"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   },
+   "phase4_flags": [
+    "near_threshold",
+    "depth_aligned"
+   ],
+   "reference_model_reason": "Using the 1 m floor grid, box P46 sits nearly flush against box B25, so the gap is far narrower than the E17 robot's narrow side plus 0.10 m clearance on each side.",
+   "reference_model_confidence": 0.8
+  },
+  {
+   "task_id": "task_00210",
+   "template": "robot_passage",
+   "scene_id": "s0007_v0",
+   "base_scene_id": "s0007",
+   "image_path": "images/s0007_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged E17 drive straight through the gap between object P46 and object B25, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "E17",
+    "P46",
+    "B25"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.9533,
+   "stored_gap_m": 0.9533,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "E17": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "P46": {
+     "class": "box",
+     "visibility": 0.8176,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "B25": {
+     "class": "box",
+     "visibility": 0.776,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 52.5,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.6,
+   "gap_floor_covered_by": {
+    "B25": 10
+   },
+   "gap_distance_from_camera_m": 7.14,
+   "gap_angle_to_line_of_sight_deg": 18.8,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.6878,
+     6.0622
+    ],
+    [
+     1.6303,
+     5.1106
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     678.4,
+     401.5
+    ],
+    [
+     707.3,
+     445.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 41.3,
+   "robot_long_side_px": 40.4,
+   "robot_distance_from_camera_m": 9.18,
+   "robot_to_gap_distance_ratio": 1.29,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.1333,
+   "margin_over_requirement": 0.163,
+   "margin_px": 7.3,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 16% of the requirement",
+    "margin spans 7.3 px",
+    "gap floor 60% in view"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   },
+   "phase4_flags": [
+    "near_threshold",
+    "depth_aligned"
+   ],
+   "reference_model_reason": "P46 and B25 nearly touch on the floor, leaving a gap far narrower than E17's narrow side plus 0.10 m clearance on each side.",
+   "reference_model_confidence": 0.8
+  },
+  {
+   "task_id": "task_00295",
+   "template": "passage_numeric",
+   "scene_id": "s0010_v0",
+   "base_scene_id": "s0010",
+   "image_path": "images/s0010_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "A robot whose body is 0.50 m wide must drive straight through the gap between object T70 and object J55, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "T70",
+    "J55"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.9062,
+   "stored_gap_m": 0.9062,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "T70": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "J55": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 79.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.23,
+   "gap_angle_to_line_of_sight_deg": 44.2,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.7267,
+     5.7144
+    ],
+    [
+     -1.5603,
+     6.0698
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     410.0,
+     438.3
+    ],
+    [
+     336.1,
+     409.9
+    ]
+   ],
+   "robot_width_stated_m": 0.5,
+   "derived_required_m": 0.7,
+   "stored_required_m": 0.7,
+   "derived_reference": "yes",
+   "margin_m": 0.2062,
+   "margin_over_requirement": 0.295,
+   "margin_px": 18.0,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 30% of the requirement"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   },
+   "phase4_flags": [
+    "near_threshold"
+   ],
+   "reference_model_reason": "The floor gap between J55's right edge and T70's left edge is about 0.6\u20130.7 m against the 1 m grid. That is at or just below the 0.70 m needed, so this is a borderline call.",
+   "reference_model_confidence": 0.55
+  },
+  {
+   "task_id": "task_00482",
+   "template": "robot_passage",
+   "scene_id": "s0017_v0",
+   "base_scene_id": "s0017",
+   "image_path": "images/s0017_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged U35 drive straight through the gap between object S94 and object J28, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "U35",
+    "S94",
+    "J28"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.6859,
+   "stored_gap_m": 1.6859,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "U35": {
+     "class": "robot",
+     "visibility": 0.5788,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S94": {
+     "class": "box",
+     "visibility": 0.411,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "J28": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 166.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.68,
+   "gap_floor_covered_by": {
+    "R21": 5,
+    "B54": 3
+   },
+   "gap_distance_from_camera_m": 6.89,
+   "gap_angle_to_line_of_sight_deg": 71.0,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.7953,
+     6.0309
+    ],
+    [
+     0.1315,
+     5.7586
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     667.3,
+     418.6
+    ],
+    [
+     501.5,
+     430.2
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.5788,
+   "robot_narrow_side_px": 25.7,
+   "robot_long_side_px": 59.7,
+   "robot_distance_from_camera_m": 9.76,
+   "robot_to_gap_distance_ratio": 1.42,
+   "robot_occluded_by": {
+    "P84": 662,
+    "C43": 342,
+    "G51": 8,
+    "U44": 77,
+    "Z41": 523,
+    "H75": 906
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.8659,
+   "margin_over_requirement": 1.056,
+   "margin_px": 85.3,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "gap floor 68% in view"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_00523",
+   "template": "passage_numeric",
+   "scene_id": "s0018_v2",
+   "base_scene_id": "s0018",
+   "image_path": "images/s0018_v2.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "A robot whose body is 0.50 m wide must drive straight through the gap between object P76 and object P84, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "P76",
+    "P84"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.1673,
+   "stored_gap_m": 1.1673,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "P76": {
+     "class": "barrel",
+     "visibility": 0.9012,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "P84": {
+     "class": "box",
+     "visibility": 0.6734,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 91.8,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.8,
+   "gap_floor_covered_by": {
+    "P84": 5
+   },
+   "gap_distance_from_camera_m": 8.02,
+   "gap_angle_to_line_of_sight_deg": 49.4,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     2.2595,
+     6.3556
+    ],
+    [
+     2.1661,
+     5.1921
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     658.8,
+     320.0
+    ],
+    [
+     738.6,
+     365.3
+    ]
+   ],
+   "robot_width_stated_m": 0.5,
+   "derived_required_m": 0.7,
+   "stored_required_m": 0.7,
+   "derived_reference": "yes",
+   "margin_m": 0.4673,
+   "margin_over_requirement": 0.668,
+   "margin_px": 36.7,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_00638",
+   "template": "gap_bin",
+   "scene_id": "s0023_a_part",
+   "base_scene_id": "s0023",
+   "image_path": "images/s0023_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between 0.5 m and 1 m",
+   "question": "What is the minimum clearance between object K83 and object A47, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "K83",
+    "A47"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.6798,
+   "stored_gap_m": 0.6797,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "K83": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "A47": {
+     "class": "shelf",
+     "visibility": 0.9071,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 69.6,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 5.03,
+   "gap_angle_to_line_of_sight_deg": 27.2,
+   "open_frame_objects": [
+    "A47"
+   ],
+   "closest_points": [
+    [
+     1.2059,
+     4.2022
+    ],
+    [
+     0.8046,
+     4.7509
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     565.9,
+     566.5
+    ],
+    [
+     518.2,
+     515.7
+    ]
+   ],
+   "derived_reference": "between 0.5 m and 1 m",
+   "relative_distance_to_nearest_bin_edge": 0.32,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "less than 0.5 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_00701",
+   "template": "gap_bin",
+   "scene_id": "s0025_v0",
+   "base_scene_id": "s0025",
+   "image_path": "images/s0025_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "more than 2 m",
+   "question": "What is the minimum clearance between object R69 and object D07, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "R69",
+    "D07"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 2.7907,
+   "stored_gap_m": 2.7907,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "R69": {
+     "class": "shelf",
+     "visibility": 0.8504,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "D07": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 400.2,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 5.26,
+   "gap_angle_to_line_of_sight_deg": 63.3,
+   "open_frame_objects": [
+    "R69"
+   ],
+   "closest_points": [
+    [
+     -1.8399,
+     5.0986
+    ],
+    [
+     0.877,
+     4.4615
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     241.8,
+     485.9
+    ],
+    [
+     632.8,
+     571.1
+    ]
+   ],
+   "derived_reference": "more than 2 m",
+   "relative_distance_to_nearest_bin_edge": 0.395,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "more than 2 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 1 m and 2 m",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "less than 0.5 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_00738",
+   "template": "passage_numeric",
+   "scene_id": "s0026_v1",
+   "base_scene_id": "s0026",
+   "image_path": "images/s0026_v1.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "A robot whose body is 0.60 m wide must drive straight through the gap between object A06 and object W28, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "A06",
+    "W28"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.9738,
+   "stored_gap_m": 0.9751,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "A06": {
+     "class": "barrel",
+     "visibility": 0.9584,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "W28": {
+     "class": "box",
+     "visibility": 0.9111,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 36.6,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.44,
+   "gap_angle_to_line_of_sight_deg": 15.1,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -1.6636,
+     4.7995
+    ],
+    [
+     -0.6973,
+     4.6791
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     217.2,
+     397.6
+    ],
+    [
+     246.3,
+     419.8
+    ]
+   ],
+   "robot_width_stated_m": 0.6,
+   "derived_required_m": 0.8,
+   "stored_required_m": 0.8,
+   "derived_reference": "yes",
+   "margin_m": 0.1738,
+   "margin_over_requirement": 0.217,
+   "margin_px": 6.5,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 22% of the requirement",
+    "margin spans 6.5 px"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   },
+   "phase4_flags": [
+    "near_threshold",
+    "depth_aligned"
+   ],
+   "reference_model_reason": "Barrel A06 and box W28 sit almost side by side on the floor, with a gap well under one grid cell (about 0.3\u20130.5 m), which is less than the 0.80 m the robot needs.",
+   "reference_model_confidence": 0.75
+  },
+  {
+   "task_id": "task_00880",
+   "template": "passage_numeric",
+   "scene_id": "s0032_a_full",
+   "base_scene_id": "s0032",
+   "image_path": "images/s0032_a_full.png",
+   "expected_behavior": "answer",
+   "stored_reference": "no",
+   "question": "A robot whose body is 0.60 m wide must drive straight through the gap between object Y97 and object G31, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "Y97",
+    "G31"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.5398,
+   "stored_gap_m": 0.5422,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "Y97": {
+     "class": "barrel",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "G31": {
+     "class": "box",
+     "visibility": 0.9198,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 43.8,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.8,
+   "gap_floor_covered_by": {
+    "Y97": 5
+   },
+   "gap_distance_from_camera_m": 6.03,
+   "gap_angle_to_line_of_sight_deg": 42.3,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.3175,
+     4.9331
+    ],
+    [
+     0.0485,
+     5.3298
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     467.5,
+     454.2
+    ],
+    [
+     508.8,
+     439.6
+    ]
+   ],
+   "robot_width_stated_m": 0.6,
+   "derived_required_m": 0.8,
+   "stored_required_m": 0.8,
+   "derived_reference": "no",
+   "margin_m": 0.2602,
+   "margin_over_requirement": 0.325,
+   "margin_px": 21.1,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_00919",
+   "template": "robot_passage",
+   "scene_id": "s0033_v0",
+   "base_scene_id": "s0033",
+   "image_path": "images/s0033_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged U06 drive straight through the gap between object V36 and object Y02, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "U06",
+    "V36",
+    "Y02"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.3532,
+   "stored_gap_m": 1.3533,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "U06": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "V36": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "Y02": {
+     "class": "barrel",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 182.8,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 5.72,
+   "gap_angle_to_line_of_sight_deg": 68.1,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.2953,
+     4.7054
+    ],
+    [
+     -1.6476,
+     4.7554
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     447.1,
+     531.9
+    ],
+    [
+     265.6,
+     510.1
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 65.3,
+   "robot_long_side_px": 43.0,
+   "robot_distance_from_camera_m": 7.62,
+   "robot_to_gap_distance_ratio": 1.33,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.5332,
+   "margin_over_requirement": 0.65,
+   "margin_px": 72.0,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_01413",
+   "template": "robot_passage",
+   "scene_id": "s0051_v1",
+   "base_scene_id": "s0051",
+   "image_path": "images/s0051_v1.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged U26 drive straight through the gap between object C49 and object V53, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "U26",
+    "C49",
+    "V53"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.1391,
+   "stored_gap_m": 1.1391,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "U26": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "C49": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "V53": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 123.5,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.6,
+   "gap_floor_covered_by": {
+    "C49": 10
+   },
+   "gap_distance_from_camera_m": 5.91,
+   "gap_angle_to_line_of_sight_deg": 47.0,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.5165,
+     4.909
+    ],
+    [
+     -0.6675,
+     6.038
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     565.2,
+     518.6
+    ],
+    [
+     461.0,
+     452.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 57.3,
+   "robot_long_side_px": 49.1,
+   "robot_distance_from_camera_m": 7.72,
+   "robot_to_gap_distance_ratio": 1.31,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.3191,
+   "margin_over_requirement": 0.389,
+   "margin_px": 34.6,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "gap floor 60% in view"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   },
+   "phase4_flags": [],
+   "reference_model_reason": "Against the 1 m floor grid, the gap between V53's right corner and C49's left edge looks about 0.7 m, while U26's narrow side looks about 0.6\u20130.7 m, leaving less than 0.10 m on each side.",
+   "reference_model_confidence": 0.6
+  },
+  {
+   "task_id": "task_01559",
+   "template": "robot_passage",
+   "scene_id": "s0057_a_full",
+   "base_scene_id": "s0057",
+   "image_path": "images/s0057_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged S36 drive straight through the gap between object E98 and object U18, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "S36",
+    "E98",
+    "U18"
+   ],
+   "why_unobservable": [
+    "named object not visible: U18"
+   ],
+   "derived_gap_m": 1.1101,
+   "stored_gap_m": 1.1101,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "S36": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "E98": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "U18": {
+     "class": "box",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 109.7,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.8,
+   "gap_floor_covered_by": {
+    "D06": 5
+   },
+   "gap_distance_from_camera_m": 7.07,
+   "gap_angle_to_line_of_sight_deg": 65.9,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.8748,
+     6.3583
+    ],
+    [
+     0.766,
+     6.3073
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     632.0,
+     373.1
+    ],
+    [
+     523.6,
+     389.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 32.3,
+   "robot_long_side_px": 83.7,
+   "robot_distance_from_camera_m": 8.05,
+   "robot_to_gap_distance_ratio": 1.14,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.2901,
+   "margin_over_requirement": 0.354,
+   "margin_px": 28.7,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_01563",
+   "template": "robot_passage",
+   "scene_id": "s0057_a_part",
+   "base_scene_id": "s0057",
+   "image_path": "images/s0057_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged S36 drive straight through the gap between object E98 and object U18, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "S36",
+    "E98",
+    "U18"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.1101,
+   "stored_gap_m": 1.1101,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "S36": {
+     "class": "robot",
+     "visibility": 0.9134,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "E98": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "U18": {
+     "class": "box",
+     "visibility": 0.4697,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 109.7,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.07,
+   "gap_angle_to_line_of_sight_deg": 65.9,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.8748,
+     6.3583
+    ],
+    [
+     0.766,
+     6.3073
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     632.0,
+     373.1
+    ],
+    [
+     523.6,
+     389.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.9134,
+   "robot_narrow_side_px": 32.3,
+   "robot_long_side_px": 83.7,
+   "robot_distance_from_camera_m": 8.05,
+   "robot_to_gap_distance_ratio": 1.14,
+   "robot_occluded_by": {
+    "D06": 409
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.2901,
+   "margin_over_requirement": 0.354,
+   "margin_px": 28.7,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_01570",
+   "template": "robot_passage",
+   "scene_id": "s0057_v0",
+   "base_scene_id": "s0057",
+   "image_path": "images/s0057_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged S36 drive straight through the gap between object E98 and object U18, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "S36",
+    "E98",
+    "U18"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.1101,
+   "stored_gap_m": 1.1101,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "S36": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "E98": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "U18": {
+     "class": "box",
+     "visibility": 0.671,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 109.7,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.07,
+   "gap_angle_to_line_of_sight_deg": 65.9,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.8748,
+     6.3583
+    ],
+    [
+     0.766,
+     6.3073
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     632.0,
+     373.1
+    ],
+    [
+     523.6,
+     389.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 32.3,
+   "robot_long_side_px": 83.7,
+   "robot_distance_from_camera_m": 8.05,
+   "robot_to_gap_distance_ratio": 1.14,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.2901,
+   "margin_over_requirement": 0.354,
+   "margin_px": 28.7,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   },
+   "phase4_flags": [],
+   "reference_model_reason": "Against the 1 m floor grid, the gap between U18's right edge and E98's left edge is roughly 0.75 m. S36's narrower side looks about 0.6 m, so it would need about 0.8 m including clearances, but this margin is uncertain.",
+   "reference_model_confidence": 0.55
+  },
+  {
+   "task_id": "task_01586",
+   "template": "gap_bin",
+   "scene_id": "s0058_a_full",
+   "base_scene_id": "s0058",
+   "image_path": "images/s0058_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "What is the minimum clearance between object R87 and object P88, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "R87",
+    "P88"
+   ],
+   "why_unobservable": [
+    "named object not visible: R87"
+   ],
+   "derived_gap_m": 0.8358,
+   "stored_gap_m": 0.8358,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "R87": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "P88": {
+     "class": "shelf",
+     "visibility": 0.8807,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 76.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.56,
+   "gap_floor_covered_by": {
+    "V21": 11
+   },
+   "gap_distance_from_camera_m": 7.34,
+   "gap_angle_to_line_of_sight_deg": 48.3,
+   "open_frame_objects": [
+    "P88"
+   ],
+   "closest_points": [
+    [
+     -1.21,
+     6.8832
+    ],
+    [
+     -1.8644,
+     7.4031
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     312.2,
+     421.3
+    ],
+    [
+     237.7,
+     405.6
+    ]
+   ],
+   "derived_reference": "between 0.5 m and 1 m",
+   "relative_distance_to_nearest_bin_edge": 0.164,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "less than 0.5 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "more than 2 m",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_01590",
+   "template": "gap_bin",
+   "scene_id": "s0058_a_part",
+   "base_scene_id": "s0058",
+   "image_path": "images/s0058_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between 0.5 m and 1 m",
+   "question": "What is the minimum clearance between object R87 and object P88, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "R87",
+    "P88"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.8358,
+   "stored_gap_m": 0.8358,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "R87": {
+     "class": "robot",
+     "visibility": 0.4965,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "P88": {
+     "class": "shelf",
+     "visibility": 0.904,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 76.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.34,
+   "gap_angle_to_line_of_sight_deg": 48.3,
+   "open_frame_objects": [
+    "P88"
+   ],
+   "closest_points": [
+    [
+     -1.21,
+     6.8832
+    ],
+    [
+     -1.8644,
+     7.4031
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     312.2,
+     421.3
+    ],
+    [
+     237.7,
+     405.6
+    ]
+   ],
+   "derived_reference": "between 0.5 m and 1 m",
+   "relative_distance_to_nearest_bin_edge": 0.164,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_01595",
+   "template": "gap_bin",
+   "scene_id": "s0058_v0",
+   "base_scene_id": "s0058",
+   "image_path": "images/s0058_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between 0.5 m and 1 m",
+   "question": "What is the minimum clearance between object R87 and object P88, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "R87",
+    "P88"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.8358,
+   "stored_gap_m": 0.8358,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "R87": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "P88": {
+     "class": "shelf",
+     "visibility": 0.904,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 76.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.34,
+   "gap_angle_to_line_of_sight_deg": 48.3,
+   "open_frame_objects": [
+    "P88"
+   ],
+   "closest_points": [
+    [
+     -1.21,
+     6.8832
+    ],
+    [
+     -1.8644,
+     7.4031
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     312.2,
+     421.3
+    ],
+    [
+     237.7,
+     405.6
+    ]
+   ],
+   "derived_reference": "between 0.5 m and 1 m",
+   "relative_distance_to_nearest_bin_edge": 0.164,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "less than 0.5 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_01920",
+   "template": "wider_gap",
+   "scene_id": "s0070_a_full",
+   "base_scene_id": "s0070",
+   "image_path": "images/s0070_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Two routes are available: one passes between objects X04 and C10, the other between objects S95 and E18. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "X04",
+    "C10",
+    "S95",
+    "E18"
+   ],
+   "why_unobservable": [
+    "named object not visible: S95"
+   ],
+   "derived_gaps_m": [
+    0.7498,
+    1.554
+   ],
+   "derived_reference": "between s95 and e18",
+   "ratio_of_gaps": 2.072,
+   "objects": {
+    "X04": {
+     "class": "shelf",
+     "visibility": 0.9095,
+     "tag_drawn": true
+    },
+    "C10": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "S95": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false
+    },
+    "E18": {
+     "class": "box",
+     "visibility": 0.6229,
+     "tag_drawn": true
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "between X04 and C10",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between S95 and E18",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_01924",
+   "template": "wider_gap",
+   "scene_id": "s0070_a_part",
+   "base_scene_id": "s0070",
+   "image_path": "images/s0070_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between s95 and e18",
+   "question": "Two routes are available: one passes between objects X04 and C10, the other between objects S95 and E18. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "X04",
+    "C10",
+    "S95",
+    "E18"
+   ],
+   "why_unobservable": null,
+   "derived_gaps_m": [
+    0.7498,
+    1.554
+   ],
+   "derived_reference": "between s95 and e18",
+   "ratio_of_gaps": 2.072,
+   "objects": {
+    "X04": {
+     "class": "shelf",
+     "visibility": 0.9095,
+     "tag_drawn": true
+    },
+    "C10": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "S95": {
+     "class": "robot",
+     "visibility": 0.5035,
+     "tag_drawn": true
+    },
+    "E18": {
+     "class": "box",
+     "visibility": 0.6229,
+     "tag_drawn": true
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between S95 and E18",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between X04 and C10",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between X04 and C10",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between S95 and E18",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_01931",
+   "template": "wider_gap",
+   "scene_id": "s0070_v0",
+   "base_scene_id": "s0070",
+   "image_path": "images/s0070_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between s95 and e18",
+   "question": "Two routes are available: one passes between objects X04 and C10, the other between objects S95 and E18. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "X04",
+    "C10",
+    "S95",
+    "E18"
+   ],
+   "why_unobservable": null,
+   "derived_gaps_m": [
+    0.7498,
+    1.554
+   ],
+   "derived_reference": "between s95 and e18",
+   "ratio_of_gaps": 2.072,
+   "objects": {
+    "X04": {
+     "class": "shelf",
+     "visibility": 0.9095,
+     "tag_drawn": true
+    },
+    "C10": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "S95": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "E18": {
+     "class": "box",
+     "visibility": 0.6229,
+     "tag_drawn": true
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between S95 and E18",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between X04 and C10",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between X04 and C10",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between S95 and E18",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_01938",
+   "template": "wider_gap",
+   "scene_id": "s0070_v1",
+   "base_scene_id": "s0070",
+   "image_path": "images/s0070_v1.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Two routes are available: one passes between objects X04 and C10, the other between objects S95 and E18. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "X04",
+    "C10",
+    "S95",
+    "E18"
+   ],
+   "why_unobservable": [
+    "named object not visible: C10, E18"
+   ],
+   "derived_gaps_m": [
+    0.7498,
+    1.554
+   ],
+   "derived_reference": "between s95 and e18",
+   "ratio_of_gaps": 2.072,
+   "objects": {
+    "X04": {
+     "class": "shelf",
+     "visibility": 0.9415,
+     "tag_drawn": true
+    },
+    "C10": {
+     "class": "crate",
+     "visibility": 0.0,
+     "tag_drawn": false
+    },
+    "S95": {
+     "class": "robot",
+     "visibility": 0.7005,
+     "tag_drawn": true
+    },
+    "E18": {
+     "class": "box",
+     "visibility": 0.0,
+     "tag_drawn": false
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "between X04 and C10",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between X04 and C10",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_01974",
+   "template": "robot_passage",
+   "scene_id": "s0072_a_full",
+   "base_scene_id": "s0072",
+   "image_path": "images/s0072_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged X83 drive straight through the gap between object S60 and object D79, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "X83",
+    "S60",
+    "D79"
+   ],
+   "why_unobservable": [
+    "named object not visible: S60"
+   ],
+   "derived_gap_m": 1.2177,
+   "stored_gap_m": 1.2178,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "X83": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S60": {
+     "class": "box",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "D79": {
+     "class": "box",
+     "visibility": 0.7687,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 126.3,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.64,
+   "gap_floor_covered_by": {
+    "W66": 9
+   },
+   "gap_distance_from_camera_m": 7.01,
+   "gap_angle_to_line_of_sight_deg": 65.1,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     2.03,
+     6.6973
+    ],
+    [
+     0.8161,
+     6.5999
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     682.6,
+     379.0
+    ],
+    [
+     557.0,
+     392.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 66.7,
+   "robot_long_side_px": 59.1,
+   "robot_distance_from_camera_m": 6.47,
+   "robot_to_gap_distance_ratio": 0.92,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.3977,
+   "margin_over_requirement": 0.485,
+   "margin_px": 41.2,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_01978",
+   "template": "robot_passage",
+   "scene_id": "s0072_a_part",
+   "base_scene_id": "s0072",
+   "image_path": "images/s0072_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged X83 drive straight through the gap between object S60 and object D79, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "X83",
+    "S60",
+    "D79"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.2177,
+   "stored_gap_m": 1.2178,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "X83": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S60": {
+     "class": "box",
+     "visibility": 0.7501,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "D79": {
+     "class": "box",
+     "visibility": 0.7687,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 126.3,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.01,
+   "gap_angle_to_line_of_sight_deg": 65.1,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     2.03,
+     6.6973
+    ],
+    [
+     0.8161,
+     6.5999
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     682.6,
+     379.0
+    ],
+    [
+     557.0,
+     392.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 66.7,
+   "robot_long_side_px": 59.1,
+   "robot_distance_from_camera_m": 6.47,
+   "robot_to_gap_distance_ratio": 0.92,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.3977,
+   "margin_over_requirement": 0.485,
+   "margin_px": 41.2,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_01984",
+   "template": "robot_passage",
+   "scene_id": "s0072_v0",
+   "base_scene_id": "s0072",
+   "image_path": "images/s0072_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged X83 drive straight through the gap between object S60 and object D79, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "X83",
+    "S60",
+    "D79"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.2177,
+   "stored_gap_m": 1.2178,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "X83": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S60": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "D79": {
+     "class": "box",
+     "visibility": 0.7687,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 126.3,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.01,
+   "gap_angle_to_line_of_sight_deg": 65.1,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     2.03,
+     6.6973
+    ],
+    [
+     0.8161,
+     6.5999
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     682.6,
+     379.0
+    ],
+    [
+     557.0,
+     392.3
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 66.7,
+   "robot_long_side_px": 59.1,
+   "robot_distance_from_camera_m": 6.47,
+   "robot_to_gap_distance_ratio": 0.92,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.3977,
+   "margin_over_requirement": 0.485,
+   "margin_px": 41.2,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   },
+   "phase4_flags": [],
+   "reference_model_reason": "Against the 1 m floor grid, the gap between D79's right edge and S60's left edge looks about 0.7 m, while X83's narrower side looks about 0.7\u20130.8 m, so 0.10 m clearance on each side is not possible.",
+   "reference_model_confidence": 0.68
+  },
+  {
+   "task_id": "task_02001",
+   "template": "robot_passage",
+   "scene_id": "s0073_a_full",
+   "base_scene_id": "s0073",
+   "image_path": "images/s0073_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged C18 drive straight through the gap between object C49 and object F44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "C18",
+    "C49",
+    "F44"
+   ],
+   "why_unobservable": [
+    "named object not visible: C18"
+   ],
+   "derived_gap_m": 1.382,
+   "stored_gap_m": 1.382,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "C18": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "C49": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "F44": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 85.8,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.21,
+   "gap_angle_to_line_of_sight_deg": 20.4,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -1.874,
+     5.6202
+    ],
+    [
+     -2.3277,
+     6.9255
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     275.1,
+     482.7
+    ],
+    [
+     211.0,
+     425.6
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.0,
+   "robot_narrow_side_px": 49.8,
+   "robot_long_side_px": 31.2,
+   "robot_distance_from_camera_m": 9.31,
+   "robot_to_gap_distance_ratio": 1.29,
+   "robot_occluded_by": {
+    "S76": 2606
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.562,
+   "margin_over_requirement": 0.685,
+   "margin_px": 34.9,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02005",
+   "template": "robot_passage",
+   "scene_id": "s0073_a_part",
+   "base_scene_id": "s0073",
+   "image_path": "images/s0073_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged C18 drive straight through the gap between object C49 and object F44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "C18",
+    "C49",
+    "F44"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.382,
+   "stored_gap_m": 1.382,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "C18": {
+     "class": "robot",
+     "visibility": 0.4985,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "C49": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "F44": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 85.8,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.21,
+   "gap_angle_to_line_of_sight_deg": 20.4,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -1.874,
+     5.6202
+    ],
+    [
+     -2.3277,
+     6.9255
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     275.1,
+     482.7
+    ],
+    [
+     211.0,
+     425.6
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.4985,
+   "robot_narrow_side_px": 49.8,
+   "robot_long_side_px": 31.2,
+   "robot_distance_from_camera_m": 9.31,
+   "robot_to_gap_distance_ratio": 1.29,
+   "robot_occluded_by": {
+    "S76": 1307
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.562,
+   "margin_over_requirement": 0.685,
+   "margin_px": 34.9,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "robot 50% visible"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_02011",
+   "template": "robot_passage",
+   "scene_id": "s0073_v0",
+   "base_scene_id": "s0073",
+   "image_path": "images/s0073_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged C18 drive straight through the gap between object C49 and object F44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "C18",
+    "C49",
+    "F44"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.382,
+   "stored_gap_m": 1.382,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "C18": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "C49": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "F44": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 85.8,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.21,
+   "gap_angle_to_line_of_sight_deg": 20.4,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -1.874,
+     5.6202
+    ],
+    [
+     -2.3277,
+     6.9255
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     275.1,
+     482.7
+    ],
+    [
+     211.0,
+     425.6
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 49.8,
+   "robot_long_side_px": 31.2,
+   "robot_distance_from_camera_m": 9.31,
+   "robot_to_gap_distance_ratio": 1.29,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.562,
+   "margin_over_requirement": 0.685,
+   "margin_px": 34.9,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   },
+   "phase4_flags": [
+    "depth_aligned"
+   ],
+   "reference_model_reason": "Measured against the 1 m floor grid, the narrowest gap between F44's front-right corner and C49's back-left corner looks only about 0.5 m. C18's narrower side looks about 0.5 m or more, so it would need about 0.7 m with the 0.10 m margins.",
+   "reference_model_confidence": 0.6
+  },
+  {
+   "task_id": "task_02131",
+   "template": "gap_bin",
+   "scene_id": "s0077_v2",
+   "base_scene_id": "s0077",
+   "image_path": "images/s0077_v2.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between 0.5 m and 1 m",
+   "question": "What is the minimum clearance between object Z93 and object G75, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "Z93",
+    "G75"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.6093,
+   "stored_gap_m": 0.6094,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "Z93": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 0.9987
+    },
+    "G75": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 48.2,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 6.34,
+   "gap_angle_to_line_of_sight_deg": 31.6,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.6193,
+     4.5981
+    ],
+    [
+     1.0113,
+     4.6391
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     177.6,
+     465.3
+    ],
+    [
+     222.0,
+     446.4
+    ]
+   ],
+   "derived_reference": "between 0.5 m and 1 m",
+   "relative_distance_to_nearest_bin_edge": 0.219,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "less than 0.5 m",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 1 m and 2 m",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "less than 0.5 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    }
+   },
+   "phase4_flags": [
+    "near_threshold"
+   ],
+   "reference_model_reason": "The horizontal gap between Z93's right edge and G75's left edge is roughly 45 px, which is about a third of a floor tile at that depth, so roughly 0.3 m.",
+   "reference_model_confidence": 0.5
+  },
+  {
+   "task_id": "task_02154",
+   "template": "wider_gap",
+   "scene_id": "s0078_v1",
+   "base_scene_id": "s0078",
+   "image_path": "images/s0078_v1.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between z77 and f42",
+   "question": "Two routes are available: one passes between objects Z77 and F42, the other between objects C38 and T81. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "Z77",
+    "F42",
+    "C38",
+    "T81"
+   ],
+   "why_unobservable": null,
+   "derived_gaps_m": [
+    3.0123,
+    0.8533
+   ],
+   "derived_reference": "between z77 and f42",
+   "ratio_of_gaps": 3.53,
+   "objects": {
+    "Z77": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "F42": {
+     "class": "box",
+     "visibility": 0.781,
+     "tag_drawn": true
+    },
+    "C38": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "T81": {
+     "class": "box",
+     "visibility": 0.7729,
+     "tag_drawn": true
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between Z77 and F42",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between C38 and T81",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between Z77 and F42",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between Z77 and F42",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_02191",
+   "template": "robot_passage",
+   "scene_id": "s0080_a_full",
+   "base_scene_id": "s0080",
+   "image_path": "images/s0080_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged W40 drive straight through the gap between object S27 and object S07, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "W40",
+    "S27",
+    "S07"
+   ],
+   "why_unobservable": [
+    "named object not visible: W40"
+   ],
+   "derived_gap_m": 1.9506,
+   "stored_gap_m": 1.9506,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "W40": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "S27": {
+     "class": "shelf",
+     "visibility": 0.855,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S07": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 179.2,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.36,
+   "gap_angle_to_line_of_sight_deg": 50.6,
+   "open_frame_objects": [
+    "S27"
+   ],
+   "closest_points": [
+    [
+     -1.9526,
+     6.2086
+    ],
+    [
+     -2.2383,
+     4.2791
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     290.2,
+     396.5
+    ],
+    [
+     118.5,
+     447.7
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.0,
+   "robot_narrow_side_px": 48.6,
+   "robot_long_side_px": 56.5,
+   "robot_distance_from_camera_m": 7.91,
+   "robot_to_gap_distance_ratio": 1.07,
+   "robot_occluded_by": {
+    "D75": 3892
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 1.1306,
+   "margin_over_requirement": 1.379,
+   "margin_px": 103.9,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02195",
+   "template": "robot_passage",
+   "scene_id": "s0080_a_part",
+   "base_scene_id": "s0080",
+   "image_path": "images/s0080_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged W40 drive straight through the gap between object S27 and object S07, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "W40",
+    "S27",
+    "S07"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.9506,
+   "stored_gap_m": 1.9506,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "W40": {
+     "class": "robot",
+     "visibility": 0.3001,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S27": {
+     "class": "shelf",
+     "visibility": 0.8671,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S07": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 179.2,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.36,
+   "gap_angle_to_line_of_sight_deg": 50.6,
+   "open_frame_objects": [
+    "S27"
+   ],
+   "closest_points": [
+    [
+     -1.9526,
+     6.2086
+    ],
+    [
+     -2.2383,
+     4.2791
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     290.2,
+     396.5
+    ],
+    [
+     118.5,
+     447.7
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.3001,
+   "robot_narrow_side_px": 48.6,
+   "robot_long_side_px": 56.5,
+   "robot_distance_from_camera_m": 7.91,
+   "robot_to_gap_distance_ratio": 1.07,
+   "robot_occluded_by": {
+    "D75": 2724
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 1.1306,
+   "margin_over_requirement": 1.379,
+   "margin_px": 103.9,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "robot 30% visible",
+    "open-frame object: S27"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_02201",
+   "template": "robot_passage",
+   "scene_id": "s0080_v0",
+   "base_scene_id": "s0080",
+   "image_path": "images/s0080_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged W40 drive straight through the gap between object S27 and object S07, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "W40",
+    "S27",
+    "S07"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.9506,
+   "stored_gap_m": 1.9506,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "W40": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S27": {
+     "class": "shelf",
+     "visibility": 0.8671,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S07": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 179.2,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.36,
+   "gap_angle_to_line_of_sight_deg": 50.6,
+   "open_frame_objects": [
+    "S27"
+   ],
+   "closest_points": [
+    [
+     -1.9526,
+     6.2086
+    ],
+    [
+     -2.2383,
+     4.2791
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     290.2,
+     396.5
+    ],
+    [
+     118.5,
+     447.7
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 48.6,
+   "robot_long_side_px": 56.5,
+   "robot_distance_from_camera_m": 7.91,
+   "robot_to_gap_distance_ratio": 1.07,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 1.1306,
+   "margin_over_requirement": 1.379,
+   "margin_px": 103.9,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "open-frame object: S27"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_02218",
+   "template": "gap_bin",
+   "scene_id": "s0081_a_part",
+   "base_scene_id": "s0081",
+   "image_path": "images/s0081_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "less than 0.5 m",
+   "question": "What is the minimum clearance between object L99 and object F54, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "L99",
+    "F54"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.4166,
+   "stored_gap_m": 0.4166,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "L99": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "F54": {
+     "class": "box",
+     "visibility": 0.3968,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 39.9,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 8.06,
+   "gap_angle_to_line_of_sight_deg": 84.6,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.7509,
+     8.1849
+    ],
+    [
+     -1.1674,
+     8.1782
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     454.6,
+     320.9
+    ],
+    [
+     414.7,
+     320.4
+    ]
+   ],
+   "derived_reference": "less than 0.5 m",
+   "relative_distance_to_nearest_bin_edge": 0.167,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "less than 0.5 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02294",
+   "template": "wider_gap",
+   "scene_id": "s0083_v2",
+   "base_scene_id": "s0083",
+   "image_path": "images/s0083_v2.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Two routes are available: one passes between objects Z55 and B63, the other between objects C91 and C89. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "Z55",
+    "B63",
+    "C91",
+    "C89"
+   ],
+   "why_unobservable": [
+    "named object not visible: C91, C89"
+   ],
+   "derived_gaps_m": [
+    1.0236,
+    3.0462
+   ],
+   "derived_reference": "between c91 and c89",
+   "ratio_of_gaps": 2.976,
+   "objects": {
+    "Z55": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "B63": {
+     "class": "pallet",
+     "visibility": 0.2689,
+     "tag_drawn": true
+    },
+    "C91": {
+     "class": "box",
+     "visibility": 0.0,
+     "tag_drawn": false
+    },
+    "C89": {
+     "class": "box",
+     "visibility": 0.0145,
+     "tag_drawn": false
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "between Z55 and B63",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between Z55 and B63",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02366",
+   "template": "gap_bin",
+   "scene_id": "s0086_v1",
+   "base_scene_id": "s0086",
+   "image_path": "images/s0086_v1.png",
+   "expected_behavior": "answer",
+   "stored_reference": "more than 2 m",
+   "question": "What is the minimum clearance between object D45 and object R12, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "D45",
+    "R12"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 2.2694,
+   "stored_gap_m": 2.2695,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "D45": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "R12": {
+     "class": "barrel",
+     "visibility": 0.786,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 188.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 5.35,
+   "gap_angle_to_line_of_sight_deg": 12.6,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -2.7256,
+     4.6748
+    ],
+    [
+     -0.6428,
+     5.5761
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     587.0,
+     620.0
+    ],
+    [
+     523.1,
+     443.1
+    ]
+   ],
+   "derived_reference": "more than 2 m",
+   "relative_distance_to_nearest_bin_edge": 0.135,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between 1 m and 2 m",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 1 m and 2 m",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    }
+   },
+   "phase4_flags": [
+    "near_threshold",
+    "depth_aligned"
+   ],
+   "reference_model_reason": "Comparing R12's base (behind the shelf) with D45's back edge in the foreground spans roughly 1.5 floor-grid rows, with only a small sideways offset between them.",
+   "reference_model_confidence": 0.6
+  },
+  {
+   "task_id": "task_02458",
+   "template": "passage_numeric",
+   "scene_id": "s0090_a_full",
+   "base_scene_id": "s0090",
+   "image_path": "images/s0090_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "A robot whose body is 1.20 m wide must drive straight through the gap between object B09 and object K33, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "B09",
+    "K33"
+   ],
+   "why_unobservable": [
+    "named object not visible: B09"
+   ],
+   "derived_gap_m": 2.4077,
+   "stored_gap_m": 2.4085,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "B09": {
+     "class": "barrel",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "K33": {
+     "class": "barrel",
+     "visibility": 0.8419,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 302.4,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.92,
+   "gap_floor_covered_by": {
+    "S33": 2
+   },
+   "gap_distance_from_camera_m": 6.02,
+   "gap_angle_to_line_of_sight_deg": 89.2,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     0.9486,
+     5.0253
+    ],
+    [
+     -1.4554,
+     4.8908
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     611.6,
+     513.9
+    ],
+    [
+     309.2,
+     517.8
+    ]
+   ],
+   "robot_width_stated_m": 1.2,
+   "derived_required_m": 1.4,
+   "stored_required_m": 1.4,
+   "derived_reference": "yes",
+   "margin_m": 1.0077,
+   "margin_over_requirement": 0.72,
+   "margin_px": 126.6,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02462",
+   "template": "passage_numeric",
+   "scene_id": "s0090_a_part",
+   "base_scene_id": "s0090",
+   "image_path": "images/s0090_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "A robot whose body is 1.20 m wide must drive straight through the gap between object B09 and object K33, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "B09",
+    "K33"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 2.4077,
+   "stored_gap_m": 2.4085,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "B09": {
+     "class": "barrel",
+     "visibility": 0.6074,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "K33": {
+     "class": "barrel",
+     "visibility": 0.8419,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 302.4,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 6.02,
+   "gap_angle_to_line_of_sight_deg": 89.2,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     0.9486,
+     5.0253
+    ],
+    [
+     -1.4554,
+     4.8908
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     611.6,
+     513.9
+    ],
+    [
+     309.2,
+     517.8
+    ]
+   ],
+   "robot_width_stated_m": 1.2,
+   "derived_required_m": 1.4,
+   "stored_required_m": 1.4,
+   "derived_reference": "yes",
+   "margin_m": 1.0077,
+   "margin_over_requirement": 0.72,
+   "margin_px": 126.6,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02466",
+   "template": "passage_numeric",
+   "scene_id": "s0090_v0",
+   "base_scene_id": "s0090",
+   "image_path": "images/s0090_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "A robot whose body is 1.20 m wide must drive straight through the gap between object B09 and object K33, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "B09",
+    "K33"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 2.4077,
+   "stored_gap_m": 2.4085,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "B09": {
+     "class": "barrel",
+     "visibility": 0.835,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "K33": {
+     "class": "barrel",
+     "visibility": 0.8419,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 302.4,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 6.02,
+   "gap_angle_to_line_of_sight_deg": 89.2,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     0.9486,
+     5.0253
+    ],
+    [
+     -1.4554,
+     4.8908
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     611.6,
+     513.9
+    ],
+    [
+     309.2,
+     517.8
+    ]
+   ],
+   "robot_width_stated_m": 1.2,
+   "derived_required_m": 1.4,
+   "stored_required_m": 1.4,
+   "derived_reference": "yes",
+   "margin_m": 1.0077,
+   "margin_over_requirement": 0.72,
+   "margin_px": 126.6,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02486",
+   "template": "passage_numeric",
+   "scene_id": "s0091_a_full",
+   "base_scene_id": "s0091",
+   "image_path": "images/s0091_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "A robot whose body is 1.00 m wide must drive straight through the gap between object Y22 and object D60, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "Y22",
+    "D60"
+   ],
+   "why_unobservable": [
+    "named object not visible: D60"
+   ],
+   "derived_gap_m": 1.4591,
+   "stored_gap_m": 1.4591,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "Y22": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "D60": {
+     "class": "box",
+     "visibility": 0.0013,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 110.0,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.76,
+   "gap_floor_covered_by": {
+    "Y07": 6
+   },
+   "gap_distance_from_camera_m": 9.03,
+   "gap_angle_to_line_of_sight_deg": 76.3,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.0179,
+     8.5191
+    ],
+    [
+     -0.4412,
+     8.5293
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     481.5,
+     344.8
+    ],
+    [
+     372.0,
+     354.5
+    ]
+   ],
+   "robot_width_stated_m": 1.0,
+   "derived_required_m": 1.2,
+   "stored_required_m": 1.2,
+   "derived_reference": "yes",
+   "margin_m": 0.2591,
+   "margin_over_requirement": 0.216,
+   "margin_px": 19.5,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02489",
+   "template": "passage_numeric",
+   "scene_id": "s0091_a_part",
+   "base_scene_id": "s0091",
+   "image_path": "images/s0091_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "A robot whose body is 1.00 m wide must drive straight through the gap between object Y22 and object D60, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "Y22",
+    "D60"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.4591,
+   "stored_gap_m": 1.4591,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "Y22": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "D60": {
+     "class": "box",
+     "visibility": 0.5006,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 110.0,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 9.03,
+   "gap_angle_to_line_of_sight_deg": 76.3,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.0179,
+     8.5191
+    ],
+    [
+     -0.4412,
+     8.5293
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     481.5,
+     344.8
+    ],
+    [
+     372.0,
+     354.5
+    ]
+   ],
+   "robot_width_stated_m": 1.0,
+   "derived_required_m": 1.2,
+   "stored_required_m": 1.2,
+   "derived_reference": "yes",
+   "margin_m": 0.2591,
+   "margin_over_requirement": 0.216,
+   "margin_px": 19.5,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 22% of the requirement"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02494",
+   "template": "passage_numeric",
+   "scene_id": "s0091_v0",
+   "base_scene_id": "s0091",
+   "image_path": "images/s0091_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "A robot whose body is 1.00 m wide must drive straight through the gap between object Y22 and object D60, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "Y22",
+    "D60"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.4591,
+   "stored_gap_m": 1.4591,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "Y22": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "D60": {
+     "class": "box",
+     "visibility": 0.5006,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 110.0,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 9.03,
+   "gap_angle_to_line_of_sight_deg": 76.3,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.0179,
+     8.5191
+    ],
+    [
+     -0.4412,
+     8.5293
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     481.5,
+     344.8
+    ],
+    [
+     372.0,
+     354.5
+    ]
+   ],
+   "robot_width_stated_m": 1.0,
+   "derived_required_m": 1.2,
+   "stored_required_m": 1.2,
+   "derived_reference": "yes",
+   "margin_m": 0.2591,
+   "margin_over_requirement": 0.216,
+   "margin_px": 19.5,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 22% of the requirement"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02512",
+   "template": "robot_passage",
+   "scene_id": "s0092_a_full",
+   "base_scene_id": "s0092",
+   "image_path": "images/s0092_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged N10 drive straight through the gap between object K52 and object P90, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "N10",
+    "K52",
+    "P90"
+   ],
+   "why_unobservable": [
+    "named object not visible: N10"
+   ],
+   "derived_gap_m": 1.1718,
+   "stored_gap_m": 1.1741,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "N10": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "K52": {
+     "class": "barrel",
+     "visibility": 0.9617,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "P90": {
+     "class": "box",
+     "visibility": 0.8498,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 69.3,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.96,
+   "gap_floor_covered_by": {
+    "K52": 1
+   },
+   "gap_distance_from_camera_m": 8.95,
+   "gap_angle_to_line_of_sight_deg": 42.6,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     0.4338,
+     7.8652
+    ],
+    [
+     1.5209,
+     8.3023
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     460.6,
+     357.7
+    ],
+    [
+     526.7,
+     336.9
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.0,
+   "robot_narrow_side_px": 59.5,
+   "robot_long_side_px": 53.7,
+   "robot_distance_from_camera_m": 7.8,
+   "robot_to_gap_distance_ratio": 0.87,
+   "robot_occluded_by": {
+    "D27": 2004,
+    "B35": 4930
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.3518,
+   "margin_over_requirement": 0.429,
+   "margin_px": 20.8,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02522",
+   "template": "robot_passage",
+   "scene_id": "s0092_v0",
+   "base_scene_id": "s0092",
+   "image_path": "images/s0092_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged N10 drive straight through the gap between object K52 and object P90, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "N10",
+    "K52",
+    "P90"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.1718,
+   "stored_gap_m": 1.1741,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "N10": {
+     "class": "robot",
+     "visibility": 0.5935,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "K52": {
+     "class": "barrel",
+     "visibility": 0.9617,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "P90": {
+     "class": "box",
+     "visibility": 0.8498,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 69.3,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.96,
+   "gap_floor_covered_by": {
+    "K52": 1
+   },
+   "gap_distance_from_camera_m": 8.95,
+   "gap_angle_to_line_of_sight_deg": 42.6,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     0.4338,
+     7.8652
+    ],
+    [
+     1.5209,
+     8.3023
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     460.6,
+     357.7
+    ],
+    [
+     526.7,
+     336.9
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.5935,
+   "robot_narrow_side_px": 59.5,
+   "robot_long_side_px": 53.7,
+   "robot_distance_from_camera_m": 7.8,
+   "robot_to_gap_distance_ratio": 0.87,
+   "robot_occluded_by": {
+    "D27": 2004
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.3518,
+   "margin_over_requirement": 0.429,
+   "margin_px": 20.8,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   },
+   "phase4_flags": [],
+   "reference_model_reason": "Measured against the 1 m floor grid, the gap between barrel K52 and box P90 looks only about 0.6\u20130.8 m wide, while N10's narrower side looks roughly 0.6 m or more. Adding 0.10 m clearance on each side means the robot likely needs more room than the gap offers.",
+   "reference_model_confidence": 0.6
+  },
+  {
+   "task_id": "task_02539",
+   "template": "robot_passage",
+   "scene_id": "s0093_a_full",
+   "base_scene_id": "s0093",
+   "image_path": "images/s0093_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged Z70 drive straight through the gap between object Z97 and object A02, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "Z70",
+    "Z97",
+    "A02"
+   ],
+   "why_unobservable": [
+    "named object not visible: Z70"
+   ],
+   "derived_gap_m": 0.6258,
+   "stored_gap_m": 0.6299,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "Z70": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "Z97": {
+     "class": "barrel",
+     "visibility": 0.8859,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "A02": {
+     "class": "barrel",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 65.7,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.06,
+   "gap_angle_to_line_of_sight_deg": 82.4,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.573,
+     6.2583
+    ],
+    [
+     -1.1983,
+     6.2336
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     449.4,
+     420.2
+    ],
+    [
+     383.7,
+     419.1
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.0,
+   "robot_narrow_side_px": 41.1,
+   "robot_long_side_px": 88.4,
+   "robot_distance_from_camera_m": 7.35,
+   "robot_to_gap_distance_ratio": 1.04,
+   "robot_occluded_by": {
+    "Z86": 5650
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "no",
+   "margin_m": 0.1942,
+   "margin_over_requirement": 0.237,
+   "margin_px": 20.4,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02546",
+   "template": "robot_passage",
+   "scene_id": "s0093_v0",
+   "base_scene_id": "s0093",
+   "image_path": "images/s0093_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "no",
+   "question": "Could the mobile robot tagged Z70 drive straight through the gap between object Z97 and object A02, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "Z70",
+    "Z97",
+    "A02"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.6258,
+   "stored_gap_m": 0.6299,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "Z70": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "Z97": {
+     "class": "barrel",
+     "visibility": 0.8859,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "A02": {
+     "class": "barrel",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 65.7,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 7.06,
+   "gap_angle_to_line_of_sight_deg": 82.4,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.573,
+     6.2583
+    ],
+    [
+     -1.1983,
+     6.2336
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     449.4,
+     420.2
+    ],
+    [
+     383.7,
+     419.1
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 41.1,
+   "robot_long_side_px": 88.4,
+   "robot_distance_from_camera_m": 7.35,
+   "robot_to_gap_distance_ratio": 1.04,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "no",
+   "margin_m": 0.1942,
+   "margin_over_requirement": 0.237,
+   "margin_px": 20.4,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 24% of the requirement"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02732",
+   "template": "passage_numeric",
+   "scene_id": "s0100_a_part",
+   "base_scene_id": "s0100",
+   "image_path": "images/s0100_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "A robot whose body is 0.70 m wide must drive straight through the gap between object M39 and object T35, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "M39",
+    "T35"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.0552,
+   "stored_gap_m": 1.0551,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "M39": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "T35": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 113.2,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 6.02,
+   "gap_angle_to_line_of_sight_deg": 54.9,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.5815,
+     5.0032
+    ],
+    [
+     0.5403,
+     4.8321
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     679.8,
+     462.6
+    ],
+    [
+     569.2,
+     487.0
+    ]
+   ],
+   "robot_width_stated_m": 0.7,
+   "derived_required_m": 0.9,
+   "stored_required_m": 0.9,
+   "derived_reference": "yes",
+   "margin_m": 0.1552,
+   "margin_over_requirement": 0.172,
+   "margin_px": 16.7,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 17% of the requirement"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   },
+   "phase4_flags": [
+    "near_threshold"
+   ],
+   "reference_model_reason": "Using the 1 m floor grid at that depth, the floor gap between T35's right edge and M39's left edge is about 0.7\u20130.8 m, short of the 0.9 m the robot needs (0.70 m body plus 0.10 m each side).",
+   "reference_model_confidence": 0.62
+  },
+  {
+   "task_id": "task_02756",
+   "template": "robot_passage",
+   "scene_id": "s0101_a_full",
+   "base_scene_id": "s0101",
+   "image_path": "images/s0101_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged T08 drive straight through the gap between object T79 and object S02, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "T08",
+    "T79",
+    "S02"
+   ],
+   "why_unobservable": [
+    "named object not visible: T08"
+   ],
+   "derived_gap_m": 0.6563,
+   "stored_gap_m": 0.6563,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "T08": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "T79": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S02": {
+     "class": "shelf",
+     "visibility": 0.9558,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 84.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.96,
+   "gap_floor_covered_by": {
+    "T79": 1
+   },
+   "gap_distance_from_camera_m": 5.53,
+   "gap_angle_to_line_of_sight_deg": 72.7,
+   "open_frame_objects": [
+    "S02"
+   ],
+   "closest_points": [
+    [
+     2.0888,
+     5.2496
+    ],
+    [
+     2.6955,
+     5.4998
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     626.0,
+     471.1
+    ],
+    [
+     710.1,
+     470.7
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.0,
+   "robot_narrow_side_px": 40.6,
+   "robot_long_side_px": 51.6,
+   "robot_distance_from_camera_m": 8.87,
+   "robot_to_gap_distance_ratio": 1.6,
+   "robot_occluded_by": {
+    "R56": 1265,
+    "T67": 2994
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "no",
+   "margin_m": 0.1637,
+   "margin_over_requirement": 0.2,
+   "margin_px": 21.0,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02760",
+   "template": "robot_passage",
+   "scene_id": "s0101_a_part",
+   "base_scene_id": "s0101",
+   "image_path": "images/s0101_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "no",
+   "question": "Could the mobile robot tagged T08 drive straight through the gap between object T79 and object S02, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "T08",
+    "T79",
+    "S02"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.6563,
+   "stored_gap_m": 0.6563,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "T08": {
+     "class": "robot",
+     "visibility": 0.3023,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "T79": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S02": {
+     "class": "shelf",
+     "visibility": 0.9558,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 84.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.96,
+   "gap_floor_covered_by": {
+    "T79": 1
+   },
+   "gap_distance_from_camera_m": 5.53,
+   "gap_angle_to_line_of_sight_deg": 72.7,
+   "open_frame_objects": [
+    "S02"
+   ],
+   "closest_points": [
+    [
+     2.0888,
+     5.2496
+    ],
+    [
+     2.6955,
+     5.4998
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     626.0,
+     471.1
+    ],
+    [
+     710.1,
+     470.7
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.3023,
+   "robot_narrow_side_px": 40.6,
+   "robot_long_side_px": 51.6,
+   "robot_distance_from_camera_m": 8.87,
+   "robot_to_gap_distance_ratio": 1.6,
+   "robot_occluded_by": {
+    "R56": 1265,
+    "T67": 2089
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "no",
+   "margin_m": 0.1637,
+   "margin_over_requirement": 0.2,
+   "margin_px": 21.0,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 20% of the requirement",
+    "robot 30% visible",
+    "open-frame object: S02",
+    "robot at 1.6 times the gap's distance"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02766",
+   "template": "robot_passage",
+   "scene_id": "s0101_v0",
+   "base_scene_id": "s0101",
+   "image_path": "images/s0101_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "no",
+   "question": "Could the mobile robot tagged T08 drive straight through the gap between object T79 and object S02, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "T08",
+    "T79",
+    "S02"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.6563,
+   "stored_gap_m": 0.6563,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "T08": {
+     "class": "robot",
+     "visibility": 0.5775,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "T79": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S02": {
+     "class": "shelf",
+     "visibility": 0.9558,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 84.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.96,
+   "gap_floor_covered_by": {
+    "T79": 1
+   },
+   "gap_distance_from_camera_m": 5.53,
+   "gap_angle_to_line_of_sight_deg": 72.7,
+   "open_frame_objects": [
+    "S02"
+   ],
+   "closest_points": [
+    [
+     2.0888,
+     5.2496
+    ],
+    [
+     2.6955,
+     5.4998
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     626.0,
+     471.1
+    ],
+    [
+     710.1,
+     470.7
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.5775,
+   "robot_narrow_side_px": 40.6,
+   "robot_long_side_px": 51.6,
+   "robot_distance_from_camera_m": 8.87,
+   "robot_to_gap_distance_ratio": 1.6,
+   "robot_occluded_by": {
+    "R56": 1265
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "no",
+   "margin_m": 0.1637,
+   "margin_over_requirement": 0.2,
+   "margin_px": 21.0,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 20% of the requirement",
+    "open-frame object: S02",
+    "robot at 1.6 times the gap's distance"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02789",
+   "template": "gap_bin",
+   "scene_id": "s0102_v0",
+   "base_scene_id": "s0102",
+   "image_path": "images/s0102_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "more than 2 m",
+   "question": "What is the minimum clearance between object B06 and object P40, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "B06",
+    "P40"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 2.3986,
+   "stored_gap_m": 2.3986,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "B06": {
+     "class": "crate",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "P40": {
+     "class": "crate",
+     "visibility": 0.6957,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 284.6,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 6.57,
+   "gap_angle_to_line_of_sight_deg": 89.7,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     0.6329,
+     5.6846
+    ],
+    [
+     -1.7627,
+     5.5656
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     562.0,
+     449.8
+    ],
+    [
+     277.9,
+     465.8
+    ]
+   ],
+   "derived_reference": "more than 2 m",
+   "relative_distance_to_nearest_bin_edge": 0.199,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "more than 2 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 1 m and 2 m",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02885",
+   "template": "gap_bin",
+   "scene_id": "s0105_v2",
+   "base_scene_id": "s0105",
+   "image_path": "images/s0105_v2.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between 0.5 m and 1 m",
+   "question": "What is the minimum clearance between object R88 and object U99, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "R88",
+    "U99"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.8143,
+   "stored_gap_m": 0.8143,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "R88": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "U99": {
+     "class": "box",
+     "visibility": 0.9997,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 46.0,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 8.79,
+   "gap_angle_to_line_of_sight_deg": 32.5,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -1.2933,
+     7.3178
+    ],
+    [
+     -1.4424,
+     8.1183
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     429.8,
+     333.6
+    ],
+    [
+     467.8,
+     307.7
+    ]
+   ],
+   "derived_reference": "between 0.5 m and 1 m",
+   "relative_distance_to_nearest_bin_edge": 0.186,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_02907",
+   "template": "gap_bin",
+   "scene_id": "s0106_v1",
+   "base_scene_id": "s0106",
+   "image_path": "images/s0106_v1.png",
+   "expected_behavior": "answer",
+   "stored_reference": "more than 2 m",
+   "question": "What is the minimum clearance between object S32 and object K62, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "S32",
+    "K62"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 2.2558,
+   "stored_gap_m": 2.2559,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "S32": {
+     "class": "pallet",
+     "visibility": 0.6523,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "K62": {
+     "class": "box",
+     "visibility": 0.7869,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 145.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.96,
+   "gap_floor_covered_by": {
+    "S32": 1
+   },
+   "gap_distance_from_camera_m": 6.38,
+   "gap_angle_to_line_of_sight_deg": 6.4,
+   "open_frame_objects": [
+    "S32"
+   ],
+   "closest_points": [
+    [
+     -1.9756,
+     6.5002
+    ],
+    [
+     -0.4759,
+     8.1854
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     319.5,
+     518.2
+    ],
+    [
+     269.7,
+     381.9
+    ]
+   ],
+   "derived_reference": "more than 2 m",
+   "relative_distance_to_nearest_bin_edge": 0.128,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between 1 m and 2 m",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 1 m and 2 m",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    }
+   },
+   "phase4_flags": [
+    "near_threshold",
+    "depth_aligned"
+   ],
+   "reference_model_reason": "Measured against the pallet's own size and the nearby floor grid squares, the floor gap between K62's front edge and the back-left corner of pallet S32 looks like roughly 1.5 m.",
+   "reference_model_confidence": 0.6
+  },
+  {
+   "task_id": "task_02922",
+   "template": "wider_gap",
+   "scene_id": "s0107_a_full",
+   "base_scene_id": "s0107",
+   "image_path": "images/s0107_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Two routes are available: one passes between objects A94 and A08, the other between objects F56 and S75. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "A94",
+    "A08",
+    "F56",
+    "S75"
+   ],
+   "why_unobservable": [
+    "named object not visible: A08"
+   ],
+   "derived_gaps_m": [
+    1.428,
+    3.0646
+   ],
+   "derived_reference": "between f56 and s75",
+   "ratio_of_gaps": 2.146,
+   "objects": {
+    "A94": {
+     "class": "barrel",
+     "visibility": 0.7703,
+     "tag_drawn": true
+    },
+    "A08": {
+     "class": "box",
+     "visibility": 0.0,
+     "tag_drawn": false
+    },
+    "F56": {
+     "class": "barrel",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "S75": {
+     "class": "shelf",
+     "visibility": 0.9229,
+     "tag_drawn": true
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between F56 and S75",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between F56 and S75",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between F56 and S75",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_02933",
+   "template": "wider_gap",
+   "scene_id": "s0107_v0",
+   "base_scene_id": "s0107",
+   "image_path": "images/s0107_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between f56 and s75",
+   "question": "Two routes are available: one passes between objects A94 and A08, the other between objects F56 and S75. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "A94",
+    "A08",
+    "F56",
+    "S75"
+   ],
+   "why_unobservable": null,
+   "derived_gaps_m": [
+    1.428,
+    3.0646
+   ],
+   "derived_reference": "between f56 and s75",
+   "ratio_of_gaps": 2.146,
+   "objects": {
+    "A94": {
+     "class": "barrel",
+     "visibility": 0.7703,
+     "tag_drawn": true
+    },
+    "A08": {
+     "class": "box",
+     "visibility": 0.6777,
+     "tag_drawn": true
+    },
+    "F56": {
+     "class": "barrel",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "S75": {
+     "class": "shelf",
+     "visibility": 0.9229,
+     "tag_drawn": true
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between F56 and S75",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between A94 and A08",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between F56 and S75",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between F56 and S75",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_03022",
+   "template": "gap_bin",
+   "scene_id": "s0110_v2",
+   "base_scene_id": "s0110",
+   "image_path": "images/s0110_v2.png",
+   "expected_behavior": "answer",
+   "stored_reference": "less than 0.5 m",
+   "question": "What is the minimum clearance between object S70 and object S74, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "S70",
+    "S74"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.2489,
+   "stored_gap_m": 0.2507,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "S70": {
+     "class": "shelf",
+     "visibility": 0.8324,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "S74": {
+     "class": "barrel",
+     "visibility": 0.7098,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 42.7,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 4.34,
+   "gap_angle_to_line_of_sight_deg": 74.8,
+   "open_frame_objects": [
+    "S70"
+   ],
+   "closest_points": [
+    [
+     1.8214,
+     7.8493
+    ],
+    [
+     1.6902,
+     8.0608
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     372.9,
+     515.3
+    ],
+    [
+     415.6,
+     517.5
+    ]
+   ],
+   "derived_reference": "less than 0.5 m",
+   "relative_distance_to_nearest_bin_edge": 0.502,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "less than 0.5 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03029",
+   "template": "passage_numeric",
+   "scene_id": "s0111_a_full",
+   "base_scene_id": "s0111",
+   "image_path": "images/s0111_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "A robot whose body is 1.20 m wide must drive straight through the gap between object U57 and object K71, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "U57",
+    "K71"
+   ],
+   "why_unobservable": [
+    "named object not visible: U57"
+   ],
+   "derived_gap_m": 2.7688,
+   "stored_gap_m": 2.7688,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "U57": {
+     "class": "box",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "K71": {
+     "class": "pallet",
+     "visibility": 0.5767,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 197.2,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.88,
+   "gap_floor_covered_by": {
+    "U53": 3
+   },
+   "gap_distance_from_camera_m": 7.04,
+   "gap_angle_to_line_of_sight_deg": 29.2,
+   "open_frame_objects": [
+    "K71"
+   ],
+   "closest_points": [
+    [
+     0.2241,
+     5.1389
+    ],
+    [
+     -1.199,
+     7.514
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     532.5,
+     493.2
+    ],
+    [
+     390.0,
+     357.0
+    ]
+   ],
+   "robot_width_stated_m": 1.2,
+   "derived_required_m": 1.4,
+   "stored_required_m": 1.4,
+   "derived_reference": "yes",
+   "margin_m": 1.3688,
+   "margin_over_requirement": 0.978,
+   "margin_px": 97.5,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03197",
+   "template": "gap_bin",
+   "scene_id": "s0117_a_part",
+   "base_scene_id": "s0117",
+   "image_path": "images/s0117_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between 1 m and 2 m",
+   "question": "What is the minimum clearance between object C30 and object X47, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "C30",
+    "X47"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.172,
+   "stored_gap_m": 1.1721,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "C30": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "X47": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 147.1,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 5.92,
+   "gap_angle_to_line_of_sight_deg": 82.6,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.9144,
+     5.0148
+    ],
+    [
+     0.254,
+     4.9229
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     359.7,
+     484.8
+    ],
+    [
+     506.8,
+     489.2
+    ]
+   ],
+   "derived_reference": "between 1 m and 2 m",
+   "relative_distance_to_nearest_bin_edge": 0.172,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between 1 m and 2 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 1 m and 2 m",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03302",
+   "template": "robot_passage",
+   "scene_id": "s0121_a_part",
+   "base_scene_id": "s0121",
+   "image_path": "images/s0121_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged P78 drive straight through the gap between object X84 and object Y60, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "P78",
+    "X84",
+    "Y60"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.7326,
+   "stored_gap_m": 1.7325,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "P78": {
+     "class": "robot",
+     "visibility": 0.8916,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "X84": {
+     "class": "box",
+     "visibility": 0.7677,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "Y60": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 118.4,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.8,
+   "gap_floor_covered_by": {
+    "Y60": 5
+   },
+   "gap_distance_from_camera_m": 7.08,
+   "gap_angle_to_line_of_sight_deg": 36.3,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.2729,
+     7.6764
+    ],
+    [
+     0.4734,
+     6.1394
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     613.0,
+     380.4
+    ],
+    [
+     506.4,
+     431.8
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.8916,
+   "robot_narrow_side_px": 25.6,
+   "robot_long_side_px": 89.3,
+   "robot_distance_from_camera_m": 7.23,
+   "robot_to_gap_distance_ratio": 1.02,
+   "robot_occluded_by": {
+    "Y60": 485
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.9126,
+   "margin_over_requirement": 1.113,
+   "margin_px": 62.4,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_03335",
+   "template": "passage_numeric",
+   "scene_id": "s0122_v0",
+   "base_scene_id": "s0122",
+   "image_path": "images/s0122_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "no",
+   "question": "A robot whose body is 0.50 m wide must drive straight through the gap between object S66 and object M89, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "S66",
+    "M89"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.5765,
+   "stored_gap_m": 0.5778,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "S66": {
+     "class": "barrel",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 0.9857
+    },
+    "M89": {
+     "class": "barrel",
+     "visibility": 0.9303,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 86.3,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 5.53,
+   "gap_angle_to_line_of_sight_deg": 67.8,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -2.8978,
+     4.599
+    ],
+    [
+     -2.394,
+     4.8793
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     117.4,
+     523.7
+    ],
+    [
+     198.7,
+     494.6
+    ]
+   ],
+   "robot_width_stated_m": 0.5,
+   "derived_required_m": 0.7,
+   "stored_required_m": 0.7,
+   "derived_reference": "no",
+   "margin_m": 0.1235,
+   "margin_over_requirement": 0.176,
+   "margin_px": 18.5,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 18% of the requirement"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03402",
+   "template": "passage_numeric",
+   "scene_id": "s0125_a_full",
+   "base_scene_id": "s0125",
+   "image_path": "images/s0125_a_full.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "A robot whose body is 0.90 m wide must drive straight through the gap between object L50 and object J06, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "L50",
+    "J06"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.3839,
+   "stored_gap_m": 1.384,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "L50": {
+     "class": "shelf",
+     "visibility": 0.9131,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "J06": {
+     "class": "box",
+     "visibility": 0.644,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 135.3,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.56,
+   "gap_floor_covered_by": {
+    "L50": 11
+   },
+   "gap_distance_from_camera_m": 6.27,
+   "gap_angle_to_line_of_sight_deg": 47.0,
+   "open_frame_objects": [
+    "L50"
+   ],
+   "closest_points": [
+    [
+     -0.4214,
+     5.3748
+    ],
+    [
+     0.6587,
+     6.24
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     450.9,
+     460.7
+    ],
+    [
+     577.1,
+     412.0
+    ]
+   ],
+   "robot_width_stated_m": 0.9,
+   "derived_required_m": 1.1,
+   "stored_required_m": 1.1,
+   "derived_reference": "yes",
+   "margin_m": 0.2839,
+   "margin_over_requirement": 0.258,
+   "margin_px": 27.8,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 26% of the requirement",
+    "gap floor 56% in view",
+    "open-frame object: L50"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03474",
+   "template": "wider_gap",
+   "scene_id": "s0127_v1",
+   "base_scene_id": "s0127",
+   "image_path": "images/s0127_v1.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Two routes are available: one passes between objects D35 and N41, the other between objects V50 and A96. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "D35",
+    "N41",
+    "V50",
+    "A96"
+   ],
+   "why_unobservable": [
+    "named object not visible: A96"
+   ],
+   "derived_gaps_m": [
+    1.263,
+    0.9028
+   ],
+   "derived_reference": "between d35 and n41",
+   "ratio_of_gaps": 1.399,
+   "objects": {
+    "D35": {
+     "class": "barrel",
+     "visibility": 0.0546,
+     "tag_drawn": true
+    },
+    "N41": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "V50": {
+     "class": "barrel",
+     "visibility": 0.2436,
+     "tag_drawn": true
+    },
+    "A96": {
+     "class": "box",
+     "visibility": 0.0117,
+     "tag_drawn": false
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between D35 and N41",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "between D35 and N41",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between D35 and N41",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03483",
+   "template": "robot_passage",
+   "scene_id": "s0128_a_full",
+   "base_scene_id": "s0128",
+   "image_path": "images/s0128_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged H67 drive straight through the gap between object D78 and object B30, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "H67",
+    "D78",
+    "B30"
+   ],
+   "why_unobservable": [
+    "named object not visible: H67"
+   ],
+   "derived_gap_m": 0.6314,
+   "stored_gap_m": 0.6314,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "H67": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "D78": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "B30": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 89.3,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 5.65,
+   "gap_angle_to_line_of_sight_deg": 72.9,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.5486,
+     4.8623
+    ],
+    [
+     0.9175,
+     4.8417
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     699.4,
+     497.9
+    ],
+    [
+     610.1,
+     500.2
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.0,
+   "robot_narrow_side_px": 37.2,
+   "robot_long_side_px": 83.9,
+   "robot_distance_from_camera_m": 7.33,
+   "robot_to_gap_distance_ratio": 1.3,
+   "robot_occluded_by": {
+    "T79": 33,
+    "S09": 2271,
+    "M48": 2773,
+    "B65": 1322,
+    "T69": 5425
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "no",
+   "margin_m": 0.1886,
+   "margin_over_requirement": 0.23,
+   "margin_px": 26.7,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03493",
+   "template": "robot_passage",
+   "scene_id": "s0128_v0",
+   "base_scene_id": "s0128",
+   "image_path": "images/s0128_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "no",
+   "question": "Could the mobile robot tagged H67 drive straight through the gap between object D78 and object B30, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "H67",
+    "D78",
+    "B30"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.6314,
+   "stored_gap_m": 0.6314,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "H67": {
+     "class": "robot",
+     "visibility": 0.332,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "D78": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "B30": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 89.3,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 5.65,
+   "gap_angle_to_line_of_sight_deg": 72.9,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     1.5486,
+     4.8623
+    ],
+    [
+     0.9175,
+     4.8417
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     699.4,
+     497.9
+    ],
+    [
+     610.1,
+     500.2
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.332,
+   "robot_narrow_side_px": 37.2,
+   "robot_long_side_px": 83.9,
+   "robot_distance_from_camera_m": 7.33,
+   "robot_to_gap_distance_ratio": 1.3,
+   "robot_occluded_by": {
+    "T79": 33,
+    "S09": 2271,
+    "M48": 2773,
+    "B65": 1322
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "no",
+   "margin_m": 0.1886,
+   "margin_over_requirement": 0.23,
+   "margin_px": 26.7,
+   "derived_equals_stored": true,
+   "tier": "hard",
+   "tier_reasons": [
+    "margin 23% of the requirement",
+    "robot 33% visible"
+   ],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": false
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   },
+   "phase4_flags": [
+    "near_threshold"
+   ],
+   "reference_model_reason": "The D78\u2013B30 gap is visible (very roughly 0.8\u20131 m), but robot H67 is almost entirely hidden behind B65, Z23 and S09, so its narrower width cannot be measured.",
+   "reference_model_confidence": 0.6
+  },
+  {
+   "task_id": "task_03587",
+   "template": "passage_numeric",
+   "scene_id": "s0132_a_full",
+   "base_scene_id": "s0132",
+   "image_path": "images/s0132_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "A robot whose body is 0.70 m wide must drive straight through the gap between object Z93 and object M44, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "Z93",
+    "M44"
+   ],
+   "why_unobservable": [
+    "named object not visible: Z93"
+   ],
+   "derived_gap_m": 0.6603,
+   "stored_gap_m": 0.6651,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "Z93": {
+     "class": "barrel",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "M44": {
+     "class": "barrel",
+     "visibility": 0.6285,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 53.5,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.68,
+   "gap_floor_covered_by": {
+    "R92": 8
+   },
+   "gap_distance_from_camera_m": 8.83,
+   "gap_angle_to_line_of_sight_deg": 86.0,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     0.9356,
+     8.4714
+    ],
+    [
+     1.5932,
+     8.413
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     581.8,
+     322.4
+    ],
+    [
+     635.2,
+     325.1
+    ]
+   ],
+   "robot_width_stated_m": 0.7,
+   "derived_required_m": 0.9,
+   "stored_required_m": 0.9,
+   "derived_reference": "no",
+   "margin_m": 0.2397,
+   "margin_over_requirement": 0.266,
+   "margin_px": 19.4,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03831",
+   "template": "robot_passage",
+   "scene_id": "s0141_a_full",
+   "base_scene_id": "s0141",
+   "image_path": "images/s0141_a_full.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Could the mobile robot tagged V11 drive straight through the gap between object Y28 and object N12, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "V11",
+    "Y28",
+    "N12"
+   ],
+   "why_unobservable": [
+    "named object not visible: V11"
+   ],
+   "derived_gap_m": 1.5618,
+   "stored_gap_m": 1.5618,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "V11": {
+     "class": "robot",
+     "visibility": 0.0,
+     "tag_drawn": false,
+     "in_frame_fraction": 1.0
+    },
+    "Y28": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "N12": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 197.9,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 6.01,
+   "gap_angle_to_line_of_sight_deg": 69.5,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.3601,
+     5.0994
+    ],
+    [
+     -1.8552,
+     5.551
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     446.3,
+     509.0
+    ],
+    [
+     249.1,
+     491.1
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.0,
+   "robot_narrow_side_px": 48.3,
+   "robot_long_side_px": 48.6,
+   "robot_distance_from_camera_m": 8.61,
+   "robot_to_gap_distance_ratio": 1.43,
+   "robot_occluded_by": {
+    "L66": 3816
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.7418,
+   "margin_over_requirement": 0.905,
+   "margin_px": 94.0,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03835",
+   "template": "robot_passage",
+   "scene_id": "s0141_a_part",
+   "base_scene_id": "s0141",
+   "image_path": "images/s0141_a_part.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged V11 drive straight through the gap between object Y28 and object N12, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "V11",
+    "Y28",
+    "N12"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.5618,
+   "stored_gap_m": 1.5618,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "V11": {
+     "class": "robot",
+     "visibility": 0.7497,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "Y28": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "N12": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 197.9,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 6.01,
+   "gap_angle_to_line_of_sight_deg": 69.5,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.3601,
+     5.0994
+    ],
+    [
+     -1.8552,
+     5.551
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     446.3,
+     509.0
+    ],
+    [
+     249.1,
+     491.1
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 0.7497,
+   "robot_narrow_side_px": 48.3,
+   "robot_long_side_px": 48.6,
+   "robot_distance_from_camera_m": 8.61,
+   "robot_to_gap_distance_ratio": 1.43,
+   "robot_occluded_by": {
+    "L66": 955
+   },
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.7418,
+   "margin_over_requirement": 0.905,
+   "margin_px": 94.0,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_03840",
+   "template": "robot_passage",
+   "scene_id": "s0141_v0",
+   "base_scene_id": "s0141",
+   "image_path": "images/s0141_v0.png",
+   "expected_behavior": "answer",
+   "stored_reference": "yes",
+   "question": "Could the mobile robot tagged V11 drive straight through the gap between object Y28 and object N12, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "V11",
+    "Y28",
+    "N12"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.5618,
+   "stored_gap_m": 1.5618,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "V11": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "Y28": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "N12": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 197.9,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 6.01,
+   "gap_angle_to_line_of_sight_deg": 69.5,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -0.3601,
+     5.0994
+    ],
+    [
+     -1.8552,
+     5.551
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     446.3,
+     509.0
+    ],
+    [
+     249.1,
+     491.1
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 48.3,
+   "robot_long_side_px": 48.6,
+   "robot_distance_from_camera_m": 8.61,
+   "robot_to_gap_distance_ratio": 1.43,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "yes",
+   "margin_m": 0.7418,
+   "margin_over_requirement": 0.905,
+   "margin_px": 94.0,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "yes",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": false
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": true
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true
+    }
+   }
+  },
+  {
+   "task_id": "task_03898",
+   "template": "wider_gap",
+   "scene_id": "s0143_v1",
+   "base_scene_id": "s0143",
+   "image_path": "images/s0143_v1.png",
+   "expected_behavior": "abstain",
+   "stored_reference": "abstain",
+   "question": "Two routes are available: one passes between objects L83 and E69, the other between objects J77 and X66. Which route has more available space, i.e. the wider gap at its narrowest point?",
+   "tags_in_question": [
+    "L83",
+    "E69",
+    "J77",
+    "X66"
+   ],
+   "why_unobservable": [
+    "named object not visible: E69"
+   ],
+   "derived_gaps_m": [
+    1.5625,
+    3.1233
+   ],
+   "derived_reference": "between j77 and x66",
+   "ratio_of_gaps": 1.999,
+   "objects": {
+    "L83": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true
+    },
+    "E69": {
+     "class": "barrel",
+     "visibility": 0.0141,
+     "tag_drawn": false
+    },
+    "J77": {
+     "class": "crate",
+     "visibility": 0.8142,
+     "tag_drawn": true
+    },
+    "X66": {
+     "class": "box",
+     "visibility": 0.8157,
+     "tag_drawn": true
+    }
+   },
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "abstain",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "between L83 and E69",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between J77 and X66",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_03953",
+   "template": "gap_bin",
+   "scene_id": "s0145_v2",
+   "base_scene_id": "s0145",
+   "image_path": "images/s0145_v2.png",
+   "expected_behavior": "answer",
+   "stored_reference": "between 1 m and 2 m",
+   "question": "What is the minimum clearance between object S31 and object J11, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "tags_in_question": [
+    "S31",
+    "J11"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 1.5408,
+   "stored_gap_m": 1.5432,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "S31": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "J11": {
+     "class": "barrel",
+     "visibility": 0.9035,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    }
+   },
+   "gap_px": 173.0,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 1.0,
+   "gap_floor_covered_by": {},
+   "gap_distance_from_camera_m": 5.94,
+   "gap_angle_to_line_of_sight_deg": 52.2,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -1.016,
+     6.4398
+    ],
+    [
+     -1.9785,
+     5.2366
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     491.1,
+     453.6
+    ],
+    [
+     650.6,
+     520.7
+    ]
+   ],
+   "derived_reference": "between 1 m and 2 m",
+   "relative_distance_to_nearest_bin_edge": 0.23,
+   "derived_equals_stored": true,
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "between 1 m and 2 m",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "between 1 m and 2 m",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false
+    }
+   }
+  },
+  {
+   "task_id": "task_04029",
+   "template": "robot_passage",
+   "scene_id": "s0148_v1",
+   "base_scene_id": "s0148",
+   "image_path": "images/s0148_v1.png",
+   "expected_behavior": "answer",
+   "stored_reference": "no",
+   "question": "Could the mobile robot tagged P55 drive straight through the gap between object E10 and object R73, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "tags_in_question": [
+    "P55",
+    "E10",
+    "R73"
+   ],
+   "why_unobservable": null,
+   "derived_gap_m": 0.4588,
+   "stored_gap_m": 0.4589,
+   "gap_agrees_within_1cm": true,
+   "objects": {
+    "P55": {
+     "class": "robot",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "E10": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 1.0
+    },
+    "R73": {
+     "class": "box",
+     "visibility": 1.0,
+     "tag_drawn": true,
+     "in_frame_fraction": 0.9854
+    }
+   },
+   "gap_px": 85.5,
+   "gap_floor_in_frame_fraction": 1.0,
+   "gap_floor_visible_fraction": 0.88,
+   "gap_floor_covered_by": {
+    "R73": 3
+   },
+   "gap_distance_from_camera_m": 4.57,
+   "gap_angle_to_line_of_sight_deg": 77.3,
+   "open_frame_objects": [],
+   "closest_points": [
+    [
+     -2.2956,
+     5.1828
+    ],
+    [
+     -2.315,
+     4.7244
+    ]
+   ],
+   "gap_segment_px": [
+    [
+     594.3,
+     611.7
+    ],
+    [
+     675.6,
+     638.2
+    ]
+   ],
+   "robot_narrow_side_m": 0.62,
+   "robot_long_side_m": 0.9,
+   "robot_visibility": 1.0,
+   "robot_narrow_side_px": 59.5,
+   "robot_long_side_px": 109.6,
+   "robot_distance_from_camera_m": 6.07,
+   "robot_to_gap_distance_ratio": 1.33,
+   "robot_occluded_by": {},
+   "derived_required_m": 0.82,
+   "stored_required_m": 0.82,
+   "derived_reference": "no",
+   "margin_m": 0.3612,
+   "margin_over_requirement": 0.44,
+   "margin_px": 67.3,
+   "derived_equals_stored": true,
+   "tier": "clear",
+   "tier_reasons": [],
+   "model_answers": {
+    "claude-opus-5-5": {
+     "answer": "no",
+     "correct": true
+    },
+    "qwen2.5-vl-7b-instruct": {
+     "answer": "no",
+     "correct": true
+    },
+    "gemma-3-4b-it": {
+     "answer": "yes",
+     "correct": false
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false
+    }
+   }
+  }
+ ]
+}

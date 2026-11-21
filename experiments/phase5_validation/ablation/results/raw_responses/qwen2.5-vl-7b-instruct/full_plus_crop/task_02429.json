@@ -1,0 +1,109 @@
+{
+ "task_id": "task_02429",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T13:40:19",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged R32? Compare distances along the floor.\nOptions:\n1) U15\n2) B96\n3) X64\n4) R90\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0089_a_full.png",
+   "task_02429__crop.png"
+  ],
+  "image_sha256": [
+   "ecdc09a249757b6e15061639b4886b506cfae0f39575866f5e79b256c5216b2b",
+   "ccec3370cfd09069f092f69a8fa24616aae8672fd6d2af8549612b73ebdf96a9"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0089_a_full.png",
+   "source_sha256": "ecdc09a249757b6e15061639b4886b506cfae0f39575866f5e79b256c5216b2b",
+   "crop": {
+    "box": [
+     562,
+     110,
+     755,
+     308
+    ],
+    "objects_in_crop": [
+     "R32"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0553
+   },
+   "crop_sha256": "ccec3370cfd09069f092f69a8fa24616aae8672fd6d2af8549612b73ebdf96a9",
+   "crop_size": [
+    193,
+    198
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"B96\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object B96 is positioned directly in front of the entrance doorway R32.\"}",
+ "finish_reason": "stop",
+ "latency_s": 16.428,
+ "usage": {
+  "input_tokens": 1290,
+  "output_tokens": 49
+ },
+ "provider_meta": {
+  "generation_seconds": 16.392,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    193,
+    198
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ],
+   [
+    1,
+    14,
+    14
+   ]
+  ],
+  "pixel_values_shape": [
+   3732,
+   1176
+  ],
+  "prompt_sha256": "37a45ef3b2fc6d3b",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

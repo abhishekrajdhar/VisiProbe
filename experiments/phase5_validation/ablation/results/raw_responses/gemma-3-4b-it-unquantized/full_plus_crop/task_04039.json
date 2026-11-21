@@ -1,0 +1,91 @@
+{
+ "task_id": "task_04039",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "full_plus_crop",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T12:35:08",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object V37 and object L23, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question.",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0149_a_full.png",
+   "task_04039__crop.png"
+  ],
+  "image_sha256": [
+   "80dd9009e310b78d33dba734c3b3676050a98ca98ddabb1326695fe78051e17d",
+   "1a2d6dee917cf81b270e42135ea4b05020a049802da76650779875db0a927ab6"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_plus_crop",
+   "source_image": "images/s0149_a_full.png",
+   "source_sha256": "80dd9009e310b78d33dba734c3b3676050a98ca98ddabb1326695fe78051e17d",
+   "crop": {
+    "box": [
+     108,
+     320,
+     515,
+     481
+    ],
+    "objects_in_crop": [
+     "V37",
+     "L23"
+    ],
+    "named_objects_without_a_box": [],
+    "share_of_image_area": 0.0948
+   },
+   "crop_sha256": "1a2d6dee917cf81b270e42135ea4b05020a049802da76650779875db0a927ab6",
+   "crop_size": [
+    407,
+    161
+   ],
+   "position_source": "scene annotation (oracle)",
+   "prompt_suffix": "\n\nNote: two images are attached. The second image is an enlarged part of the first and shows the objects named in the question."
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"between 0.5 m and 1 m\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The image shows the distance between V37 and L23 is approximately 0.7 meters.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 13.221,
+ "usage": {
+  "input_tokens": 917,
+  "output_tokens": 64
+ },
+ "provider_meta": {
+  "generation_seconds": 13.181,
+  "peak_vram_mb": 13080,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ],
+   [
+    407,
+    161
+   ]
+  ],
+  "images_argument_form": "nested",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   2,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "8b22a773d85be5d7",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

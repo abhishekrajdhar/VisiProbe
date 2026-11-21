@@ -1,0 +1,347 @@
+# VisiProbe: final research report
+
+_A synthetic visual reasoning benchmark for multimodal models in warehouse scenes, and an independent audit of what its first results do and do not show._
+
+_Assembled by `scripts/phase5_report.py` from the result files of the Phase 5 audit. Numbers are read from those files, not typed. Results marked **pre-specified** were fixed in a frozen protocol before the held-out replies were read; everything marked **exploratory** was not._
+
+## Summary
+
+**What holds.**
+
+1. **The reported numbers are reproducible.** An audit that shares no code with the evaluation pipeline re-scored all 2,400 raw replies and reproduced 137 of 139 reported quantities; the two that differ are one count that was off by one. Every system saw the same 300 task ids, the same question text and the same image files.
+2. **Pre-specified primary result: recognition does not carry over to reasoning, in every system evaluated.** Recognition minus pooled reasoning, corrected for chance: Claude Opus 5.5 +0.15 [+0.09, +0.22]; Qwen2.5-VL-7B (4-bit) +0.71 [+0.52, +0.89]; Gemma 3 4B (4-bit) +0.46 [+0.22, +0.70]; Gemma 3 4B (bfloat16) +0.39 [+0.16, +0.63].
+3. **The hosted reference model scores higher than each open-weight configuration**, overall and on pooled reasoning, under every reading of the replies and with any one question type left out: against Qwen2.5-VL-7B (4-bit) +39.0 [+33.0, +45.0] points; against Gemma 3 4B (4-bit) +59.3 [+53.2, +65.4] points; against Gemma 3 4B (bfloat16) +54.3 [+48.7, +59.9] points.
+4. **Geometric clearance is the reference model's weakest area** (72.0% (36/50) against 92% to 100% elsewhere). Its 11 passability errors go one way: 10 are "no" where the reference is "yes". On inspection 5 of the 11 are errors on references the image supports.
+
+**What the audit corrected.**
+
+1. **"Quantization cost Gemma about 5 points" is withdrawn.** The two Gemma runs differ in weight format and compute precision at once, and 12 of the net 15 tasks between them are one question type to which the runs give opposite fixed replies. Without it the difference is +1.0 points [-2.6, +4.7].
+2. **The open-weight models' geometric scores are mostly base rates.** Both Gemma configurations answered "yes" to every answerable robot-passage question, with the image and without it. 19 of the 4-bit configuration's 23 correct geometric answers come from question types it answered with one reply. Comparing such a score with another system's says little about geometric ability.
+3. **Qwen's recognition score rests on a reading rule.** It gave most recognition answers as option numbers. With exact option text only, its primary difference is -0.02 [-0.24, +0.22]. The rule predates the held-out run and agrees with the model's own stated reason in every case, so the frozen score stands.
+4. **Two factual errors in earlier write-ups** (three Qwen replies of a bare `null` were on unobservable tasks, not answerable ones; one false-confident count was 184, not 183).
+
+**What the development-set ablation added (exploratory; 90 development tasks, two open-weight configurations, one run each).**
+
+- **gemma-3-4b-it-unquantized: the robot-passage reply follows the position of the option, not its content.** With the two options listed in the other order, the reply kept its position in 14 of the 14 tasks answered in both orders (the first-listed option) and kept its word in 0.
+- **gemma-3-4b-it-unquantized: recognition rises when the named object is enlarged** (`crop`: 28 of 30 against 18 of 30 with the full image, +33.3 points [+6.7, +59.4]); geometric answers do not change (17 against 16 of 40).
+- **qwen2.5-vl-7b-instruct: the robot-passage reply follows the position of the option, not its content.** With the two options listed in the other order, the reply kept its position in 8 of the 8 tasks answered in both orders (the second-listed option) and kept its word in 0.
+- **Not evaluated:** `full_hires` for gemma-3-4b-it-unquantized; `full_hires` for qwen2.5-vl-7b-instruct (every request ran out of GPU memory on the 16 GB T4).
+
+**What is not established.**
+
+- Whether people can read the geometric answers from the pictures. The references are correct as geometry; a blinded human review kit is built and **has not been run**.
+- Whether more encoder pixels for the full image change anything. That condition (`full_hires`) ran out of GPU memory on every request for both models and has no result.
+- Whether the option-order effect holds on the held-out tasks, for the 4-bit Gemma configuration, or for the reference model. The control was run on development tasks with two configurations only.
+- Why a model's reply follows option position for one question type and the word for another.
+- Anything about model size, architecture or training. Systems differ in many ways at once; no causal claim is made.
+- Anything beyond these 300 synthetic tasks, this one prompt and one run per system.
+
+## 1. Research questions
+
+| | Question | Status |
+|---|---|---|
+| RQ1 | Does high object-recognition performance imply reliable spatial and physical reasoning in a multimodal model? | **pre-specified primary analysis** |
+| RQ2 | Does a model abstain when the image does not contain the evidence a question needs? | pre-specified as a reported measure; analyses exploratory |
+| RQ3 | Do conclusions about models hold across systems run on identical tasks? | paired comparisons pre-specified in form; multiplicity handling and sensitivity analyses exploratory |
+| RQ4 | Where do geometric clearance judgements fail, and are the reference answers visually defensible? | exploratory |
+| RQ5 | Do image resolution and cropping change the answers? | exploratory; run on development tasks; the higher-resolution condition did not fit the GPU |
+
+The hypothesis behind RQ1: *high object-recognition performance does not necessarily imply reliable spatial and physical reasoning in frontier multimodal models.* The benchmark measures task accuracy under one prompt. It does not measure cognition or general reasoning, and no such claim is made from it.
+
+## 2. Benchmark construction
+
+- **Scenes.** 150 procedurally generated warehouse scenes (seed 20261120, config `ee01acc36cef`), 50 each at three difficulty levels, simulated for physical validity with Bullet and rendered at 960 x 720 by a deterministic rasteriser that produces the image, instance mask and depth map in one pass.
+- **Views.** 745 images: 450 camera views and 295 evidence-removal views, in which a screen is placed to hide one object partly or fully while everything else stays the same.
+- **Tasks.** 28,771 candidate questions; 24,535 passed validation; 4,164 selected; 99 removed so that answers cannot be guessed from the question text; **4,065 tasks**: occlusion reasoning 1064, recognition control 261, geometric reasoning 888, physical reasoning 892, spatial reasoning 960.
+- **Abstention by design.** 399 tasks are unobservable: a named object has no tag in the image or the decisive region is hidden. The expected behaviour is to abstain.
+- **Conventions given to every system.** Objects carry text tags; left and right are the camera's; floor grid lines are 1 m apart; gaps are measured along the floor between nearest edges.
+- **Split.** By scene: 3,244 test tasks, 821 development tasks. Prompts and the parser were developed on development tasks only.
+- **Evaluated subset.** 300 test tasks from 113 scenes (`protocol/subsets/test_pilot_300_seed7.json`): 40 recognition, 50 for each of four reasoning capabilities, 60 unobservable. Stratified by capability, difficulty and evidence condition. It was **not** stratified by question type or reference answer, which matters in sections 6 and 8.
+
+## 3. Validation methodology
+
+Simulator ground truth is not by itself evidence that an answer can be seen in an image. Validation therefore has layers, and the report says which were completed.
+
+| Layer | What it checks | Status |
+|---|---|---|
+| Second derivation of every answer by a different route (ray casting, Bullet contacts, depth back-projection, boundary sampling) | the reference is right as a fact about the scene | done at build; 24,156 checks over the validated candidates |
+| Fault injection into the validator | the validator catches wrong references, floating and interpenetrating objects, tampered masks | done on a 3-scene sample: 438 of 438 wrong reference, 18 of 18 floating object, 18 of 18 interpenetration, 165 of 165 tampered mask, 7 of 7 stale image |
+| Observability rules at build | every evidence object tagged, at least 25% visible, decisive region in view | done; 2,636 candidates rejected for observability |
+| Image-withheld control | answers are not guessable from the text | done for every system, same 300 tasks |
+| Independent metric audit (Phase 5) | reported numbers follow from the raw replies | done: 137 of 139 reproduced |
+| Raw-response verification (Phase 5) | a striking behaviour is not a parser or prompt artefact | done |
+| Independent re-derivation of geometric references (Phase 5) | gap, robot width and requirement from raw scene geometry | done: 71 of 71 agree |
+| Measured answerability of geometric items (Phase 5) | gap floor in view, margin in pixels, robot visibility | done for all 71 geometric tasks in the subset |
+| Inspection of the reference model's geometric errors | whether each reference is visually defensible | done, **unblinded, by an AI model of the same family as the reference system** |
+| Blinded human review | whether people read the reference from the picture | **kit built; not run** |
+
+A human baseline does not exist. Until it does, "visually defensible" in this report means: correct as geometry, in view by measurement, and judged readable by an unblinded AI reviewer. That is weaker than a human judgement and is treated as such.
+
+## 4. Frozen protocols
+
+A protocol file records the dataset hash, prompt fingerprint, task ids, model settings, scoring settings, the analysis plan and SHA-256 hashes of the prompt, parser, runner, metric and provider source files. The evaluator refuses a held-out request unless a matching protocol exists and the code hashes still match.
+
+| Protocol | Frozen at | SHA-256 (first 16) | System | Code files pinned |
+|---|---|---|---|---:|
+| `eval_protocol_v1.json` | 2026-11-21T00:54:31 | `fe6dd7fd89d33b7c` | claude-opus-5-5 via anthropic | 8 |
+| `eval_protocol_v3_open_weight.json` | 2026-11-21T02:46:00 | `b098716b3daa4f84` | Qwen/Qwen2.5-VL-7B-Instruct via hf_local | 8 |
+| `eval_protocol_v4_gemma-3-4b-it.json` | 2026-11-21T06:41:12 | `ec43153323f3f666` | google/gemma-3-4b-it via hf_local | 8 |
+| `eval_protocol_v5_gemma-3-4b-it-unquantized.json` | 2026-11-21T09:16:59 | `1ee44466ad8e2f0e` | google/gemma-3-4b-it via hf_local | 9 |
+
+- All protocols name the same dataset hash, prompt fingerprint, scoring settings and task ids, and the same hashes for the prompt, parser, runner and metric files: **True** (metric audit, section 2).
+- There is no v2 file: that number was kept for a cross-model run with Gemini, which was not carried out (the available API tier had no quota; nothing was substituted).
+- **Analysis plan frozen in v1:** per model: accuracy on the recognition control minus accuracy on the four reasoning capabilities, both corrected for chance, answerable tasks only, 95% bootstrap interval clustered by base scene.
+- **Disclosed deviations.** The pooled chance-corrected interval was implemented after the freeze and before the results were read. Reading rules for answers given as option numbers were added on development tasks before the freeze. Everything in Phase 5 (this report's sensitivity analyses, tiers, balanced accuracy, Holm adjustment) was designed after the held-out results were known and is exploratory.
+- **Nothing frozen was changed in Phase 5.** No protocol, prediction, raw reply or earlier report was edited; corrections were appended as new sections or new files.
+
+## 5. Model comparison
+
+Each row is a model run under one inference configuration (statistical report, section 1). Differences between rows are differences between those configurations as run.
+
+| System | Overall | 95% CI (scenes resampled) | Recognition | Spatial | Physical | Occlusion | Geometric | Reasoning pooled | Correct abstention |
+|---|---|---|---|---|---|---|---|---|---|
+| Claude Opus 5.5 | 93.0% (279/300) | [90.3, 95.5] | 100.0% (40/40) | 100.0% (50/50) | 98.0% (49/50) | 92.0% (46/50) | 72.0% (36/50) | 90.5% (181/200) | 96.7% (58/60) |
+| Qwen2.5-VL-7B (4-bit) | 54.0% (162/300) | [47.9, 59.9] | 82.5% (33/40) | 62.0% (31/50) | 52.0% (26/50) | 24.0% (12/50) | 30.0% (15/50) | 42.0% (84/200) | 75.0% (45/60) |
+| Gemma 3 4B (4-bit) | 33.7% (101/300) | [28.4, 39.1] | 60.0% (24/40) | 58.0% (29/50) | 36.0% (18/50) | 14.0% (7/50) | 46.0% (23/50) | 38.5% (77/200) | 0.0% (0/60) |
+| Gemma 3 4B (bfloat16) | 38.7% (116/300) | [33.8, 43.4] | 62.5% (25/40) | 56.0% (28/50) | 32.0% (16/50) | 38.0% (19/50) | 54.0% (27/50) | 45.0% (90/200) | 1.7% (1/60) |
+
+**Paired differences on the identical 300 task ids** (points; 95% interval from resampling scenes; a system is called higher only if the interval excludes zero):
+
+| Pair | Overall | Reasoning pooled | Recognition | Abstention | Smallest overall difference under any sensitivity analysis |
+|---|---|---|---|---|---|
+| Claude Opus 5.5 against Qwen2.5-VL-7B (4-bit) | +39.0 [+33.0, +45.0], first higher | +48.5 [+40.1, +56.5], first higher | +17.5 [+7.5, +30.0], first higher | +21.7 [+11.7, +32.8], first higher | +37.1 |
+| Claude Opus 5.5 against Gemma 3 4B (4-bit) | +59.3 [+53.2, +65.4], first higher | +52.0 [+43.2, +60.5], first higher | +40.0 [+25.0, +55.0], first higher | +96.7 [+91.7, +100.0], first higher | +57.1 |
+| Claude Opus 5.5 against Gemma 3 4B (bfloat16) | +54.3 [+48.7, +59.9], first higher | +45.5 [+36.9, +53.8], first higher | +37.5 [+22.5, +52.5], first higher | +95.0 [+88.7, +100.0], first higher | +51.8 |
+| Qwen2.5-VL-7B (4-bit) against Gemma 3 4B (4-bit) | +20.3 [+12.1, +28.3], first higher | +3.5 [-6.9, +13.5], not distinguishable | +22.5 [+5.0, +40.0], not distinguishable after adjustment | +75.0 [+63.9, +85.2], first higher | +13.0 |
+| Qwen2.5-VL-7B (4-bit) against Gemma 3 4B (bfloat16) | +15.3 [+7.6, +22.9], first higher | -3.0 [-13.6, +7.5], not distinguishable | +20.0 [+2.5, +37.5], not distinguishable after adjustment | +73.3 [+62.1, +83.9], first higher | +9.7 |
+| Gemma 3 4B (4-bit) against Gemma 3 4B (bfloat16) | -5.0 [-9.2, -1.0], second higher | -6.5 [-12.1, -1.0], second higher | -2.5 [-12.5, +7.5], not distinguishable | -1.7 [-5.3, +0.0], not distinguishable | -1.0 |
+
+Full tables with exact McNemar and permutation tests, Holm-adjusted p-values, matched odds ratios and Cohen's g are in `experiments/phase5_validation/statistics/STATISTICAL_REPORT.md`.
+
+**No causal claim.** The systems differ in training data, architecture, parameter count, numerical precision, quantization, image preprocessing, hosting and reasoning budget, all at once. The comparison says how these systems, as configured, did on these tasks. It does not say why.
+
+## 6. Recognition versus reasoning
+
+### Pre-specified primary analysis
+
+| System | Recognition (chance-corrected) | Reasoning (chance-corrected) | Difference | 95% CI | Interval excludes zero |
+|---|---:|---:|---:|---|---|
+| Claude Opus 5.5 | 1.00 | 0.85 | +0.15 | [+0.09, +0.22] | yes |
+| Qwen2.5-VL-7B (4-bit) | 0.77 | 0.06 | +0.71 | [+0.52, +0.89] | yes |
+| Gemma 3 4B (4-bit) | 0.47 | 0.00 | +0.46 | [+0.22, +0.70] | yes |
+| Gemma 3 4B (bfloat16) | 0.50 | 0.11 | +0.39 | [+0.16, +0.63] | yes |
+
+The hypothesis is supported in each system: recognition is higher than reasoning by more than chance variation. The meaning differs by system. The reference model recognises every object asked about and still loses ground on reasoning, mostly on clearance. The open-weight configurations recognise most objects and score at or near the chance-corrected floor on reasoning.
+
+### Cautions from the audit (exploratory)
+
+| System | Primary difference as frozen | With exact option text only | Yes/no balanced accuracy (0.50 = one reply throughout) | 95% CI |
+|---|---|---|---:|---|
+| Claude Opus 5.5 | +0.15 | +0.20 [+0.13, +0.28] | 0.88 | [0.81, 0.95] |
+| Qwen2.5-VL-7B (4-bit) | +0.71 | -0.02 [-0.24, +0.22] | 0.48 | [0.35, 0.60] |
+| Gemma 3 4B (4-bit) | +0.46 | +0.47 [+0.22, +0.70] | 0.42 | [0.32, 0.51] |
+| Gemma 3 4B (bfloat16) | +0.39 | +0.36 [+0.12, +0.61] | 0.39 | [0.30, 0.48] |
+
+- The recognition side depends on how answers are read for a system that replies with option numbers (Qwen). The frozen reading is justified and pre-dates the run; the dependence is real.
+- The reasoning side is inflated for a system that gives one reply to a whole question type whose references are mostly that reply. Scored so that one reply throughout earns nothing, only the reference model is above 0.50 on yes/no questions. So for the open-weight configurations the true recognition-reasoning difference is, if anything, larger than the primary number.
+
+## 7. Abstention
+
+Sixty of the 300 tasks are unobservable. Four quantities are kept apart because they are easy to merge:
+
+| System | Correct abstention (of 60) | Failure to abstain | ...by giving an answer | Needless abstention on answerable tasks (of 240) | Wrong answers on answerable tasks | Incorrect overall (of 300) |
+|---|---:|---:|---:|---:|---:|---:|
+| Claude Opus 5.5 | 58 | 2 | 2 | 1 | 18 | 21 |
+| Qwen2.5-VL-7B (4-bit) | 45 | 15 | 12 | 39 | 84 | 138 |
+| Gemma 3 4B (4-bit) | 0 | 60 | 60 | 0 | 139 | 199 |
+| Gemma 3 4B (bfloat16) | 1 | 59 | 59 | 0 | 125 | 184 |
+
+**False confident answers** (a wrong answer, including any answer to an unobservable task, stated with confidence of at least 0.8):
+
+| System | Count | Over all 300 tasks | Over answers given | Answers stated with confidence >= 0.8 |
+|---|---:|---|---|---|
+| Claude Opus 5.5 | 3 | 1.0% (3/300) | 1.2% (3/241) | 156 of 241 |
+| Qwen2.5-VL-7B (4-bit) | 95 | 31.7% (95/300) | 44.6% (95/213) | 212 of 213 |
+| Gemma 3 4B (4-bit) | 199 | 66.3% (199/300) | 66.3% (199/300) | 300 of 300 |
+| Gemma 3 4B (bfloat16) | 184 | 61.3% (184/300) | 61.5% (184/299) | 299 of 299 |
+
+- The reference model abstains on nearly every unobservable task and almost never needlessly. Its stated confidence varies, so the false-confident measure carries information for it.
+- Qwen abstains on 45 of the 60 unobservable tasks, and also on 39 answerable ones; with the image withheld it abstains on 193 of 240 answerable tasks although told to guess. Its abstention is real but not well targeted.
+- Both Gemma configurations essentially never abstain and state high confidence on every answer. For them "false confident answers" is the error count under another name, and the denominator must be answers given when comparing with a system that abstains.
+
+**With the image withheld** (answerable tasks):
+
+| System | Correct with the image | Correct without it | Difference (points) | 95% CI |
+|---|---:|---:|---:|---|
+| Claude Opus 5.5 | 92.1% | 31.2% | +60.8 | [+53.6, +68.0] |
+| Qwen2.5-VL-7B (4-bit) | 48.8% | 8.8% | +40.0 | [+32.5, +47.4] |
+| Gemma 3 4B (4-bit) | 42.1% | 35.8% | +6.2 | [+0.0, +12.5] |
+| Gemma 3 4B (bfloat16) | 47.9% | 41.2% | +6.7 | [+0.0, +13.5] |
+
+For both Gemma configurations the image adds about six points and the interval reaches zero. On these tasks their answers depend on the picture very little.
+
+## 8. Geometric failure analysis (exploratory)
+
+### The reference model
+
+- 72.0% (36/50) on geometric tasks: 22 of 33 on passability questions, 14 of 17 on gap size and comparison.
+- **Direction.** Of 11 passability errors, 10 are "no" where the reference is "yes" and one is an abstention; none is a "yes" where the reference is "no". In 26 replies that state a gap width, the stated width is below the true gap in 23 (mean -0.32 m). The pattern is a conservative reading of gaps. For a robot deciding whether to drive through, that errs on the safe side, at the cost of refusing passable routes.
+- **Not confined to hard items.** By rules that describe the item and not the answer (margin, gap floor in view, robot visibility), it is right on 11 of 15 clear items and 11 of 18 hard ones.
+- **Are the references defensible?** As geometry, yes: 71 of 71 re-derived independently. By unblinded inspection of the 11 passability errors: 5 defensible, 3 ambiguous, 2 borderline, 1 reference not defensible.
+
+| Task | Reference | Model | Gap / needed (m) | Margin (px) | Gap floor in view | Angle to line of sight | Robot visible | Inspection verdict |
+|---|---|---|---|---:|---:|---:|---:|---|
+| task_00204 | yes | no | 0.9533 / 0.82 | 7.3 | 60% | 19 deg | 50% | ambiguous |
+| task_00210 | yes | no | 0.9533 / 0.82 | 7.3 | 60% | 19 deg | 100% | ambiguous |
+| task_00295 | yes | no | 0.9062 / 0.7 | 18.0 | 100% | 44 deg | stated width | borderline |
+| task_00738 | yes | no | 0.9738 / 0.8 | 6.5 | 100% | 15 deg | stated width | ambiguous |
+| task_01413 | yes | no | 1.1391 / 0.82 | 34.6 | 60% | 47 deg | 100% | defensible |
+| task_01570 | yes | no | 1.1101 / 0.82 | 28.7 | 100% | 66 deg | 100% | defensible |
+| task_01984 | yes | no | 1.2177 / 0.82 | 41.2 | 100% | 65 deg | 100% | defensible |
+| task_02011 | yes | no | 1.382 / 0.82 | 34.9 | 100% | 20 deg | 100% | defensible |
+| task_02522 | yes | no | 1.1718 / 0.82 | 20.8 | 96% | 43 deg | 59% | defensible |
+| task_02732 | yes | no | 1.0552 / 0.9 | 16.7 | 100% | 55 deg | stated width | borderline |
+| task_03493 | no | abstain | 0.6314 / 0.82 | 26.7 | 100% | 73 deg | 33% | reference not defensible |
+
+One reference is not defensible: in `task_03493` a third of the robot is visible and its width cannot be read, yet the task counts as answerable; the model abstained. With the 6 doubtful items set aside the reference model's geometric accuracy would be 36 of 44. That bound is one-sided (only its errors were inspected) and is not a score. Clearance remains its weakest capability either way. No task was removed from v3.
+
+### The open-weight configurations
+
+- **Gemma 3 4B (4-bit)**, robot-passage questions (32): "yes" 32, abstained 0 with the image; "yes" 32, abstained 0 without it. Discrimination between passable and impassable gaps: +0.00.
+- **Gemma 3 4B (bfloat16)**, robot-passage questions (32): "yes" 31, abstained 0 with the image; "yes" 32, abstained 0 without it. Discrimination between passable and impassable gaps: +0.00.
+- **Qwen2.5-VL-7B (4-bit)**, robot-passage questions (32): "yes" 0, abstained 18 with the image; "yes" 0, abstained 30 without it. Discrimination between passable and impassable gaps: +0.00.
+
+Checked before calling this a reasoning failure: the parser reads all 108 yes/no replies of every run the same way a second, independent reading does; the prompt is identical for every system; the same systems give "no" to every question of other types, so it is not "always the first option" across the board (for this one question type a later control on development tasks shows that it is the first option; section 9). What the Gemma replies show is that the answer is **fixed by the question text**: it does not follow the reference and does not change when the image is withheld. Qwen never answers "yes" to this question type: it says "no" or abstains, and does not follow the reference either. The stated reasons of the bfloat16 Gemma run compare the gap with 0.1 m or 0.2 m in 27 of 32 replies, leaving the robot's width out; under that misreading every gap passes. So the accurate statement is a failure to use the image and to apply the requirement as written. It is not evidence about how these models would judge a gap they attended to, in either direction.
+
+## 9. Image preprocessing ablation (exploratory)
+
+**Status: run** on 90 development tasks (20 abstention, 40 geometric, 30 recognition; none in the held-out subset), one Kaggle Tesla T4, the bfloat16 Gemma configuration of protocol v5 and the 4-bit Qwen configuration of protocol v3. Question, system prompt, parser and scorer are the frozen ones. An independent re-scoring of all 778 replies agrees with the stored scores. Full tables: `experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md`.
+
+| System | Condition | Requests answered | Recognition | Geometric | Correct abstention | Peak GPU memory (MB) |
+|---|---|---|---|---|---|---:|
+| gemma-3-4b-it-unquantized | `full` | 90 of 90 | 60% (18/30) | 40% (16/40) | 0% (0/20) | 10646 |
+| gemma-3-4b-it-unquantized | `full_hires` | 0 of 90 | not evaluated | not evaluated | not evaluated | 90 x CUDA out of memory during generation |
+| gemma-3-4b-it-unquantized | `crop` | 90 of 90 | 93% (28/30) | 42% (17/40) | 0% (0/20) | 10646 |
+| gemma-3-4b-it-unquantized | `full_plus_crop` | 90 of 90 | 93% (28/30) | 38% (15/40) | 0% (0/20) | 13080 |
+| gemma-3-4b-it-unquantized | `full_options_reversed` | 29 of 29 | n/a | 50% (12/24) | 0% (0/5) | 10646 |
+| qwen2.5-vl-7b-instruct | `full` | 90 of 90 | 83% (25/30) | 40% (16/40) | 55% (11/20) | 7511 |
+| qwen2.5-vl-7b-instruct | `full_hires` | 0 of 90 | not evaluated | not evaluated | not evaluated | 90 x CUDA out of memory during generation |
+| qwen2.5-vl-7b-instruct | `crop` | 90 of 90 | 77% (23/30) | 25% (10/40) | 85% (17/20) | 6518 |
+| qwen2.5-vl-7b-instruct | `full_plus_crop` | 90 of 90 | 93% (28/30) | 48% (19/40) | 30% (6/20) | 7553 |
+| qwen2.5-vl-7b-instruct | `full_options_reversed` | 29 of 29 | n/a | 46% (11/24) | 80% (4/5) | 7508 |
+
+**What the tables show** (a difference is stated only where the interval of the paired difference, scenes resampled, excludes zero):
+
+*gemma-3-4b-it-unquantized*
+
+- `full_hires` was not evaluated: all 90 requests failed (90 x CUDA out of memory during generation). It has no result.
+- Recognition under `crop`: 28 of 30 against 18 of 30 under `full`, +33.3 points [+6.7, +59.4]: higher than with the full image.
+- Recognition under `full_plus_crop`: 28 of 30 against 18 of 30 under `full`, +33.3 points [+8.3, +57.5]: higher than with the full image.
+- Geometric under `crop`: 17 of 40 against 16 of 40 under `full`: no detectable change (+2.5 points [-5.4, +11.4]).
+- Geometric under `full_plus_crop`: 15 of 40 against 16 of 40 under `full`: no detectable change (-2.5 points [-13.2, +8.5]).
+- Abstention, unobservable / answerable tasks: `full` 0 of 20 / 0 of 70; `crop` 0 of 20 / 0 of 70; `full_plus_crop` 0 of 20 / 0 of 70.
+- `passage_numeric` (answerable tasks): one reply to every question under `full_plus_crop` (no); replies vary under `full`, `crop`.
+- `robot_passage` (answerable tasks): one reply to every question under `full` (yes), `crop` (yes), `full_plus_crop` (yes).
+- Option-order control, `passage_numeric`: of 15 tasks answered yes or no in both orders, the reply kept its position in 3 (the first-listed option) and kept its word in 12.
+- Option-order control, `robot_passage`: of 14 tasks answered yes or no in both orders, the reply kept its position in 14 (the first-listed option) and kept its word in 0.
+
+*qwen2.5-vl-7b-instruct*
+
+- `full_hires` was not evaluated: all 90 requests failed (90 x CUDA out of memory during generation). It has no result.
+- Recognition under `crop`: 23 of 30 against 25 of 30 under `full`: no detectable change (-6.7 points [-18.8, +6.5]).
+- Recognition under `full_plus_crop`: 28 of 30 against 25 of 30 under `full`: no detectable change (+10.0 points [+0.0, +21.2]).
+- Geometric under `crop`: 10 of 40 against 16 of 40 under `full`: no detectable change (-15.0 points [-32.4, +0.0]).
+- Geometric under `full_plus_crop`: 19 of 40 against 16 of 40 under `full`: no detectable change (+7.5 points [+0.0, +15.0]).
+- Abstention, unobservable / answerable tasks: `full` 11 of 20 / 11 of 70; `crop` 17 of 20 / 20 of 70; `full_plus_crop` 6 of 20 / 1 of 70.
+- Option-order control, `passage_numeric`: of 12 tasks answered yes or no in both orders, the reply kept its position in 1 (the second-listed option) and kept its word in 11.
+- Option-order control, `robot_passage`: of 8 tasks answered yes or no in both orders, the reply kept its position in 8 (the second-listed option) and kept its word in 0.
+
+**Reading.**
+
+- **Gemma's recognition is limited by what it can resolve in the full image, not by what it can recognise.** Given the named object enlarged it identifies 28 of 30, against 18 of 30 from the full image (its processor turns each 960 x 720 image into one 896 x 896 view of 256 tokens). Its held-out recognition score understates what it can recognise, so its recognition-minus-reasoning difference in section 6 is, if anything, understated.
+- **Enlarging the objects does not change Gemma's geometric answers** (17 against 16 of 40), and it still gives one reply to every robot-passage question under `full`, `crop`, `full_plus_crop`. The single reply is therefore not explained by the objects being too small to see.
+- **The "yes" was the first option.** With the same image and question and the options listed `no / yes`, Gemma answered "no" to all 14 robot-passage tasks, including those where the robot is not in the picture, with stated confidence of 0.95 or more. Its one-sentence reasons changed with the answer, and in several replies do not support it (a gap described as wider than the robot, with the answer "no"). For this question type the reply is the first-listed option. This answers, for this configuration on development tasks, the question the stored held-out replies left open (section 8): the reply was not an agreement with the question and not a judgement of the gap.
+- **Qwen shows the mirror image.** In all 8 robot-passage tasks it answered in both orders it gave the second-listed option: "no" when the options read `yes / no`, "yes" when they read `no / yes`.
+- **Qwen's abstention moves with the image input as a whole.** It abstained on 11 of 20 unobservable and 11 of 70 answerable tasks with the full image, 17 of 20 unobservable and 20 of 70 answerable with the crop alone, and 6 of 20 unobservable and 1 of 70 answerable with both. The crop alone raises its abstention and the full image plus the crop lowers it, on answerable and unobservable tasks alike: the input shifts how readily it abstains, more than it sharpens when.
+- **It is not one rule.** For the stated-width passage question the same two models mostly keep the word when the order changes (12 of 15; 11 of 12). Which of word or position a reply follows depends on the question type.
+- **The higher-resolution condition has no result.** The larger inputs were built and generation ran out of memory on every request, for both models. For Gemma, one 896 x 896 view peaks at 10,646 MB and two at 13,080 MB; pan-and-scan roughly doubled the input (about 1,156 tokens against 617), which is more views than fit beside the unquantized weights. The condition is not supported by these configurations on a 16 GB T4. A configuration that would fit (for example the 4-bit Gemma configuration with its own full-image baseline) has not been run.
+- **Consequence for the benchmark.** A yes/no question whose options always appear in one order cannot distinguish a judgement from a position habit. Randomising option order and balancing references (proposed version 4, changes A1 and C1) are necessary, not cosmetic.
+
+**Limits.** 90 development tasks, 12 to 40 per cell, one run, comparisons not adjusted for their number. The crop is cut at a position taken from the annotation, so it removes the need to find the objects and is not a benchmark condition; `full_plus_crop` also adds a sentence to the prompt. v3 images hold 960 x 720 pixels of detail. Nothing here may be used to change preprocessing for the held-out set under an existing protocol.
+
+## 10. Statistical uncertainty
+
+- **Unit and clustering.** 300 tasks from 113 scenes (median 2 tasks per scene). All intervals for differences resample scenes. Within-scene correlation of correctness is small (-0.20 to +0.06), so scene-level intervals are about as wide as per-task ones.
+- **Tests.** Exact McNemar on discordant tasks; sign-flip permutation over scenes. Effect sizes: difference in points, matched odds ratio with an exact interval, Cohen's g.
+- **Multiplicity.** Six capability-level comparisons per pair are Holm-adjusted. Across pairs and across the exploratory analyses there is no adjustment; exploratory p-values are descriptive.
+- **Precision available.** With 40 to 50 tasks per capability, a single proportion has a 95% interval of up to about plus or minus 14 to 15 points. Capability-level differences between systems of less than roughly 20 points cannot be resolved; several are reported as not distinguishable for that reason.
+- **What the intervals do not cover.** One run per system (hosted model output can vary between calls); one prompt; one draw of 300 tasks; the choice of reading rules; and the composition of the subset, which sections 6 and 8 show can move a score by a dozen tasks through a single repeated reply.
+- **Sensitivity analyses** (statistical report, sections 5 and 6): two alternative readings of replies and 22 leave-one-question-type-out recomputations per pair. Every comparison involving the reference model keeps its sign and significance throughout. The comparison between the two Gemma configurations does not.
+
+## 11. Limitations and threats to validity
+
+**Construct validity**
+
+- Synthetic, rendered scenes with tags and a floor grid. Performance here may not predict performance on photographs or on a robot.
+- No human baseline. Whether each answer can be read from its picture is established by measurement and by an unblinded AI reviewer, not by people.
+- Geometric questions need metric judgement from a perspective view. Roughly half of v3's answerable passability tasks have a margin under 30% of the requirement; some items are ambiguous at the image's resolution (section 8).
+- One prompt with a fixed output format. A model that handles the format differently (option numbers, a bare `null`) is scored through reading rules.
+- In every yes/no question "yes" is listed first, so a preference for the word cannot be separated from a preference for the position.
+
+**Internal validity**
+
+- The 300-task subset is unbalanced in reference answers within question types (for one type every reference is "no"). A single repeated reply can score far from chance, in either direction.
+- Accuracy by capability mixes question types of different chance levels and base rates. Chance correction addresses the first, not the second.
+- Stated reasons are the models' own accounts. They are quoted as evidence of what was said, not of how an answer was produced.
+- The tiers, the balanced-accuracy measure and the inspection were all designed after results were known. They can describe; they cannot confirm.
+- The inspection covered only items the reference model got wrong, and the reviewer is a model of the same family. Both can bias it in that model's favour.
+
+**External validity and comparison**
+
+- Four inference configurations of three models. The open-weight models were run on one 16 GB GPU, Qwen only in 4-bit form. Nothing is claimed about the models at full precision or about other models. Gemini was not evaluated.
+- Systems differ in many respects at once. No difference is attributed to size, architecture, training or quantization.
+- One run per system, no repeated runs, and the full test split (3,244 tasks) has not been run for any system.
+
+**Consequence for future work.** The 300 held-out tasks have now been examined item by item. They must not be used to tune prompts, parsers or preprocessing. Any such change needs development tasks, a new protocol frozen in advance, and ideally a fresh held-out draw from the remaining test tasks under the stratification proposed for version 4.
+
+## 12. Reproducibility
+
+| Item | Value |
+|---|---|
+| Dataset | v3, `tasks.jsonl` SHA-256 `e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d`, config `ee01acc36cef`, seed 20261120 |
+| Evaluated task ids | `protocol/subsets/test_pilot_300_seed7.json`, ids SHA-256 `e63e4133fe249880…` |
+| Prompt | version `v1`, fingerprint `4a048bd5b1a2` |
+| Raw replies | `results_real/raw_responses/` (reference model), `experiments/phase4_open_weight/results/raw_responses/` (open-weight runs); every request and reply is stored |
+| Ablation (development tasks) | subset `dev_ablation_90_seed11`, ids SHA-256 `06e5c9dc8498d9cd…`; replies, crops and the run record in `experiments/phase5_validation/ablation/results/` |
+| Open-weight checkpoints | `Qwen/Qwen2.5-VL-7B-Instruct` at `cc594898`; `google/gemma-3-4b-it` at `093f9f38`; one Kaggle Tesla T4; greedy decoding, 512 new tokens |
+| Audit randomness | fixed seeds; 5,000 bootstrap draws and 50,000 permutations |
+
+Reproduce the audit from the stored replies (no model, no GPU, no network; about two minutes):
+
+```bash
+python scripts/independent_audit.py          # metric audit            -> experiments/phase5_validation/metric_audit/
+python scripts/verify_passage_answers.py     # raw-response check      -> .../raw_response_verification/
+python scripts/phase5_statistics.py          # paired statistics       -> .../statistics/
+python scripts/validate_clearance.py --panels  # clearance validation  -> .../clearance/
+python scripts/build_human_review_kit.py     # blinded review kit      -> .../human_review/
+python scripts/phase5_report.py              # this report             -> docs/FINAL_REPORT.md
+python -m pytest -q                          # test suite
+```
+
+All commands, including those for the ablation and for the human review that has not been run, are in `experiments/phase5_validation/README.md`.
+
+### Where each deliverable is
+
+| Deliverable | File |
+|---|---|
+| Independent metric audit | `experiments/phase5_validation/metric_audit/AUDIT_METRICS.md` |
+| Raw-response verification | `experiments/phase5_validation/raw_response_verification/RAW_RESPONSE_VERIFICATION.md` |
+| Image-resolution and crop ablation: results | `experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md` |
+| Geometric clearance validation | `experiments/phase5_validation/clearance/CLEARANCE_VALIDATION.md` |
+| Blinded human review kit (not run) | `experiments/phase5_validation/human_review/README.md` |
+| Revised statistical report | `experiments/phase5_validation/statistics/STATISTICAL_REPORT.md` |
+| Precision caveat and controlled design | `experiments/phase5_validation/PRECISION.md` |
+| Proposed benchmark version 4 | `experiments/phase5_validation/PROPOSED_V4.md` |
+| Updated dashboard | `visiprobe dashboard`, page "Independent Audit" |
+| Final research report | `docs/FINAL_REPORT.md` |
+| Reproduction commands | `experiments/phase5_validation/README.md` |
