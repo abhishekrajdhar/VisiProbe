@@ -2,7 +2,7 @@
 
 _A synthetic visual reasoning benchmark for multimodal models in warehouse scenes, and an independent audit of what its first results do and do not show._
 
-_Assembled by `scripts/phase5_report.py` from the result files of the Phase 5 audit. Numbers are read from those files, not typed. Results marked **pre-specified** were fixed in a frozen protocol before the held-out replies were read; everything marked **exploratory** was not._
+_Assembled by `scripts/phase5_report.py` from the result files of the Phase 5 audit and of Phase 6 (answer order, integrity, human review package). Numbers are read from those files, not typed. Results marked **pre-specified** were fixed in a frozen protocol before the held-out replies were read; everything marked **exploratory** was not._
 
 ## Summary
 
@@ -30,11 +30,19 @@ _Assembled by `scripts/phase5_report.py` from the result files of the Phase 5 au
 - **gemma-3-4b-it, higher resolution (follow-up run):** recognition 21 against 15 of 30 (+20.0 points [+3.2, +38.2]: higher; exact McNemar p = 0.070 on 7 tasks gained and 1 lost); geometric 17 against 19 of 40 (-5.0 points [-13.2, +0.0]: no detectable change); abstention 0 against 0 of 20 (+0.0 points [+0.0, +0.0]: no detectable change).
 - **qwen2.5-vl-7b-instruct, higher resolution (follow-up run):** recognition 28 against 25 of 30 (+10.0 points [-3.3, +25.9]: no detectable change); geometric 13 against 16 of 40 (-7.5 points [-23.1, +5.9]: no detectable change); abstention 12 against 11 of 20 (+5.0 points [-11.1, +21.7]: no detectable change).
 
+**What Phase 6 added (answer order, integrity, human review package).**
+
+- **The option order of v3 is fixed where it matters most.** All 1,307 yes/no tasks list `yes` first and every ordered scale is listed in scale order, so in those templates no v3 result can separate a preference for a position from a preference for an answer. The other 11 templates draw a random order, and their reference positions are uniform (one count per question group, Holm-adjusted).
+- **Stored held-out replies already show a first-option preference where the order is random, for some systems and conditions.** Wrong answers landing on option 1 (shuffled templates): Claude Opus 5.5, image withheld 33 of 52 against 33% expected, +30.8 points [+16.5, +43.6]; Gemma 3 4B (4-bit), image withheld 36 of 50 against 33% expected, +39.0 points [+25.7, +50.8]; Gemma 3 4B (bfloat16), image withheld 25 of 45 against 33% expected, +22.6 points [+6.2, +37.1]. The interval includes zero for Qwen2.5-VL-7B (4-bit) (+0.0 [-25.0, +41.7]); Qwen2.5-VL-7B (4-bit), image withheld (-3.6 [-34.7, +30.8]); Gemma 3 4B (4-bit) (+18.7 [-1.3, +39.5]); Gemma 3 4B (bfloat16) (+12.4 [-6.5, +31.9]). Too few wrong answers to tell: Claude Opus 5.5. Observational: each task was asked in one order.
+- **The balanced permutation experiment is designed, tested and prepared on Kaggle, and has not been run.** It has no result yet (section 10).
+- **Integrity audit: 21 checks pass, 5 findings.** Hashes, task ids, prompts, images, splits, protocol timing and reproducibility hold; the findings are the fixed option orders, three templates with no development task, the observability rules of the clearance items, and that 57 of 60 held-out unobservable tasks are unobservable because a named object is missing (section 11).
+- **Blinded human review, version 2:** built (71 items, reviewers judge visibility, their own answer, ambiguity, wording, then the reference), **not run**.
+
 **What is not established.**
 
-- Whether people can read the geometric answers from the pictures. The references are correct as geometry; a blinded human review kit is built and **has not been run**.
+- Whether people can read the geometric answers from the pictures. The references are correct as geometry; a blinded human review package (version 2) is built and **has not been run**.
 - Whether more encoder pixels help. For the 4-bit Gemma configuration with pan-and-scan, recognition was higher on 30 development tasks by an interval that excludes zero while the exact test gives p = 0.070; it has not been repeated. Geometric answers showed no detectable change in either configuration tested, with 40 tasks per cell, which can show only large effects. The bfloat16 Gemma configuration and the reference model were not tested, and v3 images hold no more detail than 960 x 720 pixels.
-- Whether the option-order effect holds on the held-out tasks or for the reference model. The control was run on development tasks with open-weight configurations only.
+- Whether the option-order effect holds on the held-out tasks or for the reference model with the image. The controls ran on development tasks with open-weight configurations only; the balanced permutation experiment has not been run.
 - Why a model's reply follows option position for one question type and the word for another.
 - Anything about model size, architecture or training. Systems differ in many ways at once; no causal claim is made.
 - Anything beyond these 300 synthetic tasks, this one prompt and one run per system.
@@ -316,7 +324,118 @@ The first run could not evaluate the higher-resolution condition, so it was run 
 
 The same limits apply: development tasks, one run, small cells, comparisons not adjusted. Upsampling adds encoder pixels, not detail.
 
-## 10. Statistical uncertainty
+## 10. Answer-order sensitivity (Phase 6)
+
+### How v3 orders options
+
+| Order rule | Templates | Consequence |
+|---|---|---|
+| yes/no | depth_vs_occlusion, in_contact, left_of, on_floor, passage_numeric, robot_passage | `yes` always first: position and answer word are one variable in every v3 result |
+| ordered scale | count_occluded, gap_bin, hidden_fraction, stack_count | scale order always: position is the answer's place on the scale |
+| shuffled options | closest_to_robot, nearest_to_entrance, object_color, object_type, occluder_identity, supports_which, what_rests_on, which_is_behind, which_partially_hidden | random order drawn by the generator; reference position uniform |
+| two options named in the question | farther_from_camera, wider_gap | random, but tied to the order in which the question names the two options |
+
+The frozen prompt numbers the options and asks for the option text; the frozen parser reads yes/no answers by their word and a bare number as a position. Almost every stored reply gives the option text (`experiments/phase6_order_and_review/option_order_audit/OPTION_ORDER_AUDIT.md`, section 4), so a position effect in these replies is a property of the replies, not of the parser. Over all answerable tasks the reference is option 1 in 1,328 of 3,666 (36.2%), against 35.6% expected from the number of options.
+
+### What the stored replies show (observational)
+
+Where the order is random, a wrong answer that ignores position lands on option 1 with probability 1/(k-1). Held-out replies, shuffled templates, wrong answers on answerable tasks whose reference is not option 1 (interval: base scenes resampled):
+
+| Replies | Wrong answers on option 1 | Expected | Excess (points) [95% CI] |
+|---|---|---:|---|
+| Claude Opus 5.5 | 0 of 2 | 33% | too few wrong answers |
+| Claude Opus 5.5, image withheld | 33 of 52 | 33% | +30.8 [+16.5, +43.6] |
+| Qwen2.5-VL-7B (4-bit) | 3 of 9 | 33% | +0.0 [-25.0, +41.7] |
+| Qwen2.5-VL-7B (4-bit), image withheld | 4 of 14 | 32% | -3.6 [-34.7, +30.8] |
+| Gemma 3 4B (4-bit) | 17 of 33 | 33% | +18.7 [-1.3, +39.5] |
+| Gemma 3 4B (4-bit), image withheld | 36 of 50 | 33% | +39.0 [+25.7, +50.8] |
+| Gemma 3 4B (bfloat16) | 14 of 31 | 33% | +12.4 [-6.5, +31.9] |
+| Gemma 3 4B (bfloat16), image withheld | 25 of 45 | 33% | +22.6 [+6.2, +37.1] |
+
+With the image withheld the systems answer from the question text alone; a first-option preference there is the clearest observational sign. With the image, only systems that make many wrong answers can show it at all.
+
+### The development controls
+
+Phase 5 reversed the two options of 29 yes/no development tasks (same image, same question):
+
+| Run | System | Robot passage: kept the position | Stated-width passage: kept the position |
+|---|---|---|---|
+| first run | Gemma 3 4B (bfloat16) | 14 of 14 | 3 of 15 |
+| first run | Qwen2.5-VL-7B (4-bit) | 8 of 8 | 1 of 12 |
+| follow-up run | Gemma 3 4B (4-bit) | 14 of 14 | 0 of 15 |
+
+The effect depends on the question type: the robot-passage reply follows the position, the stated-width reply mostly keeps the word.
+
+### Balanced permutation experiment
+
+**Status: designed before any request, implemented, tested with stand-in backends, prepared on Kaggle (CPU preflight passed); not run.** 188 development tasks (`dev_permutation_188_seed23`), every task asked in every cyclic order of its options (555 requests per model), the three open-weight configurations with settings read from their frozen protocols; Claude only if enabled. Primary measure, fixed in advance: the first-option rate against 1/k on tasks answered in every order, which a position-blind model meets exactly. Design: `experiments/phase6_order_and_review/permutation/DESIGN.md`.
+
+The development split has no `on_floor`, `in_contact` or `stack_count` task, so those three templates are outside the experiment.
+
+**What this does not change.** No v3 task, protocol or held-out score. It changes how yes/no and scale results can be read: as answers to a question asked in one fixed order. Randomised order and balanced references are proposed for version 4 (A1, C1).
+
+## 11. Benchmark integrity (Phase 6)
+
+An audit of the stored files (`experiments/phase6_order_and_review/integrity/INTEGRITY_REPORT.md`): **21 checks pass, 5 findings, 3 notes.**
+
+| Area | Check | Status | Evidence |
+|---|---|---|---|
+| Dataset and protocol hashes | tasks.jsonl is the verified v3 build | pass | sha256 e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d |
+| Dataset and protocol hashes | each frozen protocol: own hash, dataset hash, config hash, pinned source files, prompt fingerprint, subset hash | pass | 4 of 4 protocols have every pinned file unchanged |
+| Dataset and protocol hashes | every image a task refers to exists | pass | 745 of 745 images present |
+| Task-id consistency across models | every run's predictions and raw replies cover exactly the 300 frozen task ids | pass | 8 of 8 runs |
+| Task-id consistency across models | each task's user prompt is identical across systems (with image; and separately without) | pass | 600 of 600 task-condition pairs have one prompt across systems |
+| Task-id consistency across models | each task's image hash is identical across systems and equals the file today | pass | 300 of 300 tasks one hash across systems; 0 recorded hashes differ from the file |
+| Train/dev/test leakage | splits are by base scene: no base scene, view or image in both development and test | pass | 30 development and 120 test base scenes, 0 shared; 0 tasks in the other split's scenes; 0 images shared |
+| Train/dev/test leakage | every subset used for development (prompt, ablation, permutation) is in the development split and shares no scene with the held-out subset | pass | held-out subset (test_pilot_300): 300 tasks; prompt development (dev_debug_60): 60 tasks; Phase 5 ablation (dev_ablation_90): 90 tasks; Phase 6 permutation (dev_permutation_188): 188 tasks |
+| Train/dev/test leakage | every template appears in the development split | finding | 3 templates have no development task: in_contact (199 test tasks), on_floor (195 test tasks), stack_count (170 test tasks). Nothing was tuned on them, and no development-only experiment can test them. |
+| Train/dev/test leakage | each protocol was frozen before its first held-out request (times converted to UTC; which clock wrote each stamp is documented in the script) | pass | 4 of 4 |
+| Train/dev/test leakage | one prompt across all frozen protocols (no prompt change after the first held-out run) | pass | fingerprints: ['4a048bd5b1a2'] |
+| Option-order distributions | yes/no options are always listed yes first | finding | 1307 of 1307 yes/no tasks: position and answer word are confounded in every v3 result |
+| Option-order distributions | ordered scales are always listed in scale order | finding | count_occluded, gap_bin, hidden_fraction, stack_count: position equals the answer's place on the scale |
+| Option-order distributions | random-order templates: reference position uniform (one count per question group, Holm over 11 templates) | pass | smallest Holm-adjusted p 0.404 (occluder_identity); over all answerable tasks the reference is option 1 in 1328 of 3666 against 35.6% expected |
+| Answer priors | dataset language-prior audit (built with v3; learned on half the scenes, tested on the other half) | pass | held-out prior accuracy 39.0% against chance 35.6%; flagged templates: none |
+| Visual observability | the dataset's own validation checks on every stored task (re-run on disk by its validator at build time) | pass | 52,885 checks of 18 kinds on 4,065 tasks; 0 failed |
+| Visual observability | expected behaviour, evidence condition and reference agree (abstain if and only if unobservable) | pass | 0 inconsistent tasks |
+| Visual observability | held-out unobservable tasks: what makes them unobservable | finding | a named object is not visible: 57 of 60; the decisive region is hidden: 3 of 60. Abstention on this subset mostly tests whether a named tag is in the picture, less whether the decisive evidence is hidden |
+| Visual observability | geometric clearance items: the decisive evidence measured in the image (Phase 5) | finding | see experiments/phase5_validation/clearance/CLEARANCE_VALIDATION.md: answerability rests on rules that admit a robot from 25% visibility, margins from 15% and gaps seen end-on; proposed changes B1 to B5 in PROPOSED_V4.md |
+| Ground-truth consistency | reference is one of the options, the only acceptable answer, and options are distinct | pass | 0 tasks with a reference outside the options or extra acceptable answers; 0 with repeated options |
+| Ground-truth consistency | the second, independent derivation stored with each task (ray casting, contacts, boundary sampling) gives the reference | pass | 3844 agree, 0 differ; 221 tasks store no second derivation (closest_to_robot 116, nearest_to_entrance 105) |
+| Ground-truth consistency | re-derived here from the decisive values each task stores (distances, depths, gaps, image positions, supporter) | pass | 1225 agree, 0 differ (closest_to_robot, nearest_to_entrance, farther_from_camera, wider_gap, left_of, supports_which) |
+| Ground-truth consistency | geometric references re-derived from the annotations' geometry, independently of the generator (Phase 5) | pass | {"tasks_checked": 71, "derived_reference_equals_stored": 71, "gaps_checked": 61, "gaps_within_1cm_of_stored": 61, "largest_gap_difference_m": 0.0048000000000000265, "disagreements": [], "problems": []} |
+| Raw-response reproducibility | 8a. the frozen parser and scorer, re-run on every stored held-out reply, give the stored answer, abstention and outcome | pass | 2400 of 2400 replies |
+| Raw-response reproducibility | 8b. the independent scorer agrees with the stored correctness | pass | 2400 of 2400 replies |
+| Raw-response reproducibility | 8c. one configuration asked the same development tasks in two Kaggle sessions returns the same replies | pass | Qwen2.5-VL-7B 4-bit: identical reply text on 90 of 90 tasks (Phase 5 ablation, first and follow-up run) |
+
+### Pre-specified results and post-hoc discoveries
+
+| Origin | Finding |
+|---|---|
+| pre-specified | Recognition exceeds reasoning in every system, beyond chance variation (chance-corrected difference, scene-clustered intervals). |
+| pre-specified | Per-capability accuracies, abstention metrics, calibration, and paired comparisons between systems on identical task ids. |
+| pre-specified design, post-hoc question | The reference model scores higher than each open-weight configuration under every sensitivity analysis. |
+| post hoc | Both Gemma configurations answered yes to every answerable held-out robot-passage question; open-weight geometric scores are mostly base rates of one repeated reply. |
+| post hoc | The difference between the two Gemma configurations is concentrated in one question type with opposite fixed replies; it is not a quantization effect. |
+| post hoc | Geometric clearance is the reference model's weakest area; 10 of its 11 passability errors are 'no' where the reference is 'yes'; inspection tiers and verdicts. |
+| pre-specified design, post-hoc question | With yes/no options reversed, the robot-passage reply follows the listed position (both Gemma configurations: first; Qwen: second). |
+| pre-specified design, post-hoc question | Pan-and-scan may raise 4-bit Gemma's recognition (21 vs 15 of 30, interval excludes zero, exact test p = 0.070); higher resolution does not change geometric answers detectably. |
+| post hoc | In stored held-out replies with randomly ordered options, wrong answers favour the first-listed option for Claude and both Gemma configurations when the image is withheld (intervals above zero); for Qwen, and for every system with the image, the interval includes zero or there are too few wrong answers. |
+| pre-specified design, post-hoc question | Balanced permutation of options on 188 development tasks (pending: results only after the run). |
+
+## 12. Research positioning
+
+Four candidate contributions, judged separately. They are not parts of one causal story: they rest on different evidence, of different strength, and none says how any model reasons.
+
+| Candidate | Origin | Evidence | Limits | Assessment |
+|---|---|---|---|---|
+| Recognition versus reasoning separation | pre-specified (the frozen primary analysis) | Recognition minus pooled reasoning, chance-corrected, is positive with an interval above zero in every configuration: Claude Opus 5.5 +0.15 [+0.09, +0.22]; Qwen2.5-VL-7B (4-bit) +0.71 [+0.52, +0.89]; Gemma 3 4B (4-bit) +0.46 [+0.22, +0.70]; Gemma 3 4B (bfloat16) +0.39 [+0.16, +0.63]. | Qwen's value rests on a reading rule (strict reading -0.02 [-0.24, +0.22]); the open-weight reasoning scores are partly one repeated reply; the recognition control is an easier task format, so the difference measures a gap between task families, not reasoning as such. | the strongest pre-specified result, for the reference model in particular |
+| Evidence-grounded abstention | pre-specified metrics; post-hoc reading of what the unobservable tasks test | Abstained on unobservable held-out tasks / on answerable ones: Claude Opus 5.5 58 of 60 / 1 of 240; Qwen2.5-VL-7B (4-bit) 45 of 60 / 39 of 240; Gemma 3 4B (4-bit) 0 of 60 / 0 of 240; Gemma 3 4B (bfloat16) 1 of 60 / 0 of 240. Correct abstention differs by up to 97 points between systems, and the dataset's validator confirmed on every task that the evidence is not visible (tag and ray-casting checks). | 57 of 60 unobservable held-out tasks are unobservable because a named object is missing; abstention here mostly tests whether a named tag is in the picture. Only 3 test hidden decisive evidence, too few to say anything about that kind. | the clearest separation of systems; its scope is narrower than the name suggests |
+| Geometric clearance failures | post hoc (tiers and inspection written after the errors were known) | The reference model's weakest capability (36 of 50); 10 of its 11 passability errors are "no" where the reference is "yes", and in 23 of the 26 passability replies that state a gap width it is below the true width (mean -0.32 m). The open-weight scores in this capability are mostly base rates. | An unblinded inspection by a model of the same family finds 5 of 11 errors on references the image supports; the others are borderline, ambiguous or, in one case, not defensible. The blinded human review has not been run. | suggestive and specific, but not established until people have reviewed the items |
+| Multiple-choice answer-order sensitivity | post-hoc question; development controls designed before their runs; balanced permutation designed, not run | With the two yes/no options reversed, Gemma 3 4B (bfloat16) kept the position in 14 of 14 robot-passage tasks; Qwen2.5-VL-7B (4-bit) kept the position in 8 of 8 robot-passage tasks; Gemma 3 4B (4-bit) kept the position in 14 of 14 robot-passage tasks. In stored held-out replies with random order, a first-option preference among wrong answers has an interval above zero for Claude Opus 5.5, image withheld, Gemma 3 4B (4-bit), image withheld, Gemma 3 4B (bfloat16), image withheld. | Development tasks and open-weight configurations for the controls; the effect depends on the question type; for the reference model only image-withheld replies show it, and the balanced experiment has no result yet. | the most robust post-hoc finding and the most actionable: a validity threat for any benchmark with a fixed option order, including v3 |
+
+**Reading.** The benchmark's designed claim, a recognition-reasoning separation with abstention as a separate axis, is the strongest *pre-specified* result and should lead. Abstention separates the systems most sharply, with the caveat that the held-out unobservable tasks mostly test a missing tag. Answer-order sensitivity is a methodological finding about the benchmark and about multiple-choice evaluation in general; it qualifies the yes/no and scale results rather than adding a capability claim, and it is what version 4 must fix first. Geometric clearance failure is the most specific behavioural observation and the least established. None of the four supports a statement about cognition or general reasoning, and none is attributed to model size, architecture or quantization.
+
+## 13. Statistical uncertainty
 
 - **Unit and clustering.** 300 tasks from 113 scenes (median 2 tasks per scene). All intervals for differences resample scenes. Within-scene correlation of correctness is small (-0.20 to +0.06), so scene-level intervals are about as wide as per-task ones.
 - **Tests.** Exact McNemar on discordant tasks; sign-flip permutation over scenes. Effect sizes: difference in points, matched odds ratio with an exact interval, Cohen's g.
@@ -325,7 +444,7 @@ The same limits apply: development tasks, one run, small cells, comparisons not 
 - **What the intervals do not cover.** One run per system (hosted model output can vary between calls); one prompt; one draw of 300 tasks; the choice of reading rules; and the composition of the subset, which sections 6 and 8 show can move a score by a dozen tasks through a single repeated reply.
 - **Sensitivity analyses** (statistical report, sections 5 and 6): two alternative readings of replies and 22 leave-one-question-type-out recomputations per pair. Every comparison involving the reference model keeps its sign and significance throughout. The comparison between the two Gemma configurations does not.
 
-## 11. Limitations and threats to validity
+## 14. Limitations, threats to validity and future work
 
 **Construct validity**
 
@@ -349,9 +468,25 @@ The same limits apply: development tasks, one run, small cells, comparisons not 
 - Systems differ in many respects at once. No difference is attributed to size, architecture, training or quantization.
 - One run per system, no repeated runs, and the full test split (3,244 tasks) has not been run for any system.
 
+**Phase 6**
+
+- Phase 6 order analyses: the observational estimates use tasks asked in one order; the permutation experiment is on development tasks only and has not been run; three templates (`on_floor`, `in_contact`, `stack_count`) have no development task and cannot be tested without the test split.
+- The human review package hides the benchmark's answer by obfuscation, not encryption; it relies on reviewers following the instructions, and records when each answer was locked. It has not been run, so no item has been judged by a person.
+- 57 of the 60 held-out unobservable tasks are unobservable because a named object is missing, so the abstention results say little about evidence hidden by occlusion.
+
 **Consequence for future work.** The 300 held-out tasks have now been examined item by item. They must not be used to tune prompts, parsers or preprocessing. Any such change needs development tasks, a new protocol frozen in advance, and ideally a fresh held-out draw from the remaining test tasks under the stratification proposed for version 4.
 
-## 12. Reproducibility
+### Future work, in order
+
+1. **Run the blinded human review (version 2)** with at least two independent reviewers; it decides which clearance items are visually defensible.
+2. **Run the balanced permutation experiment** (prepared on Kaggle; about three hours on two T4s). Optionally add the reference model (about $6 of API credit).
+3. **Build version 4** from the proposals in `experiments/phase5_validation/PROPOSED_V4.md`: random option order per task (A1), balanced references (C1), stricter observability and margin rules for clearance items (B1 to B5), a fixed image preprocessing setting (A6), and development scenes for every template.
+4. **Draw a fresh held-out subset** from the unused test tasks under a new protocol frozen in advance; the 300 tasks used so far have been examined item by item.
+5. **Add unobservable tasks whose decisive evidence is hidden** (not only a missing tag), and report abstention separately for the two kinds.
+6. **Repeat runs** to estimate run-to-run variation for hosted models, and **evaluate more systems** under the same frozen protocol.
+7. **Test transfer** to photographs or real robot camera images before claiming anything about warehouse deployment.
+
+## 15. Reproducibility
 
 | Item | Value |
 |---|---|
@@ -360,6 +495,7 @@ The same limits apply: development tasks, one run, small cells, comparisons not 
 | Prompt | version `v1`, fingerprint `4a048bd5b1a2` |
 | Raw replies | `results_real/raw_responses/` (reference model), `experiments/phase4_open_weight/results/raw_responses/` (open-weight runs); every request and reply is stored |
 | Ablation (development tasks) | subset `dev_ablation_90_seed11`, ids SHA-256 `06e5c9dc8498d9cd…`; replies, crops and the run record in `experiments/phase5_validation/ablation/results/` (first run) and `experiments/phase5_validation/ablation/results_hires/` (follow-up run) |
+| Permutation experiment (development tasks) | subset `dev_permutation_188_seed23`, ids SHA-256 `9ea40eab03e5e44d…`; not run |
 | Open-weight checkpoints | `Qwen/Qwen2.5-VL-7B-Instruct` at `cc594898`; `google/gemma-3-4b-it` at `093f9f38`; one Kaggle Tesla T4; greedy decoding, 512 new tokens |
 | Audit randomness | fixed seeds; 5,000 bootstrap draws and 50,000 permutations |
 
@@ -370,12 +506,15 @@ python scripts/independent_audit.py          # metric audit            -> experi
 python scripts/verify_passage_answers.py     # raw-response check      -> .../raw_response_verification/
 python scripts/phase5_statistics.py          # paired statistics       -> .../statistics/
 python scripts/validate_clearance.py --panels  # clearance validation  -> .../clearance/
-python scripts/build_human_review_kit.py     # blinded review kit      -> .../human_review/
+python scripts/build_human_review_kit.py     # blinded review kit v1   -> .../human_review/
+python scripts/option_order_audit.py         # option-order audit      -> experiments/phase6_order_and_review/option_order_audit/
+python scripts/integrity_audit.py            # integrity audit         -> .../integrity/
+python scripts/build_human_review_kit_v2.py  # blinded review kit v2   -> .../human_review_v2/
 python scripts/phase5_report.py              # this report             -> docs/FINAL_REPORT.md
 python -m pytest -q                          # test suite
 ```
 
-All commands, including those for the ablation and for the human review that has not been run, are in `experiments/phase5_validation/README.md`.
+All commands, including those for the ablation and the human review, are in `experiments/phase5_validation/README.md` and `experiments/phase6_order_and_review/README.md`.
 
 ### Where each deliverable is
 
@@ -386,10 +525,14 @@ All commands, including those for the ablation and for the human review that has
 | Image-resolution and crop ablation: results | `experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md` |
 | Image-resolution ablation, follow-up run: results | `experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md` |
 | Geometric clearance validation | `experiments/phase5_validation/clearance/CLEARANCE_VALIDATION.md` |
-| Blinded human review kit (not run) | `experiments/phase5_validation/human_review/README.md` |
+| Blinded human review kit, version 1 (superseded by version 2; never used) | `experiments/phase5_validation/human_review/README.md` |
 | Revised statistical report | `experiments/phase5_validation/statistics/STATISTICAL_REPORT.md` |
 | Precision caveat and controlled design | `experiments/phase5_validation/PRECISION.md` |
 | Proposed benchmark version 4 | `experiments/phase5_validation/PROPOSED_V4.md` |
 | Updated dashboard | `visiprobe dashboard`, page "Independent Audit" |
+| Phase 6: option-order audit | `experiments/phase6_order_and_review/option_order_audit/OPTION_ORDER_AUDIT.md` |
+| Phase 6: permutation experiment (design; not run) | `experiments/phase6_order_and_review/permutation/DESIGN.md` |
+| Phase 6: blinded human review package v2 (not run) | `experiments/phase6_order_and_review/human_review_v2/README.md` |
+| Phase 6: benchmark integrity report | `experiments/phase6_order_and_review/integrity/INTEGRITY_REPORT.md` |
 | Final research report | `docs/FINAL_REPORT.md` |
-| Reproduction commands | `experiments/phase5_validation/README.md` |
+| Reproduction commands | `experiments/phase5_validation/README.md, experiments/phase6_order_and_review/README.md` |

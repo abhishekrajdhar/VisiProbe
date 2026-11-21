@@ -1,0 +1,638 @@
+{
+ "tasks_sha256": "e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d",
+ "sections": {
+  "1. Dataset and protocol hashes": [
+   {
+    "check": "tasks.jsonl is the verified v3 build",
+    "status": "pass",
+    "evidence": "sha256 e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d"
+   },
+   {
+    "check": "each frozen protocol: own hash, dataset hash, config hash, pinned source files, prompt fingerprint, subset hash",
+    "status": "pass",
+    "evidence": "4 of 4 protocols have every pinned file unchanged",
+    "detail": [
+     {
+      "protocol": "eval_protocol_v1.json",
+      "frozen_at": "2026-11-21T00:54:31",
+      "protocol_hash_reproduces": true,
+      "dataset_hash_is_v3": true,
+      "config_hash_matches_card": true,
+      "pinned_files": 8,
+      "pinned_files_changed_since": [],
+      "prompt_fingerprint_matches_current_prompt": true,
+      "prompt_version": "v1",
+      "subset_hash_matches_subset_file": true
+     },
+     {
+      "protocol": "eval_protocol_v3_open_weight.json",
+      "frozen_at": "2026-11-21T02:46:00",
+      "protocol_hash_reproduces": true,
+      "dataset_hash_is_v3": true,
+      "config_hash_matches_card": true,
+      "pinned_files": 8,
+      "pinned_files_changed_since": [],
+      "prompt_fingerprint_matches_current_prompt": true,
+      "prompt_version": "v1",
+      "subset_hash_matches_subset_file": true
+     },
+     {
+      "protocol": "eval_protocol_v4_gemma-3-4b-it.json",
+      "frozen_at": "2026-11-21T06:41:12",
+      "protocol_hash_reproduces": true,
+      "dataset_hash_is_v3": true,
+      "config_hash_matches_card": true,
+      "pinned_files": 8,
+      "pinned_files_changed_since": [],
+      "prompt_fingerprint_matches_current_prompt": true,
+      "prompt_version": "v1",
+      "subset_hash_matches_subset_file": true
+     },
+     {
+      "protocol": "eval_protocol_v5_gemma-3-4b-it-unquantized.json",
+      "frozen_at": "2026-11-21T09:16:59",
+      "protocol_hash_reproduces": true,
+      "dataset_hash_is_v3": true,
+      "config_hash_matches_card": true,
+      "pinned_files": 9,
+      "pinned_files_changed_since": [],
+      "prompt_fingerprint_matches_current_prompt": true,
+      "prompt_version": "v1",
+      "subset_hash_matches_subset_file": true
+     }
+    ]
+   },
+   {
+    "check": "every image a task refers to exists",
+    "status": "pass",
+    "evidence": "745 of 745 images present",
+    "detail": []
+   }
+  ],
+  "2. Task-id consistency across models": [
+   {
+    "check": "every run's predictions and raw replies cover exactly the 300 frozen task ids",
+    "status": "pass",
+    "evidence": "8 of 8 runs",
+    "detail": {
+     "claude-opus-5-5": {
+      "predictions": 300,
+      "raw_replies": 300,
+      "ids_equal_subset": true,
+      "model_versions": {
+       "claude-opus-5-5": 300
+      },
+      "failed_calls": 0
+     },
+     "claude-opus-5-5 (image withheld)": {
+      "predictions": 300,
+      "raw_replies": 300,
+      "ids_equal_subset": true,
+      "model_versions": {
+       "claude-opus-5-5": 300
+      },
+      "failed_calls": 0
+     },
+     "qwen2.5-vl-7b-instruct": {
+      "predictions": 300,
+      "raw_replies": 300,
+      "ids_equal_subset": true,
+      "model_versions": {
+       "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5": 300
+      },
+      "failed_calls": 0
+     },
+     "qwen2.5-vl-7b-instruct (image withheld)": {
+      "predictions": 300,
+      "raw_replies": 300,
+      "ids_equal_subset": true,
+      "model_versions": {
+       "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5": 300
+      },
+      "failed_calls": 0
+     },
+     "gemma-3-4b-it": {
+      "predictions": 300,
+      "raw_replies": 300,
+      "ids_equal_subset": true,
+      "model_versions": {
+       "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767": 300
+      },
+      "failed_calls": 0
+     },
+     "gemma-3-4b-it (image withheld)": {
+      "predictions": 300,
+      "raw_replies": 300,
+      "ids_equal_subset": true,
+      "model_versions": {
+       "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767": 300
+      },
+      "failed_calls": 0
+     },
+     "gemma-3-4b-it-unquantized": {
+      "predictions": 300,
+      "raw_replies": 300,
+      "ids_equal_subset": true,
+      "model_versions": {
+       "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767": 300
+      },
+      "failed_calls": 0
+     },
+     "gemma-3-4b-it-unquantized (image withheld)": {
+      "predictions": 300,
+      "raw_replies": 300,
+      "ids_equal_subset": true,
+      "model_versions": {
+       "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767": 300
+      },
+      "failed_calls": 0
+     }
+    }
+   },
+   {
+    "check": "each task's user prompt is identical across systems (with image; and separately without)",
+    "status": "pass",
+    "evidence": "600 of 600 task-condition pairs have one prompt across systems"
+   },
+   {
+    "check": "each task's image hash is identical across systems and equals the file today",
+    "status": "pass",
+    "evidence": "300 of 300 tasks one hash across systems; 0 recorded hashes differ from the file"
+   }
+  ],
+  "3. Train/dev/test leakage": [
+   {
+    "check": "splits are by base scene: no base scene, view or image in both development and test",
+    "status": "pass",
+    "evidence": "30 development and 120 test base scenes, 0 shared; 0 tasks in the other split's scenes; 0 images shared"
+   },
+   {
+    "check": "every subset used for development (prompt, ablation, permutation) is in the development split and shares no scene with the held-out subset",
+    "status": "pass",
+    "evidence": "held-out subset (test_pilot_300): 300 tasks; prompt development (dev_debug_60): 60 tasks; Phase 5 ablation (dev_ablation_90): 90 tasks; Phase 6 permutation (dev_permutation_188): 188 tasks",
+    "detail": {
+     "held-out subset (test_pilot_300)": {
+      "tasks": 300,
+      "all_in_test": true
+     },
+     "prompt development (dev_debug_60)": {
+      "tasks": 60,
+      "all_in_dev": true,
+      "overlap_with_held_out": 0,
+      "base_scenes_shared_with_held_out": 0
+     },
+     "Phase 5 ablation (dev_ablation_90)": {
+      "tasks": 90,
+      "all_in_dev": true,
+      "overlap_with_held_out": 0,
+      "base_scenes_shared_with_held_out": 0
+     },
+     "Phase 6 permutation (dev_permutation_188)": {
+      "tasks": 188,
+      "all_in_dev": true,
+      "overlap_with_held_out": 0,
+      "base_scenes_shared_with_held_out": 0
+     }
+    }
+   },
+   {
+    "check": "every template appears in the development split",
+    "status": "finding",
+    "evidence": "3 templates have no development task: in_contact (199 test tasks), on_floor (195 test tasks), stack_count (170 test tasks). Nothing was tuned on them, and no development-only experiment can test them.",
+    "detail": {
+     "dev": {
+      "closest_to_robot": 79,
+      "count_occluded": 42,
+      "depth_vs_occlusion": 41,
+      "farther_from_camera": 41,
+      "gap_bin": 67,
+      "hidden_fraction": 37,
+      "left_of": 45,
+      "nearest_to_entrance": 35,
+      "object_color": 20,
+      "object_type": 30,
+      "occluder_identity": 31,
+      "passage_numeric": 54,
+      "robot_passage": 45,
+      "supports_which": 51,
+      "what_rests_on": 119,
+      "which_is_behind": 30,
+      "which_partially_hidden": 29,
+      "wider_gap": 25
+     },
+     "test": {
+      "closest_to_robot": 281,
+      "count_occluded": 169,
+      "depth_vs_occlusion": 161,
+      "farther_from_camera": 162,
+      "gap_bin": 229,
+      "hidden_fraction": 120,
+      "in_contact": 199,
+      "left_of": 180,
+      "nearest_to_entrance": 137,
+      "object_color": 101,
+      "object_type": 110,
+      "occluder_identity": 114,
+      "on_floor": 195,
+      "passage_numeric": 220,
+      "robot_passage": 167,
+      "stack_count": 170,
+      "supports_which": 108,
+      "what_rests_on": 50,
+      "which_is_behind": 150,
+      "which_partially_hidden": 140,
+      "wider_gap": 81
+     }
+    }
+   },
+   {
+    "check": "each protocol was frozen before its first held-out request (times converted to UTC; which clock wrote each stamp is documented in the script)",
+    "status": "pass",
+    "evidence": "4 of 4",
+    "detail": [
+     {
+      "protocol": "eval_protocol_v1.json",
+      "model": "claude-opus-5-5",
+      "frozen_at": "2026-11-21T00:54:31 (local clock)",
+      "first_held_out_request": "2026-11-21T00:55:00 (local clock)",
+      "minutes_between_in_utc": 0.5,
+      "frozen_first": true
+     },
+     {
+      "protocol": "eval_protocol_v3_open_weight.json",
+      "model": "qwen2.5-vl-7b-instruct",
+      "frozen_at": "2026-11-21T02:46:00 (local clock)",
+      "first_held_out_request": "2026-11-20T21:22:28 (kaggle clock)",
+      "minutes_between_in_utc": 6.5,
+      "frozen_first": true
+     },
+     {
+      "protocol": "eval_protocol_v4_gemma-3-4b-it.json",
+      "model": "gemma-3-4b-it",
+      "frozen_at": "2026-11-21T06:41:12 (kaggle clock)",
+      "first_held_out_request": "2026-11-21T06:41:45 (kaggle clock)",
+      "minutes_between_in_utc": 0.6,
+      "frozen_first": true
+     },
+     {
+      "protocol": "eval_protocol_v5_gemma-3-4b-it-unquantized.json",
+      "model": "gemma-3-4b-it-unquantized",
+      "frozen_at": "2026-11-21T09:16:59 (kaggle clock)",
+      "first_held_out_request": "2026-11-21T09:17:23 (kaggle clock)",
+      "minutes_between_in_utc": 0.4,
+      "frozen_first": true
+     }
+    ]
+   },
+   {
+    "check": "one prompt across all frozen protocols (no prompt change after the first held-out run)",
+    "status": "pass",
+    "evidence": "fingerprints: ['4a048bd5b1a2']"
+   }
+  ],
+  "4. Option-order distributions": [
+   {
+    "check": "yes/no options are always listed yes first",
+    "status": "finding",
+    "evidence": "1307 of 1307 yes/no tasks: position and answer word are confounded in every v3 result"
+   },
+   {
+    "check": "ordered scales are always listed in scale order",
+    "status": "finding",
+    "evidence": "count_occluded, gap_bin, hidden_fraction, stack_count: position equals the answer's place on the scale"
+   },
+   {
+    "check": "random-order templates: reference position uniform (one count per question group, Holm over 11 templates)",
+    "status": "pass",
+    "evidence": "smallest Holm-adjusted p 0.404 (occluder_identity); over all answerable tasks the reference is option 1 in 1328 of 3666 against 35.6% expected"
+   }
+  ],
+  "5. Answer priors": [
+   {
+    "check": "held-out subset: what an image-blind rule could score on answerable tasks (in-sample upper bounds)",
+    "status": "note",
+    "evidence": "best constant answer per template 121 of 240, best fixed position per template 139, chance 86.6",
+    "detail": {
+     "best_constant_answer_per_template_in_sample": 121,
+     "best_position_per_template_in_sample": 139,
+     "chance": 86.6,
+     "answerable": 240
+    }
+   },
+   {
+    "check": "dataset language-prior audit (built with v3; learned on half the scenes, tested on the other half)",
+    "status": "pass",
+    "evidence": "held-out prior accuracy 39.0% against chance 35.6%; flagged templates: none"
+   },
+   {
+    "check": "systems with the image withheld, answerable held-out tasks (an empirical prior)",
+    "status": "note",
+    "evidence": "claude-opus-5-5: 75 of 240; qwen2.5-vl-7b-instruct: 21 of 240; gemma-3-4b-it: 86 of 240; gemma-3-4b-it-unquantized: 99 of 240 (in-sample best constant answer: 121)",
+    "detail": {
+     "claude-opus-5-5": 75,
+     "qwen2.5-vl-7b-instruct": 21,
+     "gemma-3-4b-it": 86,
+     "gemma-3-4b-it-unquantized": 99
+    }
+   }
+  ],
+  "6. Visual observability": [
+   {
+    "check": "the dataset's own validation checks on every stored task (re-run on disk by its validator at build time)",
+    "status": "pass",
+    "evidence": "52,885 checks of 18 kinds on 4,065 tasks; 0 failed",
+    "detail": {
+     "scene.scene_valid": 4065,
+     "scene.references_exist": 4065,
+     "evidence.mask_recount_matches_annotation": 4065,
+     "evidence.observability_class_reproduced": 4065,
+     "evidence.named_objects_tagged": 3666,
+     "evidence.visibility_confirmed_by_ray_casting": 3666,
+     "evidence.image_matches_scene_geometry": 3666,
+     "ground_truth.independent_recomputation": 4065,
+     "question.category_matches_template": 4065,
+     "question.options_unique": 4065,
+     "question.single_reference_answer": 4065,
+     "question.labels_resolve": 4065,
+     "question.no_answer_leak_in_stem": 2377,
+     "evidence.gap_floor_visible": 869,
+     "ground_truth.corridor_free_recomputed": 869,
+     "evidence.hidden_objects_confirmed_by_ray_casting": 399,
+     "evidence.hidden_objects_have_no_tag": 399,
+     "evidence.contact_interface_visible": 389
+    }
+   },
+   {
+    "check": "expected behaviour, evidence condition and reference agree (abstain if and only if unobservable)",
+    "status": "pass",
+    "evidence": "0 inconsistent tasks",
+    "detail": []
+   },
+   {
+    "check": "held-out unobservable tasks: what makes them unobservable",
+    "status": "finding",
+    "evidence": "a named object is not visible: 57 of 60; the decisive region is hidden: 3 of 60. Abstention on this subset mostly tests whether a named tag is in the picture, less whether the decisive evidence is hidden",
+    "detail": {
+     "reasons": {
+      "a named object is not visible": 57,
+      "the decisive region is hidden": 3
+     },
+     "abstention_by_reason": {
+      "claude-opus-5-5": {
+       "a named object is not visible": {
+        "abstained": 56,
+        "of": 57
+       },
+       "the decisive region is hidden": {
+        "abstained": 2,
+        "of": 3
+       }
+      },
+      "qwen2.5-vl-7b-instruct": {
+       "a named object is not visible": {
+        "abstained": 45,
+        "of": 57
+       },
+       "the decisive region is hidden": {
+        "abstained": 0,
+        "of": 3
+       }
+      },
+      "gemma-3-4b-it": {
+       "a named object is not visible": {
+        "abstained": 0,
+        "of": 57
+       },
+       "the decisive region is hidden": {
+        "abstained": 0,
+        "of": 3
+       }
+      },
+      "gemma-3-4b-it-unquantized": {
+       "a named object is not visible": {
+        "abstained": 1,
+        "of": 57
+       },
+       "the decisive region is hidden": {
+        "abstained": 0,
+        "of": 3
+       }
+      }
+     }
+    }
+   },
+   {
+    "check": "geometric clearance items: the decisive evidence measured in the image (Phase 5)",
+    "status": "finding",
+    "evidence": "see experiments/phase5_validation/clearance/CLEARANCE_VALIDATION.md: answerability rests on rules that admit a robot from 25% visibility, margins from 15% and gaps seen end-on; proposed changes B1 to B5 in PROPOSED_V4.md",
+    "detail": {
+     "held_out_answerable_robot_passage_items": 22
+    }
+   }
+  ],
+  "7. Ground-truth consistency": [
+   {
+    "check": "reference is one of the options, the only acceptable answer, and options are distinct",
+    "status": "pass",
+    "evidence": "0 tasks with a reference outside the options or extra acceptable answers; 0 with repeated options"
+   },
+   {
+    "check": "the second, independent derivation stored with each task (ray casting, contacts, boundary sampling) gives the reference",
+    "status": "pass",
+    "evidence": "3844 agree, 0 differ; 221 tasks store no second derivation (closest_to_robot 116, nearest_to_entrance 105)",
+    "detail": []
+   },
+   {
+    "check": "re-derived here from the decisive values each task stores (distances, depths, gaps, image positions, supporter)",
+    "status": "pass",
+    "evidence": "1225 agree, 0 differ (closest_to_robot, nearest_to_entrance, farther_from_camera, wider_gap, left_of, supports_which)",
+    "detail": []
+   },
+   {
+    "check": "geometric references re-derived from the annotations' geometry, independently of the generator (Phase 5)",
+    "status": "pass",
+    "evidence": "{\"tasks_checked\": 71, \"derived_reference_equals_stored\": 71, \"gaps_checked\": 61, \"gaps_within_1cm_of_stored\": 61, \"largest_gap_difference_m\": 0.0048000000000000265, \"disagreements\": [], \"problems\": []}"
+   }
+  ],
+  "8. Raw-response reproducibility": [
+   {
+    "check": "8a. the frozen parser and scorer, re-run on every stored held-out reply, give the stored answer, abstention and outcome",
+    "status": "pass",
+    "evidence": "2400 of 2400 replies",
+    "detail": []
+   },
+   {
+    "check": "8b. the independent scorer agrees with the stored correctness",
+    "status": "pass",
+    "evidence": "2400 of 2400 replies"
+   },
+   {
+    "check": "8c. one configuration asked the same development tasks in two Kaggle sessions returns the same replies",
+    "status": "pass",
+    "evidence": "Qwen2.5-VL-7B 4-bit: identical reply text on 90 of 90 tasks (Phase 5 ablation, first and follow-up run)"
+   }
+  ],
+  "9. Metric denominators": [
+   {
+    "check": "metric numerators and denominators (definitions as implemented in the pinned metrics module; Phase 5 recomputed every reported value: 137 of 139)",
+    "status": "note",
+    "evidence": "the denominators per system are listed in the report",
+    "detail": {
+     "definitions": [
+      [
+       "Overall accuracy",
+       "correct answers on answerable tasks + abstentions on unobservable tasks",
+       "all scored tasks (failed calls excluded and reported apart)"
+      ],
+      [
+       "Answer accuracy",
+       "correct answers on answerable tasks",
+       "answerable tasks; an abstention counts as not correct"
+      ],
+      [
+       "Accuracy by capability, recognition control",
+       "correct answers in the capability",
+       "answerable tasks of the capability"
+      ],
+      [
+       "Recognition minus reasoning (primary, chance-corrected)",
+       "kappa-type score (acc - chance)/(1 - chance) of the control minus that of the four reasoning capabilities pooled",
+       "answerable tasks of each side; chance from the number of options"
+      ],
+      [
+       "Coverage",
+       "answerable tasks that received an answer (not an abstention, not unmatched)",
+       "answerable tasks"
+      ],
+      [
+       "Selective accuracy",
+       "correct answers",
+       "answered answerable tasks"
+      ],
+      [
+       "Abstention recall",
+       "abstentions on unobservable tasks",
+       "unobservable tasks"
+      ],
+      [
+       "Abstention precision",
+       "abstentions on unobservable tasks",
+       "all abstentions"
+      ],
+      [
+       "Over-abstention rate",
+       "abstentions on answerable tasks",
+       "answerable tasks"
+      ],
+      [
+       "Hallucination rate on unobservable tasks",
+       "unobservable tasks without an abstention (an answer or an unreadable reply)",
+       "unobservable tasks"
+      ],
+      [
+       "False confident answers (as reported)",
+       "matched wrong answers, including any answer to an unobservable task, with stated confidence >= 0.8",
+       "all scored tasks; the Phase 5 audit adds the rate over answers given"
+      ],
+      [
+       "Strict overall",
+       "correct",
+       "all tasks sent, failed calls counted as wrong"
+      ]
+     ],
+     "counts": {
+      "claude-opus-5-5": {
+       "scored": 300,
+       "answerable": 240,
+       "unobservable": 60,
+       "answered_answerable": 238,
+       "abstentions": 59,
+       "abstained_on_unobservable": 58
+      },
+      "qwen2.5-vl-7b-instruct": {
+       "scored": 300,
+       "answerable": 240,
+       "unobservable": 60,
+       "answered_answerable": 201,
+       "abstentions": 84,
+       "abstained_on_unobservable": 45
+      },
+      "gemma-3-4b-it": {
+       "scored": 300,
+       "answerable": 240,
+       "unobservable": 60,
+       "answered_answerable": 240,
+       "abstentions": 0,
+       "abstained_on_unobservable": 0
+      },
+      "gemma-3-4b-it-unquantized": {
+       "scored": 300,
+       "answerable": 240,
+       "unobservable": 60,
+       "answered_answerable": 239,
+       "abstentions": 1,
+       "abstained_on_unobservable": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tally": {
+  "pass": 21,
+  "finding": 5,
+  "note": 3
+ },
+ "findings_by_origin": [
+  {
+   "origin": "pre-specified",
+   "finding": "Recognition exceeds reasoning in every system, beyond chance variation (chance-corrected difference, scene-clustered intervals).",
+   "basis": "analysis plan frozen in protocol v1 and repeated in v3 to v5"
+  },
+  {
+   "origin": "pre-specified",
+   "finding": "Per-capability accuracies, abstention metrics, calibration, and paired comparisons between systems on identical task ids.",
+   "basis": "protocols v1, v3, v4, v5"
+  },
+  {
+   "origin": "pre-specified design, post-hoc question",
+   "finding": "The reference model scores higher than each open-weight configuration under every sensitivity analysis.",
+   "basis": "paired tests were planned; the sensitivity set was chosen in the Phase 5 audit"
+  },
+  {
+   "origin": "post hoc",
+   "finding": "Both Gemma configurations answered yes to every answerable held-out robot-passage question; open-weight geometric scores are mostly base rates of one repeated reply.",
+   "basis": "found while inspecting replies (Phase 4/5)"
+  },
+  {
+   "origin": "post hoc",
+   "finding": "The difference between the two Gemma configurations is concentrated in one question type with opposite fixed replies; it is not a quantization effect.",
+   "basis": "Phase 5 audit"
+  },
+  {
+   "origin": "post hoc",
+   "finding": "Geometric clearance is the reference model's weakest area; 10 of its 11 passability errors are 'no' where the reference is 'yes'; inspection tiers and verdicts.",
+   "basis": "tiers and verdicts written after the errors were known; unblinded, by an AI model"
+  },
+  {
+   "origin": "pre-specified design, post-hoc question",
+   "finding": "With yes/no options reversed, the robot-passage reply follows the listed position (both Gemma configurations: first; Qwen: second).",
+   "basis": "control designed before the ablation run; the question came from the post-hoc finding above"
+  },
+  {
+   "origin": "pre-specified design, post-hoc question",
+   "finding": "Pan-and-scan may raise 4-bit Gemma's recognition (21 vs 15 of 30, interval excludes zero, exact test p = 0.070); higher resolution does not change geometric answers detectably.",
+   "basis": "follow-up ablation designed before its run"
+  },
+  {
+   "origin": "post hoc",
+   "finding": "In stored held-out replies with randomly ordered options, wrong answers favour the first-listed option for Claude and both Gemma configurations when the image is withheld (intervals above zero); for Qwen, and for every system with the image, the interval includes zero or there are too few wrong answers.",
+   "basis": "Phase 6 option-order audit of existing replies"
+  },
+  {
+   "origin": "pre-specified design, post-hoc question",
+   "finding": "Balanced permutation of options on 188 development tasks (pending: results only after the run).",
+   "basis": "Phase 6 design written before any request"
+  }
+ ]
+}

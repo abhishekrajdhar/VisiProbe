@@ -247,3 +247,6 @@ experiments/phase5_validation/human_review/kit/images/
 experiments/phase5_validation/ablation/results/image_cache/*__x*.png
 # Same for the follow-up run (bicubic 1.4x).
 experiments/phase5_validation/ablation/results_hires/image_cache/*__x*.png
+
+# Phase 6: copies of dataset images inside the human review package v2 (rebuild with scripts/build_human_review_kit_v2.py)
+experiments/phase6_order_and_review/human_review_v2/kit/images/

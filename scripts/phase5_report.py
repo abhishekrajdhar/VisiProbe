@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import independent_audit as A  # noqa: E402
+import phase6_report_sections as P6S  # noqa: E402
 
 ROOT = A.ROOT
 P5 = ROOT / "experiments" / "phase5_validation"
@@ -44,6 +45,9 @@ def build():
     # the follow-up run; the two environment variables exist only so the report code can be exercised on stand-in data outside the repository
     hires = load(os.environ.get("VISIPROBE_PHASE5_HIRES_RESULTS") or P5 / "ablation/results_hires/ablation_results.json") if abl else None
     protos = {p.name: json.loads(p.read_text()) for p in sorted((ROOT / "protocol").glob("eval_protocol_v*.json"))}
+    p6 = P6S.inputs()
+    if p6["oa"] is None or p6["ia"] is None:
+        raise SystemExit("missing Phase 6 inputs: run scripts/option_order_audit.py and scripts/integrity_audit.py first.")
     M = list(au["models"])
     L = []
     add = L.append
@@ -62,7 +66,8 @@ def build():
 
     add("# VisiProbe: final research report\n")
     add("_A synthetic visual reasoning benchmark for multimodal models in warehouse scenes, and an independent audit of what its first results do and do not show._\n")
-    add("_Assembled by `scripts/phase5_report.py` from the result files of the Phase 5 audit. Numbers are read from those files, not typed. Results marked "
+    add("_Assembled by `scripts/phase5_report.py` from the result files of the Phase 5 audit and of Phase 6 (answer order, integrity, human review package). "
+        "Numbers are read from those files, not typed. Results marked "
         "**pre-specified** were fixed in a frozen protocol before the held-out replies were read; everything marked **exploratory** was not._\n")
 
     # ------------------------------------------------------------------ summary
@@ -99,8 +104,13 @@ def build():
         for line in ablation_headlines(abl, hires) + (followup_headlines(hires) if hires else []):
             add(f"- {line}")
         add("")
+    add("**What Phase 6 added (answer order, integrity, human review package).**\n")
+    for line in P6S.summary_lines(p6, abl, hires):
+        add(f"- {line}")
+    add("")
     add("**What is not established.**\n")
-    add("- Whether people can read the geometric answers from the pictures. The references are correct as geometry; a blinded human review kit is built and **has not been run**.")
+    add("- Whether people can read the geometric answers from the pictures. The references are correct as geometry; a blinded human review package (version 2) is built and "
+        + ("has been run (section 8)." if p6["hr"] and p6["hr"].get("usable_reviewers") else "**has not been run**."))
     if abl:
         not_eval = sorted({c for m in abl["models"].values() for c in m["conditions_run"] if not m["by_condition"][c]["evaluated"]})
         hires_done = bool(hires) and any(m["by_condition"].get("full_hires", {}).get("evaluated") for m in hires["models"].values())
@@ -117,8 +127,8 @@ def build():
                 + ("Geometric answers showed no detectable change in either configuration tested, with 40 tasks per cell, which can show only large effects. " if flat else "")
                 + "The bfloat16 Gemma configuration and the reference model were not tested, and v3 images hold no more detail than 960 x 720 pixels.")
         four_bit_control = bool(hires) and bool((hires["models"].get("gemma-3-4b-it") or {}).get("option_order_control"))
-        add("- Whether the option-order effect holds on the held-out tasks" + ("" if four_bit_control else ", for the 4-bit Gemma configuration,") + " or for the reference model. "
-            "The control was run on development tasks with open-weight configurations only.")
+        add("- Whether the option-order effect holds on the held-out tasks" + ("" if four_bit_control else ", for the 4-bit Gemma configuration,") + " or for the reference model with the image. "
+            + ("The balanced permutation experiment ran on development tasks only." if p6["pr"] else "The controls ran on development tasks with open-weight configurations only; the balanced permutation experiment has not been run."))
         add("- Why a model's reply follows option position for one question type and the word for another.")
     else:
         add("- Whether image resolution or cropping changes any of this. The ablation is designed, coded and tested and **has not been run**.")
@@ -391,8 +401,13 @@ def build():
             "v3 images hold 960 x 720 pixels of detail; more encoder pixels of the same picture is not more detail. Nothing learned here may be used to change preprocessing for the held-out "
             "set under an existing protocol.\n")
 
-    # ------------------------------------------------------------------ 10
-    add("## 10. Statistical uncertainty\n")
+    # ------------------------------------------------------------------ 10 to 12: Phase 6
+    L.extend(P6S.order_section(p6, abl, hires))
+    L.extend(P6S.integrity_section(p6))
+    L.extend(P6S.positioning_section(p6, au, st, cl, abl, hires, M, A.REFERENCE))
+
+    # ------------------------------------------------------------------ 13
+    add("## 13. Statistical uncertainty\n")
     add(f"- **Unit and clustering.** {au['n_tasks']} tasks from {au['integrity']['base_scenes']} scenes (median {au['integrity']['tasks_per_scene']['median']:.0f} tasks per scene). All intervals for differences "
         f"resample scenes. Within-scene correlation of correctness is small ({min(au['models'][m]['icc_of_correctness_within_scene'] for m in M):+.2f} to "
         f"{max(au['models'][m]['icc_of_correctness_within_scene'] for m in M):+.2f}), so scene-level intervals are about as wide as per-task ones.")
@@ -405,8 +420,8 @@ def build():
     add(f"- **Sensitivity analyses** (statistical report, sections 5 and 6): two alternative readings of replies and 22 leave-one-question-type-out recomputations per pair. Every comparison "
         "involving the reference model keeps its sign and significance throughout. The comparison between the two Gemma configurations does not.\n")
 
-    # ------------------------------------------------------------------ 11
-    add("## 11. Limitations and threats to validity\n")
+    # ------------------------------------------------------------------ 14
+    add("## 14. Limitations, threats to validity and future work\n")
     add("**Construct validity**\n")
     add("- Synthetic, rendered scenes with tags and a floor grid. Performance here may not predict performance on photographs or on a robot.")
     add("- No human baseline. Whether each answer can be read from its picture is established by measurement and by an unblinded AI reviewer, not by people.")
@@ -425,11 +440,18 @@ def build():
         "or about other models. Gemini was not evaluated.")
     add("- Systems differ in many respects at once. No difference is attributed to size, architecture, training or quantization.")
     add("- One run per system, no repeated runs, and the full test split (3,244 tasks) has not been run for any system.")
+    add("\n**Phase 6**\n")
+    for line in P6S.limitations_lines(p6):
+        add(line)
     add("\n**Consequence for future work.** The 300 held-out tasks have now been examined item by item. They must not be used to tune prompts, parsers or preprocessing. Any such change "
         "needs development tasks, a new protocol frozen in advance, and ideally a fresh held-out draw from the remaining test tasks under the stratification proposed for version 4.\n")
+    add("### Future work, in order\n")
+    for line in P6S.future_work_lines(p6):
+        add(line)
+    add("")
 
-    # ------------------------------------------------------------------ 12
-    add("## 12. Reproducibility\n")
+    # ------------------------------------------------------------------ 15
+    add("## 15. Reproducibility\n")
     add("| Item | Value |\n|---|---|")
     add(f"| Dataset | v3, `tasks.jsonl` SHA-256 `{load(ROOT / 'protocol/subsets/test_pilot_300_seed7.json')['dataset']['tasks_sha256']}`, config `{card['config_hash']}`, seed {card['base_seed']} |")
     add(f"| Evaluated task ids | `protocol/subsets/test_pilot_300_seed7.json`, ids SHA-256 `{load(ROOT / 'protocol/subsets/test_pilot_300_seed7.json')['task_ids_sha256'][:16]}…` |")
@@ -438,6 +460,9 @@ def build():
     if abl:
         add(f"| Ablation (development tasks) | subset `{abl['subset']['name']}`, ids SHA-256 `{abl['subset']['task_ids_sha256'][:16]}…`; replies, crops and the run record in `experiments/phase5_validation/ablation/results/`"
             + (" (first run) and `experiments/phase5_validation/ablation/results_hires/` (follow-up run)" if hires else "") + " |")
+    if p6["ps"]:
+        add(f"| Permutation experiment (development tasks) | subset `{p6['ps']['name']}`, ids SHA-256 `{p6['ps']['task_ids_sha256'][:16]}…`; "
+            + ("replies in `experiments/phase6_order_and_review/permutation/results/`" if p6["pr"] else "not run") + " |")
     add("| Open-weight checkpoints | `Qwen/Qwen2.5-VL-7B-Instruct` at `cc594898`; `google/gemma-3-4b-it` at `093f9f38`; one Kaggle Tesla T4; greedy decoding, 512 new tokens |")
     add(f"| Audit randomness | fixed seeds; {au['bootstrap_resamples']:,} bootstrap draws and {au['permutations']:,} permutations |")
     add("\nReproduce the audit from the stored replies (no model, no GPU, no network; about two minutes):\n")
@@ -445,10 +470,13 @@ def build():
         "python scripts/verify_passage_answers.py     # raw-response check      -> .../raw_response_verification/\n"
         "python scripts/phase5_statistics.py          # paired statistics       -> .../statistics/\n"
         "python scripts/validate_clearance.py --panels  # clearance validation  -> .../clearance/\n"
-        "python scripts/build_human_review_kit.py     # blinded review kit      -> .../human_review/\n"
+        "python scripts/build_human_review_kit.py     # blinded review kit v1   -> .../human_review/\n"
+        "python scripts/option_order_audit.py         # option-order audit      -> experiments/phase6_order_and_review/option_order_audit/\n"
+        "python scripts/integrity_audit.py            # integrity audit         -> .../integrity/\n"
+        "python scripts/build_human_review_kit_v2.py  # blinded review kit v2   -> .../human_review_v2/\n"
         "python scripts/phase5_report.py              # this report             -> docs/FINAL_REPORT.md\n"
         "python -m pytest -q                          # test suite\n```\n")
-    add("All commands, including those for the ablation and for the human review that has not been run, are in `experiments/phase5_validation/README.md`.\n")
+    add("All commands, including those for the ablation and the human review, are in `experiments/phase5_validation/README.md` and `experiments/phase6_order_and_review/README.md`.\n")
     add("### Where each deliverable is\n")
     add("| Deliverable | File |\n|---|---|")
     for name, f in [("Independent metric audit", "experiments/phase5_validation/metric_audit/AUDIT_METRICS.md"),
@@ -457,12 +485,13 @@ def build():
                      "experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md" if abl else "experiments/phase5_validation/ablation/DESIGN.md"),
                     *([("Image-resolution ablation, follow-up run: results", "experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md")] if hires else []),
                     ("Geometric clearance validation", "experiments/phase5_validation/clearance/CLEARANCE_VALIDATION.md"),
-                    ("Blinded human review kit (not run)", "experiments/phase5_validation/human_review/README.md"),
+                    ("Blinded human review kit, version 1 (superseded by version 2; never used)", "experiments/phase5_validation/human_review/README.md"),
                     ("Revised statistical report", "experiments/phase5_validation/statistics/STATISTICAL_REPORT.md"),
                     ("Precision caveat and controlled design", "experiments/phase5_validation/PRECISION.md"),
                     ("Proposed benchmark version 4", "experiments/phase5_validation/PROPOSED_V4.md"),
                     ("Updated dashboard", "`visiprobe dashboard`, page \"Independent Audit\""),
-                    ("Final research report", "docs/FINAL_REPORT.md"), ("Reproduction commands", "experiments/phase5_validation/README.md")]:
+                    *P6S.deliverables(p6),
+                    ("Final research report", "docs/FINAL_REPORT.md"), ("Reproduction commands", "experiments/phase5_validation/README.md, experiments/phase6_order_and_review/README.md")]:
         add(f"| {name} | `{f}` |" if "/" in f and "`" not in f else f"| {name} | {f} |")
     add("")
     out = Path(os.environ.get("VISIPROBE_PHASE5_REPORT_OUT") or ROOT / "docs" / "FINAL_REPORT.md")

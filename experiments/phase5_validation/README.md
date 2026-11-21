@@ -16,7 +16,7 @@ this phase. The blinded human review is built and has not been run: it needs peo
 | 2 | Raw-response verification | `raw_response_verification/RAW_RESPONSE_VERIFICATION.md`, `verification.json` | done |
 | 3 | Image-resolution and crop ablation | `ablation/results/ABLATION_RESULTS.md`, `ablation/DESIGN.md`, `ablation.yaml`, `dev_ablation_subset.json`; code in `src/visiprobe/evaluation/ablation*.py` | **run on 90 development tasks, in two sessions.** First run: crop, full plus crop and the option-order control completed for both models; the higher-resolution condition ran out of GPU memory on every request. Follow-up run (`ablation/results_hires/ABLATION_RESULTS.md`, `ablation_hires.yaml`): higher resolution evaluated for 4-bit Gemma (pan-and-scan) and for Qwen (upsampled 1.4x), all 389 requests answered |
 | 4 | Geometric clearance validation | `clearance/CLEARANCE_VALIDATION.md`, `clearance_validation.json`, `visual_inspection.json`, `panels/` | done; inspection is unblinded and by an AI model |
-| 4b | Blinded human review | `human_review/README.md`, `kit/`, `key/` | kit built; **not run** |
+| 4b | Blinded human review | `human_review/README.md`, `kit/`, `key/` | kit built; **not run**; superseded by version 2 in `../phase6_order_and_review/human_review_v2/` |
 | 5 | Revised statistical report | `statistics/STATISTICAL_REPORT.md`, `statistics.json` | done |
 | 5b | Precision caveat and controlled design | `PRECISION.md` | done; controlled run not recommended |
 | 6 | Updated dashboard | `visiprobe dashboard`, page "Independent Audit" | done |

@@ -11,7 +11,7 @@ Each change below names the finding that motivates it and where the evidence is.
 
 | # | Change | Why | Evidence |
 |---|---|---|---|
-| A1 | Randomise the order of the two options in yes/no questions, per task, from the seed | In v3 "yes" is option 1 in all 1,307 yes/no tasks, so a preference for the word and a preference for the position cannot be separated. **The ablation then showed the position matters:** with the order reversed, Gemma's reply to all 14 robot-passage development tasks changed from "yes" to "no", in the bfloat16 configuration and, in the follow-up run, in the 4-bit one; Qwen gave the second-listed option in all 8 it answered in both orders | clearance validation, section 6; ablation results (both runs), option-order control |
+| A1 | Randomise the order of the two options in yes/no questions, per task, from the seed | In v3 "yes" is option 1 in all 1,307 yes/no tasks, so a preference for the word and a preference for the position cannot be separated. **The ablation then showed the position matters:** with the order reversed, Gemma's reply to all 14 robot-passage development tasks changed from "yes" to "no", in the bfloat16 configuration and, in the follow-up run, in the 4-bit one; Qwen gave the second-listed option in all 8 it answered in both orders | clearance validation, section 6; ablation results (both runs), option-order control; Phase 6 option-order audit (all four ordered-scale templates are fixed too, and with the image withheld three systems' wrong answers favour option 1 where the order is random) |
 | A2 | State the passability requirement as one quantity: "the gap must be at least as wide as the robot's narrower side plus 0.20 m" | Stated reasons of two systems compare the gap with 0.1 m or 0.2 m and leave the robot's width out. The question is well defined, but it can be made harder to misread | raw-response verification, section 3 |
 | A3 | Add a twin of each passability question with the opposite polarity ("Is the gap too narrow for ...?") | A system that agrees with whatever is asked answers both twins "yes" and is caught | raw-response verification, section 7 |
 | A4 | In the output instruction, say which answer forms are accepted (the option's text, not its number) | One system gave 24 recognition answers as option numbers; its recognition score rests on a reading rule | metric audit, section 3 |
@@ -30,6 +30,8 @@ A4, A5 and A6 are protocol changes. They would be written into the new protocol 
 | B3 | Passability and gap size: require at least 80% of the floor between the two objects to be in view, measured from the instance mask | Five answerable items in the subset have less than 80% in view. In task_00204 and task_00210 (60%) the near end of the gap is behind the nearer object | clearance validation, section 2 |
 | B4 | Gap-size bins: require the gap to be at least 25% away from the nearest bin edge | v3 rejects 12%. All three gap-size errors of the reference model are within 22% of an edge | clearance validation, section 3 |
 | B5 | Record, for every clearance task, the angle between the gap and the line of sight, and report results split at 30 degrees | Gaps seen end-on are foreshortened; five of the six items judged ambiguous or indefensible are under 20 degrees | clearance validation, section 3 |
+| B6 | Assign scenes to splits so that every template has development tasks | In v3, `on_floor`, `in_contact` and `stack_count` have no development task at all (564 test tasks), so no development experiment, prompt check or ablation can cover them | Phase 6 integrity report, section 3 |
+| B7 | Generate unobservable tasks of both kinds in fixed proportions: a named object missing, and the decisive region hidden; report abstention for each | 57 of the 60 held-out unobservable tasks are unobservable because a named object is missing, so the abstention results mostly test whether a tag is in the picture | Phase 6 integrity report, section 6 |
 
 B2 to B4 would shrink the pool of clearance tasks. How much has not been computed for the full generator and would be
 reported with the v4 build.
@@ -56,7 +58,11 @@ reported with the v4 build.
    position habit, pan-and-scan may raise its recognition (A6), and neither it nor 1.4x upsampling for Qwen changed
    geometric answers detectably. Before A6 is decided the pan-and-scan comparison should be repeated on a larger set
    of development tasks.
-3. **Optional: a higher render size** (for example 1920 x 1440) as a second image set for the same scenes, so that a
+3. **Phase 6** audited the option order of every template, prepared a balanced permutation experiment on development
+   tasks (`../phase6_order_and_review/permutation/`) and a second version of the blinded review
+   (`../phase6_order_and_review/human_review_v2/`), which supersedes the kit in `human_review/`. Both should have run
+   before v4 is frozen: the permutation results bear on A1 for every kind of option list, the review on B1 to B4.
+4. **Optional: a higher render size** (for example 1920 x 1440) as a second image set for the same scenes, so that a
    resolution ablation can change the detail in the picture and not only the number of encoder pixels.
 
 ## E. Items in v3 that the proposal would affect

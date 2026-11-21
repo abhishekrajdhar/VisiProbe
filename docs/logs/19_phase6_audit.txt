@@ -1,0 +1,47 @@
+# Phase 6: audits from stored files, and the Kaggle CPU preflight of the permutation notebook (2026-11-22)
+
+$ python scripts/option_order_audit.py
+wrote /Users/abhishekrajdhardubey/developer/innodata/VisiProbe/experiments/phase6_order_and_review/option_order_audit/OPTION_ORDER_AUDIT.md
+
+$ python scripts/integrity_audit.py
+wrote /Users/abhishekrajdhardubey/developer/innodata/VisiProbe/experiments/phase6_order_and_review/integrity/INTEGRITY_REPORT.md: {'pass': 21, 'finding': 5, 'note': 3}
+
+$ python scripts/build_human_review_kit_v2.py
+{
+ "kit_id": "geo71v2-s20261202-1a32a55a",
+ "items": 71,
+ "answerable": 50,
+ "unobservable": 21,
+ "key_sha256": "1a32a55a2abf50f014e1e692544e5c3986551da0da4410fe0c4d8ea0dbc54646",
+ "salt": "856de2b223d7d43b63471029",
+ "images_mb": 18.1,
+ "leaks": [],
+ "item_fields_only_code_image_question_options_ref": true,
+ "obfuscation_round_trip": true
+}
+
+$ python -m visiprobe.evaluation.permutation report   (before any run)
+No replies found: the permutation experiment has not been run.
+
+$ python scripts/score_human_review_v2.py   (no reviewer files)
+No reviewer files given: the blinded human review has not been run, and there are no human results.
+
+$ Kaggle notebook abhishekrajdhardubey/visiprobe-option-permutation, version 1, pushed with the accelerator off: preflight from permutation_run_summary.json
+{
+ "go": false,
+ "stop_reason": "no GPU is attached to this session (accelerator off, or GPU quota exhausted); nothing was run",
+ "preflight": {
+  "expected_version": "1.4.0",
+  "source_version": "1.4.0",
+  "permutation_code_present": true,
+  "subset": "dev_permutation_188_seed23",
+  "subset_tasks": 188,
+  "subset_ids_sha256": "9ea40eab03e5e44d",
+  "subset_ids_hash_matches": true,
+  "all_tasks_are_development_tasks": true,
+  "tasks_also_in_the_held_out_subset": 0,
+  "tasks_also_in_the_prompt_development_subset": 0,
+  "requests_per_model": 555,
+  "ok": true
+ }
+}

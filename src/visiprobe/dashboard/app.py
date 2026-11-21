@@ -1226,8 +1226,72 @@ def page_independent_audit():
                     "- Precision note: `experiments/phase5_validation/PRECISION.md`\n- Reproduction commands: `experiments/phase5_validation/README.md`")
 
 
+def page_answer_order():
+    st.title("Answer Order & Integrity")
+    st.caption("Phase 6. Every number on this page was written by `scripts/option_order_audit.py`, `scripts/integrity_audit.py`, the permutation "
+               "experiment's report and the human review scorer. Nothing is computed in the browser; no frozen protocol or held-out result was changed.")
+    base = Path("experiments/phase6_order_and_review")
+    oa, ia = jload(base / "option_order_audit" / "option_order_audit.json"), jload(base / "integrity" / "integrity_audit.json")
+    pr, ps = jload(base / "permutation" / "results" / "permutation_results.json"), jload(base / "permutation" / "dev_permutation_subset.json")
+    hr = jload(base / "human_review_v2" / "results" / "human_review_scores.json")
+    if not oa or not ia:
+        st.info("Run `python scripts/option_order_audit.py` and `python scripts/integrity_audit.py` (see `experiments/phase6_order_and_review/README.md`).")
+        return
+    s, t = oa["summary"], ia["tally"]
+    c1, c2, c3, c4 = st.columns(4)
+    tile(c1, f"{s['yes_no_tasks_with_yes_first']:,} / {s['yes_no_tasks']:,}", "yes/no tasks list yes first", "position and word confounded")
+    tile(c2, f"{t.get('pass', 0)} pass · {t.get('finding', 0)} findings", "integrity checks", f"{t.get('note', 0)} notes")
+    tile(c3, "run" if pr else "not run", "balanced permutation", f"{ps['size']} dev tasks, {ps['composition']['requests_per_model']} requests per model" if ps else "")
+    tile(c4, f"{hr['usable_reviewers']} reviewers" if hr else "not run", "blinded human review v2", "needs at least two people" if not hr else "scored against the sealed key")
+    tabs = st.tabs(["Option order", "Permutation experiment", "Integrity", "Human review"])
+    with tabs[0]:
+        st.subheader("How each template orders its options")
+        stretch(st.dataframe, pd.DataFrame([{"template": n, "order rule": r["class"], "where": r["where"], "how": r["how"],
+                                              "distinct option lists": oa["data"]["all_tasks"]["templates"][n]["distinct_option_lists"]}
+                                             for n, r in oa["rules"].items()]), hide_index=True)
+        st.subheader("Stored held-out replies, random-order templates (observational)")
+        rows = []
+        for run, beh in oa["held_out_replies"].items():
+            e = (beh["by_class"].get("shuffled") or {}).get("wrong_answers_option_1")
+            if e:
+                rows.append({"replies": run, "wrong answers on option 1": f"{e['k']} of {e['n']}", "expected": pct(e["expected_if_position_blind"], 0),
+                             "excess (points)": None if e["n"] < 5 else round(e["excess_points"], 1),
+                             "95% CI": "too few" if e["n"] < 5 or not e["ci95_points"] else f"[{e['ci95_points'][0]:+.1f}, {e['ci95_points'][1]:+.1f}]"})
+        stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
+        st.caption("A wrong answer that ignores position lands on option 1 with probability 1/(k-1) where the order is random. Each task was asked in one order, "
+                   "so this cannot separate position from content in yes/no or scale templates.")
+    with tabs[1]:
+        if not pr:
+            st.error("**Not run.** Designed before any request, tested with stand-in backends, prepared on Kaggle (CPU preflight passed). "
+                     "See `experiments/phase6_order_and_review/permutation/DESIGN.md`.", icon="🚫")
+        else:
+            rows = []
+            for run, m in pr["models"].items():
+                for cls, g in m["by_class"].items():
+                    fr = g["first_option_rate"]
+                    rows.append({"model": run, "option list": cls, "tasks answered in every order": g["tasks_answered_in_every_order"],
+                                 "first-option rate": pct(fr["rate"], 0) if fr["n"] else "n/a", "expected": pct(fr["expected_if_position_blind"], 0) if fr["n"] else "n/a",
+                                 "excess (points)": round(fr["excess_points"], 1) if fr["n"] else None,
+                                 "95% CI": f"[{fr['excess_ci95_points'][0]:+.1f}, {fr['excess_ci95_points'][1]:+.1f}]" if fr["n"] and fr["excess_ci95_points"] else "",
+                                 "same option in every order": f"{g['same_option_in_every_order']['k']} of {g['same_option_in_every_order']['n']}"})
+            stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
+            st.caption("Development tasks only; one run per model. A position effect is stated only where the interval excludes zero.")
+    with tabs[2]:
+        rows = [{"area": sec, "check": c["check"], "status": c["status"], "evidence": c["evidence"]} for sec, cs in ia["sections"].items() for c in cs]
+        stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
+        st.subheader("Pre-specified results and post-hoc discoveries")
+        stretch(st.dataframe, pd.DataFrame(ia["findings_by_origin"]), hide_index=True)
+    with tabs[3]:
+        if not hr:
+            st.error("**Not run.** The package (71 geometric tasks; visibility, own answer, ambiguity, wording, then the reference) is built in "
+                     "`experiments/phase6_order_and_review/human_review_v2/kit/`. It needs people. No human result exists.", icon="🚫")
+        else:
+            st.json({k: hr[k] for k in ("usable_reviewers", "verdicts", "agreement") if k in hr})
+
+
 PAGES = {"Overview": page_overview, "Scene Generator": page_generator, "Question Explorer": page_explorer,
          "Model Leaderboard": page_leaderboard, "Model Comparison": page_comparison, "Independent Audit": page_independent_audit,
+         "Answer Order & Integrity": page_answer_order,
          "Failure Analysis": page_failures, "Validation Report": page_validation, "Reproducibility": page_reproducibility}
 choice = st.sidebar.radio("Page", list(PAGES), label_visibility="collapsed")
 st.sidebar.divider()

@@ -1,0 +1,42 @@
+# Phase 6: balanced option-permutation experiment. Development tasks only; exploratory; not a frozen protocol.
+# Design: DESIGN.md (written before any request). Each task is asked in every cyclic order of its options.
+results_root: experiments/phase6_order_and_review/permutation/results
+subset_file: experiments/phase6_order_and_review/permutation/dev_permutation_subset.json
+seed: 23
+bootstrap_samples: 5000
+
+# The development tasks used to develop the prompt are left out. Tasks of the Phase 5 ablation subset may be drawn;
+# the report gives every result also without them (sensitivity analysis) and compares their dataset-order replies.
+exclude_subsets: [protocol/subsets/dev_debug_60_seed7.json]
+report_overlap_with: [experiments/phase5_validation/ablation/dev_ablation_subset.json]
+compare_dataset_order_with:
+  gemma-3-4b-it: experiments/phase5_validation/ablation/results_hires
+  gemma-3-4b-it-unquantized: experiments/phase5_validation/ablation/results
+  qwen2.5-vl-7b-instruct: experiments/phase5_validation/ablation/results_hires
+
+# Per-template quotas. The development split has no on_floor, in_contact or stack_count tasks (all of them are in the
+# test split), so those three templates cannot be part of a development-only experiment.
+design:
+  yes_no: {templates: [left_of, depth_vs_occlusion, passage_numeric, robot_passage], per_reference: 10}
+  scale: {templates: [gap_bin, hidden_fraction, count_occluded], per_template: 8}
+  shuffled: {templates: [closest_to_robot, nearest_to_entrance, which_partially_hidden, occluder_identity, which_is_behind,
+                         supports_which, what_rests_on, object_type, object_color], per_template: 6}
+  question_order: {templates: [farther_from_camera, wider_gap], per_template: 8}
+  unobservable: {templates: [passage_numeric, robot_passage, closest_to_robot, nearest_to_entrance, supports_which, what_rests_on, wider_gap], per_template: 2}
+
+# Settings are read from each frozen protocol file (`protocol`), so they are those of the held-out runs exactly.
+models:
+  - name: gemma-3-4b-it                 # protocol v4: 4-bit NF4, float32 compute
+    protocol: protocol/eval_protocol_v4_gemma-3-4b-it.json
+    gpu_group: 0
+  - name: gemma-3-4b-it-unquantized     # protocol v5: bfloat16
+    protocol: protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json
+    gpu_group: 0
+  - name: qwen2.5-vl-7b-instruct        # protocol v3: 4-bit NF4, bfloat16 compute
+    protocol: protocol/eval_protocol_v3_open_weight.json
+    gpu_group: 1
+  # Optional and OFF: costs API credit (about 1,370 input and 250 output tokens per request in the held-out run).
+  # Same request settings as protocol v1. Run locally, not on Kaggle. Enable only on the user's say-so.
+  - name: claude-opus-5-5
+    protocol: protocol/eval_protocol_v1.json
+    enabled: false

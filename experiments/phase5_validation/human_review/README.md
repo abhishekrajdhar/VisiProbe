@@ -1,5 +1,7 @@
 # Blinded human review of the geometric tasks
 
+**Superseded, never used.** Use version 2 in `../../phase6_order_and_review/human_review_v2/`, which also asks whether the information is visible, whether the picture is ambiguous, whether the wording is precise, and (after the reviewer's own answer is locked) whether the benchmark's answer is correct. This kit is kept unchanged.
+
 **Status: built, not yet run.** No person has reviewed these items. Nothing in the reports counts as a human baseline until responses exist.
 
 ## What it is for
