@@ -1,0 +1,62 @@
+{
+ "task_id": "task_00287",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "ba2765334c79ba08626a",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:44:28",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged M92? Compare distances along the floor.\nOptions:\n1) L37\n2) J55\n3) M51\n4) Y55",
+  "image_path": "images/s0010_a_part.png",
+  "image_sha256": "96937eebd7763ca63b8cefa9334175a0bf268b98d638abb102234d3bcf57bc69",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:44:37",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"Y55\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I visually compared the distances between Y55 and M92, finding Y55 is closest to M92.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 72
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.838,
+  "tokens_per_second": 8.15,
+  "peak_vram_mb": 4773,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "76cda7aad4ace6a1",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.87,
+ "attempts": 1,
+ "error": null
+}

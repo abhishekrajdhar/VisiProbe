@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03174",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "5f71bed732451bd107be",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:13:50",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged K85? Compare distances along the floor.\nOptions:\n1) P95\n2) Z29\n3) K60\n4) X80",
+  "image_path": "images/s0116_v0.png",
+  "image_sha256": "4938acef4a7103380143b9c251b2e1823d9a0b8be59fcb236bfb3460842a2f64",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:13:58",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"P95\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The distance between K85 and P95 is the shortest among the options.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 64
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.349,
+  "tokens_per_second": 7.67,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "d268a3128d113b7d",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.382,
+ "attempts": 1,
+ "error": null
+}

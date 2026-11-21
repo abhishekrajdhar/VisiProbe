@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01938",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "7bcebf5017493e5e19b8",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:59:43",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects X04 and C10, the other between objects S95 and E18. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between X04 and C10\n2) between S95 and E18",
+  "image_path": "images/s0070_v1.png",
+  "image_sha256": "c51757bb04966d53f14af7643c497ada55d7c065b98d4f0fe2622a9c9ffed0ab",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:59:52",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"between X04 and C10\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The gap between X04 and C10 appears wider than the gap between S95 and E18.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 617,
+  "output_tokens": 75
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 9.136,
+  "tokens_per_second": 8.21,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "a2914a4c210d131a",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 9.171,
+ "attempts": 1,
+ "error": null
+}

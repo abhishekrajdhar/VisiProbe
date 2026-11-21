@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02468",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "5580f0ec37bf9cac4e40",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:06:44",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Exactly one of the listed objects is partially hidden behind another object. Which one?\nOptions:\n1) K62\n2) G87\n3) S75\n4) B09",
+  "image_path": "images/s0090_v0.png",
+  "image_sha256": "fcafb43deae16c391fff8290c3ccd41e318646041fe33c4228ba9bc07ba9730b",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:06:52",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"K62\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"K62 is partially obscured by the object labeled B09.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 586,
+  "output_tokens": 61
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.905,
+  "tokens_per_second": 7.72,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "27a3f200f1800dbe",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.935,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,70 @@
+{
+ "task_id": "task_03908",
+ "run_id": "qwen2.5-vl-7b-instruct__nf4-bf16",
+ "cache_key": "dfd719647ba755412197",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T21:04:45",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object J33? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) S48\n2) H45\n3) T79\n4) nothing",
+  "image_path": "images/s0144_a_part.png",
+  "image_sha256": "ec3b6446c420e77e56d6a69d4d7c3697482bb92e3acf87c89913cf686c1a18ae",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T21:05:02",
+ "status": "ok",
+ "response_text": "{\"answer\": \"S48\", \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The tag for S48 is placed directly above the tag for J33.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1213,
+  "output_tokens": 46
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 16.578,
+  "tokens_per_second": 2.77,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "1ff68a09b7b98b59",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 16.616,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,237 @@
+[
+ {
+  "task_id": "task_02907",
+  "template": "gap_bin",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/gap_bin__task_02907.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": null,
+  "gap_m": 2.2559,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "claude-opus-5-5": "between 1 m and 2 m"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_02366",
+  "template": "gap_bin",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/gap_bin__task_02366.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": null,
+  "gap_m": 2.2695,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "claude-opus-5-5": "between 1 m and 2 m"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_02131",
+  "template": "gap_bin",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/gap_bin__task_02131.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 0.6094,
+  "reference_answer": "between 0.5 m and 1 m",
+  "answers": {
+   "claude-opus-5-5": "less than 0.5 m"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_02732",
+  "template": "passage_numeric",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/passage_numeric__task_02732.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.1723,
+  "gap_m": 1.0551,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_00738",
+  "template": "passage_numeric",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/passage_numeric__task_00738.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": 1.2189,
+  "gap_m": 0.9751,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_00295",
+  "template": "passage_numeric",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/passage_numeric__task_00295.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.2946,
+  "gap_m": 0.9062,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_03493",
+  "template": "robot_passage",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/robot_passage__task_03493.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 0.77,
+  "gap_m": 0.6314,
+  "reference_answer": "no",
+  "answers": {
+   "claude-opus-5-5": "ABSTAIN"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_00204",
+  "template": "robot_passage",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/robot_passage__task_00204.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": 1.1626,
+  "gap_m": 0.9533,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_00210",
+  "template": "robot_passage",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/robot_passage__task_00210.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": 1.1626,
+  "gap_m": 0.9533,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_01570",
+  "template": "robot_passage",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/robot_passage__task_01570.png",
+  "flags": [],
+  "ratio": 1.3538,
+  "gap_m": 1.1101,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_01413",
+  "template": "robot_passage",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/robot_passage__task_01413.png",
+  "flags": [],
+  "ratio": 1.3891,
+  "gap_m": 1.1391,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_02522",
+  "template": "robot_passage",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/robot_passage__task_02522.png",
+  "flags": [],
+  "ratio": 1.4318,
+  "gap_m": 1.1741,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_01984",
+  "template": "robot_passage",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/robot_passage__task_01984.png",
+  "flags": [],
+  "ratio": 1.4851,
+  "gap_m": 1.2178,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ },
+ {
+  "task_id": "task_02011",
+  "template": "robot_passage",
+  "panel": "experiments/phase3_cross_model/comparison/geometric_gallery/robot_passage__task_02011.png",
+  "flags": [
+   "depth_aligned"
+  ],
+  "ratio": 1.6854,
+  "gap_m": 1.382,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false
+  }
+ }
+]

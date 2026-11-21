@@ -1,0 +1,1 @@
+{"time": "2026-11-20T21:22:28", "run": "qwen2.5-vl-7b-instruct__invalid_model_probe", "task_id": "probe_0001", "attempt": 1, "retryable": false, "status": 404, "error": "repository 'visiprobe-nonexistent-model-000' was not found on the Hugging Face Hub (or is private)"}

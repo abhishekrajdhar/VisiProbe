@@ -141,6 +141,22 @@ def cmd_evaluate(args) -> int:
 
     real = [s for s in specs if not get_provider(s).simulated]
     touches_test = any(t["split"] == "test" for t in tasks)
+    if real and getattr(args, "check_first", False):
+        # the same check `check-providers` runs, in this process: a locally loaded model is then loaded only once
+        from .evaluation.provider_check import check_providers
+        checked = check_providers([s for s in real if get_provider(s).available() is None], ecfg)
+        for name in [s.name for s in real]:
+            rec = checked["checks"].get(name)
+            if rec is None:
+                continue
+            failed = [k for k, v in rec["steps"].items() if not v.get("ok")]
+            print(f"provider check {name}: {'PASSED' if rec['passed'] else 'NOT PASSED at ' + ', '.join(failed)}")
+            took = (rec["steps"].get("request") or {}).get("latency_s")
+            limit = getattr(args, "max_check_seconds", None)
+            if rec["passed"] and limit and took and took > limit:
+                print(f"REFUSED {name}: the one-request check took {took:.0f} s, over the {limit:.0f} s limit. A run at this speed is "
+                      f"impractical; check for CPU fallback or an unsupported precision.")
+                return 3
     # ---- guards for real providers: smoke test first, and held-out tasks only under a frozen protocol
     if real and not args.allow_unchecked:
         blocked = [(s.name, why) for s in real if get_provider(s).available() is None
@@ -165,15 +181,19 @@ def cmd_evaluate(args) -> int:
     info = {"root": str(root), "config_hash": card.get("config_hash"), "dataset_version": card.get("dataset_version"),
             "protocol": args.protocol}
     label = f"subset '{subset['name']}'" if subset else f"split {split}"
-    print(f"Evaluating {len(specs)} model(s) on {len(tasks)} tasks ({label}){' [BLIND control]' if args.blind else ''}")
+    conditions = [args.blind] + ([True] if getattr(args, "also_blind", False) and not args.blind else [])
+    print(f"Evaluating {len(specs)} model(s) on {len(tasks)} tasks ({label})"
+          + (" [BLIND control]" if args.blind else " [with image, then BLIND control]" if len(conditions) == 2 else ""))
     for spec in specs:
-        man = run_model(spec, tasks, root, ecfg, blind=args.blind, dataset_info=info, subset=subset)
-        if man["status"] == "skipped":
-            print(f"  - {spec.name}: NOT RUN ({man['reason']})")
-        else:
-            flag = " [SIMULATED]" if man["simulated"] else ""
-            print(f"  - {spec.name}{flag}: {man['status']}, {man['counts']['called']} calls, {man['counts']['cached']} cached, "
-                  f"{man['n_failed']} failed {man['failures'] or ''}")
+        for blind in conditions:                       # both conditions of one model before the next model is loaded
+            man = run_model(spec, tasks, root, ecfg, blind=blind, dataset_info=info, subset=subset)
+            tag = " (image withheld)" if blind else ""
+            if man["status"] == "skipped":
+                print(f"  - {spec.name}{tag}: NOT RUN ({man['reason']})")
+            else:
+                flag = " [SIMULATED]" if man["simulated"] else ""
+                print(f"  - {spec.name}{tag}{flag}: {man['status']}, {man['counts']['called']} calls, {man['counts']['cached']} cached, "
+                      f"{man['n_failed']} failed {man['failures'] or ''}")
     summarize(Path(ecfg["results_root"]), ecfg)
     return 0
 
@@ -238,6 +258,114 @@ def cmd_freeze_protocol(args) -> int:
         print(f"  model {name}: {m['provider']} / {m['model']} / {json.dumps(m['params'])}")
     if p["subset"]:
         print(f"  subset {p['subset']['name']}: {p['subset']['size']} tasks, split {p['subset']['split']}")
+    return 0
+
+
+def cmd_compare(args) -> int:
+    """Paired comparison of two runs on the same tasks, plus the geometric clearance investigation and its gallery."""
+    from .dataset import load_tasks
+    from .evaluation.clearance import analyse_clearance, build_gallery
+    from .evaluation.compare import compare_runs
+    from .evaluation.compare_report import write_comparison_report
+    from .evaluation.runner import load_predictions
+    cfg = _cfg(args)
+    root = dataset_root(cfg)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    label_a, label_b = args.label_a or args.run_a, args.label_b or args.run_b
+    comp = compare_runs(Path(args.a), args.run_a, Path(args.b), args.run_b, args.bootstrap, label_a, label_b)
+    context = {"commands": ["visiprobe " + " ".join(sys.argv[1:]) if len(sys.argv) > 1 else "visiprobe compare ..."]}
+    for cand in ([Path(args.b_check)] if args.b_check else []) + [Path(args.b) / "provider_checks.json"]:
+        if cand.exists():
+            rec = json.loads(cand.read_text()).get("checks", {}).get(args.run_b)
+            if rec:
+                context["b_check"], context["b_check_file"] = rec, str(cand)
+                if not rec.get("passed"):
+                    failed = next((d for d in rec.get("steps", {}).values() if not d.get("ok")), {})
+                    why = str(failed.get("error") or failed.get("detail") or "see " + str(cand))
+                    why = why.split(". Quota ids")[0] if ". Quota ids" in why else why[:300]
+                    context["b_not_run_reason"] = (f"The provider check for `{args.run_b}` did not pass ({rec.get('checked_at')}): {why}. "
+                                                   f"Full record: `{cand}`.")
+                break
+    runs = {}
+    for label, folder, run in ((label_a, args.a, args.run_a), (label_b, args.b, args.run_b)):
+        preds = load_predictions(Path(folder)).get(run)
+        if preds:
+            runs[label] = preds
+    clearance = analyse_clearance(root, load_tasks(root, "all"), runs, args.bootstrap) if runs else None
+    gallery = build_gallery(root, clearance, out / "geometric_gallery") if clearance else []
+    (out / "comparison.json").write_text(json.dumps({**comp, "context": {k: v for k, v in context.items() if k != "b_check"},
+                                                      "generated": time.strftime("%Y-%m-%dT%H:%M:%S")}, indent=1, default=str))
+    if clearance:
+        (out / "clearance.json").write_text(json.dumps(clearance, indent=1, default=str))
+        (out / "geometric_gallery" / "index.json").write_text(json.dumps(gallery, indent=1))
+    path = write_comparison_report(out, comp, clearance, gallery, context)
+    print(f"status: {comp['status']}" + (f" ({comp.get('reason')})" if comp.get("reason") else ""))
+    if comp.get("verdict"):
+        v = comp["verdict"]
+        print(f"primary: {label_a} minus {label_b} = {100 * v['primary_difference_a_minus_b']:+.1f} points, 95% CI {v['ci95']}, "
+              f"permutation p {v['cluster_permutation_p']}, McNemar p {v['mcnemar_exact_p']} -> {v['statement']}")
+    if clearance:
+        for m in clearance["models"]:
+            ps = clearance["per_model"][m]["passability"]
+            print(f"clearance {m}: passability {ps['accuracy']['k']}/{ps['accuracy']['n']}, false fail {ps['false_fail']['k']}/{ps['false_fail']['n']}, "
+                  f"false pass {ps['false_pass']['k']}/{ps['false_pass']['n']}")
+    print(f"written: {path}, comparison.json" + (f", clearance.json, {len(gallery)} gallery panels" if clearance else ""))
+    return 0
+
+
+def cmd_cross_model(args) -> int:
+    """Several models against one reference on the same task ids: summary, paired comparisons, clearance, gallery, report."""
+    from .dataset import load_tasks
+    from .evaluation.clearance import analyse_clearance, build_gallery
+    from .evaluation.compare_report import write_cross_model_report
+    from .evaluation.cross_model import cross_model
+    from .evaluation.runner import load_predictions
+
+    def parse(text: str) -> Dict[str, str]:
+        label, rest = text.split("=", 1)
+        root, run = rest.rsplit(":", 1)
+        return {"label": label, "root": root, "run": run}
+    cfg = _cfg(args)
+    root = dataset_root(cfg)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    reference, others = parse(args.reference), [parse(m) for m in args.model]
+    cm = cross_model(reference, others, args.bootstrap, args.threshold)
+    context: Dict[str, Any] = {"commands": ["visiprobe " + " ".join(sys.argv[1:]) if len(sys.argv) > 1 else "visiprobe cross-model ..."], "not_run": {}}
+    for m in others:
+        if load_predictions(Path(m["root"])).get(m["run"]):
+            continue
+        why = "no results folder"
+        for cand in [Path(m["root"]) / "provider_checks.json"] + [Path(c) for c in (args.check or [])]:
+            if cand.exists():
+                rec = json.loads(cand.read_text()).get("checks", {}).get(m["run"])
+                if rec and not rec.get("passed"):
+                    failed = next((d for d in rec.get("steps", {}).values() if not d.get("ok")), {})
+                    why = "provider check not passed: " + str(failed.get("error") or failed.get("detail") or "")[:260]
+                    break
+        context["not_run"][m["label"]] = why
+    for item in args.not_run or []:
+        label, why = item.split("=", 1)
+        context["not_run"][label] = why
+    runs = {m["label"]: preds for m in [reference] + others for preds in [load_predictions(Path(m["root"])).get(m["run"])] if preds}
+    clearance = analyse_clearance(root, load_tasks(root, "all"), runs, args.bootstrap, reference=reference["label"]) if runs else None
+    gallery = build_gallery(root, clearance, out / "geometric_gallery") if clearance else []
+    (out / "cross_model.json").write_text(json.dumps({**cm, "context": context, "generated": time.strftime("%Y-%m-%dT%H:%M:%S")}, indent=1, default=str))
+    if clearance:
+        (out / "clearance.json").write_text(json.dumps(clearance, indent=1, default=str))
+        (out / "geometric_gallery" / "index.json").write_text(json.dumps(gallery, indent=1))
+    path = write_cross_model_report(out, cm, clearance, gallery, context)
+    for r in cm["summary"]:
+        if r["n_tasks"]:
+            print(f"{r['label']}: {r['n_scored']}/{r['n_tasks']} scored, overall {r['overall']['k']}/{r['overall']['n']}, geometric "
+                  f"{r['geometric_reasoning']['k']}/{r['geometric_reasoning']['n']}, correct abstention {r['correct_abstention']['k']}/{r['correct_abstention']['n']}")
+        else:
+            print(f"{r['label']}: NOT RUN ({context['not_run'].get(r['label'])})")
+    for label, comp in cm["pairs"].items():
+        v = comp["verdict"]
+        print(f"{reference['label']} vs {label}: {100 * v['primary_difference_a_minus_b']:+.1f} points, 95% CI {v['ci95']}, permutation p {v['cluster_permutation_p']} -> {v['statement']}")
+    print(f"written: {path}, cross_model.json" + (f", clearance.json, {len(gallery)} gallery panels" if clearance else ""))
     return 0
 
 
@@ -403,6 +531,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         p.add_argument("--protocol", default=None, help="frozen protocol file; required to send test-split tasks to a real model")
         p.add_argument("--allow-unchecked", action="store_true", help="skip the provider smoke-test requirement (not recommended)")
         p.add_argument("--blind", action="store_true", help="language-prior control: withhold the image")
+        p.add_argument("--also-blind", action="store_true", help="after the run with the image, run the image-withheld control in the same process")
+        p.add_argument("--check-first", action="store_true", help="run the provider check in this process before evaluating (one model load for local models)")
+        p.add_argument("--max-check-seconds", type=float, default=None, help="with --check-first: refuse to evaluate if the one-request check was slower than this")
 
     p = sub.add_parser("evaluate", help="run the models of an eval config on the benchmark")
     common(p, True); eval_args(p)
@@ -421,6 +552,25 @@ def main(argv: Optional[List[str]] = None) -> int:
     common(p, True)
     p.add_argument("--models"); p.add_argument("--subset", default=None); p.add_argument("--out", required=True)
     p.add_argument("--notes", default=""); p.set_defaults(fn=cmd_freeze_protocol)
+
+    p = sub.add_parser("compare", help="paired comparison of two runs on the same tasks, with the clearance investigation")
+    common(p)
+    p.add_argument("--a", required=True, help="results folder of model A"); p.add_argument("--run-a", required=True)
+    p.add_argument("--b", required=True, help="results folder of model B"); p.add_argument("--run-b", required=True)
+    p.add_argument("--label-a"); p.add_argument("--label-b")
+    p.add_argument("--b-check", help="provider_checks.json to quote when model B has no results")
+    p.add_argument("--out", required=True); p.add_argument("--bootstrap", type=int, default=2000)
+    p.set_defaults(fn=cmd_compare)
+
+    p = sub.add_parser("cross-model", help="several models against one reference on the same task ids")
+    common(p)
+    p.add_argument("--reference", required=True, help="label=results_folder:run_id of the reference model")
+    p.add_argument("--model", action="append", default=[], required=True, help="label=results_folder:run_id; repeat for each model")
+    p.add_argument("--check", action="append", help="extra provider_checks.json files to quote for models without results")
+    p.add_argument("--not-run", action="append", help="label=reason, stated in the report for a model that has no results")
+    p.add_argument("--note", default=None, help=argparse.SUPPRESS)
+    p.add_argument("--out", required=True); p.add_argument("--bootstrap", type=int, default=2000); p.add_argument("--threshold", type=float, default=0.8)
+    p.set_defaults(fn=cmd_cross_model)
 
     p = sub.add_parser("failures", help="classify incorrect predictions and build the failure gallery")
     common(p, True); p.add_argument("--per-class", type=int, default=3); p.set_defaults(fn=cmd_failures)

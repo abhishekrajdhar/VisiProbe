@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01989",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "273f65253b0d9248f3e3",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:00:57",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object D79 is partially hidden. Which of the listed objects is hiding part of it from the camera?\nOptions:\n1) X83\n2) T93\n3) Z62\n4) S60",
+  "image_path": "images/s0072_v1.png",
+  "image_sha256": "287bc57ef6bbc2b7b6dd0e12df6521198afa8e89b7b667f1845d3f56937e877a",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:01:06",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"X83\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object X83 is positioned directly in front of object D79, partially obscuring it from the camera's view.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 73
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.822,
+  "tokens_per_second": 8.27,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "a8cb2ade4187e52a",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.851,
+ "attempts": 1,
+ "error": null
+}

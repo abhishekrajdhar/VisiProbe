@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01476",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "1a0e38dc1597b94b15ea",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:55:22",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects R75 and U16 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0053_v2.png",
+  "image_sha256": "e1d7cba9b9bd44a310971ccda3cee6cedc9ca28c61ff67faa1405c39f0b4243a",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:55:30",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Objects R75 and U16 are adjacent and appear to be touching.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 568,
+  "output_tokens": 60
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.962,
+  "tokens_per_second": 7.54,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "d3a41d2ce021944c",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.994,
+ "attempts": 1,
+ "error": null
+}

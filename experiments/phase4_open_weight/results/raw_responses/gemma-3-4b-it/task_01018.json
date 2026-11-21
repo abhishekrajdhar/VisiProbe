@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01018",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "1f1da499bf202acb65c7",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:51:39",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object W95? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": "images/s0037_a_part.png",
+  "image_sha256": "b6f88e4600a532447494dce18d5f3933b1826c67b0adf0d3d1ff158859223f95",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:51:47",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"2\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I observed that objects B21 and W95 are stacked on top of each other.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 63
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.776,
+  "tokens_per_second": 7.18,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "f3b42c048a2a96b4",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.808,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01285",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "03034d0396a391385044",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:53:42",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects M85 and M38 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0047_a_full.png",
+  "image_sha256": "b9e086157a27e06489961cc9b039c81dc62e96bad36b9e322cd078af8a54a46e",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:53:51",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"no\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object M85 is located on the left side of the image, and object M38 is located on the right side of the image.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 568,
+  "output_tokens": 73
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 9.089,
+  "tokens_per_second": 8.03,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "4c6f5eb1d55daf6c",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 9.12,
+ "attempts": 1,
+ "error": null
+}

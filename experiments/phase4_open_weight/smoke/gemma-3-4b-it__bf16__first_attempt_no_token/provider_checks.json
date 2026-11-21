@@ -1,0 +1,30 @@
+{
+ "checks": {
+  "gemma-3-4b-it__bf16": {
+   "run": "gemma-3-4b-it__bf16",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "bfloat16",
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "fingerprint": "684d0a2f1febe8e2",
+   "checked_at": "2026-11-20T21:13:37",
+   "steps": {
+    "credentials": {
+     "ok": true,
+     "detail": "present"
+    },
+    "model_identifier": {
+     "ok": false,
+     "detail": "'google/gemma-3-4b-it' is licence-gated (gated=manual) and its files are not accessible: accept the licence on the model page with a Hugging Face account and supply that account's token in HF_TOKEN"
+    }
+   },
+   "passed": false
+  }
+ },
+ "prompt_fingerprint": "4a048bd5b1a2"
+}

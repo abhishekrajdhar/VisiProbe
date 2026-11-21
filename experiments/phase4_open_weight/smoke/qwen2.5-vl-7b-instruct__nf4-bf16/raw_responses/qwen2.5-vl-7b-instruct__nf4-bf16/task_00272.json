@@ -1,0 +1,70 @@
+{
+ "task_id": "task_00272",
+ "run_id": "qwen2.5-vl-7b-instruct__nf4-bf16",
+ "cache_key": "906a8bfc047dae791a6b",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T20:49:40",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object C48 to the left of object D19?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0009_v1.png",
+  "image_sha256": "a1f94e55fffe291b92efefca58d9c960078ca80af1b2215a2ae75ec79c5946f4",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T20:49:58",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"Object C48 is positioned to the left of object D19 based on their relative positions in the image.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1194,
+  "output_tokens": 50
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 18.086,
+  "tokens_per_second": 2.76,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "734c805a4af21828",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 18.122,
+ "attempts": 1,
+ "error": null
+}

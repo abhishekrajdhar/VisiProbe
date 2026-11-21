@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01572",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "70fcf9e75de1c332ab41",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:56:29",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: E98, K27, U32, S36?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": "images/s0057_v1.png",
+  "image_sha256": "6976b4296568400282120e3d5e168ae6a7780d7b33a0655f5ea1024775aab298",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:56:39",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"3\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I observed that E98 is partially obscured by U32, K27 is partially obscured by U18, and S36 is partially obscured by K27.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 599,
+  "output_tokens": 81
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 9.649,
+  "tokens_per_second": 8.39,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "ddedfbec3f9edd32",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 9.687,
+ "attempts": 1,
+ "error": null
+}

@@ -824,8 +824,212 @@ def page_reproducibility():
         st.json({k: card[k] for k in ("name", "dataset_version", "config_hash", "base_seed", "base_scenes", "images", "tasks")})
 
 
+
+def pval(v) -> str:
+    return "n/a" if v is None else "<0.0001" if v < 0.0001 else f"{v:.4f}" if v < 0.01 else f"{v:.3f}"
+
+
+def render_pair(comp, palette):
+    """Paired comparison of two models: tiles, per-capability chart and table, gaps, image benefit, task-level view."""
+    a, b = comp["a"]["label"], comp["b"]["label"]
+    v, o = comp["verdict"], comp["overall"]
+    ci = o["difference_ci95_cluster_bootstrap"]
+    c = st.columns(4)
+    tile(c[0], pct(o["a"]["value"]), a, f"{o['a']['k']} of {o['a']['n']} tasks")
+    tile(c[1], pct(o["b"]["value"]), b, f"{o['b']['k']} of {o['b']['n']} tasks")
+    tile(c[2], f"{100 * o['difference_a_minus_b']:+.1f} pts", "difference, A minus B", "95% CI " + ("n/a" if not ci else f"{100 * ci[0]:+.1f} to {100 * ci[1]:+.1f}"))
+    tile(c[3], f"{o['table']['only_a_correct']} / {o['table']['only_b_correct']}", "tasks only A / only B got right",
+         f"permutation p {pval(o['cluster_permutation_p'])} · McNemar p {pval(o['mcnemar_exact_p'])}")
+    st.markdown(f"**Primary result: {v['statement']}.** Rule fixed in advance: {v['rule']}.")
+    cats = list(comp["by_capability"])
+    fig = grouped_bars([S.CATEGORY_LABELS.get(k, k) for k in cats],
+                       {a: [comp["by_capability"][k].get("a") for k in cats], b: [comp["by_capability"][k].get("b") for k in cats]},
+                       palette, "Accuracy by capability, answerable tasks (bars: Wilson 95% interval)")
+    stretch(st.plotly_chart, fig, key="cmp_cap")
+    hp = comp["secondary_family_holm_adjusted_p"]
+    scopes = [(S.CATEGORY_LABELS.get(k, k), comp["by_capability"][k], hp.get(k)) for k in cats] + [
+        ("Reasoning, pooled", comp["reasoning"], hp.get("reasoning")),
+        ("Abstained on unobservable tasks", comp["abstention_on_unobservable"], hp.get("abstention_on_unobservable")),
+        ("All tasks", o, None), ("All tasks, failed calls as wrong", comp["overall_strict_failures_as_wrong"], None)]
+    stretch(st.dataframe, pd.DataFrame([{
+        "scope": name, "tasks": d.get("n"), a: cell(d.get("a")), b: cell(d.get("b")),
+        "difference (pts)": None if not d.get("n") else round(100 * d["difference_a_minus_b"], 1),
+        "95% CI (scenes resampled)": "n/a" if not d.get("difference_ci95_cluster_bootstrap") else
+        f"{100 * d['difference_ci95_cluster_bootstrap'][0]:+.1f} to {100 * d['difference_ci95_cluster_bootstrap'][1]:+.1f}",
+        "only A / only B": "" if not d.get("n") else f"{d['table']['only_a_correct']} / {d['table']['only_b_correct']}",
+        "permutation p": d.get("cluster_permutation_p"), "Holm-adjusted p": h, "McNemar p": d.get("mcnemar_exact_p")} for name, d, h in scopes]), hide_index=True)
+    st.caption("A row counts as a difference only if its interval excludes zero. Different point estimates alone are not evidence of a difference.")
+
+    left, right = st.columns(2)
+    with left:
+        st.subheader("Recognition versus reasoning")
+        rv = comp["recognition_vs_reasoning"]
+        stretch(st.dataframe, pd.DataFrame([{
+            "model": label, "recognition (chance-corrected)": p["recognition"]["chance_corrected"], "reasoning (chance-corrected)": p["reasoning"]["chance_corrected"],
+            "gap": p["difference"], "95% CI": str(p["difference_ci95"]), "above zero": "yes" if p["interval_above_zero"] else "no"}
+            for label, p in ((a, rv["a"]), (b, rv["b"])) if p]), hide_index=True)
+        gd = rv["difference_of_gaps_a_minus_b"]
+        st.caption(f"Difference between the two gaps (A minus B): {gd.get('value')}, 95% CI {gd.get('ci95_cluster_bootstrap')}.")
+    with right:
+        st.subheader("Image present versus withheld")
+        ivb = comp["image_vs_blind"]
+        stretch(st.dataframe, pd.DataFrame([{
+            "model": label, "tasks": d["n_common"], "with image": pct(d["accuracy_a"]), "without image": pct(d["accuracy_b"]),
+            "difference (pts)": round(100 * d["difference_a_minus_b"], 1), "95% CI": str(d["difference_ci95_cluster_bootstrap"])}
+            for label, d in ((a, ivb.get("a")), (b, ivb.get("b"))) if d and d.get("n_common")]), hide_index=True)
+    st.subheader("Task-level view")
+    t, ag = o["table"], comp["agreement"]
+    stretch(st.dataframe, pd.DataFrame({f"{b} correct": [t["both_correct"], t["only_b_correct"]], f"{b} wrong": [t["only_a_correct"], t["both_wrong"]]},
+                                       index=[f"{a} correct", f"{a} wrong"]))
+    st.caption(f"Same correctness on {pct(ag['same_correctness'])} of tasks; same answer on {pct(ag['same_answer'])}; "
+               f"{ag['errors_shared']} errors shared out of {ag['errors_a']} ({a}) and {ag['errors_b']} ({b}).")
+    with st.expander("Discordant tasks"):
+        disc = [dict(r, winner=a) for r in comp["discordant_tasks"]["only_a_correct"]] + [dict(r, winner=b) for r in comp["discordant_tasks"]["only_b_correct"]]
+        stretch(st.dataframe, pd.DataFrame(disc), hide_index=True)
+
+
+def render_clearance(clr, gallery, palette):
+    if not clr:
+        st.info("No clearance analysis in this experiment folder.")
+        return
+    st.caption(clr["note"])
+    models = clr["models"]
+    pal = {m: palette.get(m, S.SERIES[i % len(S.SERIES)]) for i, m in enumerate(models)}
+    stretch(st.dataframe, pd.DataFrame([{
+        "model": m, "passability correct": cell(clr["per_model"][m]["passability"]["accuracy"]),
+        "false fail (wide enough, said no)": cell(clr["per_model"][m]["passability"]["false_fail"]),
+        "false pass (too narrow, said yes)": cell(clr["per_model"][m]["passability"]["false_pass"]),
+        "clearance bins correct": cell(clr["per_model"][m]["clearance_bins"]["accuracy"]),
+        "placed narrower / wider": f"{clr['per_model'][m]['clearance_bins']['placed_in_a_narrower_bin']} / {clr['per_model'][m]['clearance_bins']['placed_in_a_wider_bin']}",
+        "same gap asked twice, answered differently": f"{clr['per_model'][m]['same_gap_asked_twice']['different_answers']} of {clr['per_model'][m]['same_gap_asked_twice']['pairs']}"}
+        for m in models]), hide_index=True)
+
+    def by(key: str, title: str, k: str):
+        labels = []
+        for m in models:
+            labels += [x for x in clr["per_model"][m].get(key, {}) if x not in labels]
+        if labels:
+            stretch(st.plotly_chart, grouped_bars(labels, {m: [clr["per_model"][m].get(key, {}).get(x) for x in labels] for m in models}, pal, title), key=k)
+    g1, g2 = st.columns(2)
+    with g1:
+        by("by_gap_to_requirement_ratio", "Passability accuracy by gap / requirement (1x is the threshold)", "clr_ratio")
+        by("by_gap_width", "Passability accuracy by actual gap width", "clr_width")
+    with g2:
+        by("by_alignment_with_line_of_sight", "Passability accuracy by alignment of the gap with the line of sight", "clr_align")
+        by("by_view", "Passability accuracy by camera view", "clr_view")
+    st.markdown("**Model errors versus potentially ambiguous items.** An item is flagged when a fixed rule says the benchmark itself may make it hard: "
+                + "; ".join(f"*{k.replace('_', ' ')}*: {v}" for k, v in clr["flag_definitions"].items()) + ".")
+    stretch(st.dataframe, pd.DataFrame([{
+        "model": m, "error rate, unflagged items": cell(clr["per_model"][m]["clear_versus_potentially_ambiguous"]["clear_items"]["error_rate"]),
+        "error rate, flagged items": cell(clr["per_model"][m]["clear_versus_potentially_ambiguous"]["potentially_ambiguous_items"]["error_rate"]),
+        **{f"{f.replace('_', ' ')} (flagged)": cell(clr["per_model"][m]["by_flag"][f]["flagged"]) for f in clr["flag_definitions"]},
+        "errors near threshold": f"{clr['per_model'][m]['threshold']['errors_near_threshold']} of {clr['per_model'][m]['threshold']['errors']}"} for m in models]), hide_index=True)
+    if clr.get("paired"):
+        ea = clr["paired"]["error_attribution"]
+        st.markdown(f"Missed by both models: **{len(ea['missed_by_both'])}** ({len(ea['missed_by_both_and_flagged'])} flagged). Missed only by {clr['paired']['a']}: "
+                    f"**{len(ea['missed_only_by_a'])}**. Missed only by {clr['paired']['b']}: **{len(ea['missed_only_by_b'])}**. {ea['reading']}.")
+    st.caption("No human has answered these questions, so a flag marks an item as potentially ambiguous, nothing more.")
+    if gallery:
+        st.markdown(f"**Gallery: {len(gallery)} clearance items at least one model got wrong.** The yellow line is the measured gap.")
+        pick = st.selectbox("Item", range(len(gallery)), format_func=lambda i: f"{gallery[i]['task_id']} · {gallery[i]['template']} · "
+                            + (f"ratio {gallery[i]['ratio']:.2f} · " if gallery[i].get("ratio") else "") + f"flags: {', '.join(gallery[i]['flags']) or 'none'}")
+        if Path(gallery[pick]["panel"]).exists():
+            stretch(st.image, np.asarray(Image.open(gallery[pick]["panel"])))
+    if clr.get("versus_reference"):
+        vr = clr["versus_reference"]
+        st.markdown(f"**Against {vr['reference']}, passability items scored by both.** Missed by every model: **{len(vr['missed_by_every_model'])}** "
+                    f"({len(vr['missed_by_every_model_and_flagged'])} flagged). {vr['reading']}.")
+        stretch(st.dataframe, pd.DataFrame([{
+            "model": m, "tasks": rec["passability"].get("n"), vr["reference"]: cell(rec["passability"].get("a")), "model result": cell(rec["passability"].get("b")),
+            "difference (pts)": None if not rec["passability"].get("n") else round(100 * rec["passability"]["difference_a_minus_b"], 1),
+            "95% CI": str(rec["passability"].get("difference_ci95_cluster_bootstrap")), "permutation p": rec["passability"].get("cluster_permutation_p"),
+            "missed by both": len(rec["missed_by_both"]), "only reference missed": len(rec["missed_only_by_reference"]), "only model missed": len(rec["missed_only_by_model"])}
+            for m, rec in vr["models"].items()]), hide_index=True)
+
+
+def page_comparison():
+    st.title("Model Comparison")
+    st.caption("Models on the same task ids. Paired statistics, intervals that resample whole scenes, and the geometric clearance "
+               "investigation. Written by `visiprobe compare` and `visiprobe cross-model`; nothing on this page is computed in the browser.")
+    found = sorted(list(Path("experiments").glob("*/comparison/cross_model.json")) + list(Path("experiments").glob("*/comparison/comparison.json")),
+                   reverse=True)                                     # the most recent experiment first
+    if not found:
+        st.info("No comparison found. Run `visiprobe compare ...` or `visiprobe cross-model ...` with `--out experiments/<name>/comparison`.")
+        return
+    path = found[0] if len(found) == 1 else Path(st.selectbox("Experiment", [str(f) for f in found], format_func=lambda f: Path(f).parts[1]))
+    data = jload(path)
+    clr = jload(path.parent / "clearance.json")
+    gallery = jload(path.parent / "geometric_gallery" / "index.json") or []
+    if path.name == "cross_model.json":
+        ref, rows_ = data["reference"], data["summary"]
+        labels = [r["label"] for r in rows_]
+        palette = {m: S.SERIES[i % len(S.SERIES)] for i, m in enumerate(labels)}
+        missing = [r["label"] for r in rows_ if not r["n_tasks"]]
+        incomplete = [r for r in rows_ if r["n_tasks"] and not r["complete"]]
+        if missing:
+            st.error("**Not evaluated:** " + "; ".join(f"`{m}`: {str((data.get('context') or {}).get('not_run', {}).get(m, 'no results')).rstrip('.')}" for m in missing)
+                     + ". Nothing was substituted.", icon="🚫")
+        if incomplete:
+            st.warning("**Incomplete runs:** " + "; ".join(f"`{r['label']}`: {r['n_scored']} of {r['n_tasks']} tasks scored" for r in incomplete)
+                       + ". Rates are over the scored tasks of each model.", icon="⚠️")
+        st.info(data["no_causal_claim"])
+        st.subheader("Results per model")
+        cols = [("overall", "overall"), ("recognition", "recognition"), ("spatial", "spatial_reasoning"), ("physical", "physical_reasoning"),
+                ("occlusion", "occlusion_reasoning"), ("geometric", "geometric_reasoning"), ("correct abstention", "correct_abstention"),
+                ("false confident answers", "false_confident"), ("image withheld", "image_withheld_answerable")]
+        stretch(st.dataframe, pd.DataFrame([{"model": r["label"], "scored / sent": f"{r['n_scored']} / {r['n_tasks']}" if r["n_tasks"] else "not run",
+                                             **{name: cell(r.get(key)) if r["n_tasks"] else "" for name, key in cols}} for r in rows_]), hide_index=True)
+        ran = [r for r in rows_ if r["n_tasks"]]
+        if ran:
+            cats = [("Recognition", "recognition"), ("Spatial", "spatial_reasoning"), ("Physical", "physical_reasoning"), ("Occlusion", "occlusion_reasoning"),
+                    ("Geometric", "geometric_reasoning"), ("Abstention", "correct_abstention")]
+            stretch(st.plotly_chart, grouped_bars([c for c, _ in cats], {r["label"]: [r.get(k) for _, k in cats] for r in ran}, palette,
+                                                  "Accuracy by capability and correct abstention (bars: Wilson 95% interval)"), key="cm_caps")
+        with st.expander("How each model was run (checkpoint, revision, quantization, hardware, versions)"):
+            st.json({m["label"]: {k: m.get(k) for k in ("provider", "model", "model_versions_reported", "status", "n_tasks", "n_scored", "n_failed", "failures",
+                                                         "protocol_file", "protocol_sha256", "prompt_fingerprint", "task_ids_sha256", "params", "model_details",
+                                                         "local_inference", "provider_check")} for m in data["models"]})
+        if data["pairs"]:
+            st.subheader(f"Paired comparison with {ref}")
+            pick = st.selectbox("Model", list(data["pairs"]))
+            comp = data["pairs"][pick]
+            if comp.get("comparability", {}).get("problems"):
+                st.warning("**The two runs differ in ways that matter:** " + "; ".join(comp["comparability"]["problems"]), icon="⚠️")
+            fc = comp.get("false_confident") or {}
+            if fc.get("n"):
+                st.caption(f"False confident answers (lower is better): {ref} {cell(fc['a'])}, {pick} {cell(fc['b'])}; difference "
+                           f"{100 * fc['difference_a_minus_b']:+.1f} points, 95% CI {100 * fc['difference_ci95_cluster_bootstrap'][0]:+.1f} to "
+                           f"{100 * fc['difference_ci95_cluster_bootstrap'][1]:+.1f}, permutation p {pval(fc['cluster_permutation_p'])}.")
+            render_pair(comp, {ref: palette[ref], pick: palette[pick]})
+        st.subheader("Geometric clearance")
+        render_clearance(clr, gallery, palette)
+        return
+    comp = data
+    a, b = comp["a"]["label"], comp["b"]["label"]
+    compared = comp.get("status") in ("ok", "compared_with_disclosed_differences")
+    palette = {a: S.SERIES[0], b: S.SERIES[1]}
+    if not compared:
+        st.error(f"**No comparison: `{b}` has not been evaluated.** " + str((comp.get("context") or {}).get("b_not_run_reason") or comp.get("reason", ""))
+                 + f" No other model was substituted and no number for `{b}` exists. The clearance analysis below covers `{a}` alone.", icon="🚫")
+    elif comp["comparability"]["simulated"]:
+        st.warning("**SIMULATED.** At least one of the two runs comes from the mock provider. This is a software test, not a finding.", icon="⚠️")
+    elif comp["status"] != "ok":
+        st.warning("**The two runs differ in ways that matter:** " + "; ".join(comp["comparability"]["problems"]), icon="⚠️")
+    st.subheader("What is compared")
+    stretch(st.dataframe, pd.DataFrame([{
+        "model": side["label"], "provider": side.get("provider") or "n/a", "model id": side.get("model") or "n/a",
+        "version reported by API": ", ".join(side.get("model_versions_reported") or []) or "n/a", "run status": side.get("status") or "not run",
+        "tasks sent": side.get("n_tasks"), "scored": side.get("n_scored"), "failed calls": side.get("n_failed"),
+        "results folder": side.get("results_root")} for side in (comp["a"], comp["b"])]), hide_index=True)
+    if compared:
+        render_pair(comp, palette)
+    st.subheader("Geometric clearance")
+    render_clearance(clr, gallery, palette)
+
+
 PAGES = {"Overview": page_overview, "Scene Generator": page_generator, "Question Explorer": page_explorer,
-         "Model Leaderboard": page_leaderboard, "Failure Analysis": page_failures, "Validation Report": page_validation, "Reproducibility": page_reproducibility}
+         "Model Leaderboard": page_leaderboard, "Model Comparison": page_comparison, "Failure Analysis": page_failures,
+         "Validation Report": page_validation, "Reproducibility": page_reproducibility}
 choice = st.sidebar.radio("Page", list(PAGES), label_visibility="collapsed")
 st.sidebar.divider()
 if card:
@@ -833,7 +1037,7 @@ if card:
 if real_runs and all(r.get("task_split", "test") != "test" for r in real_runs):
     st.sidebar.markdown('<span class="vp-badge vp-sim">REAL API · development split only</span>', unsafe_allow_html=True)
 elif real_runs:
-    st.sidebar.markdown('<span class="vp-badge vp-ok">REAL API results</span>', unsafe_allow_html=True)
+    st.sidebar.markdown('<span class="vp-badge vp-ok">REAL model results</span>', unsafe_allow_html=True)
 elif board:
     st.sidebar.markdown('<span class="vp-badge vp-sim">SIMULATED results only</span>', unsafe_allow_html=True)
 else:

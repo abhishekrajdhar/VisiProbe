@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03117",
+ "run_id": "gemma-3-4b-it__nf4-fp32",
+ "cache_key": "b206d0e7fa0b5211044f",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:34:05",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged Y21? Compare distances along the floor.\nOptions:\n1) X47\n2) B85\n3) Y76\n4) D20",
+  "image_path": "images/s0114_a_part.png",
+  "image_sha256": "580905a6a3c68bf53b6e01ac982d2bbff6e772769171e4804c9be73c2598eeeb",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:34:14",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"Y76\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I measured the distance between the Y21 robot and each of the listed objects.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 64
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.179,
+  "tokens_per_second": 7.83,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "4604ff0dd6aa1f5a",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.209,
+ "attempts": 1,
+ "error": null
+}

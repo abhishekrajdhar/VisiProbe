@@ -1,0 +1,70 @@
+{
+ "task_id": "task_02792",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "23fd203a535da5f9afc8",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T22:22:18",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object K13? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": "images/s0102_v0.png",
+  "image_sha256": "8a01cd7a5b0e97b3e330aa193bd0c3df04d1ce482449160bf18df13faf87d7a2",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T22:22:37",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.7, \"abstain\": true, \"reasoning_summary\": \"The image shows a purple cylinder labeled K13, but there are no objects directly on top of it or on something that rests on it.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1212,
+  "output_tokens": 57
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 18.575,
+  "tokens_per_second": 3.07,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "200de0ecd324fd98",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 18.613,
+ "attempts": 1,
+ "error": null
+}

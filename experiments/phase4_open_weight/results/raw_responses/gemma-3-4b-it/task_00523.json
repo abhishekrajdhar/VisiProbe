@@ -1,0 +1,62 @@
+{
+ "task_id": "task_00523",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "0bbdaf426f3cd7311f4a",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:47:16",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 0.50 m wide must drive straight through the gap between object P76 and object P84, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0018_v2.png",
+  "image_sha256": "32fb718d6ffcaeab71869a8a2b66631327faef5459aedfed856a42888cbb1bdc",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:47:24",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"no\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I measured the distance between the edges of P76 and P84.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 638,
+  "output_tokens": 60
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.949,
+  "tokens_per_second": 7.55,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "9ad95e4f694fe0ff",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.98,
+ "attempts": 1,
+ "error": null
+}

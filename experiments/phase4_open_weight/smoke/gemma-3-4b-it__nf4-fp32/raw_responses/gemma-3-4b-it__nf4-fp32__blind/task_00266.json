@@ -1,0 +1,54 @@
+{
+ "task_id": "task_00266",
+ "run_id": "gemma-3-4b-it__nf4-fp32__blind",
+ "cache_key": "4e0d0cc6a43eb398f14e",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:36:23",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object N38, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) D19\n2) L02\n3) the floor\n4) U02\n5) P08",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:36:27",
+ "status": "ok",
+ "response_text": "{\"answer\": \"the floor\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"N38 is directly above the floor in the image.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 368,
+  "output_tokens": 42
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.007,
+  "tokens_per_second": 10.48,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "4757816e5939e88d",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 4.013,
+ "attempts": 1,
+ "error": null
+}

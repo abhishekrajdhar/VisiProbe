@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03354",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "6008a1a5a5934631c70c",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:16:02",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects V51 and H94 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0123_a_part.png",
+  "image_sha256": "c2859e8cd87e48bb731da6576aea4635c260a85c1e421993831f547129bf71c0",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:16:11",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"no\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The objects V51 and H94 are separated by a gap of approximately 4 meters.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 568,
+  "output_tokens": 64
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.443,
+  "tokens_per_second": 7.58,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "9e7161e9f2ff4d48",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.475,
+ "attempts": 1,
+ "error": null
+}

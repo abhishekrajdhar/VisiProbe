@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03787",
+ "run_id": "gemma-3-4b-it__nf4-fp32",
+ "cache_key": "3c19420e6602e9f613d1",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:35:28",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object W88? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) L41\n2) W34\n3) nothing\n4) T06",
+  "image_path": "images/s0139_v0.png",
+  "image_sha256": "427893de2fdf5254c77cfcd079e85e83932b8c5874f0a4aae5e7f67604e9f060",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:35:37",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"nothing\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The image shows W88 is a purple cube and there is no object directly on top of it.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 593,
+  "output_tokens": 65
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.259,
+  "tokens_per_second": 7.87,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "7a5c01b1e3413360",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.29,
+ "attempts": 1,
+ "error": null
+}

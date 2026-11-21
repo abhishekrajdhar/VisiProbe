@@ -1,0 +1,70 @@
+{
+ "task_id": "task_02366",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "f68c8037dd3ee2a1d89b",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T22:13:18",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object D45 and object R12, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "image_path": "images/s0086_v1.png",
+  "image_sha256": "b2b62ebecfbae0c5d2d247a88b042e0f9738ac7b5bd28173c1c741aa1379682c",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T22:13:37",
+ "status": "ok",
+ "response_text": "{\"answer\": \"between 1 m and 2 m\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The distance between the nearest edges of D45 and R12 is approximately 1.5 meters.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1250,
+  "output_tokens": 58
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 19.283,
+  "tokens_per_second": 3.01,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "9f58d4abb4b480ea",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 19.324,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,54 @@
+{
+ "task_id": "task_03840",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "68feb8dae14206a8da82",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:47:09",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged V11 drive straight through the gap between object Y28 and object N12, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:47:14",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The gap between Y28 and N12 appears wide enough for the robot to pass through.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 396,
+  "output_tokens": 54
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.142,
+  "tokens_per_second": 10.5,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "d96e30d802ac5108",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 5.148,
+ "attempts": 1,
+ "error": null
+}

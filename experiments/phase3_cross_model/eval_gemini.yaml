@@ -1,0 +1,35 @@
+# Phase 3: second-model run for the cross-model comparison. Separate from the Claude pilot (results_real/, protocol v1),
+# which this file does not touch.
+#
+# Model identifier `gemini-4-carbon`, verified on 2026-11-21 two ways:
+#   - account registry: GET /v1beta/models lists models/gemini-4-carbon ("Gemini 4 Carbon", generateContent supported)
+#   - documentation: aistudio.google.com/docs/models, "Our strongest reasoning model ..."; modalities include Image
+# The pricing page states "Gemini 4 Carbon is not available on the Free tier". Whether this project's key can call it
+# is decided by the provider check, not by this file. No other model is substituted if it cannot.
+#
+# Settings mirror the Claude pilot where the two APIs have an equivalent:
+#   - reasoning depth at the provider's medium setting (Claude: effort medium; Gemini: thinkingLevel MEDIUM, which the
+#     thinking documentation gives as this model's default)
+#   - 16,000 output tokens including reasoning (Claude: max_tokens 16000)
+#   - no sampling parameters (the Gemini reference says temperature is ignored on current models)
+#   - image sent as stored, default media resolution (nothing set)
+# Scoring settings are identical to protocol v1.
+results_root: experiments/phase3_cross_model/gemini
+split: test
+max_tasks: null
+sample_seed: 7
+confident_threshold: 0.8
+bootstrap_samples: 2000
+retry: {max_attempts: 5, base_delay: 2.0, max_delay: 60.0}
+
+models:
+  - name: gemini-4-carbon
+    provider: gemini
+    model: gemini-4-carbon
+    rpm: 10                     # throughput only; not part of the protocol. Raised or lowered to fit the account's limits.
+    concurrency: 2
+    params:
+      api: generate_content
+      generation_config:
+        maxOutputTokens: 16000
+        thinkingConfig: {thinkingLevel: MEDIUM}

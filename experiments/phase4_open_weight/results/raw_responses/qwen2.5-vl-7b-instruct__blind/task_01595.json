@@ -1,0 +1,58 @@
+{
+ "task_id": "task_01595",
+ "run_id": "qwen2.5-vl-7b-instruct__blind",
+ "cache_key": "e841df47c5721688fb29",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T23:06:05",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object R87 and object P88, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T23:06:14",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.5, \"abstain\": true, \"reasoning_summary\": \"The image does not provide any information about the positions of objects R87 and P88 relative to each other.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 391,
+  "output_tokens": 52
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.633,
+  "tokens_per_second": 6.02,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7646,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "f3c34c15dfc91c91",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 8.636,
+ "attempts": 1,
+ "error": null
+}

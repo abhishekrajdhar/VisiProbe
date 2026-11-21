@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03217",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "b595bb9f247d83eeb8a9",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:14:15",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object L21? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": "images/s0117_v2.png",
+  "image_sha256": "e1a7b6c23dc09991ad2ec4c59f6c80386bad959711b11b3516c74b80d93ef71a",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:14:23",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"2\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object X47 is directly on top of object L21.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 58
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.873,
+  "tokens_per_second": 7.37,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "085fb926f7e49b6f",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.904,
+ "attempts": 1,
+ "error": null
+}

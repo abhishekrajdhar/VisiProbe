@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03908",
+ "run_id": "gemma-3-4b-it__nf4-fp32",
+ "cache_key": "006214358bce6e9b72bb",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:35:45",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object J33? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) S48\n2) H45\n3) T79\n4) nothing",
+  "image_path": "images/s0144_a_part.png",
+  "image_sha256": "ec3b6446c420e77e56d6a69d4d7c3697482bb92e3acf87c89913cf686c1a18ae",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:35:53",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"S48\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The object S48 is directly above the object J33.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 593,
+  "output_tokens": 60
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.896,
+  "tokens_per_second": 7.6,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "75e4ee7d87c00b91",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.93,
+ "attempts": 1,
+ "error": null
+}

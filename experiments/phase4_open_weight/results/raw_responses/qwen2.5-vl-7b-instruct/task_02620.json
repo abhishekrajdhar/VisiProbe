@@ -1,0 +1,70 @@
+{
+ "task_id": "task_02620",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "8e1deb1604e28be086f9",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T22:18:59",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged D60?\nOptions:\n1) mobile robot\n2) shelf rack\n3) partition screen\n4) wooden pallet",
+  "image_path": "images/s0096_a_full.png",
+  "image_sha256": "e5adffa3215a8f8f82db67e97e609ac6bfef2a1af98f2373688241bbd1110e58",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T22:19:16",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": null, \"confidence\": 0.7, \"abstain\": true, \"reasoning_summary\": \"Object D60 is not visible in the image.\"}\n```",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1196,
+  "output_tokens": 43
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 17.01,
+  "tokens_per_second": 2.53,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "defd60a40a16b072",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 17.048,
+ "attempts": 1,
+ "error": null
+}

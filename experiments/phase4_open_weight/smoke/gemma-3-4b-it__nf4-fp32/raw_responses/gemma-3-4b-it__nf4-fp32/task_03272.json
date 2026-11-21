@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03272",
+ "run_id": "gemma-3-4b-it__nf4-fp32",
+ "cache_key": "3aa8b077a5a1c67e5aeb",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:34:56",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object N53? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) nothing\n2) R59\n3) N56\n4) W23",
+  "image_path": "images/s0119_v2.png",
+  "image_sha256": "14bac63f6af9b91b03bf3224b58036d5fe257c6aaf35a37946f10ae4d0d33c4b",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:35:04",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"nothing\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I visually inspected the image to determine if any objects are directly on top of N53.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 593,
+  "output_tokens": 63
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.128,
+  "tokens_per_second": 7.75,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "3073bbc8c5d5581a",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.165,
+ "attempts": 1,
+ "error": null
+}

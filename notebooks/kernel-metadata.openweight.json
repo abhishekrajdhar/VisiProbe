@@ -1,0 +1,13 @@
+{
+  "id": "abhishekrajdhardubey/visiprobe-openweight-eval",
+  "title": "VisiProbe openweight eval",
+  "code_file": "visiprobe_openweight_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["abhishekrajdhardubey/visiprobe-src"],
+  "competition_sources": [],
+  "kernel_sources": ["abhishekrajdhardubey/visiprobe-full-build"]
+}

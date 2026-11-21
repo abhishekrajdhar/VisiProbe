@@ -1,0 +1,54 @@
+{
+ "task_id": "task_02512",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "2c0c86f04b8e28a35d78",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:38:46",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged N10 drive straight through the gap between object K52 and object P90, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:38:52",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The gap between K52 and P90 is visible, and the robot's narrowest side can fit within it with sufficient space on either side.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 396,
+  "output_tokens": 66
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 6.169,
+  "tokens_per_second": 10.7,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "79174e5a11474b72",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 6.174,
+ "attempts": 1,
+ "error": null
+}

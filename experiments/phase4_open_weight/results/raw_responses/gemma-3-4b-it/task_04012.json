@@ -1,0 +1,62 @@
+{
+ "task_id": "task_04012",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "c3e59f55ae1d4c7dc2d0",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:23:06",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is partly hidden behind object G29, as seen from the camera?\nOptions:\n1) L46\n2) N28\n3) F35\n4) U17",
+  "image_path": "images/s0147_v2.png",
+  "image_sha256": "de38e290179183d2cde93b14244c5cb97f3662b0d1613f9efcc325a9642268d4",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:23:13",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"N28\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object N28 is positioned directly behind object G29.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 590,
+  "output_tokens": 59
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.747,
+  "tokens_per_second": 7.62,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "87c456d5d2c344f5",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.776,
+ "attempts": 1,
+ "error": null
+}

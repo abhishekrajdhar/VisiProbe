@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02802",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "08612f0795c6f4b7f50b",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:09:57",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object P40 is nearer to the camera than object J05. Is any part of J05 hidden behind P40 in this image?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0102_v2.png",
+  "image_sha256": "39afe2ae1449d051bcf464123bfd086c93a8e4d2eed29372dbacdd8b1229116b",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:10:05",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"P40 is positioned directly in front of J05, obscuring it.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 585,
+  "output_tokens": 61
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.918,
+  "tokens_per_second": 7.7,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "f50d7932e3bf37f1",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.948,
+ "attempts": 1,
+ "error": null
+}

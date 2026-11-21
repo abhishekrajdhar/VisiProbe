@@ -1,0 +1,59 @@
+{
+ "run_id": "qwen2.5-vl-7b-instruct__nf4-bf16__invalid_model_probe",
+ "status": "failed",
+ "failures": {
+  "api_error": 1
+ },
+ "n_failed": 1,
+ "n_scored": 0,
+ "subset": {
+  "name": "all tasks of the split",
+  "file": null
+ },
+ "visiprobe_version": "1.2.0",
+ "python": "3.13.16",
+ "provider": "hf_local",
+ "model": "visiprobe-nonexistent-model-000",
+ "model_versions_reported": [],
+ "params": {
+  "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "model_class": "Qwen2_5_VLForConditionalGeneration",
+  "dtype": "bfloat16",
+  "quantization": {
+   "load_in_4bit": true,
+   "bnb_4bit_quant_type": "nf4",
+   "bnb_4bit_use_double_quant": true,
+   "bnb_4bit_compute_dtype": "bfloat16",
+   "llm_int8_skip_modules": [
+    "visual",
+    "lm_head"
+   ]
+  },
+  "max_new_tokens": 512
+ },
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "prompt_fingerprint": "4a048bd5b1a2",
+ "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+ "dataset": {},
+ "split": "probe",
+ "task_splits": {
+  "probe": 1
+ },
+ "n_tasks": 1,
+ "task_ids_sha256": "deebb87490a86d3c",
+ "counts": {
+  "cached": 0,
+  "called": 1,
+  "errors": 1
+ },
+ "started": "2026-11-20T20:48:29",
+ "finished": "2026-11-20T20:48:29",
+ "tokens": {
+  "input": 0,
+  "output": 0
+ },
+ "rate_limit_rpm": 1000000,
+ "concurrency": 1
+}

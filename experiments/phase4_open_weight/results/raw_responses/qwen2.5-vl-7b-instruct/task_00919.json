@@ -1,0 +1,70 @@
+{
+ "task_id": "task_00919",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "56b27cfeeb8e8b5024d1",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T21:41:34",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged U06 drive straight through the gap between object V36 and object Y02, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0033_v0.png",
+  "image_sha256": "a57bfc36d88c313a6d7b1362839c4effa5d01d2a7073928c3230bc7c2092f3d0",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T21:41:53",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The gap between V36 and Y02 is too narrow for the mobile robot U06 to fit through with the required clearance.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1248,
+  "output_tokens": 57
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 19.173,
+  "tokens_per_second": 2.97,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "f46edeae0d3e49da",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 19.212,
+ "attempts": 1,
+ "error": null
+}

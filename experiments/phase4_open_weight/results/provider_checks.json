@@ -1,0 +1,389 @@
+{
+ "checks": {
+  "qwen2.5-vl-7b-instruct": {
+   "run": "qwen2.5-vl-7b-instruct",
+   "provider": "hf_local",
+   "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "params": {
+    "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "model_class": "Qwen2_5_VLForConditionalGeneration",
+    "dtype": "bfloat16",
+    "quantization": {
+     "load_in_4bit": true,
+     "bnb_4bit_quant_type": "nf4",
+     "bnb_4bit_use_double_quant": true,
+     "bnb_4bit_compute_dtype": "bfloat16",
+     "llm_int8_skip_modules": [
+      "visual",
+      "lm_head"
+     ]
+    },
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "fingerprint": "fdd66825891811f3",
+   "checked_at": "2026-11-20T21:19:58",
+   "steps": {
+    "credentials": {
+     "ok": true,
+     "detail": "present"
+    },
+    "model_identifier": {
+     "ok": true,
+     "detail": {
+      "repo_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "requested_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "commit_sha": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "gated": false,
+      "license": "apache-2.0",
+      "license_name": null,
+      "license_link": null,
+      "pipeline_tag": "image-text-to-text",
+      "library_name": "transformers",
+      "last_modified": "2025-04-06 16:23:01+00:00",
+      "token_supplied": false,
+      "files_accessible": true,
+      "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "model_class": "Qwen2_5_VLForConditionalGeneration",
+      "processor_class": "Qwen2_5_VLProcessor",
+      "dtype_requested": "bfloat16",
+      "dtype_keyword": "torch_dtype",
+      "quantization": {
+       "load_in_4bit": true,
+       "bnb_4bit_quant_type": "nf4",
+       "bnb_4bit_use_double_quant": true,
+       "bnb_4bit_compute_dtype": "bfloat16",
+       "llm_int8_skip_modules": [
+        "visual",
+        "lm_head"
+       ]
+      },
+      "quantized_linear_layers": 358,
+      "parameters": 4692257792,
+      "parameter_devices": {
+       "cuda:0": 4692257792
+      },
+      "parameter_dtypes": {
+       "bfloat16": 1092348928,
+       "uint8": 3599908864
+      },
+      "all_parameters_on_gpu": true,
+      "hf_device_map": {},
+      "device": "cuda:0",
+      "gpu": {
+       "cuda_available": true,
+       "torch": "2.11.0+cu130",
+       "cuda_runtime": "13.0",
+       "device_count": 2,
+       "devices": [
+        {
+         "index": 0,
+         "name": "Tesla T4",
+         "total_memory_mb": 14912,
+         "compute_capability": "7.5"
+        },
+        {
+         "index": 1,
+         "name": "Tesla T4",
+         "total_memory_mb": 14912,
+         "compute_capability": "7.5"
+        }
+       ],
+       "bf16_supported_natively": false,
+       "bf16_usable": true,
+       "cuda_smoke": true
+      },
+      "gpu_name": "Tesla T4",
+      "load_seconds": 134.3,
+      "vram_after_load_mb": 5679,
+      "vram_reserved_after_load_mb": 5744,
+      "image_preprocessing": {
+       "image_processor_type": "Qwen2VLImageProcessor",
+       "size": {
+        "longest_edge": 12845056,
+        "shortest_edge": 3136
+       },
+       "patch_size": 14,
+       "merge_size": 2,
+       "temporal_patch_size": 2,
+       "do_resize": true,
+       "resample": 3,
+       "do_rescale": true,
+       "rescale_factor": 0.00392156862745098,
+       "do_normalize": true,
+       "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+       ],
+       "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+       ],
+       "do_convert_rgb": true
+      },
+      "processor_arguments": {},
+      "processor_call_arguments": {},
+      "chat_template_sha256": "a0bc6f6fc7a29a80",
+      "generation": {
+       "do_sample": false,
+       "num_beams": 1,
+       "max_new_tokens": 512,
+       "checkpoint_defaults_still_in_effect": {
+        "repetition_penalty": 1.05,
+        "eos_token_id": [
+         151645,
+         151643
+        ],
+        "pad_token_id": 151643,
+        "bos_token_id": 151643
+       }
+      },
+      "versions": {
+       "torch": "2.11.0+cu130",
+       "transformers": "5.20.2",
+       "accelerate": "1.15.0",
+       "bitsandbytes": "0.50.2",
+       "huggingface_hub": "1.33.0",
+       "tokenizers": "0.23.3",
+       "PIL": "13.0.0"
+      },
+      "problems": []
+     }
+    },
+    "request": {
+     "ok": true,
+     "api_status": "ok",
+     "error": null,
+     "model_version_reported": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+     "usage": {
+      "input_tokens": 705,
+      "output_tokens": 42
+     },
+     "latency_s": 14.547,
+     "attempts": 1,
+     "finish_reason": "stop"
+    },
+    "response_parsing": {
+     "ok": true,
+     "parse_status": "ok",
+     "answer": "R65",
+     "confidence": 1.0,
+     "abstain": false,
+     "raw_response": "{\"answer\": \"R65\", \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The tag R65 is clearly visible on the red rectangle.\"}"
+    },
+    "image_transmission": {
+     "ok": true,
+     "expected": "R65",
+     "got": "R65",
+     "detail": "the answer depends on reading tags and colours in the probe image"
+    },
+    "caching": {
+     "ok": true,
+     "counts": {
+      "cached": 1,
+      "called": 0,
+      "errors": 0
+     }
+    },
+    "failure_logging": {
+     "ok": true,
+     "run_status": "failed",
+     "logged_errors": 1,
+     "last_error": "repository 'visiprobe-nonexistent-model-000' was not found on the Hugging Face Hub (or is private)",
+     "prediction_outcome": "no_response"
+    }
+   },
+   "passed": true
+  },
+  "gemma-3-4b-it": {
+   "run": "gemma-3-4b-it",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "float32",
+    "quantization": {
+     "load_in_4bit": true,
+     "bnb_4bit_quant_type": "nf4",
+     "bnb_4bit_use_double_quant": true,
+     "bnb_4bit_compute_dtype": "float32"
+    },
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "fingerprint": "589fd9e37ec049cc",
+   "checked_at": "2026-11-21T06:41:19",
+   "steps": {
+    "credentials": {
+     "ok": true,
+     "detail": "present"
+    },
+    "model_identifier": {
+     "ok": true,
+     "detail": {
+      "repo_id": "google/gemma-3-4b-it",
+      "requested_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "commit_sha": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "gated": "manual",
+      "license": "gemma",
+      "license_name": null,
+      "license_link": null,
+      "pipeline_tag": "image-text-to-text",
+      "library_name": "transformers",
+      "last_modified": "2025-03-21 20:20:53+00:00",
+      "token_supplied": true,
+      "files_accessible": true,
+      "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+      "model_class": "Gemma3ForConditionalGeneration",
+      "processor_class": "Gemma3Processor",
+      "dtype_requested": "float32",
+      "dtype_keyword": "torch_dtype",
+      "quantization": {
+       "load_in_4bit": true,
+       "bnb_4bit_quant_type": "nf4",
+       "bnb_4bit_use_double_quant": true,
+       "bnb_4bit_compute_dtype": "float32"
+      },
+      "quantized_linear_layers": 400,
+      "parameters": 2490222960,
+      "parameter_devices": {
+       "cuda:0": 2490222960
+      },
+      "parameter_dtypes": {
+       "float32": 680366448,
+       "uint8": 1809856512
+      },
+      "all_parameters_on_gpu": true,
+      "hf_device_map": {},
+      "device": "cuda:0",
+      "gpu": {
+       "cuda_available": true,
+       "torch": "2.11.0+cu130",
+       "cuda_runtime": "13.0",
+       "device_count": 2,
+       "devices": [
+        {
+         "index": 0,
+         "name": "Tesla T4",
+         "total_memory_mb": 14912,
+         "compute_capability": "7.5"
+        },
+        {
+         "index": 1,
+         "name": "Tesla T4",
+         "total_memory_mb": 14912,
+         "compute_capability": "7.5"
+        }
+       ],
+       "bf16_supported_natively": false,
+       "bf16_usable": true,
+       "cuda_smoke": true
+      },
+      "gpu_name": "Tesla T4",
+      "load_seconds": 16.4,
+      "vram_after_load_mb": 4398,
+      "vram_reserved_after_load_mb": 4450,
+      "image_preprocessing": {
+       "image_processor_type": "Gemma3ImageProcessor",
+       "size": {
+        "height": 896,
+        "width": 896
+       },
+       "do_resize": true,
+       "resample": 2,
+       "do_rescale": true,
+       "rescale_factor": 0.00392156862745098,
+       "do_normalize": true,
+       "image_mean": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "image_std": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "do_convert_rgb": null,
+       "image_seq_length": 256
+      },
+      "processor_arguments": {},
+      "processor_call_arguments": {},
+      "chat_template_sha256": "7de1c58e208eda46",
+      "generation": {
+       "do_sample": false,
+       "num_beams": 1,
+       "max_new_tokens": 512,
+       "checkpoint_defaults_still_in_effect": {
+        "repetition_penalty": null,
+        "eos_token_id": [
+         1,
+         106
+        ],
+        "pad_token_id": 0,
+        "bos_token_id": 2
+       }
+      },
+      "versions": {
+       "torch": "2.11.0+cu130",
+       "transformers": "5.20.2",
+       "accelerate": "1.15.0",
+       "bitsandbytes": "0.50.2",
+       "huggingface_hub": "1.33.0",
+       "tokenizers": "0.23.3",
+       "PIL": "13.0.0"
+      },
+      "problems": []
+     }
+    },
+    "request": {
+     "ok": true,
+     "api_status": "ok",
+     "error": null,
+     "model_version_reported": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+     "usage": {
+      "input_tokens": 578,
+      "output_tokens": 59
+     },
+     "latency_s": 8.411,
+     "attempts": 1,
+     "finish_reason": "stop"
+    },
+    "response_parsing": {
+     "ok": true,
+     "parse_status": "ok",
+     "answer": "R51",
+     "confidence": 1.0,
+     "abstain": false,
+     "raw_response": "```json\n{\n  \"answer\": \"R51\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The red rectangle is labeled with the tag 'R51'.\"\n}\n```"
+    },
+    "image_transmission": {
+     "ok": true,
+     "expected": "R51",
+     "got": "R51",
+     "detail": "the answer depends on reading tags and colours in the probe image"
+    },
+    "caching": {
+     "ok": true,
+     "counts": {
+      "cached": 1,
+      "called": 0,
+      "errors": 0
+     }
+    },
+    "failure_logging": {
+     "ok": true,
+     "run_status": "failed",
+     "logged_errors": 1,
+     "last_error": "repository 'visiprobe-nonexistent-model-000' was not found on the Hugging Face Hub (or is private)",
+     "prediction_outcome": "no_response"
+    }
+   },
+   "passed": true
+  }
+ },
+ "prompt_fingerprint": "4a048bd5b1a2"
+}

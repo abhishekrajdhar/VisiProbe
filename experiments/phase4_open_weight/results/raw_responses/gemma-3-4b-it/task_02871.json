@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02871",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "d41aab94718876fec9e4",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:10:21",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: X85 or U99?\nOptions:\n1) X85\n2) U99",
+  "image_path": "images/s0105_v0.png",
+  "image_sha256": "20708bd16d407127b0906bd297ab42e9c913d36b49bd1fa75c5477adea727fb2",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:10:30",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"X85\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The distance between the camera and X85 is greater than the distance between the camera and U99.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 574,
+  "output_tokens": 68
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.417,
+  "tokens_per_second": 8.08,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "36aa31709f9c25ad",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.449,
+ "attempts": 1,
+ "error": null
+}

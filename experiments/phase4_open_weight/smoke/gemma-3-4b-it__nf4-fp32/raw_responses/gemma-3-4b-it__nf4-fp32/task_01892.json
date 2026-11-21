@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01892",
+ "run_id": "gemma-3-4b-it__nf4-fp32",
+ "cache_key": "09b6dec32b26b96c3bfc",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:31:11",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object T06, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) W38\n2) D36\n3) S73\n4) the floor\n5) D05",
+  "image_path": "images/s0069_a_full.png",
+  "image_sha256": "4b5e47904dd807dbdfef26fd23bcb9ecbf7f36103267b7f0003f00d50266acda",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:31:19",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"the floor\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object T06 is directly on the floor, as indicated by the tag.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 601,
+  "output_tokens": 61
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.903,
+  "tokens_per_second": 7.72,
+  "peak_vram_mb": 4773,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "b49504705f6a1fbe",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.932,
+ "attempts": 1,
+ "error": null
+}

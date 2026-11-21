@@ -1,0 +1,70 @@
+{
+ "task_id": "task_03275",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "54a969dbe859185763b7",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T22:33:05",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged T62? Compare distances along the floor.\nOptions:\n1) W19\n2) J49\n3) S77\n4) V02",
+  "image_path": "images/s0120_a_part.png",
+  "image_sha256": "e45b238b7df5a877053c6656002b1405147218e959e7356c997b008729bcf596",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T22:33:23",
+ "status": "ok",
+ "response_text": "{\"answer\": \"J49\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object tagged J49 is positioned directly in front of the mobile robot tagged T62.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1212,
+  "output_tokens": 51
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 17.959,
+  "tokens_per_second": 2.84,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "d6f3dbb8f07f4fea",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 17.997,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,70 @@
+{
+ "task_id": "task_01234",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "c6d0c8b6a067078ef347",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T21:46:52",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged R50? Compare distances along the floor.\nOptions:\n1) M63\n2) V22\n3) Z23\n4) T70",
+  "image_path": "images/s0045_a_full.png",
+  "image_sha256": "720c1da0b9cb6d510670fe808e9df2eabe18bdab3ad81f296f71f24a6049a99e",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T21:47:09",
+ "status": "ok",
+ "response_text": "{\"answer\": \"Z23\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object tagged Z23 is positioned directly adjacent to the mobile robot tagged R50.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1212,
+  "output_tokens": 50
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 17.807,
+  "tokens_per_second": 2.81,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "e00580c251211e91",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 17.844,
+ "attempts": 1,
+ "error": null
+}

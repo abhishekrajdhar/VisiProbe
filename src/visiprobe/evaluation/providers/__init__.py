@@ -19,7 +19,10 @@ def get_provider(spec: ModelSpec) -> Provider:
     if spec.provider == "gemini":
         from .gemini_provider import GeminiProvider
         return GeminiProvider(spec)
-    raise ValueError(f"unknown provider '{spec.provider}' (expected anthropic, openai, gemini, openai_compatible or mock)")
+    if spec.provider == "hf_local":
+        from .hf_local_provider import HFLocalProvider
+        return HFLocalProvider(spec)
+    raise ValueError(f"unknown provider '{spec.provider}' (expected anthropic, openai, gemini, openai_compatible, hf_local or mock)")
 
 
 __all__ = ["ModelSpec", "Provider", "ProviderError", "ProviderResponse", "get_provider"]

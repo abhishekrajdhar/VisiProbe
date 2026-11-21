@@ -1,0 +1,54 @@
+{
+ "task_id": "task_03898",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "4c998fb463d514f0c63d",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:47:22",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects L83 and E69, the other between objects J77 and X66. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between L83 and E69\n2) between J77 and X66",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:47:29",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"1) between L83 and E69\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The route between L83 and E69 appears to have a wider gap than the route between J77 and X66.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 384,
+  "output_tokens": 70
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 6.174,
+  "tokens_per_second": 11.34,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "51d5b3ee27987f69",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 6.179,
+ "attempts": 1,
+ "error": null
+}

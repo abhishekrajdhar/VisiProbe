@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02082",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "148a6f14f688a691ed54",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:01:39",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged U02? Compare distances along the floor.\nOptions:\n1) G96\n2) B93\n3) W63\n4) P17",
+  "image_path": "images/s0076_a_full.png",
+  "image_sha256": "6ea1431fb73e071d0202bdec465a267cef750fe2b9d4024ed2a1101c12a321fb",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:01:48",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"G96\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The distance between U02 and G96 is the shortest among the options.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 63
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.119,
+  "tokens_per_second": 7.76,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "46a4fa0672f00b07",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.157,
+ "attempts": 1,
+ "error": null
+}

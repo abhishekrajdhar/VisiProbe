@@ -1,0 +1,42 @@
+{
+ "task_id": "probe_0001",
+ "run_id": "qwen2.5-vl-7b-instruct__invalid_model_probe",
+ "cache_key": "62c4ff115c8ac49ea7b5",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T21:22:27",
+ "model": "visiprobe-nonexistent-model-000",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which tag is on the red rectangle?\nOptions:\n1) T18\n2) R65\n3) X91\n4) G76",
+  "image_path": "images/probe.png",
+  "image_sha256": "7b650ca7f0a7228ac2bf9a16d3fa566a068872262944fa670627be649ecc6a20",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T21:22:28",
+ "status": "error",
+ "response_text": null,
+ "model_version": null,
+ "usage": {},
+ "finish_reason": null,
+ "provider_meta": {},
+ "latency_s": 0.498,
+ "attempts": 1,
+ "error": "repository 'visiprobe-nonexistent-model-000' was not found on the Hugging Face Hub (or is private)"
+}

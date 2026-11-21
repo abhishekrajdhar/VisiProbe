@@ -1,0 +1,54 @@
+{
+ "task_id": "task_02198",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "66b08ccfce7c57f0bcd9",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:36:33",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object W11 is nearer to the camera than object H99. Is any part of H99 hidden behind W11 in this image?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:36:38",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"W11 is to the left of H99, so some of H99 is likely hidden behind W11.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 352,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.137,
+  "tokens_per_second": 10.71,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "b6f8acf128ba5a2d",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 5.142,
+ "attempts": 1,
+ "error": null
+}

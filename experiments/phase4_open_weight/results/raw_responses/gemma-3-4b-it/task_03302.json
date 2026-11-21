@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03302",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "37a9f2822f49b9d61d3f",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:15:12",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged P78 drive straight through the gap between object X84 and object Y60, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0121_a_part.png",
+  "image_sha256": "0067e9fb95369e07ac7eb8fd90011682bd2cf380dc3bc366ee32e837741f79b1",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:15:21",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"yes\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of X84 and Y60 is approximately 0.8 meters, which is greater than 0.10 meters on each side.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 629,
+  "output_tokens": 70
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.657,
+  "tokens_per_second": 8.09,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "f6d39d8c9cfef274",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.689,
+ "attempts": 1,
+ "error": null
+}

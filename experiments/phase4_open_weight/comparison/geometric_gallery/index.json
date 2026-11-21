@@ -1,0 +1,916 @@
+[
+ {
+  "task_id": "task_03022",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_03022.png",
+  "flags": [],
+  "ratio": null,
+  "gap_m": 0.2507,
+  "reference_answer": "less than 0.5 m",
+  "answers": {
+   "claude-opus-5-5": "less than 0.5 m",
+   "qwen2.5-vl-7b-instruct": "between 0.5 m and 1 m",
+   "gemma-3-4b-it": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_03953",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_03953.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 1.5432,
+  "reference_answer": "between 1 m and 2 m",
+  "answers": {
+   "claude-opus-5-5": "between 1 m and 2 m",
+   "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
+   "gemma-3-4b-it": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02218",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_02218.png",
+  "flags": [
+   "near_threshold",
+   "low_visibility"
+  ],
+  "ratio": null,
+  "gap_m": 0.4166,
+  "reference_answer": "less than 0.5 m",
+  "answers": {
+   "claude-opus-5-5": "less than 0.5 m",
+   "qwen2.5-vl-7b-instruct": "between 0.5 m and 1 m",
+   "gemma-3-4b-it": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_01590",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_01590.png",
+  "flags": [
+   "near_threshold",
+   "low_visibility"
+  ],
+  "ratio": null,
+  "gap_m": 0.8358,
+  "reference_answer": "between 0.5 m and 1 m",
+  "answers": {
+   "claude-opus-5-5": "between 0.5 m and 1 m",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_01595",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_01595.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 0.8358,
+  "reference_answer": "between 0.5 m and 1 m",
+  "answers": {
+   "claude-opus-5-5": "between 0.5 m and 1 m",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "less than 0.5 m"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02907",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_02907.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": null,
+  "gap_m": 2.2559,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "claude-opus-5-5": "between 1 m and 2 m",
+   "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
+   "gemma-3-4b-it": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02366",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_02366.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": null,
+  "gap_m": 2.2695,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "claude-opus-5-5": "between 1 m and 2 m",
+   "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
+   "gemma-3-4b-it": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_03197",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_03197.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 1.1721,
+  "reference_answer": "between 1 m and 2 m",
+  "answers": {
+   "claude-opus-5-5": "between 1 m and 2 m",
+   "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
+   "gemma-3-4b-it": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02789",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_02789.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 2.3986,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "claude-opus-5-5": "more than 2 m",
+   "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
+   "gemma-3-4b-it": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02131",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_02131.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 0.6094,
+  "reference_answer": "between 0.5 m and 1 m",
+  "answers": {
+   "claude-opus-5-5": "less than 0.5 m",
+   "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
+   "gemma-3-4b-it": "less than 0.5 m"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_00638",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_00638.png",
+  "flags": [
+   "depth_aligned"
+  ],
+  "ratio": null,
+  "gap_m": 0.6797,
+  "reference_answer": "between 0.5 m and 1 m",
+  "answers": {
+   "claude-opus-5-5": "between 0.5 m and 1 m",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "less than 0.5 m"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_00701",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/gap_bin__task_00701.png",
+  "flags": [],
+  "ratio": null,
+  "gap_m": 2.7907,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "claude-opus-5-5": "more than 2 m",
+   "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
+   "gemma-3-4b-it": "less than 0.5 m"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_00880",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_00880.png",
+  "flags": [],
+  "ratio": 0.6777,
+  "gap_m": 0.5422,
+  "reference_answer": "no",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_03335",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_03335.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 0.8254,
+  "gap_m": 0.5778,
+  "reference_answer": "no",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_02732",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_02732.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.1723,
+  "gap_m": 1.0551,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02489",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_02489.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.2159,
+  "gap_m": 1.4591,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02494",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_02494.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.2159,
+  "gap_m": 1.4591,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_00738",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_00738.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": 1.2189,
+  "gap_m": 0.9751,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_03402",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_03402.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.2582,
+  "gap_m": 1.384,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_00295",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_00295.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.2946,
+  "gap_m": 0.9062,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_00523",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_00523.png",
+  "flags": [],
+  "ratio": 1.6676,
+  "gap_m": 1.1673,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02462",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_02462.png",
+  "flags": [],
+  "ratio": 1.7204,
+  "gap_m": 2.4085,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02466",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/passage_numeric__task_02466.png",
+  "flags": [],
+  "ratio": 1.7204,
+  "gap_m": 2.4085,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "yes",
+   "gemma-3-4b-it": "no"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_04029",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_04029.png",
+  "flags": [],
+  "ratio": 0.5596,
+  "gap_m": 0.4589,
+  "reference_answer": "no",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02546",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_02546.png",
+  "flags": [],
+  "ratio": 0.7682,
+  "gap_m": 0.6299,
+  "reference_answer": "no",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_03493",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_03493.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 0.77,
+  "gap_m": 0.6314,
+  "reference_answer": "no",
+  "answers": {
+   "claude-opus-5-5": "ABSTAIN",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": true,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02760",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_02760.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 0.8004,
+  "gap_m": 0.6563,
+  "reference_answer": "no",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_02766",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_02766.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 0.8004,
+  "gap_m": 0.6563,
+  "reference_answer": "no",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": false
+  }
+ },
+ {
+  "task_id": "task_00204",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_00204.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": 1.1626,
+  "gap_m": 0.9533,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_00210",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_00210.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": 1.1626,
+  "gap_m": 0.9533,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_01563",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_01563.png",
+  "flags": [
+   "low_visibility"
+  ],
+  "ratio": 1.3538,
+  "gap_m": 1.1101,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_01570",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_01570.png",
+  "flags": [],
+  "ratio": 1.3538,
+  "gap_m": 1.1101,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_01413",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_01413.png",
+  "flags": [],
+  "ratio": 1.3891,
+  "gap_m": 1.1391,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_02522",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_02522.png",
+  "flags": [],
+  "ratio": 1.4318,
+  "gap_m": 1.1741,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_01978",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_01978.png",
+  "flags": [],
+  "ratio": 1.4851,
+  "gap_m": 1.2178,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_01984",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_01984.png",
+  "flags": [],
+  "ratio": 1.4851,
+  "gap_m": 1.2178,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_00919",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_00919.png",
+  "flags": [],
+  "ratio": 1.6504,
+  "gap_m": 1.3533,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_02005",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_02005.png",
+  "flags": [
+   "depth_aligned"
+  ],
+  "ratio": 1.6854,
+  "gap_m": 1.382,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_02011",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_02011.png",
+  "flags": [
+   "depth_aligned"
+  ],
+  "ratio": 1.6854,
+  "gap_m": 1.382,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "no",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": false,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_03835",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_03835.png",
+  "flags": [],
+  "ratio": 1.9046,
+  "gap_m": 1.5618,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_03840",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_03840.png",
+  "flags": [],
+  "ratio": 1.9046,
+  "gap_m": 1.5618,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_00482",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_00482.png",
+  "flags": [
+   "low_visibility"
+  ],
+  "ratio": 2.056,
+  "gap_m": 1.6859,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_03302",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_03302.png",
+  "flags": [],
+  "ratio": 2.1128,
+  "gap_m": 1.7325,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "no",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_02195",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_02195.png",
+  "flags": [],
+  "ratio": 2.3788,
+  "gap_m": 1.9506,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ },
+ {
+  "task_id": "task_02201",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/comparison/geometric_gallery/robot_passage__task_02201.png",
+  "flags": [],
+  "ratio": 2.3788,
+  "gap_m": 1.9506,
+  "reference_answer": "yes",
+  "answers": {
+   "claude-opus-5-5": "yes",
+   "qwen2.5-vl-7b-instruct": "ABSTAIN",
+   "gemma-3-4b-it": "yes"
+  },
+  "correct": {
+   "claude-opus-5-5": true,
+   "qwen2.5-vl-7b-instruct": false,
+   "gemma-3-4b-it": true
+  }
+ }
+]

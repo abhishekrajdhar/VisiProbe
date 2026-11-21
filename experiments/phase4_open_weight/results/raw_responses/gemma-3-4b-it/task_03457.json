@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03457",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "8fb045b0bb47a7696a3b",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:17:06",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: X13, T29, V50, X68?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": "images/s0127_a_part.png",
+  "image_sha256": "368d833e4e312223f0349389385d79c9335c41c68c648a7588c4f2e17cfba434",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:17:15",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"3\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I can see that X13 is partially hidden behind V50, and V50 is partially hidden behind X68.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 599,
+  "output_tokens": 71
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.811,
+  "tokens_per_second": 8.06,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "db890581471d28ce",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.845,
+ "attempts": 1,
+ "error": null
+}

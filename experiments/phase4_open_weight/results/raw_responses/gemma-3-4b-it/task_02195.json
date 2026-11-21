@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02195",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "e90086c8976c91403247",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:03:52",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged W40 drive straight through the gap between object S27 and object S07, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0080_a_part.png",
+  "image_sha256": "81957b113f42517caed0c918f5b6fa3b180fbf16eac08b1faea10767cda84d86",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:04:00",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The distance between S27 and S07 is approximately 1.1 meters, allowing for passage.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 629,
+  "output_tokens": 66
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.356,
+  "tokens_per_second": 7.9,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "b62072592f386db5",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.388,
+ "attempts": 1,
+ "error": null
+}

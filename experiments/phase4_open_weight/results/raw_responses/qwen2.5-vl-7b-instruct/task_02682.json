@@ -1,0 +1,70 @@
+{
+ "task_id": "task_02682",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "2c4ce896cb5259d56cb1",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T22:19:51",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object E96?\nOptions:\n1) green\n2) white\n3) blue\n4) red",
+  "image_path": "images/s0098_v0.png",
+  "image_sha256": "f27643bf22ddf258341cf84693d88450e1a88a10e4bfeb27b867f31117602d4a",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T22:20:08",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.7, \"abstain\": true, \"reasoning_summary\": \"The object E96 is partially obscured and its color cannot be determined from the visible part.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1193,
+  "output_tokens": 47
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 17.479,
+  "tokens_per_second": 2.69,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "6c7b9dcd2cc7e1ca",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 17.518,
+ "attempts": 1,
+ "error": null
+}

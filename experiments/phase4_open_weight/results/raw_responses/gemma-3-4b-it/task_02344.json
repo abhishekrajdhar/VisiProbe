@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02344",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "89ec46874e9be5de13cd",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:05:24",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object N75 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0085_v2.png",
+  "image_sha256": "488d049cb4e0dc15f932cb313dafb4d12983aac2aa9acd18a2ad37a8e2d57262",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:05:31",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object N75 is a cylindrical container resting directly on the floor.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 58
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.724,
+  "tokens_per_second": 7.51,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "484e372e07e8bfb8",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.756,
+ "attempts": 1,
+ "error": null
+}

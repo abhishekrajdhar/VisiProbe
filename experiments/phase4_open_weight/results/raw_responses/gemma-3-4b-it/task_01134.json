@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01134",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "a7cd5ca8ac97d0e4beec",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:52:36",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object K66? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": "images/s0041_v0.png",
+  "image_sha256": "028031fc23cd41f7d565d90fe89914ab378193715a797c8958629385ce30e95a",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:52:45",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"2\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Two boxes, P98 and U26, are stacked directly on top of K66.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 65
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.551,
+  "tokens_per_second": 7.6,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "7423b0bf5cc04ad3",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.584,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02682",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "6cc4a318dba05c7a55f1",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:08:42",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object E96?\nOptions:\n1) green\n2) white\n3) blue\n4) red",
+  "image_path": "images/s0098_v0.png",
+  "image_sha256": "f27643bf22ddf258341cf84693d88450e1a88a10e4bfeb27b867f31117602d4a",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:08:50",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"blue\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object E96 has a blue tag on it.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.59,
+  "tokens_per_second": 7.25,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "afe59479e897c3e8",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.623,
+ "attempts": 1,
+ "error": null
+}

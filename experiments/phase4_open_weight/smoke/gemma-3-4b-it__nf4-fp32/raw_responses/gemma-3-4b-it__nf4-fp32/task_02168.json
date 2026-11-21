@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02168",
+ "run_id": "gemma-3-4b-it__nf4-fp32",
+ "cache_key": "0a9b174b627031bb3665",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:31:51",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object C89? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) G24\n2) nothing\n3) F54\n4) X43",
+  "image_path": "images/s0079_a_part.png",
+  "image_sha256": "84f451b47dc0ad8c3c8c750422d135680baa805fe90c31b9b190da194c1fb528",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:31:59",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"nothing\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object C89 is a green box, and no other object is directly on top of it.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 593,
+  "output_tokens": 64
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.136,
+  "tokens_per_second": 7.87,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "b702abd809428450",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.167,
+ "attempts": 1,
+ "error": null
+}

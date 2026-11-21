@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02404",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "a62f4c2dccb413635b91",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:05:56",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged G32?\nOptions:\n1) plastic crate\n2) safety bollard\n3) mobile robot\n4) barrel",
+  "image_path": "images/s0088_a_full.png",
+  "image_sha256": "4f82909bf6dd031dc50ed8a00df57b2b13493d4867cdc5235235ddb1c1e61453",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:06:04",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"plastic crate\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The object tagged G32 is a brown crate.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 576,
+  "output_tokens": 56
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.706,
+  "tokens_per_second": 7.27,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "06872f8935275030",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.737,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01309",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "f7fc28408715215aa899",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:54:07",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged D72? Compare distances along the floor.\nOptions:\n1) M85\n2) T35\n3) R38\n4) T01",
+  "image_path": "images/s0047_v2.png",
+  "image_sha256": "f9c96ce63819f3079dafe69e995def735f28f84272756d54989b1597b10969b8",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:54:15",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"T35\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I measured the distance from T35 to the doorway tagged D72.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 62
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.074,
+  "tokens_per_second": 7.68,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "66d5f00e5068a84d",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.105,
+ "attempts": 1,
+ "error": null
+}

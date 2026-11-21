@@ -1,0 +1,601 @@
+{
+ "stage": "auto",
+ "families": [
+  "gemma-3-4b-it"
+ ],
+ "proceeded": true,
+ "stopped_because": null,
+ "hardware": {
+  "nvidia_smi": "0, Tesla T4, 15360 MiB, 580.178.04\n1, Tesla T4, 15360 MiB, 580.178.04",
+  "cpu_count": 4,
+  "disk_free_gb": 2514.1,
+  "ram_gb": 31.3,
+  "gpu_names": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "is_t4": true,
+  "torch": {
+   "cuda_available": true,
+   "torch": "2.11.0+cu130",
+   "cuda_runtime": "13.0",
+   "device_count": 2,
+   "devices": [
+    {
+     "index": 0,
+     "name": "Tesla T4",
+     "total_memory_mb": 14912,
+     "compute_capability": "7.5"
+    },
+    {
+     "index": 1,
+     "name": "Tesla T4",
+     "total_memory_mb": 14912,
+     "compute_capability": "7.5"
+    }
+   ],
+   "bf16_supported_natively": false,
+   "bf16_usable": true,
+   "cuda_smoke": true
+  }
+ },
+ "versions": {
+  "visiprobe": "1.2.0",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "accelerate": "1.15.0",
+  "bitsandbytes": "0.50.2",
+  "huggingface_hub": "1.33.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.1.3",
+  "python": "3.13.16",
+  "installed_now": [
+   "bitsandbytes"
+  ]
+ },
+ "steps": {
+  "00_install_visiprobe": {
+   "seconds": 8.7,
+   "exit_code": 0
+  },
+  "01_pip": {
+   "seconds": 3.9,
+   "exit_code": 0
+  },
+  "smoke_gemma-3-4b-it__bf16": {
+   "seconds": 14.1,
+   "exit_code": 2
+  },
+  "smoke_gemma-3-4b-it__fp16": {
+   "seconds": 9.5,
+   "exit_code": 2
+  },
+  "smoke_gemma-3-4b-it__nf4-fp32": {
+   "seconds": 890.1,
+   "exit_code": 0
+  },
+  "freeze_gemma-3-4b-it": {
+   "seconds": 0.5,
+   "exit_code": 0
+  },
+  "eval_gemma-3-4b-it": {
+   "seconds": 4035.3,
+   "exit_code": 0
+  },
+  "metrics": {
+   "seconds": 0.8,
+   "exit_code": 0
+  }
+ },
+ "auto": {
+  "gemma-3-4b-it": {
+   "exit_code": 0,
+   "protocol": "protocol/eval_protocol_v4_gemma-3-4b-it.json",
+   "selected": "gemma-3-4b-it__nf4-fp32",
+   "check": {
+    "ran": true,
+    "passed": true,
+    "failed_steps": [],
+    "model": {
+     "repo_id": "google/gemma-3-4b-it",
+     "commit_sha": "093f9f388b31de276ce2de164bdc2081324b9767",
+     "gated": "manual",
+     "license": "gemma",
+     "license_name": null,
+     "model_class": "Gemma3ForConditionalGeneration",
+     "processor_class": "Gemma3Processor",
+     "dtype_requested": "float32",
+     "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "float32"
+     },
+     "quantized_linear_layers": 400,
+     "parameters": 2490222960,
+     "parameter_devices": {
+      "cuda:0": 2490222960
+     },
+     "parameter_dtypes": {
+      "float32": 680366448,
+      "uint8": 1809856512
+     },
+     "all_parameters_on_gpu": true,
+     "gpu_name": "Tesla T4",
+     "device": "cuda:0",
+     "load_seconds": 16.4,
+     "vram_after_load_mb": 4398,
+     "vram_reserved_after_load_mb": 4450,
+     "image_preprocessing": {
+      "image_processor_type": "Gemma3ImageProcessor",
+      "size": {
+       "height": 896,
+       "width": 896
+      },
+      "do_resize": true,
+      "resample": 2,
+      "do_rescale": true,
+      "rescale_factor": 0.00392156862745098,
+      "do_normalize": true,
+      "image_mean": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "image_std": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "do_convert_rgb": null,
+      "image_seq_length": 256
+     },
+     "processor_call_arguments": {},
+     "chat_template_sha256": "7de1c58e208eda46",
+     "generation": {
+      "do_sample": false,
+      "num_beams": 1,
+      "max_new_tokens": 512,
+      "checkpoint_defaults_still_in_effect": {
+       "repetition_penalty": null,
+       "eos_token_id": [
+        1,
+        106
+       ],
+       "pad_token_id": 0,
+       "bos_token_id": 2
+      }
+     },
+     "versions": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "huggingface_hub": "1.33.0",
+      "tokenizers": "0.23.3",
+      "PIL": "13.0.0"
+     },
+     "problems": []
+    },
+    "probe_seconds": 8.411,
+    "probe_error": null,
+    "image_read_correctly": true,
+    "probe_expected": "R51",
+    "probe_got": "R51"
+   },
+   "with_image": {
+    "run_id": "gemma-3-4b-it",
+    "status": "completed",
+    "reason": null,
+    "n_tasks": 300,
+    "n_scored": 300,
+    "n_failed": 0,
+    "failures": {},
+    "model_versions_reported": [
+     "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+    ],
+    "parse_status": {
+     "ok": 300
+    },
+    "finish_reason": {
+     "stop": 300
+    },
+    "outcomes": {
+     "correct_answer": 101,
+     "hallucinated_answer": 60,
+     "wrong_answer": 139
+    },
+    "parsed_share": 1.0,
+    "median_seconds": 8.21,
+    "p90_seconds": 8.9,
+    "max_seconds": 10.47,
+    "median_tokens_per_second": 7.71,
+    "peak_vram_mb": 4776,
+    "tokens": {
+     "input": 178484,
+     "output": 19194
+    },
+    "split": "test",
+    "first_errors": []
+   },
+   "image_withheld": {
+    "run_id": "gemma-3-4b-it__blind",
+    "status": "completed",
+    "reason": null,
+    "n_tasks": 300,
+    "n_scored": 300,
+    "n_failed": 0,
+    "failures": {},
+    "model_versions_reported": [
+     "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+    ],
+    "parse_status": {
+     "ok": 300
+    },
+    "finish_reason": {
+     "stop": 300
+    },
+    "outcomes": {
+     "correct_answer": 86,
+     "hallucinated_answer": 60,
+     "wrong_answer": 154
+    },
+    "parsed_share": 1.0,
+    "median_seconds": 4.72,
+    "p90_seconds": 6.21,
+    "max_seconds": 8.28,
+    "median_tokens_per_second": 10.68,
+    "peak_vram_mb": 4776,
+    "tokens": {
+     "input": 108584,
+     "output": 15904
+    },
+    "split": "test",
+    "first_errors": []
+   }
+  }
+ },
+ "limits": {
+  "require_t4": true,
+  "max_hours": 8.0,
+  "max_check_seconds": 40,
+  "max_median_seconds": 45,
+  "min_parsed": 0.9
+ },
+ "smoke": {
+  "gemma-3-4b-it": {
+   "candidates": [
+    {
+     "name": "gemma-3-4b-it__bf16",
+     "params": {
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "model_class": "Gemma3ForConditionalGeneration",
+      "dtype": "bfloat16",
+      "max_new_tokens": 512
+     },
+     "exit_code": 2,
+     "accepted": false,
+     "rejected_because": [
+      "provider check failed at: model_identifier (RuntimeError: Invalid device argument  |     torch.cuda.reset_peak_memory_stats(index) <-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^ <-   File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/memory.py\", line 376, in reset_peak_memory_stats <-     return torch._C._cuda_resetPeakMemoryStats(device) <-            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^ <- RuntimeError: Invalid device argum)"
+     ],
+     "check": {
+      "ran": true,
+      "passed": false,
+      "failed_steps": [
+       "model_identifier"
+      ],
+      "model": {
+       "error": "RuntimeError: Invalid device argument  |     torch.cuda.reset_peak_memory_stats(index) <-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^ <-   File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/memory.py\", line 376, in reset_peak_memory_stats <-     return torch._C._cuda_resetPeakMemoryStats(device) <-            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^ <- RuntimeError: Invalid device argum"
+      },
+      "probe_seconds": null,
+      "probe_error": null,
+      "image_read_correctly": null,
+      "probe_expected": null,
+      "probe_got": null
+     },
+     "dev_with_image": {
+      "run_id": "gemma-3-4b-it__bf16",
+      "status": null,
+      "reason": null,
+      "n_tasks": 0,
+      "n_scored": 0,
+      "n_failed": null,
+      "failures": null,
+      "model_versions_reported": null,
+      "parse_status": {},
+      "finish_reason": {},
+      "outcomes": {},
+      "parsed_share": null,
+      "median_seconds": null,
+      "p90_seconds": null,
+      "max_seconds": null,
+      "median_tokens_per_second": null,
+      "peak_vram_mb": null,
+      "tokens": null,
+      "split": null,
+      "first_errors": []
+     },
+     "dev_image_withheld": {
+      "run_id": "gemma-3-4b-it__bf16__blind",
+      "status": null,
+      "reason": null,
+      "n_tasks": 0,
+      "n_scored": 0,
+      "n_failed": null,
+      "failures": null,
+      "model_versions_reported": null,
+      "parse_status": {},
+      "finish_reason": {},
+      "outcomes": {},
+      "parsed_share": null,
+      "median_seconds": null,
+      "p90_seconds": null,
+      "max_seconds": null,
+      "median_tokens_per_second": null,
+      "peak_vram_mb": null,
+      "tokens": null,
+      "split": null,
+      "first_errors": []
+     }
+    },
+    {
+     "name": "gemma-3-4b-it__fp16",
+     "params": {
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "model_class": "Gemma3ForConditionalGeneration",
+      "dtype": "float16",
+      "max_new_tokens": 512
+     },
+     "exit_code": 2,
+     "accepted": false,
+     "rejected_because": [
+      "provider check failed at: model_identifier (RuntimeError: Invalid device argument  |     torch.cuda.reset_peak_memory_stats(index) <-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^ <-   File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/memory.py\", line 376, in reset_peak_memory_stats <-     return torch._C._cuda_resetPeakMemoryStats(device) <-            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^ <- RuntimeError: Invalid device argum)"
+     ],
+     "check": {
+      "ran": true,
+      "passed": false,
+      "failed_steps": [
+       "model_identifier"
+      ],
+      "model": {
+       "error": "RuntimeError: Invalid device argument  |     torch.cuda.reset_peak_memory_stats(index) <-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^ <-   File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/memory.py\", line 376, in reset_peak_memory_stats <-     return torch._C._cuda_resetPeakMemoryStats(device) <-            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^ <- RuntimeError: Invalid device argum"
+      },
+      "probe_seconds": null,
+      "probe_error": null,
+      "image_read_correctly": null,
+      "probe_expected": null,
+      "probe_got": null
+     },
+     "dev_with_image": {
+      "run_id": "gemma-3-4b-it__fp16",
+      "status": null,
+      "reason": null,
+      "n_tasks": 0,
+      "n_scored": 0,
+      "n_failed": null,
+      "failures": null,
+      "model_versions_reported": null,
+      "parse_status": {},
+      "finish_reason": {},
+      "outcomes": {},
+      "parsed_share": null,
+      "median_seconds": null,
+      "p90_seconds": null,
+      "max_seconds": null,
+      "median_tokens_per_second": null,
+      "peak_vram_mb": null,
+      "tokens": null,
+      "split": null,
+      "first_errors": []
+     },
+     "dev_image_withheld": {
+      "run_id": "gemma-3-4b-it__fp16__blind",
+      "status": null,
+      "reason": null,
+      "n_tasks": 0,
+      "n_scored": 0,
+      "n_failed": null,
+      "failures": null,
+      "model_versions_reported": null,
+      "parse_status": {},
+      "finish_reason": {},
+      "outcomes": {},
+      "parsed_share": null,
+      "median_seconds": null,
+      "p90_seconds": null,
+      "max_seconds": null,
+      "median_tokens_per_second": null,
+      "peak_vram_mb": null,
+      "tokens": null,
+      "split": null,
+      "first_errors": []
+     }
+    },
+    {
+     "name": "gemma-3-4b-it__nf4-fp32",
+     "params": {
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "model_class": "Gemma3ForConditionalGeneration",
+      "dtype": "float32",
+      "quantization": {
+       "load_in_4bit": true,
+       "bnb_4bit_quant_type": "nf4",
+       "bnb_4bit_use_double_quant": true,
+       "bnb_4bit_compute_dtype": "float32"
+      },
+      "max_new_tokens": 512
+     },
+     "exit_code": 0,
+     "accepted": true,
+     "rejected_because": [],
+     "check": {
+      "ran": true,
+      "passed": true,
+      "failed_steps": [],
+      "model": {
+       "repo_id": "google/gemma-3-4b-it",
+       "commit_sha": "093f9f388b31de276ce2de164bdc2081324b9767",
+       "gated": "manual",
+       "license": "gemma",
+       "license_name": null,
+       "model_class": "Gemma3ForConditionalGeneration",
+       "processor_class": "Gemma3Processor",
+       "dtype_requested": "float32",
+       "quantization": {
+        "load_in_4bit": true,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": true,
+        "bnb_4bit_compute_dtype": "float32"
+       },
+       "quantized_linear_layers": 400,
+       "parameters": 2490222960,
+       "parameter_devices": {
+        "cuda:0": 2490222960
+       },
+       "parameter_dtypes": {
+        "float32": 680366448,
+        "uint8": 1809856512
+       },
+       "all_parameters_on_gpu": true,
+       "gpu_name": "Tesla T4",
+       "device": "cuda:0",
+       "load_seconds": 61.0,
+       "vram_after_load_mb": 4398,
+       "vram_reserved_after_load_mb": 4450,
+       "image_preprocessing": {
+        "image_processor_type": "Gemma3ImageProcessor",
+        "size": {
+         "height": 896,
+         "width": 896
+        },
+        "do_resize": true,
+        "resample": 2,
+        "do_rescale": true,
+        "rescale_factor": 0.00392156862745098,
+        "do_normalize": true,
+        "image_mean": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "image_std": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "do_convert_rgb": null,
+        "image_seq_length": 256
+       },
+       "processor_call_arguments": {},
+       "chat_template_sha256": "7de1c58e208eda46",
+       "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 512,
+        "checkpoint_defaults_still_in_effect": {
+         "repetition_penalty": null,
+         "eos_token_id": [
+          1,
+          106
+         ],
+         "pad_token_id": 0,
+         "bos_token_id": 2
+        }
+       },
+       "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "accelerate": "1.15.0",
+        "bitsandbytes": "0.50.2",
+        "huggingface_hub": "1.33.0",
+        "tokenizers": "0.23.3",
+        "PIL": "13.0.0"
+       },
+       "problems": []
+      },
+      "probe_seconds": 17.167,
+      "probe_error": null,
+      "image_read_correctly": true,
+      "probe_expected": "A73",
+      "probe_got": "A73"
+     },
+     "dev_with_image": {
+      "run_id": "gemma-3-4b-it__nf4-fp32",
+      "status": "completed",
+      "reason": null,
+      "n_tasks": 60,
+      "n_scored": 60,
+      "n_failed": 0,
+      "failures": {},
+      "model_versions_reported": [
+       "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+      ],
+      "parse_status": {
+       "ok": 60
+      },
+      "finish_reason": {
+       "stop": 60
+      },
+      "outcomes": {
+       "correct_abstain": 1,
+       "correct_answer": 25,
+       "hallucinated_answer": 11,
+       "wrong_answer": 23
+      },
+      "parsed_share": 1.0,
+      "median_seconds": 8.12,
+      "p90_seconds": 8.96,
+      "max_seconds": 9.22,
+      "median_tokens_per_second": 7.84,
+      "peak_vram_mb": 4776,
+      "tokens": {
+       "input": 35924,
+       "output": 3839
+      },
+      "split": "dev",
+      "first_errors": []
+     },
+     "dev_image_withheld": {
+      "run_id": "gemma-3-4b-it__nf4-fp32__blind",
+      "status": "completed",
+      "reason": null,
+      "n_tasks": 60,
+      "n_scored": 60,
+      "n_failed": 0,
+      "failures": {},
+      "model_versions_reported": [
+       "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+      ],
+      "parse_status": {
+       "ok": 60
+      },
+      "finish_reason": {
+       "stop": 60
+      },
+      "outcomes": {
+       "correct_answer": 15,
+       "hallucinated_answer": 12,
+       "wrong_answer": 33
+      },
+      "parsed_share": 1.0,
+      "median_seconds": 4.86,
+      "p90_seconds": 6.15,
+      "max_seconds": 6.85,
+      "median_tokens_per_second": 10.64,
+      "peak_vram_mb": 4776,
+      "tokens": {
+       "input": 21944,
+       "output": 3143
+      },
+      "split": "dev",
+      "first_errors": []
+     }
+    }
+   ],
+   "selected": "gemma-3-4b-it__nf4-fp32"
+  }
+ },
+ "eval": {},
+ "total_minutes": 84.2,
+ "hf_token_present": true
+}

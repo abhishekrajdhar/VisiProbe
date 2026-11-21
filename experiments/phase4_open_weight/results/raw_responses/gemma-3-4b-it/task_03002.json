@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03002",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "e5e3c425f04773a1cb3e",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:11:37",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: C92, Z33, T02, M37?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": "images/s0110_a_full.png",
+  "image_sha256": "09e443aac49620dc38784afe8bde20ec0ca9749bf53bdd6a2dba41237152484a",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:11:48",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"3\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I can see that C92 is partially hidden behind the purple cylinder (J39), Z33 is partially hidden behind the purple cylinder (J39), and T02 is partially hidden behind the blue beam (L65).\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 599,
+  "output_tokens": 94
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 10.471,
+  "tokens_per_second": 8.98,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "735621494589defe",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 10.502,
+ "attempts": 1,
+ "error": null
+}

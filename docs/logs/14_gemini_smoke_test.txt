@@ -1,0 +1,10 @@
+$ visiprobe check-providers --eval-config experiments/phase3_cross_model/eval_gemini.yaml --results experiments/phase3_cross_model/gemini_dev
+# 2026-11-21, second attempt (quota-aware client). Reconstructed from the provider check file the command wrote.
+gemini-4-carbon  provider=gemini  model=gemini-4-carbon  ->  NOT PASSED  (checked 2026-11-21T01:35:06)
+   ok   credentials          {"detail": "present"}
+   ok   model_identifier     {"detail": {"name": "models/gemini-4-carbon", "displayName": "Gemini 4 Carbon", "version": "3.0"}}
+   FAIL request              {"api_status": "error", "error": "HTTP 429 quota (no_quota): this project has no quota for gemini-4-carbon on its current tier (limit 0). Quota ids: GenerateRequestsPerDayPerProjectPerModel-FreeTier, GenerateRequestsPerMinutePerProjectPerModel-FreeTier, GenerateContentInputTokensPerModelPerMinute-FreeTier, GenerateContentInputTokensPerModelPerDay-FreeTier. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-l
+   FAIL response_parsing     {"parse_status": "no_response", "answer": null, "confidence": null, "abstain": false, "raw_response": ""}
+   FAIL image_transmission   {"expected": "M68", "got": null, "detail": "the answer depends on reading tags and colours in the probe image"}
+   FAIL caching              {"counts": {"cached": 0, "called": 1, "errors": 1}}
+   ok   failure_logging      {"run_status": "failed", "logged_errors": 3, "last_error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"models/visiprobe-nonexistent-model-000 is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListMod", "prediction_outcome": "no_response"}

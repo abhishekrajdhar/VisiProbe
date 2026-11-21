@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02146",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "2466449d5312471a6b77",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:03:01",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object A97?\nOptions:\n1) white\n2) yellow\n3) green\n4) blue",
+  "image_path": "images/s0078_v0.png",
+  "image_sha256": "717a7d1e8ac5c0ab58f7e66a15b0c6aba8fe5fa32dfb1bb5ce1af2d8f2ade7dc",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:03:09",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"blue\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The object A97 has a blue tag on it.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 56
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.601,
+  "tokens_per_second": 7.37,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "cdedd13c40a024a2",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.629,
+ "attempts": 1,
+ "error": null
+}

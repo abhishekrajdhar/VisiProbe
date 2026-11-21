@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03601",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "593e65003f5900ced02b",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:19:14",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged W01?\nOptions:\n1) safety bollard\n2) cardboard box\n3) wooden pallet\n4) mobile robot",
+  "image_path": "images/s0132_v1.png",
+  "image_sha256": "6df4c0b838fece73fca73aba77828086e3288bee1d23ea58c4aa9d0555c9ada3",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:19:22",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"safety bollard\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The object tagged W01 has a tag that says 'safety bollard'.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 577,
+  "output_tokens": 62
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.062,
+  "tokens_per_second": 7.69,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "d77bccf81f844a41",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.093,
+ "attempts": 1,
+ "error": null
+}

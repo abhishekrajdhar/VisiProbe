@@ -1,0 +1,44 @@
+{
+ "qwen2.5-vl-7b-instruct": {
+  "recognition": {
+   "accuracy": 0.825,
+   "chance": 0.25,
+   "chance_corrected": 0.7667
+  },
+  "reasoning": {
+   "accuracy": 0.42,
+   "chance": 0.3828,
+   "chance_corrected": 0.0602
+  },
+  "difference": 0.7064,
+  "difference_ci95": [
+   0.5046,
+   0.8933
+  ],
+  "definition": "chance-corrected accuracy on the recognition control minus chance-corrected accuracy on the four reasoning capabilities pooled; answerable, scored tasks; chance-corrected = (accuracy - chance) / (1 - chance) with chance = mean of 1 / number of options; 95% percentile interval from resampling base scenes",
+  "n_recognition": 40,
+  "n_reasoning": 200,
+  "n_base_scenes": 111,
+  "low_n": false,
+  "n_failed_calls_excluded": 0,
+  "interval_above_zero": true,
+  "interval_excludes_zero": true,
+  "design_weighted_sensitivity": {
+   "recognition": {
+    "accuracy": 0.825,
+    "chance": 0.25,
+    "chance_corrected": 0.7667
+   },
+   "reasoning": {
+    "accuracy": 0.4042,
+    "chance": 0.3777,
+    "chance_corrected": 0.0426
+   },
+   "difference": 0.7241,
+   "difference_ci95": [
+    0.5241,
+    0.907
+   ]
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02693",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "b4e16eff61783e6f42be",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:08:50",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects M34 and D64 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0098_v2.png",
+  "image_sha256": "03b7059ce65ddb82f3cf0645d6cc48605d66c43e471a51fa564035d02ecdbc03",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:08:58",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The tags for objects M34 and D64 are adjacent, and they are directly above each other.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 568,
+  "output_tokens": 66
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.391,
+  "tokens_per_second": 7.87,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "27f0a704c8d54c20",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.428,
+ "attempts": 1,
+ "error": null
+}

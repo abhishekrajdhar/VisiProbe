@@ -1,0 +1,70 @@
+{
+ "task_id": "task_02195",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "7486dbd9a0e0ec7abee6",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T22:09:27",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged W40 drive straight through the gap between object S27 and object S07, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0080_a_part.png",
+  "image_sha256": "81957b113f42517caed0c918f5b6fa3b180fbf16eac08b1faea10767cda84d86",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T22:09:45",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.0, \"abstain\": true, \"reasoning_summary\": \"The image does not provide information about the size or shape of the mobile robot tagged W40.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1248,
+  "output_tokens": 48
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 17.934,
+  "tokens_per_second": 2.68,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "49c8a0d8943b43b9",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 17.975,
+ "attempts": 1,
+ "error": null
+}

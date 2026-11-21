@@ -1,0 +1,99 @@
+# Phase 4: candidate settings for local inference on one Kaggle T4 (16 GB). Used only by the smoke stage, on the
+# development split. For each family the notebook tries the candidates in the order listed and keeps the first one that
+#   (1) passes the provider check (checkpoint resolved, every parameter on the GPU, probe image read correctly),
+#   (2) completes the 60 development tasks with at least 90% of replies readable by the frozen parser, and
+#   (3) has a median request time of at most 45 s.
+# The order is "closest to the publisher's documented loading first". These rules are functional; accuracy on the
+# development tasks is not a criterion. The chosen settings are then copied to eval_open.yaml and frozen.
+#
+# Checkpoints, verified on 2026-11-21 against the model pages and the Hub API:
+#   Qwen/Qwen2.5-VL-7B-Instruct   commit cc594898137f460bfe9f0759e9844b3ce807cfb5   licence apache-2.0   not gated
+#       8,292,166,656 parameters stored as bfloat16 (16.6 GB): does not fit a 16 GB card at 16-bit, so it is loaded
+#       in 4-bit (bitsandbytes NF4). The vision tower and output head stay unquantized, as in the publisher's own
+#       4-bit release (Qwen/Qwen2.5-VL-7B-Instruct-AWQ: "modules_to_not_convert": ["visual"]).
+#   google/gemma-3-4b-it          commit 093f9f388b31de276ce2de164bdc2081324b9767   licence "gemma"      gated: manual
+#       4,300,079,472 parameters stored as bfloat16 (8.6 GB): fits unquantized. Access needs a Hugging Face account
+#       that has accepted Google's licence on the model page, and that account's token in HF_TOKEN.
+#       Images are "normalized to 896 x 896 resolution and encoded to 256 tokens each"; pan and scan is off by default.
+results_root: experiments/phase4_open_weight/smoke
+split: dev
+confident_threshold: 0.8
+bootstrap_samples: 2000
+retry: {max_attempts: 1, base_delay: 1.0, max_delay: 1.0}     # local inference is deterministic: a failure is not retried
+
+models:
+  - name: qwen2.5-vl-7b-instruct__nf4-bf16
+    family: qwen2.5-vl-7b-instruct
+    provider: hf_local
+    model: Qwen/Qwen2.5-VL-7B-Instruct
+    rpm: 1000000
+    concurrency: 1
+    params:
+      revision: cc594898137f460bfe9f0759e9844b3ce807cfb5
+      model_class: Qwen2_5_VLForConditionalGeneration
+      dtype: bfloat16
+      quantization: {load_in_4bit: true, bnb_4bit_quant_type: nf4, bnb_4bit_use_double_quant: true, bnb_4bit_compute_dtype: bfloat16, llm_int8_skip_modules: [visual, lm_head]}
+      max_new_tokens: 512
+
+  - name: qwen2.5-vl-7b-instruct__nf4-fp16
+    family: qwen2.5-vl-7b-instruct
+    provider: hf_local
+    model: Qwen/Qwen2.5-VL-7B-Instruct
+    rpm: 1000000
+    concurrency: 1
+    params:
+      revision: cc594898137f460bfe9f0759e9844b3ce807cfb5
+      model_class: Qwen2_5_VLForConditionalGeneration
+      dtype: float16
+      quantization: {load_in_4bit: true, bnb_4bit_quant_type: nf4, bnb_4bit_use_double_quant: true, bnb_4bit_compute_dtype: float16, llm_int8_skip_modules: [visual, lm_head]}
+      max_new_tokens: 512
+
+  - name: qwen2.5-vl-7b-instruct__nf4-fp32
+    family: qwen2.5-vl-7b-instruct
+    provider: hf_local
+    model: Qwen/Qwen2.5-VL-7B-Instruct
+    rpm: 1000000
+    concurrency: 1
+    params:
+      revision: cc594898137f460bfe9f0759e9844b3ce807cfb5
+      model_class: Qwen2_5_VLForConditionalGeneration
+      dtype: float32
+      quantization: {load_in_4bit: true, bnb_4bit_quant_type: nf4, bnb_4bit_use_double_quant: true, bnb_4bit_compute_dtype: float32, llm_int8_skip_modules: [visual, lm_head]}
+      max_new_tokens: 512
+
+  - name: gemma-3-4b-it__bf16
+    family: gemma-3-4b-it
+    provider: hf_local
+    model: google/gemma-3-4b-it
+    rpm: 1000000
+    concurrency: 1
+    params:
+      revision: 093f9f388b31de276ce2de164bdc2081324b9767
+      model_class: Gemma3ForConditionalGeneration
+      dtype: bfloat16
+      max_new_tokens: 512
+
+  - name: gemma-3-4b-it__fp16
+    family: gemma-3-4b-it
+    provider: hf_local
+    model: google/gemma-3-4b-it
+    rpm: 1000000
+    concurrency: 1
+    params:
+      revision: 093f9f388b31de276ce2de164bdc2081324b9767
+      model_class: Gemma3ForConditionalGeneration
+      dtype: float16
+      max_new_tokens: 512
+
+  - name: gemma-3-4b-it__nf4-fp32
+    family: gemma-3-4b-it
+    provider: hf_local
+    model: google/gemma-3-4b-it
+    rpm: 1000000
+    concurrency: 1
+    params:
+      revision: 093f9f388b31de276ce2de164bdc2081324b9767
+      model_class: Gemma3ForConditionalGeneration
+      dtype: float32
+      quantization: {load_in_4bit: true, bnb_4bit_quant_type: nf4, bnb_4bit_use_double_quant: true, bnb_4bit_compute_dtype: float32}
+      max_new_tokens: 512

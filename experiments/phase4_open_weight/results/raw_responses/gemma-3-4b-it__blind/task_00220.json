@@ -1,0 +1,54 @@
+{
+ "task_id": "task_00220",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "e115342f45150fb9eb08",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:24:37",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: C23, E86, B25, P46?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:24:41",
+ "status": "ok",
+ "response_text": "{\"answer\": \"2\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"I can see that E86 is partially obscured by C23 and B25.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 366,
+  "output_tokens": 48
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.472,
+  "tokens_per_second": 10.73,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "01ef86494f5f482d",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 4.477,
+ "attempts": 1,
+ "error": null
+}

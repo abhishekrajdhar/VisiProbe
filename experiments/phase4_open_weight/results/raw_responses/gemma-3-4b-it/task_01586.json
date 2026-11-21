@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01586",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "20715365c84a8636da1b",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:56:39",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object R87 and object P88, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "image_path": "images/s0058_a_full.png",
+  "image_sha256": "e6c44129a30cdb063ec007fa9eb48e7d39abe5a7eda09ab6e85c8e1590c67335",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:56:48",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"less than 0.5 m\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The objects R87 and P88 are separated by a gap of less than 0.5 meters.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 631,
+  "output_tokens": 73
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 9.073,
+  "tokens_per_second": 8.05,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "29a0836c0b1f92f0",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 9.107,
+ "attempts": 1,
+ "error": null
+}

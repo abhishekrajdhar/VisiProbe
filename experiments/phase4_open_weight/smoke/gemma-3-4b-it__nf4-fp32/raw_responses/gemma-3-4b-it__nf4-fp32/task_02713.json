@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02713",
+ "run_id": "gemma-3-4b-it__nf4-fp32",
+ "cache_key": "e8411345430b93fb99bf",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:33:07",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: H47, R37, C89, N44?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": "images/s0099_v1.png",
+  "image_sha256": "6fab1ac7588c2e88cb158e3dc61252038ec8506d71111a09f6569bf6b5ac4fec",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:33:15",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"2\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The object H47 is partially hidden behind the object K17.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 599,
+  "output_tokens": 59
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.819,
+  "tokens_per_second": 7.55,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "02318a629f8bbf6d",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.85,
+ "attempts": 1,
+ "error": null
+}

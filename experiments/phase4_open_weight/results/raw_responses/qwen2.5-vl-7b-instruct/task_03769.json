@@ -1,0 +1,70 @@
+{
+ "task_id": "task_03769",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "4148e0986215bda487c4",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T22:46:08",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object P99 is partially hidden. Which of the listed objects is hiding part of it from the camera?\nOptions:\n1) A57\n2) L11\n3) P60\n4) F01",
+  "image_path": "images/s0138_v1.png",
+  "image_sha256": "91ed482f56910ad4953bb9e555c46cf35398ef67b8a679c0c4a5855285296e11",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T22:46:25",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.5, \"abstain\": true, \"reasoning_summary\": \"The image does not show any object partially hiding P99.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1212,
+  "output_tokens": 41
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 16.786,
+  "tokens_per_second": 2.44,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "5380210523a026d6",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 16.822,
+ "attempts": 1,
+ "error": null
+}

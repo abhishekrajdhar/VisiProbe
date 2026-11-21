@@ -1,0 +1,58 @@
+{
+ "task_id": "task_01895",
+ "run_id": "qwen2.5-vl-7b-instruct__nf4-bf16__blind",
+ "cache_key": "080645e4ce542bbe8e76",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T21:08:45",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged M19 drive straight through the gap between object S73 and object W38, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T21:08:54",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The narrowest point of the gap between S73 and W38 is less than 0.10 m wide.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 389,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.695,
+  "tokens_per_second": 6.33,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7646,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "bef5a73c2c60a2aa",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 8.698,
+ "attempts": 1,
+ "error": null
+}

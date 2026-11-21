@@ -1,0 +1,54 @@
+{
+ "task_id": "task_00500",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "4897706b853dfee1369c",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:26:25",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object P76?\nOptions:\n1) blue\n2) yellow\n3) green\n4) white",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:26:29",
+ "status": "ok",
+ "response_text": "{\"answer\": \"white\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Object P76 is tagged and appears to be a white shelf.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 340,
+  "output_tokens": 43
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.095,
+  "tokens_per_second": 10.5,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "53ee73452c294290",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 4.099,
+ "attempts": 1,
+ "error": null
+}

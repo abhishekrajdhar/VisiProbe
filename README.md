@@ -26,9 +26,12 @@ interactive dashboard.
 | Validator fault injection | Run. 646 injected faults of five kinds, all detected; 0 of 449 clean tasks rejected. |
 | Evaluation runner, metrics, figures, report, dashboard | Run end to end with the **simulated** provider, including the 300-task pilot subset on the v3 build. |
 | Real model evaluation: Anthropic | **Run: pilot.** On 2026-11-21 `claude-opus-5-5` passed the provider check, was debugged on 60 development tasks, and was then evaluated under frozen protocol v1 on **300 held-out tasks**, with and without the image. All 600 held-out calls succeeded. Results and their limits are in [Pilot results](#pilot-results-one-real-model-300-held-out-tasks). One model, one response per task: this is a pilot, not a model comparison. |
-| Real model evaluation: OpenAI, Gemini | **Not run.** No credentials for either, so no request has been sent. Their clients are tested only against a local server that imitates each API's documented request and response shapes, which verifies this repository's code and not the live services. Their model identifiers are unconfirmed, and they are not part of protocol v1. |
+| Real model evaluation: Gemini | **Not run: blocked at the smoke test (2026-11-21).** The account's model registry confirms `gemini-4-carbon`, and requests reach the service, but the project behind the supplied key is on the free tier, whose quota for this model is zero (HTTP 429, `limit: 0`). No other model was substituted and no Gemini result exists. The client reads quota errors and stops cleanly; that behaviour is tested against the error body the service returned. Details: [`experiments/phase3_cross_model/`](experiments/phase3_cross_model/README.md). |
+| Real model evaluation: OpenAI | **Not run.** No credentials, so no request has been sent. The client is tested only against a local server that imitates the documented request and response shapes. Its model identifier is unconfirmed. |
+| Open-weight models, local inference (Phase 4) | **Run, both.** `Qwen/Qwen2.5-VL-7B-Instruct` and `google/gemma-3-4b-it`, each in 4-bit on one Kaggle Tesla T4 with no CPU fallback, answered the identical 300 held-out tasks with and without the image: 300 of 300 in both conditions for each, no failed calls (protocols v3 and v4). Gemma ran in 4-bit only because its two unquantized settings stopped on a defect in this repository's loader; unquantized Gemma is untested. Results: [Cross-model results](#cross-model-results-claude-opus-55-qwen25-vl-7b-and-gemma-3-4b). |
+| Cross-model comparison | **Two pairs compared with Claude.** Paired statistics (scene-clustered interval and permutation test, exact McNemar, effect sizes, Holm adjustment), a geometric clearance investigation with a failure gallery, report generators and a dashboard page. Gemini (Phase 3) has no result and is shown as not run. |
 | Evaluation protocol (version 1.1.0) | Audited before any real run: [`docs/AUDIT_PHASE2.md`](docs/AUDIT_PHASE2.md). Frozen as `protocol/eval_protocol_v1.json` before any held-out request: dataset hash, prompt, model settings, scoring thresholds, the 300-task subset, the primary analysis, and a hash of every source file that builds requests, parses replies, scores them and computes metrics. `evaluate` refuses to run if any of them differs. |
-| Tests | 110 passing locally (`docs/logs/06_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the 23 tests added in 1.1.0 have only been run locally. |
+| Tests | 134 passing locally (`docs/logs/06_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the 47 tests added since have only been run locally. |
 
 Everything in `results/` (and in the Kaggle run's results) comes from simulated models that never look at an image. Those files exist to show that the
 evaluation software works; they are labelled `SIMULATED` in every table, chart and record and must not be read as findings.
@@ -94,6 +97,47 @@ Limits: one model, one run per task (run-to-run variance unmeasured), 300 tasks,
 images of simple solids. Differences between conditions are associations within this benchmark, not causal effects.
 Nothing here is evidence about real warehouse footage, about other models, or about cognition or general reasoning.
 
+## Cross-model results: Claude Opus 5.5, Qwen2.5-VL-7B and Gemma 3 4B
+
+The same 300 held-out task ids, the same system prompt, question text and image bytes in every request (verified per
+request), the same parser and scorer. The two open-weight models ran locally in 4-bit on one Kaggle T4.
+Full report: [`experiments/phase4_open_weight/comparison/CROSS_MODEL_REPORT.md`](experiments/phase4_open_weight/comparison/CROSS_MODEL_REPORT.md);
+how each was run and what to know about it: [`experiments/phase4_open_weight/`](experiments/phase4_open_weight/README.md).
+
+| Measure | Claude Opus 5.5 | Qwen2.5-VL-7B (4-bit) | Gemma 3 4B (4-bit) |
+|---|---|---|---|
+| Overall (primary) | 93.0% (279/300) | 54.0% (162/300) | 33.7% (101/300) |
+| Recognition control | 100% (40/40) | 82.5% (33/40) | 60.0% (24/40) |
+| Spatial | 100% (50/50) | 62.0% (31/50) | 58.0% (29/50) |
+| Physical | 98.0% (49/50) | 52.0% (26/50) | 36.0% (18/50) |
+| Occlusion | 92.0% (46/50) | 24.0% (12/50) | 14.0% (7/50) |
+| Geometric clearance | 72.0% (36/50) | 30.0% (15/50) | 46.0% (23/50) |
+| Reasoning, pooled (guessing gives about 38%) | 90.5% (181/200) | 42.0% (84/200) | 38.5% (77/200) |
+| Correct abstention | 96.7% (58/60) | 75.0% (45/60) | 0% (0/60) |
+| False confident answers (lower is better) | 1.0% (3/300) | 31.7% (95/300) | 66.3% (199/300) |
+| Image withheld, answerable tasks correct | 31.2% (75/240) | 8.8% (21/240); abstained on 193 | 35.8% (86/240) |
+| Paired difference from Claude, overall | | +39.0 points [+32.8, +45.0] | +59.3 points [+53.3, +65.5] |
+
+- Claude scored higher than both open-weight models on every measure; every paired interval (scenes resampled)
+  excludes zero, the narrowest case being Gemma on geometric clearance (+26.0 [+4.0, +48.1]).
+- **Recognition without reasoning.** Both open-weight models recognise tagged objects well above chance and answer the
+  reasoning questions at about the guessing level. Chance-corrected recognition minus reasoning: Qwen +0.71
+  [+0.50, +0.89], Gemma +0.46 [+0.22, +0.70], Claude +0.15 [+0.10, +0.22].
+- **On passability the open-weight models do not judge the gap** (exploratory): each gives one constant answer per
+  question type, so their clearance scores reflect the answer key. Gemma says "yes" to every robot-passage question,
+  including five of the seven gaps that are too narrow; Claude passes none of those.
+- **Gemma's result has two caveats that matter**: it ran in 4-bit because of a loader defect in this repository, not
+  by design, and its processor reduces each image to 896 x 896 pixels and 256 tokens, at which it read the tagged
+  object in only 24 of 40 control questions. It also never abstained and barely used the image (+6 points over no image).
+- **This is not evidence about model size.** The systems differ in training, architecture, parameter count, precision
+  and quantization, image preprocessing and reasoning budget at once. One response per task, 300 synthetic tasks.
+
+A closer look at Claude's clearance errors alone (which gaps, how far from the threshold, how the camera sees them, and which
+items may be ambiguous by construction) is in
+[`experiments/phase3_cross_model/`](experiments/phase3_cross_model/README.md). In brief: false fails 10 of 26, false
+passes 0 of 7; accuracy 4 of 11 when the gap points away from the camera against 10 of 11 when it runs across the
+image; 4 of the 11 passability errors fall on items with no ambiguity flag. Exploratory, small counts.
+
 Disclosures: (1) one parser rule was added from development replies before the freeze (see the audit, section 9);
 (2) the interval for the pooled primary difference was implemented after the freeze and before any held-out result
 was read, in a separate module, because the frozen metrics code only produced it per capability; (3) the table on
@@ -106,7 +150,7 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requi
 # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -e .
 
 .venv/bin/visiprobe smoke                                      # 10 s self-check of the whole pipeline
-.venv/bin/python -m pytest                                     # 110 tests, about 45 s
+.venv/bin/python -m pytest                                     # 134 tests, about 45 s
 .venv/bin/visiprobe generate --config configs/sample.yaml --workers 4      # 12 scenes -> 60 images -> ~330 tasks, about 35 s
 .venv/bin/visiprobe selftest --config configs/sample.yaml      # fault injection: does the validator catch bad data?
 .venv/bin/visiprobe validate --config configs/sample.yaml      # re-run every check on the stored files
@@ -388,6 +432,11 @@ answers. Dev/test splits are scene-level: all cameras and ablation variants of a
   model differences, exact McNemar test, and a warning flag on every cell with fewer than 30 samples. Model
   comparisons carry a flag saying whether both models were scored on the same task ids. One analysis is
   pre-specified as primary (recognition minus reasoning, chance-corrected, per model); the rest is exploratory.
+- **Paired comparison**: `visiprobe compare` takes two runs on the same task ids and reports the difference with an
+  interval that resamples whole scenes, a sign-flip permutation test over scenes, the exact McNemar test, effect
+  sizes and Holm-adjusted secondary tests. It refuses to call runs comparable when task ids, prompt, dataset or the
+  frozen protocols differ, and it never writes into either model's results folder. A model is called better only if
+  the clustered interval excludes zero.
 - **Failure taxonomy**: `visiprobe failures` assigns each incorrect prediction to one of nine classes by fixed rules
   (object recognition, relative spatial relations, camera-frame confusion, occlusion and visibility, depth versus
   physical contact, geometric clearance, unsupported inference, failure to abstain, output-format failure) and builds
@@ -471,7 +520,7 @@ Measured on an Apple M4 (10 cores), sample configuration, 960×720 images:
 | 12 base scenes, 4 workers | 35 s wall clock |
 | Fault-injection self-test (3 scenes) | 44 s |
 | Re-validation of 339 tasks from disk | 17 s |
-| Test suite (110 tests) | 43 s |
+| Test suite (134 tests) | 43 s |
 | Blender Eevee, per image | ≈ 1.5 s (Cycles fallback: about 75 s per image on this machine) |
 
 Measured on Kaggle (4 CPU cores, accelerator off) for the full 150-scene build (v3):
@@ -527,7 +576,7 @@ kaggle kernels push -p dist/eval_kernel                        # creates the pri
 
 ## Dashboard
 
-`visiprobe dashboard --config configs/sample.yaml` opens seven pages. The sidebar selects the dataset and the results
+`visiprobe dashboard --config configs/sample.yaml` opens eight pages. The sidebar selects the dataset and the results
 folder and shows whether the selected results are real, simulated or absent; every page that shows scores carries
 the same label, along with models that were not run and provider checks that did not pass.
 
@@ -542,12 +591,14 @@ the same label, along with models that were not run and provider checks that did
    the ground-truth reason, plus the four controlled experiments.
 6. **Validation Report**: rejection reasons, per-check pass rates, fault-injection results, rejected tasks, prior audit.
 7. **Reproducibility**: run manifests, provider check results, frozen protocol and subset files.
+8. **Model Comparison**: models on the same task ids against a reference: results per model, how each was run, paired
+   statistics, the geometric clearance investigation and gallery; says so plainly when a model has no results.
 
 ## How this maps to the judging criteria
 
 | Criterion | Evidence |
 |---|---|
-| Working implementation and repeatability (25%) | `visiprobe smoke`, 110 tests, bit-identical regeneration test, resumable batches, logs in `docs/logs/` |
+| Working implementation and repeatability (25%) | `visiprobe smoke`, 134 tests, bit-identical regeneration test, resumable batches, logs in `docs/logs/` |
 | Validity and validation evidence (25%) | two independent derivations per answer, explicit observability checks, fault-injection table, validation report, prior audit |
 | Meaningful variation (20%) | three difficulty levels, three cameras per scene, evidence-ablation variants, four controlled experiments |
 | Original approach and engineering judgement (15%) | reference rasteriser as the single source of pixels and truth; Blender accepted only when its silhouettes match; validator tested by injected faults; abstention expected only when missing evidence is detectable |
@@ -560,8 +611,11 @@ the same label, along with models that were not run and provider checks that did
   evidence about geometric and physical reasoning under clean rendering, not a prediction of performance on real footage.
 - **Tags.** Naming objects with drawn tags removes referring-expression ambiguity but adds a tag-reading step and covers
   part of small objects (tasks where a tag hides more than 55% of an object are rejected).
-- **One model, one pilot.** Only `claude-opus-5-5` has been evaluated, once, on 300 held-out tasks. There is no
-  comparison between models and no confirmatory run on the full test split.
+- **Three models, one pilot each.** `claude-opus-5-5`, a 4-bit `Qwen2.5-VL-7B-Instruct` and a 4-bit `gemma-3-4b-it` have
+  each been evaluated once on the same 300 held-out tasks. There is no confirmatory run on the full test split, no
+  repeated run, and neither open-weight model was run unquantized.
+- **Tag legibility is not guaranteed for every model.** Gemma's default preprocessing leaves the tags only partly
+  readable (24 of 40 on the recognition control), so its reasoning scores mix perception with reasoning.
 - **No human baseline.** Whether a person can answer each question from the single image has not been measured. The
   validator establishes that the evidence is in the image, not that the judgement is easy.
 - **Abstention is narrow.** See the note under Metacognition: almost all unobservable tasks reduce to noticing that
@@ -594,16 +648,19 @@ src/visiprobe/
   ground_truth/     analytic engine and PyBullet verification
   questions/        21 rule-based templates, observability assessment
   validation/       independent re-derivation, validator, fault injection
-  evaluation/       prompts, providers, provider check, subsets, protocol, runner, parsing, metrics,
-                    primary analysis, failure taxonomy, figures, report
+  evaluation/       prompts, providers (hosted APIs and local open-weight inference), provider check, subsets,
+                    protocol, runner, parsing, metrics, primary analysis, failure taxonomy, paired and multi-model
+                    comparison, clearance analysis, figures, reports
   dashboard/        Streamlit app
-tests/              110 tests
-protocol/           frozen evaluation subsets and the frozen evaluation protocol (v1: claude-opus-5-5)
-notebooks/          Kaggle notebooks: benchmark build, real-model evaluation
+tests/              134 tests
+protocol/           frozen evaluation subsets and frozen protocols (v1: claude-opus-5-5; v3: Qwen2.5-VL-7B; v4: Gemma 3 4B)
+notebooks/          Kaggle notebooks: benchmark build, hosted-model evaluation, open-weight models on a T4
 scripts/            run_smoke.sh, run_full.sh, package_for_kaggle.sh, make_notebook.py
 docs/               architecture and plan, pre-evaluation audit, presentation outline, demo script, logs
 dataset/            sample dataset          results/   simulated evaluation outputs
 results_real/       the real-model pilot: raw replies, predictions, metrics, failure gallery, figures, report
+experiments/        later experiments, each in its own folder (phase3_cross_model: Gemini, blocked;
+                    phase4_open_weight: Qwen2.5-VL-7B and Gemma 3 4B on a Kaggle T4, cross-model report)
 ```
 
 More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/AUDIT_PHASE2.md`](docs/AUDIT_PHASE2.md), [`docs/PRESENTATION_OUTLINE.md`](docs/PRESENTATION_OUTLINE.md),

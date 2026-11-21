@@ -1,0 +1,70 @@
+{
+ "task_id": "task_02442",
+ "run_id": "qwen2.5-vl-7b-instruct__nf4-bf16",
+ "cache_key": "6574a452b8c16473a19e",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T20:58:29",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects U15 and B96, the other between objects N67 and Z57. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between U15 and B96\n2) between N67 and Z57",
+  "image_path": "images/s0089_v0.png",
+  "image_sha256": "282a6e707003e1a3fc297821f9879b0cfff3aeeec685d06d9e2e52a7eae43b29",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T20:58:47",
+ "status": "ok",
+ "response_text": "{\"answer\": \"between U15 and B96\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The gap between U15 and B96 is wider than the gap between N67 and Z57.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1236,
+  "output_tokens": 60
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 18.575,
+  "tokens_per_second": 3.23,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "49bfed4fd7efcef7",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 18.614,
+ "attempts": 1,
+ "error": null
+}

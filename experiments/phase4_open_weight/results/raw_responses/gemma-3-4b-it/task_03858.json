@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03858",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "2ee5265cc91242c46a1d",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:21:27",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object B93?\nOptions:\n1) purple\n2) white\n3) yellow\n4) red",
+  "image_path": "images/s0142_a_part.png",
+  "image_sha256": "6275f8f5d0768ba89b20d8dc513d4b1e5de7ecc067e1b3973418a4685a50c3e8",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:21:35",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"red\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object B93 has a red tag on it.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.636,
+  "tokens_per_second": 7.2,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "d2e805bd3709c4c4",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.668,
+ "attempts": 1,
+ "error": null
+}

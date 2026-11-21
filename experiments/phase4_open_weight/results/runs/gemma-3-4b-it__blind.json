@@ -1,0 +1,64 @@
+{
+ "run_id": "gemma-3-4b-it__blind",
+ "status": "completed",
+ "failures": {},
+ "n_failed": 0,
+ "n_scored": 300,
+ "subset": {
+  "name": "test_pilot_300_seed7",
+  "split": "test",
+  "size": 300,
+  "seed": 7,
+  "task_ids_sha256": "e63e4133fe2498804eabffe551e0ebbbd208a56c5d8e9288b12a4e21482cd8f2",
+  "file": "protocol/subsets/test_pilot_300_seed7.json"
+ },
+ "visiprobe_version": "1.2.0",
+ "python": "3.13.16",
+ "provider": "hf_local",
+ "model": "google/gemma-3-4b-it",
+ "model_versions_reported": [
+  "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+ ],
+ "params": {
+  "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+  "model_class": "Gemma3ForConditionalGeneration",
+  "dtype": "float32",
+  "quantization": {
+   "load_in_4bit": true,
+   "bnb_4bit_quant_type": "nf4",
+   "bnb_4bit_use_double_quant": true,
+   "bnb_4bit_compute_dtype": "float32"
+  },
+  "max_new_tokens": 512
+ },
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "prompt_fingerprint": "4a048bd5b1a2",
+ "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+ "dataset": {
+  "root": "dataset_v3",
+  "config_hash": "ee01acc36cef",
+  "dataset_version": "1.0",
+  "protocol": "protocol/eval_protocol_v4_gemma-3-4b-it.json"
+ },
+ "split": "test",
+ "task_splits": {
+  "test": 300
+ },
+ "n_tasks": 300,
+ "task_ids_sha256": "e63e4133fe249880",
+ "counts": {
+  "cached": 0,
+  "called": 300,
+  "errors": 0
+ },
+ "started": "2026-11-21T07:23:29",
+ "finished": "2026-11-21T07:48:25",
+ "tokens": {
+  "input": 108584,
+  "output": 15904
+ },
+ "rate_limit_rpm": 1000000,
+ "concurrency": 1
+}

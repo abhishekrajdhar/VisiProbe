@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03330",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "c4bf88873e6ae5f4dfda",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:15:38",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object S22?\nOptions:\n1) blue\n2) purple\n3) white\n4) red",
+  "image_path": "images/s0122_a_part.png",
+  "image_sha256": "369398a02cdb6910512db832830603be4b38f5a6b10cf534bf2258ad1ef62692",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:15:45",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"white\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object S22 has a white tag on it.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.648,
+  "tokens_per_second": 7.19,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "fb24af5069e16b3b",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.684,
+ "attempts": 1,
+ "error": null
+}

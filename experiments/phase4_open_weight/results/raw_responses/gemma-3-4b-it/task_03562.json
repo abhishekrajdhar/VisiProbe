@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03562",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "c53869fe17560c1d0857",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:18:33",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Exactly one of the listed objects is partially hidden behind another object. Which one?\nOptions:\n1) P34\n2) H41\n3) C40\n4) R62",
+  "image_path": "images/s0131_a_full.png",
+  "image_sha256": "4696b605eff94427c3f5eecc5e3bd015a74ca1ffdb3d17a5b48c9b41f526fb44",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:18:41",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"P34\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"P34 is partially obscured by the object labeled H41.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 586,
+  "output_tokens": 60
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.905,
+  "tokens_per_second": 7.59,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "48ca3f22698053da",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.938,
+ "attempts": 1,
+ "error": null
+}

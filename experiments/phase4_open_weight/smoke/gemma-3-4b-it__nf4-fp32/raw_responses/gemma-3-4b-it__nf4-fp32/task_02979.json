@@ -1,0 +1,62 @@
+{
+ "task_id": "task_02979",
+ "run_id": "gemma-3-4b-it__nf4-fp32",
+ "cache_key": "51370d18c60eef2b20be",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:33:31",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged W55 drive straight through the gap between object B92 and object U59, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0109_a_part.png",
+  "image_sha256": "8b0fdd4a243c29c225b4e79f55c16f96c852e6442c406390258d6f7bd4e42638",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:33:40",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The gap between B92 and U59 is visible, and the robot's narrowest side can fit through it.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 629,
+  "output_tokens": 71
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.735,
+  "tokens_per_second": 8.13,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "120c9715e3e3c765",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.767,
+ "attempts": 1,
+ "error": null
+}

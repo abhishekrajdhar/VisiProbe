@@ -1,0 +1,30 @@
+{
+ "checks": {
+  "gemma-3-4b-it__fp16": {
+   "run": "gemma-3-4b-it__fp16",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "float16",
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "fingerprint": "6ef0bf035a682a80",
+   "checked_at": "2026-11-21T06:26:17",
+   "steps": {
+    "credentials": {
+     "ok": true,
+     "detail": "present"
+    },
+    "model_identifier": {
+     "ok": false,
+     "detail": "RuntimeError: Invalid device argument  |     torch.cuda.reset_peak_memory_stats(index) <-     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^ <-   File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/memory.py\", line 376, in reset_peak_memory_stats <-     return torch._C._cuda_resetPeakMemoryStats(device) <-            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^ <- RuntimeError: Invalid device argument"
+    }
+   },
+   "passed": false
+  }
+ },
+ "prompt_fingerprint": "4a048bd5b1a2"
+}

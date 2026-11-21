@@ -1,0 +1,54 @@
+{
+ "task_id": "task_02713",
+ "run_id": "gemma-3-4b-it__nf4-fp32__blind",
+ "cache_key": "dd386cd96cb443d1f204",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:39:18",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: H47, R37, C89, N44?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:39:23",
+ "status": "ok",
+ "response_text": "{\"answer\": \"2\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"I can see H47 partially obscured by C89 and R37, and C89 partially obscured by H47.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 366,
+  "output_tokens": 57
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.122,
+  "tokens_per_second": 11.13,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "ed437cf23871c31d",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 5.127,
+ "attempts": 1,
+ "error": null
+}

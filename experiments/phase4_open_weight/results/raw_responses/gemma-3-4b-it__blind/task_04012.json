@@ -1,0 +1,54 @@
+{
+ "task_id": "task_04012",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "a483e8149f7af64b731e",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:48:11",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is partly hidden behind object G29, as seen from the camera?\nOptions:\n1) L46\n2) N28\n3) F35\n4) U17",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:48:15",
+ "status": "ok",
+ "response_text": "{\"answer\": \"N28\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"N28 is positioned directly behind G29 in the image.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 357,
+  "output_tokens": 45
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.257,
+  "tokens_per_second": 10.57,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "13c370e37388e5ce",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 4.262,
+ "attempts": 1,
+ "error": null
+}

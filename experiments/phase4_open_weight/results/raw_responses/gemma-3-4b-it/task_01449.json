@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01449",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "84f4392a2938eff939b4",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:55:14",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged V43?\nOptions:\n1) safety bollard\n2) plastic crate\n3) barrel\n4) cardboard box",
+  "image_path": "images/s0052_v2.png",
+  "image_sha256": "fc58a66f99b87679d8f74fb812010431b4629a9f6e70c084a8c244e858b3a765",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:55:22",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"plastic crate\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The object tagged V43 is a rectangular, light-colored crate.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 576,
+  "output_tokens": 60
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.954,
+  "tokens_per_second": 7.54,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "cd3ba6e4bbb2b844",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.993,
+ "attempts": 1,
+ "error": null
+}

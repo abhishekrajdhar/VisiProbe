@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03953",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "78a1ebc75ad3642558ee",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:21:59",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object S31 and object J11, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "image_path": "images/s0145_v2.png",
+  "image_sha256": "606ff4e4c1c4632635e3e7e419a26790ea8d08dafc757cc8eaadcf60b1bea337",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:22:08",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"between 0.5 m and 1 m\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I measured the distance between the nearest edges of S31 and J11 along the floor.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 631,
+  "output_tokens": 73
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.965,
+  "tokens_per_second": 8.14,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "47b102c0470a4c94",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 9.0,
+ "attempts": 1,
+ "error": null
+}

@@ -6,6 +6,7 @@
 The code cells contain no shell magics, so the notebook runs unattended (`kaggle kernels push`) and the same
 cells can be executed outside Jupyter for a dry run.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -401,8 +402,20 @@ def _write(cells, name: str) -> Path:
     return out
 
 
+def open_weight_cells():
+    """Cells of the open-weight notebook. VISIPROBE_OPEN_STAGE=eval writes the held-out stage; the default is the smoke stage."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+    import notebook_openweight
+    from visiprobe import __version__
+    families = [f for f in os.environ.get("VISIPROBE_OPEN_FAMILIES", "").split(",") if f] or None
+    return notebook_openweight.cells(os.environ.get("VISIPROBE_OPEN_STAGE", "smoke"), __version__, V3_TASKS_SHA256, families,
+                                     os.environ.get("VISIPROBE_OPEN_PROTOCOL_TAG", "v4"))
+
+
 def build() -> Path:
     _write(CELLS_EVAL, "visiprobe_eval_kaggle.ipynb")
+    _write(open_weight_cells(), "visiprobe_openweight_kaggle.ipynb")
     return _write(CELLS, "visiprobe_kaggle.ipynb")
 
 
@@ -421,3 +434,5 @@ if __name__ == "__main__":
         dry_run()
     if "--dry-run-eval" in sys.argv:
         dry_run(CELLS_EVAL)
+    if "--dry-run-open" in sys.argv:
+        dry_run(open_weight_cells())

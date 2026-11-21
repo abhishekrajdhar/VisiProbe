@@ -1,0 +1,54 @@
+{
+ "task_id": "task_01892",
+ "run_id": "gemma-3-4b-it__nf4-fp32__blind",
+ "cache_key": "a3a5f4a5011c47dcd718",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:38:01",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object T06, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) W38\n2) D36\n3) S73\n4) the floor\n5) D05",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:38:06",
+ "status": "ok",
+ "response_text": "{\"answer\": \"the floor\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"T06 is directly above the floor, as it is the only object that is not supported by any other object.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 368,
+  "output_tokens": 54
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.066,
+  "tokens_per_second": 10.66,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "3169a8dba508d47c",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 5.07,
+ "attempts": 1,
+ "error": null
+}

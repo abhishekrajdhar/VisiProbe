@@ -1,0 +1,87 @@
+{
+ "protocol_format": 2,
+ "frozen_at": "2026-11-21T06:41:12",
+ "visiprobe_version": "1.2.0",
+ "notes": "Protocol v4: google/gemma-3-4b-it at commit 093f9f388b31de276ce2de164bdc2081324b9767, local inference on one Tesla T4, on the identical 300 held-out task ids of protocol v1, with and without the image. Settings are the smoke-stage candidate gemma-3-4b-it__nf4-fp32, the first in the order fixed in advance to pass the functional rule (provider check passed; at least 90 percent of 60 development replies parseable; median request at most 45 s); development accuracy was not a criterion. Frozen automatically inside the Kaggle session, after the development run and before any held-out request. Environment: Tesla T4, torch 2.11.0+cu130, transformers 5.20.2, bitsandbytes 0.50.2. Measured on the development tasks: 4398 MB after loading, 4776 MB peak, median 8.12 s per request, 60 of 60 answered.",
+ "dataset": {
+  "dataset_version": "1.0",
+  "config_hash": "ee01acc36cef",
+  "tasks": 4065,
+  "tasks_sha256": "e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d"
+ },
+ "prompt": {
+  "version": "v1",
+  "fingerprint": "4a048bd5b1a2"
+ },
+ "models": {
+  "gemma-3-4b-it": {
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "float32",
+    "quantization": {
+     "load_in_4bit": true,
+     "bnb_4bit_quant_type": "nf4",
+     "bnb_4bit_use_double_quant": true,
+     "bnb_4bit_compute_dtype": "float32"
+    },
+    "max_new_tokens": 512
+   },
+   "base_url": null
+  }
+ },
+ "scoring": {
+  "confident_threshold": 0.8,
+  "bootstrap_samples": 2000
+ },
+ "code": {
+  "prompts.py": "74d3aad9c247745a69e803e7a91c61ded07619fb869a0f7dd6ad0b1b8918f657",
+  "parsing.py": "f1cdf39405bd1193701624d4f4d81697051868a0a5a1dcdaabedee3310652440",
+  "runner.py": "1c50570e1f962210f2cd6ccb05db0b420fdf6cba4b83f3c49140258b028c1687",
+  "metrics.py": "0816f1c479acd983d53f2f1d4c5e0b7ced18a5863764fd0d5097c196b901c331",
+  "failures.py": "a1f31c7822f3afb239ce52c23f11307b5797511a30c985fb32cb4979494a8cba",
+  "subsets.py": "773712487284ae9cf024d0f572ac12af9c22ab8244b29c8c6d55ff4d1cf082c8",
+  "providers/base.py": "16946658df1bc44aef6ea9dec97a69dc4d59b61309a4e1a4de2ec374707b1ff6",
+  "providers/hf_local_provider.py": "909984db59b117e00071cb763f9b782a306bcbddeef9652065b6e15cafb86632"
+ },
+ "source": {
+  "git_commit": null,
+  "uncommitted_changes": false,
+  "note": "file hashes under 'code' identify the exact source; the commit alone does not when changes are uncommitted"
+ },
+ "analysis_plan": {
+  "primary": "per model: accuracy on the recognition control minus accuracy on the four reasoning capabilities, both corrected for chance, answerable tasks only, 95% bootstrap interval clustered by base scene",
+  "controls": [
+   "the same tasks with the image withheld (--blind), compared per capability"
+  ],
+  "exploratory": [
+   "accuracy by capability, difficulty, view, object count and evidence visibility",
+   "abstention on unobservable tasks, coverage, risk-coverage, calibration",
+   "paired evidence-removal and cross-view comparisons",
+   "rule-based failure taxonomy"
+  ],
+  "reporting": [
+   "sample counts and intervals with every number",
+   "cells under 30 samples flagged",
+   "failed calls reported separately; a strict score counts them as wrong",
+   "no causal claims; no claims beyond these tasks and this prompt"
+  ]
+ },
+ "subset": {
+  "file": "protocol/subsets/test_pilot_300_seed7.json",
+  "name": "test_pilot_300_seed7",
+  "split": "test",
+  "size": 300,
+  "seed": 7,
+  "task_ids_sha256": "e63e4133fe2498804eabffe551e0ebbbd208a56c5d8e9288b12a4e21482cd8f2"
+ },
+ "rules": [
+  "prompts, model settings, parser and metrics are fixed before any held-out task is evaluated",
+  "every model is evaluated on the same task ids",
+  "failed calls are reported separately and never scored as wrong answers",
+  "changing anything recorded here requires a new protocol file with a new name"
+ ],
+ "protocol_sha256": "ec43153323f3f6665c4069d10f68cb5d6de892b84dce6cd8d81d9a47767fa750"
+}

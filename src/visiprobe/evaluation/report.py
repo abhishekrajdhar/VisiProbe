@@ -279,7 +279,7 @@ def write_report(cfg: Dict[str, Any], eval_cfg: Dict[str, Any], figs: Dict[str, 
         incomplete = [r for r in real if r.get("status") != "completed" or r.get("n_no_response")]
         def _where(r):
             return f"{r['run_id']} ({r['n_tasks']} tasks, {r.get('task_split', '?')} split" + (f", subset `{r['subset']}`" if r.get("subset") else "") + ")"
-        add(f"> **Real API results:** {', '.join(_where(r) for r in real)}. "
+        add(f"> **Real model results (hosted API or local inference; not simulated):** {', '.join(_where(r) for r in real)}. "
             + (f"**Incomplete or with failed calls:** {', '.join(r['run_id'] + ' (' + str(r['n_no_response']) + ' unscored)' for r in incomplete)}. " if incomplete else "")
             + ("Runs named SIMULATED are software tests and are not results. " if any(r["simulated"] for r in board) else "")
             + "\n")

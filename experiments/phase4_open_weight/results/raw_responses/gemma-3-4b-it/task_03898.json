@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03898",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "732f0a63276a6994e41d",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:21:43",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects L83 and E69, the other between objects J77 and X66. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between L83 and E69\n2) between J77 and X66",
+  "image_path": "images/s0143_v1.png",
+  "image_sha256": "6f27c03f754d5559a5b37db83248dce3d75aa0e9e995c340b826944100eb15f1",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:21:51",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"between L83 and E69\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I visually assessed the width of the gaps between the two routes.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 617,
+  "output_tokens": 64
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.23,
+  "tokens_per_second": 7.78,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "1ac6dc19eb66c915",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.262,
+ "attempts": 1,
+ "error": null
+}

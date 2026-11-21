@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01806",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "d8b486e616639018aefe",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:58:19",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged C66? Compare distances along the floor.\nOptions:\n1) B13\n2) M73\n3) C63",
+  "image_path": "images/s0066_a_full.png",
+  "image_sha256": "2d03ded1b817d0e2a1a3f9e20ba4d0893727088706e5623238dfbbb7ce59b059",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:58:29",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"C63\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The distance between C63 and C66 is 1 meter, while the distance between B13 and C66 is 2 meters.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 586,
+  "output_tokens": 78
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 9.415,
+  "tokens_per_second": 8.28,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "3a2eb0a116052de7",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 9.446,
+ "attempts": 1,
+ "error": null
+}

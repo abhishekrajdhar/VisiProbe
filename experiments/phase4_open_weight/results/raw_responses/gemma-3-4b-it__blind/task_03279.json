@@ -1,0 +1,54 @@
+{
+ "task_id": "task_03279",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "e7cb5d0f95954b86f539",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:43:18",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged T62? Compare distances along the floor.\nOptions:\n1) W19\n2) J49\n3) S77\n4) V02",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:43:23",
+ "status": "ok",
+ "response_text": "{\"answer\": \"W19\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"W19 is the closest object to T62 based on visual proximity in the image.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 359,
+  "output_tokens": 50
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.637,
+  "tokens_per_second": 10.78,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "5abeec1ce362bf6c",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 4.641,
+ "attempts": 1,
+ "error": null
+}

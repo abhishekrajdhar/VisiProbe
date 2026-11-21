@@ -1,0 +1,62 @@
+{
+ "task_id": "task_03693",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "9d148bf12e0a32c8ff7b",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:20:04",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged H35?\nOptions:\n1) barrel\n2) partition screen\n3) cardboard box\n4) plastic crate",
+  "image_path": "images/s0136_a_full.png",
+  "image_sha256": "53a08a3c1218cf20bd063a66bbc221252a7a9839b1dbc34961312b2cf8434758",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:20:12",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"barrel\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The object tagged H35 is a red barrel.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 575,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.589,
+  "tokens_per_second": 7.25,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "45780dc9afde4abc",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 7.62,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,17 @@
+{
+ "recorded_at": "2026-11-21T01:49:54",
+ "purpose": "Analysis and client code as it stood before any result for the second model existed.",
+ "second_model_results_exist": false,
+ "sha256": {
+  "src/visiprobe/evaluation/compare.py": "77d8035304155672c9c8437649f04453f31b078185534785b2e89490cbe0704b",
+  "src/visiprobe/evaluation/clearance.py": "36bf78b3bbe03a2800de2ee4c28a61746e6b4f25c8fb5bee090123e4747ff036",
+  "src/visiprobe/evaluation/compare_report.py": "f2356f8323b8eb549c05e7ab01fddf0e7ff966b1adf6b9c2886821d907832fbc",
+  "src/visiprobe/evaluation/primary.py": "e5adbd1276f184bdc2aad205919152d42a355d2a6a9573a0b87b5fcf3c9b8310",
+  "src/visiprobe/evaluation/providers/gemini_provider.py": "0c9fa4a09a0dbc6224bb5759ae075f4fe5ae23310ec7e0caac6bbbc3d72e0192",
+  "experiments/phase3_cross_model/eval_gemini.yaml": "e365889d0f1612f1fc8584613d8e78d6d1fd01cb0c6f075c70d6d1b0a59e998b",
+  "src/visiprobe/cli.py": "ed93cad1b20c0cff8d119e3bc15c9b7a023393e0b89e51109b4fb72dba4d18f2"
+ },
+ "protocol_v1_sha256": "fe6dd7fd89d33b7c1fe0c3345375ee90870f855ba55ee2c1184bfc8767ee7898",
+ "claude_predictions_sha256": "d5fb504a5f5155404c0ab31d0c0c3c96403be35ad5ffc17f7b16a22c3d8648e8",
+ "claude_blind_predictions_sha256": "1b6e33ea8dbf8e280ec024b10ff60d91a638fa76158fb394d297d8cfba38b4c3"
+}

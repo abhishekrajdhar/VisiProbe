@@ -1,0 +1,62 @@
+{
+ "task_id": "task_01553",
+ "run_id": "gemma-3-4b-it",
+ "cache_key": "23d26ffd304beb8c349a",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T06:55:46",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object J13 to the left of object W74?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0056_v2.png",
+  "image_sha256": "ea0dcaabb314b3b0ff082375fecd5a8bf1c9db4bb4bc4b941d5816ed650fefa7",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T06:55:54",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object J13 is located to the left of object W74.\"\n}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 575,
+  "output_tokens": 59
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.972,
+  "tokens_per_second": 7.4,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "c458ff27cb9e35ba",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 8.008,
+ "attempts": 1,
+ "error": null
+}

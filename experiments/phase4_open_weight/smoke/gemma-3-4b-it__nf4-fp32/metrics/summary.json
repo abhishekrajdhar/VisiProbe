@@ -1,0 +1,317 @@
+{
+ "leaderboard": [
+  {
+   "run_id": "gemma-3-4b-it__nf4-fp32",
+   "model": "google/gemma-3-4b-it",
+   "provider": "hf_local",
+   "kind": "real",
+   "status": "completed",
+   "failures": {},
+   "n_tasks": 60,
+   "strict_overall": 0.4333,
+   "overall_weighted": 0.4252,
+   "reasoning_chance_corrected": 0.1473,
+   "recognition_chance_corrected": 0.8333,
+   "coverage": 1.0,
+   "simulated": false,
+   "blind": false,
+   "n_scored": 60,
+   "n_no_response": 0,
+   "overall": 0.4333,
+   "overall_ci95": [
+    0.2968,
+    0.5763
+   ],
+   "answer_accuracy": 0.5208,
+   "reasoning_accuracy": 0.45,
+   "recognition_control": 0.875,
+   "recognition_minus_reasoning": 0.425,
+   "spatial_reasoning": 0.6,
+   "occlusion_reasoning": 0.2,
+   "physical_reasoning": 0.3,
+   "geometric_reasoning": 0.7,
+   "abstention_precision": 1.0,
+   "abstention_recall": 0.0833,
+   "hallucination_rate": 0.9167,
+   "false_confident_rate": 0.5667,
+   "ece": 0.5364,
+   "aurc": 0.4882,
+   "task_split": "dev",
+   "held_out": false,
+   "subset": "dev_debug_60_seed7"
+  },
+  {
+   "run_id": "gemma-3-4b-it__nf4-fp32__blind",
+   "model": "google/gemma-3-4b-it",
+   "provider": "hf_local",
+   "kind": "real",
+   "status": "completed",
+   "failures": {},
+   "n_tasks": 60,
+   "strict_overall": 0.25,
+   "overall_weighted": 0.2839,
+   "reasoning_chance_corrected": -0.0078,
+   "recognition_chance_corrected": -0.1667,
+   "coverage": 1.0,
+   "simulated": false,
+   "blind": true,
+   "n_scored": 60,
+   "n_no_response": 0,
+   "overall": 0.25,
+   "overall_ci95": [
+    0.1147,
+    0.3966
+   ],
+   "answer_accuracy": 0.3125,
+   "reasoning_accuracy": 0.35,
+   "recognition_control": 0.125,
+   "recognition_minus_reasoning": -0.225,
+   "spatial_reasoning": 0.5,
+   "occlusion_reasoning": 0.0,
+   "physical_reasoning": 0.4,
+   "geometric_reasoning": 0.5,
+   "abstention_precision": null,
+   "abstention_recall": 0.0,
+   "hallucination_rate": 1.0,
+   "false_confident_rate": 0.75,
+   "ece": 0.6508,
+   "aurc": 0.7089,
+   "task_split": "dev",
+   "held_out": false,
+   "subset": "dev_debug_60_seed7"
+  }
+ ],
+ "comparisons": {},
+ "image_vs_blind": {
+  "gemma-3-4b-it__nf4-fp32": {
+   "all_answerable": {
+    "n_common": 48,
+    "accuracy_a": 0.5208,
+    "accuracy_b": 0.3125,
+    "difference_a_minus_b": 0.2083,
+    "difference_ci95_cluster_bootstrap": [
+     0.0612,
+     0.3654
+    ],
+    "only_a_correct": 12,
+    "only_b_correct": 2,
+    "mcnemar_exact_p": 0.01294,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "geometric_reasoning": {
+    "n_common": 10,
+    "accuracy_a": 0.7,
+    "accuracy_b": 0.5,
+    "difference_a_minus_b": 0.2,
+    "difference_ci95_cluster_bootstrap": [
+     0.0,
+     0.5
+    ],
+    "only_a_correct": 2,
+    "only_b_correct": 0,
+    "mcnemar_exact_p": 0.5,
+    "low_n": true,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "occlusion_reasoning": {
+    "n_common": 10,
+    "accuracy_a": 0.2,
+    "accuracy_b": 0.0,
+    "difference_a_minus_b": 0.2,
+    "difference_ci95_cluster_bootstrap": [
+     0.0,
+     0.5
+    ],
+    "only_a_correct": 2,
+    "only_b_correct": 0,
+    "mcnemar_exact_p": 0.5,
+    "low_n": true,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "physical_reasoning": {
+    "n_common": 10,
+    "accuracy_a": 0.3,
+    "accuracy_b": 0.4,
+    "difference_a_minus_b": -0.1,
+    "difference_ci95_cluster_bootstrap": [
+     -0.4444,
+     0.2222
+    ],
+    "only_a_correct": 1,
+    "only_b_correct": 2,
+    "mcnemar_exact_p": 1.0,
+    "low_n": true,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "recognition_control": {
+    "n_common": 8,
+    "accuracy_a": 0.875,
+    "accuracy_b": 0.125,
+    "difference_a_minus_b": 0.75,
+    "difference_ci95_cluster_bootstrap": [
+     0.5,
+     1.0
+    ],
+    "only_a_correct": 6,
+    "only_b_correct": 0,
+    "mcnemar_exact_p": 0.03125,
+    "low_n": true,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "spatial_reasoning": {
+    "n_common": 10,
+    "accuracy_a": 0.6,
+    "accuracy_b": 0.5,
+    "difference_a_minus_b": 0.1,
+    "difference_ci95_cluster_bootstrap": [
+     0.0,
+     0.25
+    ],
+    "only_a_correct": 1,
+    "only_b_correct": 0,
+    "mcnemar_exact_p": 1.0,
+    "low_n": true,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   }
+  }
+ },
+ "not_run": [],
+ "runs": {
+  "gemma-3-4b-it__nf4-fp32": {
+   "run_id": "gemma-3-4b-it__nf4-fp32",
+   "status": "completed",
+   "failures": {},
+   "n_failed": 0,
+   "n_scored": 60,
+   "subset": {
+    "name": "dev_debug_60_seed7",
+    "split": "dev",
+    "size": 60,
+    "seed": 7,
+    "task_ids_sha256": "dfdbccc01017dc7615d54e610792d21352690a075db8d9ded315716577433ffd",
+    "file": "protocol/subsets/dev_debug_60_seed7.json"
+   },
+   "visiprobe_version": "1.2.0",
+   "python": "3.13.16",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "model_versions_reported": [
+    "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+   ],
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "float32",
+    "quantization": {
+     "load_in_4bit": true,
+     "bnb_4bit_quant_type": "nf4",
+     "bnb_4bit_use_double_quant": true,
+     "bnb_4bit_compute_dtype": "float32"
+    },
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "blind": false,
+   "prompt_version": "v1",
+   "prompt_fingerprint": "4a048bd5b1a2",
+   "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+   "dataset": {
+    "root": "dataset_v3",
+    "config_hash": "ee01acc36cef",
+    "dataset_version": "1.0",
+    "protocol": null
+   },
+   "split": "dev",
+   "task_splits": {
+    "dev": 60
+   },
+   "n_tasks": 60,
+   "task_ids_sha256": "dfdbccc01017dc76",
+   "counts": {
+    "cached": 0,
+    "called": 60,
+    "errors": 0
+   },
+   "started": "2026-11-21T06:27:47",
+   "finished": "2026-11-21T06:36:10",
+   "tokens": {
+    "input": 35924,
+    "output": 3839
+   },
+   "rate_limit_rpm": 1000000,
+   "concurrency": 1
+  },
+  "gemma-3-4b-it__nf4-fp32__blind": {
+   "run_id": "gemma-3-4b-it__nf4-fp32__blind",
+   "status": "completed",
+   "failures": {},
+   "n_failed": 0,
+   "n_scored": 60,
+   "subset": {
+    "name": "dev_debug_60_seed7",
+    "split": "dev",
+    "size": 60,
+    "seed": 7,
+    "task_ids_sha256": "dfdbccc01017dc7615d54e610792d21352690a075db8d9ded315716577433ffd",
+    "file": "protocol/subsets/dev_debug_60_seed7.json"
+   },
+   "visiprobe_version": "1.2.0",
+   "python": "3.13.16",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "model_versions_reported": [
+    "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+   ],
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "float32",
+    "quantization": {
+     "load_in_4bit": true,
+     "bnb_4bit_quant_type": "nf4",
+     "bnb_4bit_use_double_quant": true,
+     "bnb_4bit_compute_dtype": "float32"
+    },
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "blind": true,
+   "prompt_version": "v1",
+   "prompt_fingerprint": "4a048bd5b1a2",
+   "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+   "dataset": {
+    "root": "dataset_v3",
+    "config_hash": "ee01acc36cef",
+    "dataset_version": "1.0",
+    "protocol": null
+   },
+   "split": "dev",
+   "task_splits": {
+    "dev": 60
+   },
+   "n_tasks": 60,
+   "task_ids_sha256": "dfdbccc01017dc76",
+   "counts": {
+    "cached": 0,
+    "called": 60,
+    "errors": 0
+   },
+   "started": "2026-11-21T06:36:10",
+   "finished": "2026-11-21T06:41:06",
+   "tokens": {
+    "input": 21944,
+    "output": 3143
+   },
+   "rate_limit_rpm": 1000000,
+   "concurrency": 1
+  }
+ },
+ "contains_real_model_results": true,
+ "real_runs_not_held_out": [
+  "gemma-3-4b-it__nf4-fp32",
+  "gemma-3-4b-it__nf4-fp32__blind"
+ ],
+ "all_simulated": false,
+ "warning": null
+}

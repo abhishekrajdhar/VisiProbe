@@ -1,0 +1,70 @@
+{
+ "task_id": "task_02037",
+ "run_id": "qwen2.5-vl-7b-instruct__nf4-bf16",
+ "cache_key": "3c07c45de082234dad7c",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T20:56:08",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object X44?\nOptions:\n1) blue\n2) purple\n3) red\n4) yellow",
+  "image_path": "images/s0074_v0.png",
+  "image_sha256": "cd33eb53e8d0ad26d1cfd13c0a6ff32941c214a9dded627bd6c2ebac98316094",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T20:56:24",
+ "status": "ok",
+ "response_text": "{\"answer\": \"blue\", \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The object X44 is clearly blue in color.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1193,
+  "output_tokens": 38
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 15.635,
+  "tokens_per_second": 2.43,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "c46f0a1d949158dd",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 15.675,
+ "attempts": 1,
+ "error": null
+}

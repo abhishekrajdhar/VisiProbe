@@ -1,0 +1,35 @@
+{
+ "task_id": "probe_0001",
+ "run_id": "gemini-4-carbon",
+ "cache_key": "d23005d6dd6b8468bee7",
+ "provider": "gemini",
+ "started_at": "2026-11-21T01:31:51",
+ "model": "gemini-4-carbon",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which tag is on the red rectangle?\nOptions:\n1) A46\n2) M68\n3) V38\n4) R27",
+  "image_path": "images/probe.png",
+  "image_sha256": "2f134993cf6ce8a8f507f199d16dc1fa412536889cbfd6e81d4480d0eba3eb28",
+  "params": {
+   "api": "generate_content",
+   "generation_config": {
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingLevel": "MEDIUM"
+    }
+   }
+  }
+ },
+ "timestamp": "2026-11-21T01:32:33",
+ "status": "error",
+ "response_text": null,
+ "model_version": null,
+ "usage": {},
+ "finish_reason": null,
+ "provider_meta": {},
+ "latency_s": 0.621,
+ "attempts": 5,
+ "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-4-carbon, description: Generate content requests per day limit exceeded on Free T"
+}

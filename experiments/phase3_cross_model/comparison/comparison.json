@@ -1,0 +1,65 @@
+{
+ "a": {
+  "label": "claude-opus-5-5",
+  "run_id": "claude-opus-5-5",
+  "results_root": "results_real",
+  "model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "model_versions_reported": [
+   "claude-opus-5-5"
+  ],
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  },
+  "status": "completed",
+  "n_tasks": 300,
+  "n_scored": 300,
+  "n_failed": 0,
+  "failures": {},
+  "unparsed_replies": 1
+ },
+ "b": {
+  "label": "gemini-4-carbon",
+  "run_id": "gemini-4-carbon",
+  "results_root": "experiments/phase3_cross_model/gemini",
+  "model": null,
+  "provider": null,
+  "model_versions_reported": null,
+  "params": null,
+  "status": null,
+  "n_tasks": 0,
+  "n_scored": 0,
+  "n_failed": 0,
+  "failures": {},
+  "unparsed_replies": 0
+ },
+ "plan": {
+  "primary": "paired difference in overall accuracy (correct answer, or abstention when the evidence is not in the image) on the tasks both models were scored on; 95% interval from resampling base scenes; two-sided sign-flip permutation test over base scenes",
+  "decision_rule": "a model is called better only if the 95% clustered interval of the difference excludes zero; otherwise the result is reported as 'no difference detected at this sample size'",
+  "secondary": [
+   "the same paired analysis for each capability, the recognition control, the pooled reasoning tasks and abstention on unobservable tasks; permutation p-values adjusted with Holm's method across this family",
+   "difference between the two models' recognition-versus-reasoning gaps (chance-corrected)",
+   "image versus image-withheld, per model, and the difference between the two image benefits"
+  ],
+  "exploratory": [
+   "task-level agreement and the list of discordant tasks",
+   "per-template and per-difficulty tables",
+   "geometric clearance analysis (evaluation/clearance.py)"
+  ],
+  "failures": "a task enters a paired analysis only if both models returned a scorable reply; failed, refused and truncated calls are counted per model, and a strict analysis that counts them as wrong is reported next to it"
+ },
+ "bootstrap_samples": 2000,
+ "permutations": 20000,
+ "status": "not_comparable",
+ "reason": "no predictions for: gemini-4-carbon",
+ "context": {
+  "commands": [
+   "visiprobe compare --config configs/v3.yaml --a results_real --run-a claude-opus-5-5 --b experiments/phase3_cross_model/gemini --run-b gemini-4-carbon --b-check experiments/phase3_cross_model/gemini_dev/provider_checks.json --out experiments/phase3_cross_model/comparison"
+  ],
+  "b_check_file": "experiments/phase3_cross_model/gemini_dev/provider_checks.json",
+  "b_not_run_reason": "The provider check for `gemini-4-carbon` did not pass (2026-11-21T01:35:06): HTTP 429 quota (no_quota): this project has no quota for gemini-4-carbon on its current tier (limit 0). Full record: `experiments/phase3_cross_model/gemini_dev/provider_checks.json`."
+ },
+ "generated": "2026-11-21T01:45:25"
+}

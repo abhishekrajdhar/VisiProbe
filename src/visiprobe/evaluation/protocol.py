@@ -27,7 +27,7 @@ _PKG = Path(__file__).resolve().parent
 CODE_FILES = ("prompts.py", "parsing.py", "runner.py", "metrics.py", "failures.py", "subsets.py", "providers/base.py")
 _PROVIDER_FILES = {"anthropic": "providers/anthropic_provider.py", "openai": "providers/openai_provider.py",
                    "openai_compatible": "providers/openai_provider.py", "gemini": "providers/gemini_provider.py",
-                   "mock": "providers/mock.py"}
+                   "mock": "providers/mock.py", "hf_local": "providers/hf_local_provider.py"}
 ANALYSIS_PLAN = {
     "primary": "per model: accuracy on the recognition control minus accuracy on the four reasoning capabilities, "
                "both corrected for chance, answerable tasks only, 95% bootstrap interval clustered by base scene",

@@ -1,0 +1,52 @@
+{
+ "run_id": "gemini-4-carbon__invalid_model_probe",
+ "status": "failed",
+ "failures": {
+  "api_error": 1
+ },
+ "n_failed": 1,
+ "n_scored": 0,
+ "subset": {
+  "name": "all tasks of the split",
+  "file": null
+ },
+ "visiprobe_version": "1.1.0",
+ "python": "3.11.14",
+ "provider": "gemini",
+ "model": "visiprobe-nonexistent-model-000",
+ "model_versions_reported": [],
+ "params": {
+  "api": "generate_content",
+  "generation_config": {
+   "maxOutputTokens": 16000,
+   "thinkingConfig": {
+    "thinkingLevel": "MEDIUM"
+   }
+  }
+ },
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "prompt_fingerprint": "4a048bd5b1a2",
+ "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+ "dataset": {},
+ "split": "probe",
+ "task_splits": {
+  "probe": 1
+ },
+ "n_tasks": 1,
+ "task_ids_sha256": "deebb87490a86d3c",
+ "counts": {
+  "cached": 0,
+  "called": 1,
+  "errors": 1
+ },
+ "started": "2026-11-21T01:35:07",
+ "finished": "2026-11-21T01:35:07",
+ "tokens": {
+  "input": 0,
+  "output": 0
+ },
+ "rate_limit_rpm": 10,
+ "concurrency": 1
+}

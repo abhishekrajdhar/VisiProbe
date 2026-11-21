@@ -1,0 +1,54 @@
+{
+ "task_id": "task_01234",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "8e5a59ab0144af942a2f",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:30:03",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged R50? Compare distances along the floor.\nOptions:\n1) M63\n2) V22\n3) Z23\n4) T70",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:30:08",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"M63\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"M63 is the closest object to R50 based on visual proximity in the image.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 359,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.033,
+  "tokens_per_second": 10.93,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "51a6c9ee4d52fb3e",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 5.038,
+ "attempts": 1,
+ "error": null
+}

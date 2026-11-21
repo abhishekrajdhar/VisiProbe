@@ -1,0 +1,70 @@
+{
+ "task_id": "task_00701",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "d9f2b1a0d1daddead508",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T21:36:49",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object R69 and object D07, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "image_path": "images/s0025_v0.png",
+  "image_sha256": "27ca4446413a48d13df4647168cda5e02d820e24ca0c7e50d51c57f325a592d6",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T21:37:08",
+ "status": "ok",
+ "response_text": "{\"answer\": \"between 1 m and 2 m\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The distance between the nearest edges of R69 and D07 spans approximately two grid lines.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1250,
+  "output_tokens": 56
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 19.026,
+  "tokens_per_second": 2.94,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "6a9442326fb704fd",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 19.066,
+ "attempts": 1,
+ "error": null
+}

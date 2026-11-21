@@ -1,0 +1,70 @@
+{
+ "task_id": "task_03330",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "12814960625fdb03af37",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T22:34:54",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object S22?\nOptions:\n1) blue\n2) purple\n3) white\n4) red",
+  "image_path": "images/s0122_a_part.png",
+  "image_sha256": "369398a02cdb6910512db832830603be4b38f5a6b10cf534bf2258ad1ef62692",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T22:35:12",
+ "status": "ok",
+ "response_text": "{\"answer\": 3, \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The main color of object S22 is white, as indicated by the white tag with black text.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1193,
+  "output_tokens": 50
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 17.874,
+  "tokens_per_second": 2.8,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "f44d30b94e69f137",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 17.915,
+ "attempts": 1,
+ "error": null
+}

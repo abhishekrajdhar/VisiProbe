@@ -525,3 +525,87 @@ def test_development_runs_are_labelled_as_not_held_out(tmp_path):
     man = R.run_model(spec, held_out, tmp_path / "ds", ecfg, progress=lambda *_: None)
     row = M.summarize(Path(ecfg["results_root"]), ecfg)["summary"]["leaderboard"][0]
     assert man["split"] == "test" and row["task_split"] == "test" and row["held_out"] is True
+
+
+# ---------------------------------------------------------------- Gemini quota handling (bodies as the live service sent them, 2026-11-21)
+def _quota_body(ids, zero=False, delay="30s", model="gm"):
+    lines = "".join(f"\n* Quota exceeded for metric: generativelanguage.googleapis.com/x, limit: {0 if zero else 50}, model: {model}, description: d." for _ in ids)
+    return {"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message": "You exceeded your current quota." + lines + f"\nPlease retry in {delay}.",
+                      "details": [{"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [{"quotaId": i, "description": "limit exceeded"} for i in ids]},
+                                  {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delay}]}}
+
+
+def _gemini_ok():
+    return {"modelVersion": "gm-001", "candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": ANSWER}]}}],
+            "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5}}
+
+
+def test_gemini_quota_errors_are_classified():
+    from visiprobe.evaluation.providers.gemini_provider import classify_quota_error
+    free = _quota_body(["GenerateRequestsPerDayPerProjectPerModel-FreeTier", "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"], zero=True, delay="42996s")
+    assert classify_quota_error(free)["kind"] == "no_quota" and classify_quota_error(free)["retry_delay_s"] == 42996.0
+    assert classify_quota_error(_quota_body(["GenerateRequestsPerDayPerProjectPerModel-FreeTier"]))["kind"] == "daily"
+    assert classify_quota_error(_quota_body(["GenerateRequestsPerMinutePerProjectPerModel-FreeTier"], delay="7.5s")) | {} == \
+        classify_quota_error(_quota_body(["GenerateRequestsPerMinutePerProjectPerModel-FreeTier"], delay="7.5s"))
+    assert classify_quota_error(_quota_body(["GenerateRequestsPerMinutePerProjectPerModel-FreeTier"], delay="7.5s"))["kind"] == "per_minute"
+    assert classify_quota_error({"error": {"message": "limit: 05 something"}})["kind"] == "unknown"
+    assert classify_quota_error({})["kind"] == "unknown"
+
+
+def test_gemini_zero_quota_stops_cleanly_without_retries_or_substitution(api, tmp_path, monkeypatch):
+    """A model the tier cannot call: one request, no retries, the rest are refused locally and every task is reported."""
+    from visiprobe.evaluation.providers import gemini_provider as G
+    G.reset_quota_state()
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    api.plan[":generateContent"] = [(429, _quota_body(["GenerateRequestsPerDayPerProjectPerModel-FreeTier"], zero=True, delay="42996s"), {})]
+    tasks, ecfg = _tasks(tmp_path, 4), _ecfg(tmp_path)
+    spec = ModelSpec("g", "gemini", "gm", {}, rpm=100000, concurrency=1, base_url=api.url)
+    man = R.run_model(spec, tasks, tmp_path / "ds", ecfg, progress=lambda *_: None)
+    sent = [r for r in api.requests if ":generateContent" in r["path"]]
+    assert len(sent) == 1 and sent[0]["path"] == "/models/gm:generateContent"         # no retries, and no other model was tried
+    assert man["status"] == "failed" and man["n_failed"] == 4 and man["failures"] == {"api_error": 4}
+    preds = R.load_predictions(Path(ecfg["results_root"]))["g"]
+    assert [p["outcome"] for p in preds] == ["no_response"] * 4 and all("quota" in p["error"] or "not sent" in p["error"] for p in preds)
+    log = [json.loads(line) for line in (Path(ecfg["results_root"]) / "logs" / "api_failures.jsonl").read_text().splitlines()]
+    assert len(log) == 4 and not any(e["retryable"] for e in log)                     # every task leaves a failure record
+    assert get_provider(spec).quota_stop_reason().startswith("this project has no quota")
+    G.reset_quota_state()
+
+
+def test_gemini_daily_quota_stops_and_a_later_run_resumes(api, tmp_path, monkeypatch):
+    from visiprobe.evaluation.providers import gemini_provider as G
+    G.reset_quota_state()
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    daily = _quota_body(["GenerateRequestsPerDayPerProjectPerModel-FreeTier"], delay="3600s")
+    api.plan[":generateContent"] = [(200, _gemini_ok(), {}), (200, _gemini_ok(), {}), (429, daily, {})]
+    tasks, ecfg = _tasks(tmp_path, 5), _ecfg(tmp_path)
+    spec = ModelSpec("g", "gemini", "gm", {}, rpm=100000, concurrency=1, base_url=api.url)
+    first = R.run_model(spec, tasks, tmp_path / "ds", ecfg, progress=lambda *_: None)
+    assert first["status"] == "incomplete" and first["n_scored"] == 2 and first["n_failed"] == 3
+    assert len([r for r in api.requests if ":generateContent" in r["path"]]) == 3     # two answers, one refusal, then nothing sent
+    # the next day: the quota is back, only the three missing tasks are requested
+    G.reset_quota_state()
+    api.plan[":generateContent"] = [(200, _gemini_ok(), {})]
+    before = len(api.requests)
+    second = R.run_model(spec, tasks, tmp_path / "ds", ecfg, progress=lambda *_: None)
+    assert second["status"] == "completed" and second["counts"] == {"cached": 2, "called": 3, "errors": 0}
+    assert len(api.requests) - before == 3
+    G.reset_quota_state()
+
+
+def test_gemini_per_minute_limit_is_retried_after_the_requested_delay(api, tmp_path, monkeypatch):
+    from visiprobe.evaluation.providers import gemini_provider as G
+    G.reset_quota_state()
+    monkeypatch.setenv("GEMINI_API_KEY", "g-key")
+    api.plan[":generateContent"] = [(429, _quota_body(["GenerateRequestsPerMinutePerProjectPerModel-FreeTier"], delay="0.05s"), {}), (200, _gemini_ok(), {})]
+    spec = ModelSpec("g", "gemini", "gm", {}, base_url=api.url)
+    with pytest.raises(ProviderError) as err:
+        get_provider(spec).generate("s", "p", None)
+    assert err.value.retryable and err.value.retry_after == pytest.approx(1.05) and get_provider(spec).quota_stop_reason() is None
+    assert get_provider(spec).generate("s", "p", None).text == ANSWER
+    # an abnormal stop without an answer is a failed call, not a wrong answer
+    api.plan[":generateContent"] = [(200, {"candidates": [{"finishReason": "MALFORMED_RESPONSE", "content": {"parts": []}}]}, {})]
+    with pytest.raises(ProviderError):
+        get_provider(spec).generate("s", "p", None)
+    api.plan[":generateContent"] = [(200, {"candidates": [{"finishReason": "CONTINUATION", "content": {"parts": [{"text": "{"}]}}]}, {})]
+    assert get_provider(spec).generate("s", "p", None).status == "truncated"

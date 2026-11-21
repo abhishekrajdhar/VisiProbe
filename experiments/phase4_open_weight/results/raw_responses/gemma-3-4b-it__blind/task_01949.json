@@ -1,0 +1,54 @@
+{
+ "task_id": "task_01949",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "3215d8a60c0f59dbc718",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:34:05",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Exactly one of the listed objects is partially hidden behind another object. Which one?\nOptions:\n1) E75\n2) W98\n3) Y18\n4) S84",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:34:10",
+ "status": "ok",
+ "response_text": "{\"answer\": \"E75\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"E75 is positioned to the left of W98, and appears to be partially obscured by W98.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 353,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.137,
+  "tokens_per_second": 10.71,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "beb83032c67cbccd",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 5.142,
+ "attempts": 1,
+ "error": null
+}

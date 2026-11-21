@@ -1,0 +1,70 @@
+{
+ "task_id": "task_01823",
+ "run_id": "qwen2.5-vl-7b-instruct",
+ "cache_key": "1c6790a135dcc24b9668",
+ "provider": "hf_local",
+ "started_at": "2026-11-20T21:57:52",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object P01?\nOptions:\n1) red\n2) green\n3) white\n4) purple",
+  "image_path": "images/s0066_v1.png",
+  "image_sha256": "1ef05dfcd5194ce08956d561b9398d0cc1504c9baf017691667226fd2e91a1fb",
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-20T21:58:09",
+ "status": "ok",
+ "response_text": "{\"answer\": 1, \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The main color of object P01 is red as indicated by the tag.\"}",
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "usage": {
+  "input_tokens": 1193,
+  "output_tokens": 45
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 17.251,
+  "tokens_per_second": 2.61,
+  "peak_vram_mb": 7512,
+  "peak_vram_reserved_mb": 7620,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "2d01ae7b572e4477",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 17.286,
+ "attempts": 1,
+ "error": null
+}

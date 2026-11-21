@@ -1,0 +1,54 @@
+{
+ "task_id": "task_01737",
+ "run_id": "gemma-3-4b-it__blind",
+ "cache_key": "7fa2c0bd2719ef787631",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T07:32:56",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects Z92 and E96 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T07:33:01",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Objects Z92 and E96 are close together and appear to overlap slightly.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 335,
+  "output_tokens": 46
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.539,
+  "tokens_per_second": 10.13,
+  "peak_vram_mb": 4776,
+  "peak_vram_reserved_mb": 4882,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "86ecf027f9a4dfe4",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "latency_s": 4.544,
+ "attempts": 1,
+ "error": null
+}
