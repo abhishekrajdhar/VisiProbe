@@ -191,3 +191,32 @@ def test_evaluate_checks_then_runs_both_conditions_in_one_process(fake, tmp_path
     preds = R.load_predictions(tmp_path / "res")
     assert set(preds) == {"open-model", "open-model__blind"} and len(preds["open-model"]) == len(tasks)
     assert len(H._BACKENDS) == 1                                          # one loaded model served the check and both runs
+
+
+def test_cuda_is_initialised_before_a_local_model_is_touched(monkeypatch):
+    """Regression for the defect that stopped the unquantized Gemma settings: the registry initialises CUDA first."""
+    import sys
+    import types
+
+    from visiprobe.evaluation import providers as P
+    calls = []
+    fake = types.ModuleType("torch")
+    fake.cuda = types.SimpleNamespace(is_available=lambda: True, init=lambda: calls.append("init"))
+    monkeypatch.setitem(sys.modules, "torch", fake)
+    P.get_provider(_spec())                                  # unquantized: nothing else would have initialised CUDA
+    assert calls == ["init"]
+    P.get_provider(ModelSpec("m", "mock", "simulated/oracle", {"profile": "oracle"}))
+    assert calls == ["init"]                                 # only for local inference
+    fake.cuda = types.SimpleNamespace(is_available=lambda: False, init=lambda: calls.append("init"))
+    assert P.initialise_cuda() is False and calls == ["init"]            # no GPU: nothing to initialise, no error
+    monkeypatch.delitem(sys.modules, "torch")
+    assert P.initialise_cuda() is False                                  # torch absent: no error either
+
+
+def test_older_protocols_do_not_pin_the_registry_and_new_ones_do(tmp_path):
+    for name in ("eval_protocol_v1.json", "eval_protocol_v3_open_weight.json", "eval_protocol_v4_gemma-3-4b-it.json"):
+        path = Path("protocol") / name
+        if path.exists():
+            assert "providers/__init__.py" not in json.loads(path.read_text())["code"]
+            assert proto.code_drift(path) == []              # and none of the files they do pin has changed
+    assert "providers/__init__.py" in proto.code_hashes([_spec()])

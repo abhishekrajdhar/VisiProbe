@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02900",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "a5951c3f9ca47d22dbea",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:17:59",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object A11 to the left of object A44?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:18:04",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Object A11 is to the left of object A44 based on their positions in the image.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 342,
+  "output_tokens": 50
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.312,
+  "tokens_per_second": 11.59,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "b8be8ec1b371bca0",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.317,
+ "attempts": 1,
+ "error": null
+}

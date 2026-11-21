@@ -185,3 +185,51 @@ under a new protocol file and has not been run.
 - The two open-weight models were also compared with each other, outside the reference-based report: Qwen minus Gemma
   overall +20.3 points [+12.4, +28.2]; on the pooled reasoning tasks +3.5 [-6.8, +13.6], not distinguishable. Both are
   close to guessing on reasoning; the overall difference comes from abstention and recognition.
+
+## 9. Follow-up: Gemma without quantization
+
+The user asked for the loader defect to be fixed and an unquantized Gemma run to be prepared. Fixed before launch:
+
+1. **The fix lives outside every pinned file.** `providers/__init__.py` now initialises CUDA before the local-inference
+   provider is created (`initialise_cuda`). `providers/hf_local_provider.py`, pinned by protocols v3 and v4, is
+   byte-identical. For quantized models nothing changes: CUDA was being initialised anyway. VisiProbe 1.2.1.
+2. **Protocols frozen from now on also pin the registry file**, since it now carries behaviour. Protocols v1, v3 and v4
+   do not list it and are unaffected; the comparison code only compares files that both protocols pin.
+3. **Its own family and file**: `smoke_candidates_gemma_unquantized.yaml` lists only bfloat16 and float16, as family
+   `gemma-3-4b-it-unquantized`, in the order and under the functional rule fixed before any open-weight run. There is
+   no 4-bit fallback in that file: if neither setting is accepted, nothing is evaluated and that is the result. The
+   4-bit run (`gemma-3-4b-it`, protocol v4) stays as it is; the two will sit side by side under different names.
+4. **Checked on the GPU before any model is loaded**: the notebook now runs the failing call once without the fix and
+   once after the registry has initialised CUDA, and records both outcomes. It also records why a secret could not be
+   read, if it could not.
+5. **Same one-session procedure as before** (stage `auto`, protocol tag `v5`): development checks, freeze inside the
+   session, then the identical 300 held-out tasks with and without the image.
+
+| # | Time | Step | Result | Evidence |
+|---|---|---|---|---|
+| 21 | 14:05 | Fix and tests | 136 tests pass, among them a regression test for the initialisation order; files pinned by protocols v1, v3 and v4 unchanged. | `tests/test_local_inference.py` |
+| 22 | 14:08 | Source uploaded, notebook pushed (kernel version 5) | Archive checked: version 1.2.1, fix present, pinned files byte-identical, no token-like or key-like string. The push starts a run without the token, which can only reach the hardware diagnostics. | console |
+| 23 | 14:09 to 14:29 | Check run without the token | Queued about 20 minutes and never executed; cancelled by the account owner so that it would not compete with the real run. Nothing was learned from it. | Kaggle |
+| 24 | 14:30 to 15:55 | Unquantized Gemma run, started from the Kaggle editor by the account owner | Tesla T4, VisiProbe 1.2.1, same library versions, token visible. **On-GPU check: the peak-memory reset fails before CUDA is initialised ("Invalid device argument") and works after the registry initialised it**: the defect reproduced and the fix confirmed on the hardware. First candidate (bfloat16, no quantization) accepted: 4,300,079,472 parameters, all bfloat16, all on `cuda:0`, no quantized layer; 8,202 MB after loading, 10,646 MB peak; probe image read; 60 of 60 development replies parsed; median 8.6 s. Protocol frozen in the session at 09:16:59 UTC (`protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json`, sha256 `1ee44466ad8e2f0e`). **300 of 300 held-out tasks with the image and 300 of 300 with it withheld; 0 failed, 0 truncated; 1 reply the parser could not match to an option.** 84 minutes. | `smoke/gemma_unquantized_run_summary.json`, `results/runs/gemma-3-4b-it-unquantized*.json` |
+| 25 | 15:57 | Verification and merge | Same 300 task ids, prompt fingerprint, question text and image bytes as Claude's in all 300 requests; no image in the 300 image-withheld requests. Protocol v5 equals v1 on dataset, prompt, scoring and task ids; every file it shares with v4 has the same hash; it additionally pins `providers/__init__.py`, whose hash equals the local file. The 1,220 existing Qwen and 4-bit Gemma prediction, run and raw files are byte-identical before and after the merge. | console |
+| 26 | 16:00 | Reports | Metrics recomputed for every run in `results/`; per-model report regenerated (three open-weight runs; all three protocols "identical to the frozen hashes"); cross-model comparison with four systems; unquantized against 4-bit Gemma in `gemma_quantization/`. | `results/report/`, `comparison/`, `gemma_quantization/` |
+
+## 10. What the unquantized run settles, and corrections to earlier entries
+
+- **The open question of section 7 is answered.** Unquantized Gemma scored 116 of 300 against 101 of 300 for the 4-bit
+  run on the same tasks: +5.0 points, interval [+1.1, +8.9], scene-level permutation p 0.026. Most of it is occlusion
+  (+24.0 points, Holm-adjusted p 0.052). Recognition, spatial, physical and geometric results are not
+  distinguishable. The two runs also differ in compute precision (float32 against bfloat16).
+- **Nothing qualitative changed.** Recognition 25 of 40 against 24, reasoning near the guessing level, 1 abstention in
+  60 against 0, a gain of about 6 points from the image in both. The tag-legibility limit comes from the 896 x 896,
+  256-token preprocessing, not from quantization.
+- **float16 remains untested** for Gemma; the rule kept the first setting that worked.
+- **Correction to row 20.** It said the per-model report had been regenerated "for both open-weight models". The
+  failure galleries were, but the `report` command does not recompute metrics, so that report's tables covered Qwen
+  only until row 26. The cross-model report was not affected: it reads predictions directly. Qwen's metrics recomputed
+  locally are identical to the ones computed on Kaggle.
+- **A secret added in the Kaggle editor is not visible to a run pushed from the command line**, and such a run can sit
+  in the queue while the account's GPU is otherwise free. Runs of gated models have to be started in the editor.
+- Analysis code added after open-weight results existed, all in files no protocol pins: the table of answers given per
+  passability question type (labelled as added after the results were seen), the image-withheld abstention table,
+  and report layout. No statistic, flag or decision rule was changed.

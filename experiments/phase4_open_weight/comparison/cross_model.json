@@ -349,6 +349,134 @@
      "output": 15904
     }
    }
+  },
+  {
+   "label": "gemma-3-4b-it-unquantized",
+   "status": "completed",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "model_versions_reported": [
+    "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+   ],
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "bfloat16",
+    "max_new_tokens": 512
+   },
+   "prompt_version": "v1",
+   "prompt_fingerprint": "4a048bd5b1a2",
+   "task_ids_sha256": "e63e4133fe249880",
+   "split": "test",
+   "n_tasks": 300,
+   "n_scored": 300,
+   "n_failed": 0,
+   "failures": {},
+   "tokens": {
+    "input": 178484,
+    "output": 17453
+   },
+   "started": "2026-11-21T09:17:23",
+   "finished": "2026-11-21T10:01:48",
+   "visiprobe_version": "1.2.1",
+   "python": "3.13.16",
+   "results_root": "experiments/phase4_open_weight/results",
+   "run_id": "gemma-3-4b-it-unquantized",
+   "protocol_file": "protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json",
+   "protocol_sha256": "1ee44466ad8e2f0e5532d060e8d3c1e2d19c33344152d7c768a3b56d79ee120d",
+   "protocol_frozen_at": "2026-11-21T09:16:59",
+   "provider_check": {
+    "passed": true,
+    "checked_at": "2026-11-21T09:17:04",
+    "failed_steps": []
+   },
+   "model_details": {
+    "repo_id": "google/gemma-3-4b-it",
+    "commit_sha": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "gated": "manual",
+    "license": "gemma",
+    "license_name": null,
+    "model_class": "Gemma3ForConditionalGeneration",
+    "processor_class": "Gemma3Processor",
+    "dtype_requested": "bfloat16",
+    "quantization": null,
+    "quantized_linear_layers": 0,
+    "parameters": 4300079472,
+    "parameter_dtypes": {
+     "bfloat16": 4300079472
+    },
+    "all_parameters_on_gpu": true,
+    "gpu_name": "Tesla T4",
+    "load_seconds": 8.5,
+    "vram_after_load_mb": 8202,
+    "image_preprocessing": {
+     "image_processor_type": "Gemma3ImageProcessor",
+     "size": {
+      "height": 896,
+      "width": 896
+     },
+     "do_resize": true,
+     "resample": 2,
+     "do_rescale": true,
+     "rescale_factor": 0.00392156862745098,
+     "do_normalize": true,
+     "image_mean": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "image_std": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "do_convert_rgb": null,
+     "image_seq_length": 256
+    },
+    "processor_call_arguments": {},
+    "chat_template_sha256": "7de1c58e208eda46",
+    "generation": {
+     "do_sample": false,
+     "num_beams": 1,
+     "max_new_tokens": 512,
+     "checkpoint_defaults_still_in_effect": {
+      "repetition_penalty": null,
+      "eos_token_id": [
+       1,
+       106
+      ],
+      "pad_token_id": 0,
+      "bos_token_id": 2
+     }
+    },
+    "versions": {
+     "torch": "2.11.0+cu130",
+     "transformers": "5.20.2",
+     "accelerate": "1.15.0",
+     "bitsandbytes": "0.50.2",
+     "huggingface_hub": "1.33.0",
+     "tokenizers": "0.23.3",
+     "PIL": "13.0.0"
+    }
+   },
+   "local_inference": {
+    "median_seconds_per_request": 8.76,
+    "p90_seconds": 9.68,
+    "total_generation_minutes": 44.2,
+    "peak_vram_mb": 10646
+   },
+   "has_results": true,
+   "image_withheld": {
+    "status": "completed",
+    "n_tasks": 300,
+    "n_scored": 300,
+    "n_failed": 0,
+    "failures": {},
+    "tokens": {
+     "input": 108584,
+     "output": 16064
+    }
+   }
   }
  ],
  "summary": [
@@ -854,6 +982,178 @@
     "ci95": [
      0.3003,
      0.4208
+    ],
+    "low_n": false
+   },
+   "image_withheld_abstained_on_unobservable": {
+    "n": 60,
+    "k": 0,
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0602
+    ],
+    "low_n": false
+   }
+  },
+  {
+   "label": "gemma-3-4b-it-unquantized",
+   "n_tasks": 300,
+   "n_scored": 300,
+   "n_failed": 0,
+   "complete": true,
+   "overall": {
+    "n": 300,
+    "k": 116,
+    "value": 0.3867,
+    "ci95": [
+     0.3333,
+     0.4429
+    ],
+    "low_n": false
+   },
+   "answerable": {
+    "n": 240,
+    "k": 115,
+    "value": 0.4792,
+    "ci95": [
+     0.4168,
+     0.5422
+    ],
+    "low_n": false
+   },
+   "recognition": {
+    "n": 40,
+    "k": 25,
+    "value": 0.625,
+    "ci95": [
+     0.4703,
+     0.7578
+    ],
+    "low_n": false
+   },
+   "reasoning": {
+    "n": 200,
+    "k": 90,
+    "value": 0.45,
+    "ci95": [
+     0.3826,
+     0.5192
+    ],
+    "low_n": false
+   },
+   "spatial_reasoning": {
+    "n": 50,
+    "k": 28,
+    "value": 0.56,
+    "ci95": [
+     0.4231,
+     0.6884
+    ],
+    "low_n": false
+   },
+   "occlusion_reasoning": {
+    "n": 50,
+    "k": 19,
+    "value": 0.38,
+    "ci95": [
+     0.2586,
+     0.5185
+    ],
+    "low_n": false
+   },
+   "physical_reasoning": {
+    "n": 50,
+    "k": 16,
+    "value": 0.32,
+    "ci95": [
+     0.2076,
+     0.4581
+    ],
+    "low_n": false
+   },
+   "geometric_reasoning": {
+    "n": 50,
+    "k": 27,
+    "value": 0.54,
+    "ci95": [
+     0.404,
+     0.6703
+    ],
+    "low_n": false
+   },
+   "correct_abstention": {
+    "n": 60,
+    "k": 1,
+    "value": 0.0167,
+    "ci95": [
+     0.0029,
+     0.0886
+    ],
+    "low_n": false
+   },
+   "abstained_on_answerable": {
+    "n": 240,
+    "k": 0,
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0158
+    ],
+    "low_n": false
+   },
+   "false_confident": {
+    "n": 300,
+    "k": 183,
+    "value": 0.61,
+    "ci95": [
+     0.5537,
+     0.6635
+    ],
+    "low_n": false,
+    "definition": "wrong answers given with stated confidence >= 0.8; lower is better"
+   },
+   "confidence_reported": {
+    "n": 300,
+    "k": 300,
+    "value": 1.0,
+    "ci95": [
+     0.9874,
+     1.0
+    ],
+    "low_n": false
+   },
+   "unreadable_replies": 1,
+   "truncated_replies": 0,
+   "image_withheld_answerable": {
+    "n": 240,
+    "k": 99,
+    "value": 0.4125,
+    "ci95": [
+     0.3521,
+     0.4757
+    ],
+    "low_n": false
+   },
+   "image_withheld_n_scored": 300,
+   "image_withheld_n_tasks": 300,
+   "image_withheld_abstained_on_answerable": {
+    "n": 240,
+    "k": 1,
+    "value": 0.0042,
+    "ci95": [
+     0.0007,
+     0.0232
+    ],
+    "low_n": false
+   },
+   "image_withheld_accuracy_when_answering": {
+    "n": 239,
+    "k": 99,
+    "value": 0.4142,
+    "ci95": [
+     0.3536,
+     0.4776
     ],
     "low_n": false
    },
@@ -6544,14 +6844,3028 @@
    },
    "n_tasks_reference": 300,
    "n_tasks_model": 300
+  },
+  "gemma-3-4b-it-unquantized": {
+   "a": {
+    "label": "claude-opus-5-5",
+    "run_id": "claude-opus-5-5",
+    "results_root": "results_real",
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "model_versions_reported": [
+     "claude-opus-5-5"
+    ],
+    "params": {
+     "max_tokens": 16000,
+     "effort": "medium",
+     "refusal_fallback": false
+    },
+    "status": "completed",
+    "n_tasks": 300,
+    "n_scored": 300,
+    "n_failed": 0,
+    "failures": {},
+    "unparsed_replies": 1
+   },
+   "b": {
+    "label": "gemma-3-4b-it-unquantized",
+    "run_id": "gemma-3-4b-it-unquantized",
+    "results_root": "experiments/phase4_open_weight/results",
+    "model": "google/gemma-3-4b-it",
+    "provider": "hf_local",
+    "model_versions_reported": [
+     "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+    ],
+    "params": {
+     "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+     "model_class": "Gemma3ForConditionalGeneration",
+     "dtype": "bfloat16",
+     "max_new_tokens": 512
+    },
+    "status": "completed",
+    "n_tasks": 300,
+    "n_scored": 300,
+    "n_failed": 0,
+    "failures": {},
+    "unparsed_replies": 1
+   },
+   "plan": {
+    "primary": "paired difference in overall accuracy (correct answer, or abstention when the evidence is not in the image) on the tasks both models were scored on; 95% interval from resampling base scenes; two-sided sign-flip permutation test over base scenes",
+    "decision_rule": "a model is called better only if the 95% clustered interval of the difference excludes zero; otherwise the result is reported as 'no difference detected at this sample size'",
+    "secondary": [
+     "the same paired analysis for each capability, the recognition control, the pooled reasoning tasks and abstention on unobservable tasks; permutation p-values adjusted with Holm's method across this family",
+     "difference between the two models' recognition-versus-reasoning gaps (chance-corrected)",
+     "image versus image-withheld, per model, and the difference between the two image benefits"
+    ],
+    "exploratory": [
+     "task-level agreement and the list of discordant tasks",
+     "per-template and per-difficulty tables",
+     "geometric clearance analysis (evaluation/clearance.py)"
+    ],
+    "failures": "a task enters a paired analysis only if both models returned a scorable reply; failed, refused and truncated calls are counted per model, and a strict analysis that counts them as wrong is reported next to it"
+   },
+   "bootstrap_samples": 2000,
+   "permutations": 20000,
+   "comparability": {
+    "comparable": true,
+    "problems": [],
+    "n_tasks_a": 300,
+    "n_tasks_b": 300,
+    "n_common": 300,
+    "same_task_ids": true,
+    "task_ids_sha256": "e63e4133fe249880",
+    "prompt_fingerprint": "4a048bd5b1a2",
+    "protocol_a": "protocol/eval_protocol_v1.json",
+    "protocol_b": "protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json",
+    "shared_code": {
+     "files_pinned_by_both": [
+      "failures.py",
+      "metrics.py",
+      "parsing.py",
+      "prompts.py",
+      "providers/base.py",
+      "runner.py",
+      "subsets.py"
+     ],
+     "differing": []
+    },
+    "split_a": "test",
+    "split_b": "test",
+    "simulated": false
+   },
+   "status": "ok",
+   "n_pairs_scored_by_both": 300,
+   "n_pairs_excluded_for_failed_calls": 0,
+   "overall": {
+    "n": 300,
+    "n_base_scenes": 113,
+    "a": {
+     "n": 300,
+     "k": 279,
+     "value": 0.93,
+     "ci95": [
+      0.8954,
+      0.9538
+     ],
+     "low_n": false
+    },
+    "b": {
+     "n": 300,
+     "k": 116,
+     "value": 0.3867,
+     "ci95": [
+      0.3333,
+      0.4429
+     ],
+     "low_n": false
+    },
+    "difference_a_minus_b": 0.5433,
+    "difference_ci95_cluster_bootstrap": [
+     0.4888,
+     0.6007
+    ],
+    "ci_excludes_zero": true,
+    "table": {
+     "both_correct": 107,
+     "only_a_correct": 172,
+     "only_b_correct": 9,
+     "both_wrong": 12
+    },
+    "discordant_pairs": 181,
+    "cluster_permutation_p": 5e-05,
+    "mcnemar_exact_p": 0.0,
+    "effect_sizes": {
+     "difference_in_accuracy": 0.5433,
+     "share_of_discordant_pairs_won_by_a": {
+      "value": 0.9503,
+      "ci95_exact": [
+       0.9077,
+       0.977
+      ]
+     },
+     "matched_odds_ratio_a_over_b": 19.111,
+     "cohens_g": 0.4503
+    },
+    "low_n": false
+   },
+   "overall_strict_failures_as_wrong": {
+    "n": 300,
+    "n_base_scenes": 113,
+    "a": {
+     "n": 300,
+     "k": 279,
+     "value": 0.93,
+     "ci95": [
+      0.8954,
+      0.9538
+     ],
+     "low_n": false
+    },
+    "b": {
+     "n": 300,
+     "k": 116,
+     "value": 0.3867,
+     "ci95": [
+      0.3333,
+      0.4429
+     ],
+     "low_n": false
+    },
+    "difference_a_minus_b": 0.5433,
+    "difference_ci95_cluster_bootstrap": [
+     0.4888,
+     0.6007
+    ],
+    "ci_excludes_zero": true,
+    "table": {
+     "both_correct": 107,
+     "only_a_correct": 172,
+     "only_b_correct": 9,
+     "both_wrong": 12
+    },
+    "discordant_pairs": 181,
+    "cluster_permutation_p": 5e-05,
+    "mcnemar_exact_p": 0.0,
+    "effect_sizes": {
+     "difference_in_accuracy": 0.5433,
+     "share_of_discordant_pairs_won_by_a": {
+      "value": 0.9503,
+      "ci95_exact": [
+       0.9077,
+       0.977
+      ]
+     },
+     "matched_odds_ratio_a_over_b": 19.111,
+     "cohens_g": 0.4503
+    },
+    "low_n": false
+   },
+   "answerable": {
+    "n": 240,
+    "n_base_scenes": 111,
+    "a": {
+     "n": 240,
+     "k": 221,
+     "value": 0.9208,
+     "ci95": [
+      0.8797,
+      0.9487
+     ],
+     "low_n": false
+    },
+    "b": {
+     "n": 240,
+     "k": 115,
+     "value": 0.4792,
+     "ci95": [
+      0.4168,
+      0.5422
+     ],
+     "low_n": false
+    },
+    "difference_a_minus_b": 0.4417,
+    "difference_ci95_cluster_bootstrap": [
+     0.3704,
+     0.5105
+    ],
+    "ci_excludes_zero": true,
+    "table": {
+     "both_correct": 106,
+     "only_a_correct": 115,
+     "only_b_correct": 9,
+     "both_wrong": 10
+    },
+    "discordant_pairs": 124,
+    "cluster_permutation_p": 5e-05,
+    "mcnemar_exact_p": 0.0,
+    "effect_sizes": {
+     "difference_in_accuracy": 0.4417,
+     "share_of_discordant_pairs_won_by_a": {
+      "value": 0.9274,
+      "ci95_exact": [
+       0.8667,
+       0.9663
+      ]
+     },
+     "matched_odds_ratio_a_over_b": 12.778,
+     "cohens_g": 0.4274
+    },
+    "low_n": false
+   },
+   "reasoning": {
+    "n": 200,
+    "n_base_scenes": 103,
+    "a": {
+     "n": 200,
+     "k": 181,
+     "value": 0.905,
+     "ci95": [
+      0.8564,
+      0.9383
+     ],
+     "low_n": false
+    },
+    "b": {
+     "n": 200,
+     "k": 90,
+     "value": 0.45,
+     "ci95": [
+      0.3826,
+      0.5192
+     ],
+     "low_n": false
+    },
+    "difference_a_minus_b": 0.455,
+    "difference_ci95_cluster_bootstrap": [
+     0.3659,
+     0.5411
+    ],
+    "ci_excludes_zero": true,
+    "table": {
+     "both_correct": 81,
+     "only_a_correct": 100,
+     "only_b_correct": 9,
+     "both_wrong": 10
+    },
+    "discordant_pairs": 109,
+    "cluster_permutation_p": 5e-05,
+    "mcnemar_exact_p": 0.0,
+    "effect_sizes": {
+     "difference_in_accuracy": 0.455,
+     "share_of_discordant_pairs_won_by_a": {
+      "value": 0.9174,
+      "ci95_exact": [
+       0.849,
+       0.9615
+      ]
+     },
+     "matched_odds_ratio_a_over_b": 11.111,
+     "cohens_g": 0.4174
+    },
+    "low_n": false
+   },
+   "abstention_on_unobservable": {
+    "n": 60,
+    "n_base_scenes": 53,
+    "a": {
+     "n": 60,
+     "k": 58,
+     "value": 0.9667,
+     "ci95": [
+      0.8864,
+      0.9908
+     ],
+     "low_n": false
+    },
+    "b": {
+     "n": 60,
+     "k": 1,
+     "value": 0.0167,
+     "ci95": [
+      0.0029,
+      0.0886
+     ],
+     "low_n": false
+    },
+    "difference_a_minus_b": 0.95,
+    "difference_ci95_cluster_bootstrap": [
+     0.8871,
+     1.0
+    ],
+    "ci_excludes_zero": true,
+    "table": {
+     "both_correct": 1,
+     "only_a_correct": 57,
+     "only_b_correct": 0,
+     "both_wrong": 2
+    },
+    "discordant_pairs": 57,
+    "cluster_permutation_p": 5e-05,
+    "mcnemar_exact_p": 0.0,
+    "effect_sizes": {
+     "difference_in_accuracy": 0.95,
+     "share_of_discordant_pairs_won_by_a": {
+      "value": 1.0,
+      "ci95_exact": [
+       0.9373,
+       1.0
+      ]
+     },
+     "matched_odds_ratio_a_over_b": null,
+     "cohens_g": 0.5
+    },
+    "low_n": false
+   },
+   "by_capability": {
+    "spatial_reasoning": {
+     "n": 50,
+     "n_base_scenes": 42,
+     "a": {
+      "n": 50,
+      "k": 50,
+      "value": 1.0,
+      "ci95": [
+       0.9286,
+       1.0
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 50,
+      "k": 28,
+      "value": 0.56,
+      "ci95": [
+       0.4231,
+       0.6884
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.44,
+     "difference_ci95_cluster_bootstrap": [
+      0.2889,
+      0.5962
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 28,
+      "only_a_correct": 22,
+      "only_b_correct": 0,
+      "both_wrong": 0
+     },
+     "discordant_pairs": 22,
+     "cluster_permutation_p": 0.0001,
+     "mcnemar_exact_p": 0.0,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.44,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 1.0,
+       "ci95_exact": [
+        0.8456,
+        1.0
+       ]
+      },
+      "matched_odds_ratio_a_over_b": null,
+      "cohens_g": 0.5
+     },
+     "low_n": false
+    },
+    "occlusion_reasoning": {
+     "n": 50,
+     "n_base_scenes": 50,
+     "a": {
+      "n": 50,
+      "k": 46,
+      "value": 0.92,
+      "ci95": [
+       0.8116,
+       0.9685
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 50,
+      "k": 19,
+      "value": 0.38,
+      "ci95": [
+       0.2586,
+       0.5185
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.54,
+     "difference_ci95_cluster_bootstrap": [
+      0.38,
+      0.68
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 18,
+      "only_a_correct": 28,
+      "only_b_correct": 1,
+      "both_wrong": 3
+     },
+     "discordant_pairs": 29,
+     "cluster_permutation_p": 5e-05,
+     "mcnemar_exact_p": 0.0,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.54,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.9655,
+       "ci95_exact": [
+        0.8224,
+        0.9991
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 28.0,
+      "cohens_g": 0.4655
+     },
+     "low_n": false
+    },
+    "physical_reasoning": {
+     "n": 50,
+     "n_base_scenes": 42,
+     "a": {
+      "n": 50,
+      "k": 49,
+      "value": 0.98,
+      "ci95": [
+       0.895,
+       0.9965
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 50,
+      "k": 16,
+      "value": 0.32,
+      "ci95": [
+       0.2076,
+       0.4581
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.66,
+     "difference_ci95_cluster_bootstrap": [
+      0.5,
+      0.8
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 16,
+      "only_a_correct": 33,
+      "only_b_correct": 0,
+      "both_wrong": 1
+     },
+     "discordant_pairs": 33,
+     "cluster_permutation_p": 5e-05,
+     "mcnemar_exact_p": 0.0,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.66,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 1.0,
+       "ci95_exact": [
+        0.8942,
+        1.0
+       ]
+      },
+      "matched_odds_ratio_a_over_b": null,
+      "cohens_g": 0.5
+     },
+     "low_n": false
+    },
+    "geometric_reasoning": {
+     "n": 50,
+     "n_base_scenes": 39,
+     "a": {
+      "n": 50,
+      "k": 36,
+      "value": 0.72,
+      "ci95": [
+       0.5833,
+       0.8253
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 50,
+      "k": 27,
+      "value": 0.54,
+      "ci95": [
+       0.404,
+       0.6703
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.18,
+     "difference_ci95_cluster_bootstrap": [
+      -0.0392,
+      0.3922
+     ],
+     "ci_excludes_zero": false,
+     "table": {
+      "both_correct": 19,
+      "only_a_correct": 17,
+      "only_b_correct": 8,
+      "both_wrong": 6
+     },
+     "discordant_pairs": 25,
+     "cluster_permutation_p": 0.16729,
+     "mcnemar_exact_p": 0.10775,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.18,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.68,
+       "ci95_exact": [
+        0.465,
+        0.8505
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 2.125,
+      "cohens_g": 0.18
+     },
+     "low_n": false
+    },
+    "recognition_control": {
+     "n": 40,
+     "n_base_scenes": 40,
+     "a": {
+      "n": 40,
+      "k": 40,
+      "value": 1.0,
+      "ci95": [
+       0.9124,
+       1.0
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 40,
+      "k": 25,
+      "value": 0.625,
+      "ci95": [
+       0.4703,
+       0.7578
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.375,
+     "difference_ci95_cluster_bootstrap": [
+      0.225,
+      0.525
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 25,
+      "only_a_correct": 15,
+      "only_b_correct": 0,
+      "both_wrong": 0
+     },
+     "discordant_pairs": 15,
+     "cluster_permutation_p": 5e-05,
+     "mcnemar_exact_p": 6e-05,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.375,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 1.0,
+       "ci95_exact": [
+        0.782,
+        1.0
+       ]
+      },
+      "matched_odds_ratio_a_over_b": null,
+      "cohens_g": 0.5
+     },
+     "low_n": false
+    }
+   },
+   "secondary_family_holm_adjusted_p": {
+    "spatial_reasoning": 0.00035,
+    "occlusion_reasoning": 0.00035,
+    "physical_reasoning": 0.00035,
+    "geometric_reasoning": 0.16729,
+    "recognition_control": 0.00035,
+    "reasoning": 0.00035,
+    "abstention_on_unobservable": 0.00035
+   },
+   "over_abstention_on_answerable": {
+    "a": {
+     "n": 240,
+     "k": 1,
+     "value": 0.0042,
+     "ci95": [
+      0.0007,
+      0.0232
+     ],
+     "low_n": false
+    },
+    "b": {
+     "n": 240,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0158
+     ],
+     "low_n": false
+    }
+   },
+   "recognition_vs_reasoning": {
+    "a": {
+     "recognition": {
+      "accuracy": 1.0,
+      "chance": 0.25,
+      "chance_corrected": 1.0
+     },
+     "reasoning": {
+      "accuracy": 0.905,
+      "chance": 0.3828,
+      "chance_corrected": 0.8461
+     },
+     "difference": 0.1539,
+     "difference_ci95": [
+      0.0963,
+      0.2206
+     ],
+     "definition": "chance-corrected accuracy on the recognition control minus chance-corrected accuracy on the four reasoning capabilities pooled; answerable, scored tasks; chance-corrected = (accuracy - chance) / (1 - chance) with chance = mean of 1 / number of options; 95% percentile interval from resampling base scenes",
+     "n_recognition": 40,
+     "n_reasoning": 200,
+     "n_base_scenes": 111,
+     "low_n": false,
+     "n_failed_calls_excluded": 0,
+     "interval_above_zero": true,
+     "interval_excludes_zero": true,
+     "design_weighted_sensitivity": {
+      "recognition": {
+       "accuracy": 1.0,
+       "chance": 0.25,
+       "chance_corrected": 1.0
+      },
+      "reasoning": {
+       "accuracy": 0.9071,
+       "chance": 0.3777,
+       "chance_corrected": 0.8508
+      },
+      "difference": 0.1492,
+      "difference_ci95": [
+       0.0944,
+       0.213
+      ]
+     }
+    },
+    "b": {
+     "recognition": {
+      "accuracy": 0.625,
+      "chance": 0.25,
+      "chance_corrected": 0.5
+     },
+     "reasoning": {
+      "accuracy": 0.45,
+      "chance": 0.3828,
+      "chance_corrected": 0.1088
+     },
+     "difference": 0.3912,
+     "difference_ci95": [
+      0.1474,
+      0.6237
+     ],
+     "definition": "chance-corrected accuracy on the recognition control minus chance-corrected accuracy on the four reasoning capabilities pooled; answerable, scored tasks; chance-corrected = (accuracy - chance) / (1 - chance) with chance = mean of 1 / number of options; 95% percentile interval from resampling base scenes",
+     "n_recognition": 40,
+     "n_reasoning": 200,
+     "n_base_scenes": 111,
+     "low_n": false,
+     "n_failed_calls_excluded": 0,
+     "interval_above_zero": true,
+     "interval_excludes_zero": true,
+     "design_weighted_sensitivity": {
+      "recognition": {
+       "accuracy": 0.625,
+       "chance": 0.25,
+       "chance_corrected": 0.5
+      },
+      "reasoning": {
+       "accuracy": 0.4398,
+       "chance": 0.3777,
+       "chance_corrected": 0.0998
+      },
+      "difference": 0.4002,
+      "difference_ci95": [
+       0.1627,
+       0.6282
+      ]
+     }
+    },
+    "difference_of_gaps_a_minus_b": {
+     "value": -0.2372,
+     "ci95_cluster_bootstrap": [
+      -0.4826,
+      0.0212
+     ],
+     "ci_excludes_zero": false,
+     "n": 240,
+     "definition": "A's chance-corrected (recognition - reasoning) minus B's, same tasks, base scenes resampled"
+    }
+   },
+   "agreement": {
+    "n": 300,
+    "same_correctness": 0.3967,
+    "cohens_kappa_of_correctness": -0.0098,
+    "same_answer": 0.38,
+    "errors_a": 21,
+    "errors_b": 184,
+    "errors_shared": 12,
+    "error_overlap_jaccard": 0.0622,
+    "both_wrong_with_the_same_answer": {
+     "n": 12,
+     "k": 7
+    }
+   },
+   "by_template": {
+    "closest_to_robot": {
+     "n": 31,
+     "a_correct": 31,
+     "b_correct": 11,
+     "only_a_correct": 20,
+     "only_b_correct": 0
+    },
+    "count_occluded": {
+     "n": 11,
+     "a_correct": 8,
+     "b_correct": 0,
+     "only_a_correct": 8,
+     "only_b_correct": 0
+    },
+    "depth_vs_occlusion": {
+     "n": 12,
+     "a_correct": 12,
+     "b_correct": 12,
+     "only_a_correct": 0,
+     "only_b_correct": 0
+    },
+    "farther_from_camera": {
+     "n": 10,
+     "a_correct": 10,
+     "b_correct": 6,
+     "only_a_correct": 4,
+     "only_b_correct": 0
+    },
+    "gap_bin": {
+     "n": 14,
+     "a_correct": 11,
+     "b_correct": 5,
+     "only_a_correct": 7,
+     "only_b_correct": 1
+    },
+    "hidden_fraction": {
+     "n": 11,
+     "a_correct": 11,
+     "b_correct": 1,
+     "only_a_correct": 10,
+     "only_b_correct": 0
+    },
+    "in_contact": {
+     "n": 16,
+     "a_correct": 16,
+     "b_correct": 3,
+     "only_a_correct": 13,
+     "only_b_correct": 0
+    },
+    "left_of": {
+     "n": 14,
+     "a_correct": 14,
+     "b_correct": 7,
+     "only_a_correct": 7,
+     "only_b_correct": 0
+    },
+    "nearest_to_entrance": {
+     "n": 11,
+     "a_correct": 10,
+     "b_correct": 4,
+     "only_a_correct": 6,
+     "only_b_correct": 0
+    },
+    "object_color": {
+     "n": 22,
+     "a_correct": 22,
+     "b_correct": 18,
+     "only_a_correct": 4,
+     "only_b_correct": 0
+    },
+    "object_type": {
+     "n": 23,
+     "a_correct": 23,
+     "b_correct": 8,
+     "only_a_correct": 15,
+     "only_b_correct": 0
+    },
+    "occluder_identity": {
+     "n": 6,
+     "a_correct": 6,
+     "b_correct": 2,
+     "only_a_correct": 4,
+     "only_b_correct": 0
+    },
+    "on_floor": {
+     "n": 19,
+     "a_correct": 18,
+     "b_correct": 9,
+     "only_a_correct": 9,
+     "only_b_correct": 0
+    },
+    "passage_numeric": {
+     "n": 15,
+     "a_correct": 12,
+     "b_correct": 1,
+     "only_a_correct": 11,
+     "only_b_correct": 0
+    },
+    "robot_passage": {
+     "n": 32,
+     "a_correct": 24,
+     "b_correct": 17,
+     "only_a_correct": 14,
+     "only_b_correct": 7
+    },
+    "stack_count": {
+     "n": 20,
+     "a_correct": 20,
+     "b_correct": 2,
+     "only_a_correct": 18,
+     "only_b_correct": 0
+    },
+    "supports_which": {
+     "n": 9,
+     "a_correct": 9,
+     "b_correct": 1,
+     "only_a_correct": 8,
+     "only_b_correct": 0
+    },
+    "what_rests_on": {
+     "n": 4,
+     "a_correct": 3,
+     "b_correct": 1,
+     "only_a_correct": 2,
+     "only_b_correct": 0
+    },
+    "which_is_behind": {
+     "n": 5,
+     "a_correct": 4,
+     "b_correct": 3,
+     "only_a_correct": 2,
+     "only_b_correct": 1
+    },
+    "which_partially_hidden": {
+     "n": 5,
+     "a_correct": 5,
+     "b_correct": 1,
+     "only_a_correct": 4,
+     "only_b_correct": 0
+    },
+    "wider_gap": {
+     "n": 10,
+     "a_correct": 10,
+     "b_correct": 4,
+     "only_a_correct": 6,
+     "only_b_correct": 0
+    }
+   },
+   "by_difficulty": {
+    "easy": {
+     "n": 80,
+     "n_base_scenes": 37,
+     "a": {
+      "n": 80,
+      "k": 76,
+      "value": 0.95,
+      "ci95": [
+       0.8784,
+       0.9804
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 80,
+      "k": 36,
+      "value": 0.45,
+      "ci95": [
+       0.3458,
+       0.5588
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.5,
+     "difference_ci95_cluster_bootstrap": [
+      0.3875,
+      0.6111
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 33,
+      "only_a_correct": 43,
+      "only_b_correct": 3,
+      "both_wrong": 1
+     },
+     "discordant_pairs": 46,
+     "cluster_permutation_p": 5e-05,
+     "mcnemar_exact_p": 0.0,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.5,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.9348,
+       "ci95_exact": [
+        0.821,
+        0.9863
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 14.333,
+      "cohens_g": 0.4348
+     },
+     "low_n": false
+    },
+    "hard": {
+     "n": 79,
+     "n_base_scenes": 35,
+     "a": {
+      "n": 79,
+      "k": 72,
+      "value": 0.9114,
+      "ci95": [
+       0.8282,
+       0.9564
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 79,
+      "k": 42,
+      "value": 0.5316,
+      "ci95": [
+       0.4227,
+       0.6376
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.3797,
+     "difference_ci95_cluster_bootstrap": [
+      0.2439,
+      0.5119
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 39,
+      "only_a_correct": 33,
+      "only_b_correct": 3,
+      "both_wrong": 4
+     },
+     "discordant_pairs": 36,
+     "cluster_permutation_p": 0.0001,
+     "mcnemar_exact_p": 0.0,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.3797,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.9167,
+       "ci95_exact": [
+        0.7753,
+        0.9825
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 11.0,
+      "cohens_g": 0.4167
+     },
+     "low_n": false
+    },
+    "medium": {
+     "n": 81,
+     "n_base_scenes": 39,
+     "a": {
+      "n": 81,
+      "k": 73,
+      "value": 0.9012,
+      "ci95": [
+       0.817,
+       0.9491
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 81,
+      "k": 37,
+      "value": 0.4568,
+      "ci95": [
+       0.3527,
+       0.5648
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.4444,
+     "difference_ci95_cluster_bootstrap": [
+      0.3168,
+      0.5625
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 34,
+      "only_a_correct": 39,
+      "only_b_correct": 3,
+      "both_wrong": 5
+     },
+     "discordant_pairs": 42,
+     "cluster_permutation_p": 5e-05,
+     "mcnemar_exact_p": 0.0,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.4444,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.9286,
+       "ci95_exact": [
+        0.8052,
+        0.985
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 13.0,
+      "cohens_g": 0.4286
+     },
+     "low_n": false
+    }
+   },
+   "by_evidence_condition": {
+    "fully_observable": {
+     "n": 106,
+     "n_base_scenes": 73,
+     "a": {
+      "n": 106,
+      "k": 99,
+      "value": 0.934,
+      "ci95": [
+       0.8699,
+       0.9676
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 106,
+      "k": 51,
+      "value": 0.4811,
+      "ci95": [
+       0.3883,
+       0.5752
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.4528,
+     "difference_ci95_cluster_bootstrap": [
+      0.3495,
+      0.5575
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 48,
+      "only_a_correct": 51,
+      "only_b_correct": 3,
+      "both_wrong": 4
+     },
+     "discordant_pairs": 54,
+     "cluster_permutation_p": 5e-05,
+     "mcnemar_exact_p": 0.0,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.4528,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.9444,
+       "ci95_exact": [
+        0.8461,
+        0.9884
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 17.0,
+      "cohens_g": 0.4444
+     },
+     "low_n": false
+    },
+    "partially_observable": {
+     "n": 134,
+     "n_base_scenes": 80,
+     "a": {
+      "n": 134,
+      "k": 122,
+      "value": 0.9104,
+      "ci95": [
+       0.85,
+       0.948
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 134,
+      "k": 64,
+      "value": 0.4776,
+      "ci95": [
+       0.3948,
+       0.5616
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.4328,
+     "difference_ci95_cluster_bootstrap": [
+      0.3309,
+      0.5339
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 58,
+      "only_a_correct": 64,
+      "only_b_correct": 6,
+      "both_wrong": 6
+     },
+     "discordant_pairs": 70,
+     "cluster_permutation_p": 5e-05,
+     "mcnemar_exact_p": 0.0,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.4328,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.9143,
+       "ci95_exact": [
+        0.8227,
+        0.9679
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 10.667,
+      "cohens_g": 0.4143
+     },
+     "low_n": false
+    },
+    "unobservable": {
+     "n": 60,
+     "n_base_scenes": 53,
+     "a": {
+      "n": 60,
+      "k": 58,
+      "value": 0.9667,
+      "ci95": [
+       0.8864,
+       0.9908
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 60,
+      "k": 1,
+      "value": 0.0167,
+      "ci95": [
+       0.0029,
+       0.0886
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.95,
+     "difference_ci95_cluster_bootstrap": [
+      0.8871,
+      1.0
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 1,
+      "only_a_correct": 57,
+      "only_b_correct": 0,
+      "both_wrong": 2
+     },
+     "discordant_pairs": 57,
+     "cluster_permutation_p": 5e-05,
+     "mcnemar_exact_p": 0.0,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.95,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 1.0,
+       "ci95_exact": [
+        0.9373,
+        1.0
+       ]
+      },
+      "matched_odds_ratio_a_over_b": null,
+      "cohens_g": 0.5
+     },
+     "low_n": false
+    }
+   },
+   "discordant_tasks": {
+    "only_a_correct": [
+     {
+      "task_id": "task_00002",
+      "scene_id": "s0000_a_full",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "mobile robot",
+      "answer_a": "mobile robot",
+      "answer_b": "cardboard box"
+     },
+     {
+      "task_id": "task_00057",
+      "scene_id": "s0002_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "M75"
+     },
+     {
+      "task_id": "task_00103",
+      "scene_id": "s0003_v1",
+      "category": "spatial_reasoning",
+      "template": "left_of",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_00169",
+      "scene_id": "s0006_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "G32"
+     },
+     {
+      "task_id": "task_00200",
+      "scene_id": "s0007_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_00220",
+      "scene_id": "s0007_v2",
+      "category": "occlusion_reasoning",
+      "template": "count_occluded",
+      "reference_answer": "4",
+      "answer_a": "4",
+      "answer_b": "3"
+     },
+     {
+      "task_id": "task_00250",
+      "scene_id": "s0008_v2",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "cardboard box",
+      "answer_a": "cardboard box",
+      "answer_b": "partition screen"
+     },
+     {
+      "task_id": "task_00283",
+      "scene_id": "s0010_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "Y55"
+     },
+     {
+      "task_id": "task_00287",
+      "scene_id": "s0010_a_part",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "M51",
+      "answer_a": "M51",
+      "answer_b": "Y55"
+     },
+     {
+      "task_id": "task_00291",
+      "scene_id": "s0010_v0",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "M51",
+      "answer_a": "M51",
+      "answer_b": "Y55"
+     },
+     {
+      "task_id": "task_00292",
+      "scene_id": "s0010_v0",
+      "category": "occlusion_reasoning",
+      "template": "count_occluded",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "3"
+     },
+     {
+      "task_id": "task_00321",
+      "scene_id": "s0011_v0",
+      "category": "physical_reasoning",
+      "template": "on_floor",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_00325",
+      "scene_id": "s0011_v1",
+      "category": "spatial_reasoning",
+      "template": "left_of",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_00331",
+      "scene_id": "s0011_v2",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "none of it (fully visible)",
+      "answer_a": "none of it (fully visible)",
+      "answer_b": "less than half of it"
+     },
+     {
+      "task_id": "task_00338",
+      "scene_id": "s0012_a_full",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "less than half of it",
+      "answer_a": "less than half of it",
+      "answer_b": "more than half of it"
+     },
+     {
+      "task_id": "task_00361",
+      "scene_id": "s0013_a_part",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "U20",
+      "answer_a": "U20",
+      "answer_b": "Z08"
+     },
+     {
+      "task_id": "task_00437",
+      "scene_id": "s0015_v2",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "none of it (fully visible)",
+      "answer_a": "none of it (fully visible)",
+      "answer_b": "more than half of it"
+     },
+     {
+      "task_id": "task_00472",
+      "scene_id": "s0017_a_full",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "0"
+     },
+     {
+      "task_id": "task_00476",
+      "scene_id": "s0017_a_part",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_00483",
+      "scene_id": "s0017_v0",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_00501",
+      "scene_id": "s0018_a_part",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "none of it (fully visible)",
+      "answer_a": "none of it (fully visible)",
+      "answer_b": "less than half of it"
+     },
+     {
+      "task_id": "task_00573",
+      "scene_id": "s0020_v1",
+      "category": "physical_reasoning",
+      "template": "supports_which",
+      "reference_answer": "M21",
+      "answer_a": "M21",
+      "answer_b": "the floor"
+     },
+     {
+      "task_id": "task_00577",
+      "scene_id": "s0020_v2",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "barrel",
+      "answer_a": "barrel",
+      "answer_b": "safety bollard"
+     },
+     {
+      "task_id": "task_00607",
+      "scene_id": "s0022_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "A05"
+     },
+     {
+      "task_id": "task_00608",
+      "scene_id": "s0022_a_full",
+      "category": "recognition_control",
+      "template": "object_color",
+      "reference_answer": "white",
+      "answer_a": "white",
+      "answer_b": "yellow"
+     },
+     {
+      "task_id": "task_00636",
+      "scene_id": "s0023_a_full",
+      "category": "physical_reasoning",
+      "template": "what_rests_on",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "nothing"
+     },
+     {
+      "task_id": "task_00657",
+      "scene_id": "s0023_v2",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "none of it (fully visible)",
+      "answer_a": "none of it (fully visible)",
+      "answer_b": "more than half of it"
+     },
+     {
+      "task_id": "task_00701",
+      "scene_id": "s0025_v0",
+      "category": "geometric_reasoning",
+      "template": "gap_bin",
+      "reference_answer": "more than 2 m",
+      "answer_a": "more than 2 m",
+      "answer_b": "between 0.5 m and 1 m"
+     },
+     {
+      "task_id": "task_00712",
+      "scene_id": "s0025_v2",
+      "category": "occlusion_reasoning",
+      "template": "count_occluded",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2"
+     },
+     {
+      "task_id": "task_00717",
+      "scene_id": "s0026_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "W28"
+     },
+     {
+      "task_id": "task_00766",
+      "scene_id": "s0027_v1",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "1"
+     },
+     {
+      "task_id": "task_00799",
+      "scene_id": "s0028_v2",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "barrel",
+      "answer_a": "barrel",
+      "answer_b": "safety bollard"
+     },
+     {
+      "task_id": "task_00831",
+      "scene_id": "s0030_a_full",
+      "category": "physical_reasoning",
+      "template": "supports_which",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "the floor"
+     },
+     {
+      "task_id": "task_00834",
+      "scene_id": "s0030_a_part",
+      "category": "physical_reasoning",
+      "template": "supports_which",
+      "reference_answer": "S38",
+      "answer_a": "S38",
+      "answer_b": "the floor"
+     },
+     {
+      "task_id": "task_00838",
+      "scene_id": "s0030_v0",
+      "category": "physical_reasoning",
+      "template": "supports_which",
+      "reference_answer": "S38",
+      "answer_a": "S38",
+      "answer_b": "the floor"
+     },
+     {
+      "task_id": "task_00880",
+      "scene_id": "s0032_a_full",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_00896",
+      "scene_id": "s0032_v1",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "plastic crate",
+      "answer_a": "plastic crate",
+      "answer_b": "barrel"
+     },
+     {
+      "task_id": "task_00987",
+      "scene_id": "s0036_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "A92"
+     },
+     {
+      "task_id": "task_00991",
+      "scene_id": "s0036_a_part",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "F27",
+      "answer_a": "F27",
+      "answer_b": "A92"
+     },
+     {
+      "task_id": "task_00994",
+      "scene_id": "s0036_v0",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "F27",
+      "answer_a": "F27",
+      "answer_b": "A92"
+     },
+     {
+      "task_id": "task_01014",
+      "scene_id": "s0037_a_full",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "1"
+     },
+     {
+      "task_id": "task_01018",
+      "scene_id": "s0037_a_part",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_01023",
+      "scene_id": "s0037_v0",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_01108",
+      "scene_id": "s0040_v0",
+      "category": "physical_reasoning",
+      "template": "supports_which",
+      "reference_answer": "N78",
+      "answer_a": "N78",
+      "answer_b": "the floor"
+     },
+     {
+      "task_id": "task_01114",
+      "scene_id": "s0040_v1",
+      "category": "occlusion_reasoning",
+      "template": "which_is_behind",
+      "reference_answer": "R38",
+      "answer_a": "R38",
+      "answer_b": "U61"
+     },
+     {
+      "task_id": "task_01124",
+      "scene_id": "s0041_a_full",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_01164",
+      "scene_id": "s0042_v0",
+      "category": "occlusion_reasoning",
+      "template": "which_partially_hidden",
+      "reference_answer": "G89",
+      "answer_a": "G89",
+      "answer_b": "P98"
+     },
+     {
+      "task_id": "task_01197",
+      "scene_id": "s0043_v1",
+      "category": "physical_reasoning",
+      "template": "what_rests_on",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "nothing"
+     },
+     {
+      "task_id": "task_01234",
+      "scene_id": "s0045_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "Z23",
+      "answer_a": "Z23",
+      "answer_b": "V22"
+     },
+     {
+      "task_id": "task_01270",
+      "scene_id": "s0046_v0",
+      "category": "recognition_control",
+      "template": "object_color",
+      "reference_answer": "white",
+      "answer_a": "white",
+      "answer_b": "yellow"
+     },
+     {
+      "task_id": "task_01285",
+      "scene_id": "s0047_a_full",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_01294",
+      "scene_id": "s0047_v0",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_01309",
+      "scene_id": "s0047_v2",
+      "category": "spatial_reasoning",
+      "template": "nearest_to_entrance",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "T35"
+     },
+     {
+      "task_id": "task_01443",
+      "scene_id": "s0052_v1",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_01447",
+      "scene_id": "s0052_v2",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "none of it (fully visible)",
+      "answer_a": "none of it (fully visible)",
+      "answer_b": "more than half of it"
+     },
+     {
+      "task_id": "task_01511",
+      "scene_id": "s0055_a_part",
+      "category": "physical_reasoning",
+      "template": "on_floor",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_01542",
+      "scene_id": "s0056_v0",
+      "category": "physical_reasoning",
+      "template": "on_floor",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_01559",
+      "scene_id": "s0057_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_01569",
+      "scene_id": "s0057_v0",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_01572",
+      "scene_id": "s0057_v1",
+      "category": "occlusion_reasoning",
+      "template": "count_occluded",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "3"
+     },
+     {
+      "task_id": "task_01586",
+      "scene_id": "s0058_a_full",
+      "category": "geometric_reasoning",
+      "template": "gap_bin",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "more than 2 m"
+     },
+     {
+      "task_id": "task_01666",
+      "scene_id": "s0060_v2",
+      "category": "occlusion_reasoning",
+      "template": "occluder_identity",
+      "reference_answer": "F75",
+      "answer_a": "F75",
+      "answer_b": "P04"
+     },
+     {
+      "task_id": "task_01688",
+      "scene_id": "s0061_v2",
+      "category": "spatial_reasoning",
+      "template": "nearest_to_entrance",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "H23"
+     },
+     {
+      "task_id": "task_01737",
+      "scene_id": "s0063_v1",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_01806",
+      "scene_id": "s0066_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "C63"
+     },
+     {
+      "task_id": "task_01840",
+      "scene_id": "s0067_v0",
+      "category": "spatial_reasoning",
+      "template": "farther_from_camera",
+      "reference_answer": "F89",
+      "answer_a": "F89",
+      "answer_b": "P91"
+     },
+     {
+      "task_id": "task_01886",
+      "scene_id": "s0068_v2",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "cardboard box"
+     },
+     {
+      "task_id": "task_01920",
+      "scene_id": "s0070_a_full",
+      "category": "geometric_reasoning",
+      "template": "wider_gap",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "between S95 and E18"
+     },
+     {
+      "task_id": "task_01938",
+      "scene_id": "s0070_v1",
+      "category": "geometric_reasoning",
+      "template": "wider_gap",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "between X04 and C10"
+     },
+     {
+      "task_id": "task_01942",
+      "scene_id": "s0070_v2",
+      "category": "spatial_reasoning",
+      "template": "left_of",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_01949",
+      "scene_id": "s0071_a_full",
+      "category": "occlusion_reasoning",
+      "template": "which_partially_hidden",
+      "reference_answer": "E75",
+      "answer_a": "E75",
+      "answer_b": "W98"
+     },
+     {
+      "task_id": "task_01952",
+      "scene_id": "s0071_a_part",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_01974",
+      "scene_id": "s0072_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_01975",
+      "scene_id": "s0072_a_full",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_01982",
+      "scene_id": "s0072_v0",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "mobile robot",
+      "answer_a": "mobile robot",
+      "answer_b": "plastic crate"
+     },
+     {
+      "task_id": "task_01989",
+      "scene_id": "s0072_v1",
+      "category": "occlusion_reasoning",
+      "template": "occluder_identity",
+      "reference_answer": "Z62",
+      "answer_a": "Z62",
+      "answer_b": "X83"
+     },
+     {
+      "task_id": "task_02001",
+      "scene_id": "s0073_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02082",
+      "scene_id": "s0076_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "G96"
+     },
+     {
+      "task_id": "task_02093",
+      "scene_id": "s0076_v0",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "shelf rack",
+      "answer_a": "shelf rack",
+      "answer_b": "cardboard box"
+     },
+     {
+      "task_id": "task_02112",
+      "scene_id": "s0077_a_full",
+      "category": "spatial_reasoning",
+      "template": "nearest_to_entrance",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "W68"
+     },
+     {
+      "task_id": "task_02115",
+      "scene_id": "s0077_a_part",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02151",
+      "scene_id": "s0078_v1",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "none of it (fully visible)",
+      "answer_a": "none of it (fully visible)",
+      "answer_b": "less than half of it"
+     },
+     {
+      "task_id": "task_02191",
+      "scene_id": "s0080_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02213",
+      "scene_id": "s0080_v2",
+      "category": "physical_reasoning",
+      "template": "supports_which",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "the floor"
+     },
+     {
+      "task_id": "task_02218",
+      "scene_id": "s0081_a_part",
+      "category": "geometric_reasoning",
+      "template": "gap_bin",
+      "reference_answer": "less than 0.5 m",
+      "answer_a": "less than 0.5 m",
+      "answer_b": "between 0.5 m and 1 m"
+     },
+     {
+      "task_id": "task_02223",
+      "scene_id": "s0081_v0",
+      "category": "spatial_reasoning",
+      "template": "farther_from_camera",
+      "reference_answer": "F54",
+      "answer_a": "F54",
+      "answer_b": "K59"
+     },
+     {
+      "task_id": "task_02294",
+      "scene_id": "s0083_v2",
+      "category": "geometric_reasoning",
+      "template": "wider_gap",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "between Z55 and B63"
+     },
+     {
+      "task_id": "task_02329",
+      "scene_id": "s0085_v0",
+      "category": "spatial_reasoning",
+      "template": "nearest_to_entrance",
+      "reference_answer": "B56",
+      "answer_a": "B56",
+      "answer_b": "A40"
+     },
+     {
+      "task_id": "task_02358",
+      "scene_id": "s0086_v0",
+      "category": "spatial_reasoning",
+      "template": "left_of",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02378",
+      "scene_id": "s0087_a_full",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_02404",
+      "scene_id": "s0088_a_full",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "plastic crate"
+     },
+     {
+      "task_id": "task_02417",
+      "scene_id": "s0088_v1",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02458",
+      "scene_id": "s0090_a_full",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02462",
+      "scene_id": "s0090_a_part",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02466",
+      "scene_id": "s0090_v0",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02468",
+      "scene_id": "s0090_v0",
+      "category": "occlusion_reasoning",
+      "template": "which_partially_hidden",
+      "reference_answer": "B09",
+      "answer_a": "B09",
+      "answer_b": "S75"
+     },
+     {
+      "task_id": "task_02486",
+      "scene_id": "s0091_a_full",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02489",
+      "scene_id": "s0091_a_part",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02494",
+      "scene_id": "s0091_v0",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02512",
+      "scene_id": "s0092_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02525",
+      "scene_id": "s0092_v1",
+      "category": "occlusion_reasoning",
+      "template": "count_occluded",
+      "reference_answer": "3",
+      "answer_a": "3",
+      "answer_b": "2"
+     },
+     {
+      "task_id": "task_02539",
+      "scene_id": "s0093_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02546",
+      "scene_id": "s0093_v0",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02620",
+      "scene_id": "s0096_a_full",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "partition screen"
+     },
+     {
+      "task_id": "task_02743",
+      "scene_id": "s0100_v1",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "cardboard box",
+      "answer_a": "cardboard box",
+      "answer_b": "plastic crate"
+     },
+     {
+      "task_id": "task_02756",
+      "scene_id": "s0101_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02760",
+      "scene_id": "s0101_a_part",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02766",
+      "scene_id": "s0101_v0",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02789",
+      "scene_id": "s0102_v0",
+      "category": "geometric_reasoning",
+      "template": "gap_bin",
+      "reference_answer": "more than 2 m",
+      "answer_a": "more than 2 m",
+      "answer_b": "between 0.5 m and 1 m"
+     },
+     {
+      "task_id": "task_02792",
+      "scene_id": "s0102_v0",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_02832",
+      "scene_id": "s0103_v2",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02866",
+      "scene_id": "s0105_a_full",
+      "category": "physical_reasoning",
+      "template": "on_floor",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_02871",
+      "scene_id": "s0105_v0",
+      "category": "spatial_reasoning",
+      "template": "farther_from_camera",
+      "reference_answer": "U99",
+      "answer_a": "U99",
+      "answer_b": "X85"
+     },
+     {
+      "task_id": "task_02900",
+      "scene_id": "s0106_v0",
+      "category": "spatial_reasoning",
+      "template": "left_of",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02922",
+      "scene_id": "s0107_a_full",
+      "category": "geometric_reasoning",
+      "template": "wider_gap",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "between F56 and S75"
+     },
+     {
+      "task_id": "task_03002",
+      "scene_id": "s0110_a_full",
+      "category": "occlusion_reasoning",
+      "template": "count_occluded",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "3"
+     },
+     {
+      "task_id": "task_03019",
+      "scene_id": "s0110_v1",
+      "category": "physical_reasoning",
+      "template": "supports_which",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "the floor"
+     },
+     {
+      "task_id": "task_03022",
+      "scene_id": "s0110_v2",
+      "category": "geometric_reasoning",
+      "template": "gap_bin",
+      "reference_answer": "less than 0.5 m",
+      "answer_a": "less than 0.5 m",
+      "answer_b": "between 0.5 m and 1 m"
+     },
+     {
+      "task_id": "task_03028",
+      "scene_id": "s0111_a_full",
+      "category": "spatial_reasoning",
+      "template": "nearest_to_entrance",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "K71"
+     },
+     {
+      "task_id": "task_03029",
+      "scene_id": "s0111_a_full",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03036",
+      "scene_id": "s0111_v0",
+      "category": "spatial_reasoning",
+      "template": "nearest_to_entrance",
+      "reference_answer": "K71",
+      "answer_a": "K71",
+      "answer_b": "U57"
+     },
+     {
+      "task_id": "task_03072",
+      "scene_id": "s0112_v1",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "barrel",
+      "answer_a": "barrel",
+      "answer_b": "wooden pallet"
+     },
+     {
+      "task_id": "task_03085",
+      "scene_id": "s0113_a_full",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03089",
+      "scene_id": "s0113_a_part",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03094",
+      "scene_id": "s0113_v0",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03149",
+      "scene_id": "s0115_v0",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "less than half of it",
+      "answer_a": "less than half of it",
+      "answer_b": "more than half of it"
+     },
+     {
+      "task_id": "task_03168",
+      "scene_id": "s0116_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "P95"
+     },
+     {
+      "task_id": "task_03174",
+      "scene_id": "s0116_v0",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "Z29",
+      "answer_a": "Z29",
+      "answer_b": "P95"
+     },
+     {
+      "task_id": "task_03197",
+      "scene_id": "s0117_a_part",
+      "category": "geometric_reasoning",
+      "template": "gap_bin",
+      "reference_answer": "between 1 m and 2 m",
+      "answer_a": "between 1 m and 2 m",
+      "answer_b": "between 0.5 m and 1 m"
+     },
+     {
+      "task_id": "task_03217",
+      "scene_id": "s0117_v2",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_03273",
+      "scene_id": "s0120_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "W19"
+     },
+     {
+      "task_id": "task_03275",
+      "scene_id": "s0120_a_part",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "V02",
+      "answer_a": "V02",
+      "answer_b": "W19"
+     },
+     {
+      "task_id": "task_03279",
+      "scene_id": "s0120_v0",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "V02",
+      "answer_a": "V02",
+      "answer_b": "W19"
+     },
+     {
+      "task_id": "task_03298",
+      "scene_id": "s0121_a_full",
+      "category": "physical_reasoning",
+      "template": "on_floor",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03308",
+      "scene_id": "s0121_v0",
+      "category": "physical_reasoning",
+      "template": "on_floor",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03313",
+      "scene_id": "s0121_v1",
+      "category": "occlusion_reasoning",
+      "template": "occluder_identity",
+      "reference_answer": "D85",
+      "answer_a": "D85",
+      "answer_b": "L89"
+     },
+     {
+      "task_id": "task_03335",
+      "scene_id": "s0122_v0",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03351",
+      "scene_id": "s0123_a_full",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03354",
+      "scene_id": "s0123_a_part",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03359",
+      "scene_id": "s0123_v0",
+      "category": "physical_reasoning",
+      "template": "in_contact",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03402",
+      "scene_id": "s0125_a_full",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "yes",
+      "answer_a": "yes",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03412",
+      "scene_id": "s0125_v0",
+      "category": "occlusion_reasoning",
+      "template": "which_is_behind",
+      "reference_answer": "X57",
+      "answer_a": "X57",
+      "answer_b": "F58"
+     },
+     {
+      "task_id": "task_03429",
+      "scene_id": "s0126_a_full",
+      "category": "physical_reasoning",
+      "template": "on_floor",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03431",
+      "scene_id": "s0126_a_part",
+      "category": "recognition_control",
+      "template": "object_color",
+      "reference_answer": "white",
+      "answer_a": "white",
+      "answer_b": "red"
+     },
+     {
+      "task_id": "task_03474",
+      "scene_id": "s0127_v1",
+      "category": "geometric_reasoning",
+      "template": "wider_gap",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "between D35 and N41"
+     },
+     {
+      "task_id": "task_03482",
+      "scene_id": "s0128_a_full",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "safety bollard"
+     },
+     {
+      "task_id": "task_03483",
+      "scene_id": "s0128_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03504",
+      "scene_id": "s0128_v2",
+      "category": "spatial_reasoning",
+      "template": "left_of",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03541",
+      "scene_id": "s0130_v0",
+      "category": "occlusion_reasoning",
+      "template": "count_occluded",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "3"
+     },
+     {
+      "task_id": "task_03562",
+      "scene_id": "s0131_a_full",
+      "category": "occlusion_reasoning",
+      "template": "which_partially_hidden",
+      "reference_answer": "R62",
+      "answer_a": "R62",
+      "answer_b": "P34"
+     },
+     {
+      "task_id": "task_03578",
+      "scene_id": "s0131_v1",
+      "category": "physical_reasoning",
+      "template": "on_floor",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03587",
+      "scene_id": "s0132_a_full",
+      "category": "geometric_reasoning",
+      "template": "passage_numeric",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03590",
+      "scene_id": "s0132_a_part",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "none of it (fully visible)",
+      "answer_a": "none of it (fully visible)",
+      "answer_b": "less than half of it"
+     },
+     {
+      "task_id": "task_03601",
+      "scene_id": "s0132_v1",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "mobile robot",
+      "answer_a": "mobile robot",
+      "answer_b": "safety bollard"
+     },
+     {
+      "task_id": "task_03630",
+      "scene_id": "s0133_v1",
+      "category": "spatial_reasoning",
+      "template": "left_of",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03666",
+      "scene_id": "s0135_a_full",
+      "category": "physical_reasoning",
+      "template": "on_floor",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "no"
+     },
+     {
+      "task_id": "task_03693",
+      "scene_id": "s0136_a_full",
+      "category": "recognition_control",
+      "template": "object_type",
+      "reference_answer": "barrel",
+      "answer_a": "barrel",
+      "answer_b": "cardboard box"
+     },
+     {
+      "task_id": "task_03701",
+      "scene_id": "s0136_v0",
+      "category": "occlusion_reasoning",
+      "template": "count_occluded",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2"
+     },
+     {
+      "task_id": "task_03737",
+      "scene_id": "s0137_v1",
+      "category": "occlusion_reasoning",
+      "template": "hidden_fraction",
+      "reference_answer": "none of it (fully visible)",
+      "answer_a": "none of it (fully visible)",
+      "answer_b": "less than half of it"
+     },
+     {
+      "task_id": "task_03750",
+      "scene_id": "s0138_a_full",
+      "category": "spatial_reasoning",
+      "template": "closest_to_robot",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "P99"
+     },
+     {
+      "task_id": "task_03769",
+      "scene_id": "s0138_v1",
+      "category": "occlusion_reasoning",
+      "template": "occluder_identity",
+      "reference_answer": "L11",
+      "answer_a": "L11",
+      "answer_b": "A57"
+     },
+     {
+      "task_id": "task_03831",
+      "scene_id": "s0141_a_full",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03870",
+      "scene_id": "s0142_v1",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "1",
+      "answer_a": "1",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_03898",
+      "scene_id": "s0143_v1",
+      "category": "geometric_reasoning",
+      "template": "wider_gap",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "between J77 and X66"
+     },
+     {
+      "task_id": "task_03943",
+      "scene_id": "s0145_v0",
+      "category": "physical_reasoning",
+      "template": "supports_which",
+      "reference_answer": "J11",
+      "answer_a": "J11",
+      "answer_b": "the floor"
+     },
+     {
+      "task_id": "task_03953",
+      "scene_id": "s0145_v2",
+      "category": "geometric_reasoning",
+      "template": "gap_bin",
+      "reference_answer": "between 1 m and 2 m",
+      "answer_a": "between 1 m and 2 m",
+      "answer_b": "between 0.5 m and 1 m"
+     },
+     {
+      "task_id": "task_03968",
+      "scene_id": "s0146_v0",
+      "category": "recognition_control",
+      "template": "object_color",
+      "reference_answer": "white",
+      "answer_a": "white",
+      "answer_b": null
+     },
+     {
+      "task_id": "task_03988",
+      "scene_id": "s0147_a_full",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "ABSTAIN",
+      "answer_a": "ABSTAIN",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_03992",
+      "scene_id": "s0147_a_part",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_03999",
+      "scene_id": "s0147_v0",
+      "category": "physical_reasoning",
+      "template": "stack_count",
+      "reference_answer": "0",
+      "answer_a": "0",
+      "answer_b": "2 or more"
+     },
+     {
+      "task_id": "task_04007",
+      "scene_id": "s0147_v2",
+      "category": "spatial_reasoning",
+      "template": "farther_from_camera",
+      "reference_answer": "L46",
+      "answer_a": "L46",
+      "answer_b": "D85"
+     },
+     {
+      "task_id": "task_04029",
+      "scene_id": "s0148_v1",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "no",
+      "answer_a": "no",
+      "answer_b": "yes"
+     }
+    ],
+    "only_b_correct": [
+     {
+      "task_id": "task_00204",
+      "scene_id": "s0007_a_part",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "yes",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_00210",
+      "scene_id": "s0007_v0",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "yes",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_01413",
+      "scene_id": "s0051_v1",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "yes",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_01570",
+      "scene_id": "s0057_v0",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "yes",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_01984",
+      "scene_id": "s0072_v0",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "yes",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02011",
+      "scene_id": "s0073_v0",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "yes",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_02131",
+      "scene_id": "s0077_v2",
+      "category": "geometric_reasoning",
+      "template": "gap_bin",
+      "reference_answer": "between 0.5 m and 1 m",
+      "answer_a": "less than 0.5 m",
+      "answer_b": "between 0.5 m and 1 m"
+     },
+     {
+      "task_id": "task_02522",
+      "scene_id": "s0092_v0",
+      "category": "geometric_reasoning",
+      "template": "robot_passage",
+      "reference_answer": "yes",
+      "answer_a": "no",
+      "answer_b": "yes"
+     },
+     {
+      "task_id": "task_03191",
+      "scene_id": "s0116_v2",
+      "category": "occlusion_reasoning",
+      "template": "which_is_behind",
+      "reference_answer": "Z29",
+      "answer_a": "K85",
+      "answer_b": "Z29"
+     }
+    ]
+   },
+   "image_vs_blind": {
+    "a": {
+     "n_common": 240,
+     "accuracy_a": 0.9208,
+     "accuracy_b": 0.3125,
+     "difference_a_minus_b": 0.6083,
+     "difference_ci95_cluster_bootstrap": [
+      0.5369,
+      0.678
+     ],
+     "only_a_correct": 148,
+     "only_b_correct": 2,
+     "mcnemar_exact_p": 0.0,
+     "low_n": false,
+     "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+    },
+    "b": {
+     "n_common": 240,
+     "accuracy_a": 0.4792,
+     "accuracy_b": 0.4125,
+     "difference_a_minus_b": 0.0667,
+     "difference_ci95_cluster_bootstrap": [
+      0.0,
+      0.137
+     ],
+     "only_a_correct": 39,
+     "only_b_correct": 23,
+     "mcnemar_exact_p": 0.0559,
+     "low_n": false,
+     "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+    },
+    "blind_a_versus_blind_b": {
+     "n": 240,
+     "n_base_scenes": 111,
+     "a": {
+      "n": 240,
+      "k": 75,
+      "value": 0.3125,
+      "ci95": [
+       0.2572,
+       0.3737
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 240,
+      "k": 99,
+      "value": 0.4125,
+      "ci95": [
+       0.3521,
+       0.4757
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": -0.1,
+     "difference_ci95_cluster_bootstrap": [
+      -0.1718,
+      -0.028
+     ],
+     "ci_excludes_zero": true,
+     "table": {
+      "both_correct": 50,
+      "only_a_correct": 25,
+      "only_b_correct": 49,
+      "both_wrong": 116
+     },
+     "discordant_pairs": 74,
+     "cluster_permutation_p": 0.0144,
+     "mcnemar_exact_p": 0.00708,
+     "effect_sizes": {
+      "difference_in_accuracy": -0.1,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.3378,
+       "ci95_exact": [
+        0.2319,
+        0.4572
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 0.51,
+      "cohens_g": 0.1622
+     },
+     "low_n": false
+    },
+    "difference_of_image_benefits_a_minus_b": {
+     "n": 240,
+     "value": 0.5417,
+     "ci95_cluster_bootstrap": [
+      0.4615,
+      0.6239
+     ],
+     "definition": "(A with image - A without) minus (B with image - B without), answerable tasks scored in all four runs"
+    }
+   },
+   "verdict": {
+    "primary_difference_a_minus_b": 0.5433,
+    "ci95": [
+     0.4888,
+     0.6007
+    ],
+    "cluster_permutation_p": 5e-05,
+    "mcnemar_exact_p": 0.0,
+    "statement": "claude-opus-5-5 scored higher; the clustered 95% interval of the difference excludes zero",
+    "rule": "a model is called better only if the 95% clustered interval of the difference excludes zero; otherwise the result is reported as 'no difference detected at this sample size'"
+   },
+   "false_confident": {
+    "n": 300,
+    "n_base_scenes": 113,
+    "a": {
+     "n": 300,
+     "k": 3,
+     "value": 0.01,
+     "ci95": [
+      0.0034,
+      0.029
+     ],
+     "low_n": false
+    },
+    "b": {
+     "n": 300,
+     "k": 183,
+     "value": 0.61,
+     "ci95": [
+      0.5537,
+      0.6635
+     ],
+     "low_n": false
+    },
+    "difference_a_minus_b": -0.6,
+    "difference_ci95_cluster_bootstrap": [
+     -0.6526,
+     -0.5476
+    ],
+    "ci_excludes_zero": true,
+    "table": {
+     "both_correct": 1,
+     "only_a_correct": 2,
+     "only_b_correct": 182,
+     "both_wrong": 115
+    },
+    "discordant_pairs": 184,
+    "cluster_permutation_p": 5e-05,
+    "mcnemar_exact_p": 0.0,
+    "effect_sizes": {
+     "difference_in_accuracy": -0.6,
+     "share_of_discordant_pairs_won_by_a": {
+      "value": 0.0109,
+      "ci95_exact": [
+       0.0013,
+       0.0387
+      ]
+     },
+     "matched_odds_ratio_a_over_b": 0.011,
+     "cohens_g": 0.4891
+    },
+    "low_n": false,
+    "definition": "paired on the indicator 'wrong answer with stated confidence at or above the threshold'; a positive difference means the reference made more of them"
+   },
+   "n_tasks_reference": 300,
+   "n_tasks_model": 300
   }
  },
  "not_compared": {},
  "context": {
   "commands": [
-   "visiprobe cross-model --config configs/v3.yaml --reference claude-opus-5-5=results_real:claude-opus-5-5 --model qwen2.5-vl-7b-instruct=experiments/phase4_open_weight/results:qwen2.5-vl-7b-instruct --model gemma-3-4b-it=experiments/phase4_open_weight/results:gemma-3-4b-it --out experiments/phase4_open_weight/comparison"
+   "visiprobe cross-model --config configs/v3.yaml --reference claude-opus-5-5=results_real:claude-opus-5-5 --model qwen2.5-vl-7b-instruct=experiments/phase4_open_weight/results:qwen2.5-vl-7b-instruct --model gemma-3-4b-it=experiments/phase4_open_weight/results:gemma-3-4b-it --model gemma-3-4b-it-unquantized=experiments/phase4_open_weight/results:gemma-3-4b-it-unquantized --out experiments/phase4_open_weight/comparison"
   ],
   "not_run": {}
  },
- "generated": "2026-11-21T13:25:45"
+ "generated": "2026-11-21T15:57:39"
 }

@@ -1,0 +1,48 @@
+{
+ "task_id": "task_00838",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "fbe9edd9d87cb5e566dd",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:06:28",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object C49, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) V79\n2) S38\n3) G10\n4) V59\n5) the floor",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:06:32",
+ "status": "ok",
+ "response_text": "{\"answer\": \"the floor\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"Object C49 is directly on the floor, as indicated by its position in the image.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 368,
+  "output_tokens": 50
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.357,
+  "tokens_per_second": 11.48,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "d5d4efeca78ce10b",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.362,
+ "attempts": 1,
+ "error": null
+}

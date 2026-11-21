@@ -1,0 +1,48 @@
+{
+ "task_id": "task_01984",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "9c2bb185a8eb648ee084",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:12:20",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged X83 drive straight through the gap between object S60 and object D79, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:12:25",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The distance between S60 and D79 is approximately 0.8 meters, which is greater than 0.10 meters, allowing for passage.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 396,
+  "output_tokens": 62
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.34,
+  "tokens_per_second": 11.61,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "d15f1a28053332b1",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 5.345,
+ "attempts": 1,
+ "error": null
+}

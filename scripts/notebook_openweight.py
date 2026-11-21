@@ -12,6 +12,7 @@ STAGE = "@@STAGE@@"        # "smoke": checks and the development subset. "eval":
                            # "auto": smoke, then freeze the accepted settings, then the held-out tasks, in one session.
 FAMILIES = @@FAMILIES@@    # None: every model family in the candidate file. Otherwise only the families named here.
 PROTOCOL_TAG = "@@TAG@@"   # used in the file name of a protocol frozen by the "auto" stage
+CANDIDATES = "@@CANDIDATES@@"   # candidate settings tried by the smoke stage, relative to the experiment folder
 REQUIRE_T4 = True          # the target is one Tesla T4 (16 GB). Any other GPU: stop and say so.
 MAX_HOURS = 8.0            # no new request starts after this; the run then ends cleanly as "incomplete" with exact counts
 MAX_CHECK_SECONDS = 40     # a single probe request slower than this marks a configuration as impractical
@@ -130,12 +131,14 @@ if GO:
     if VERSIONS["visiprobe"] != EXPECTED_VERSION:
         GO, STOP_REASON = False, f"the attached source is VisiProbe {VERSIONS['visiprobe']}, expected {EXPECTED_VERSION}: the visiprobe-src dataset is out of date"
 if GO:
+    TOKEN_NOTE = None
     try:
         from kaggle_secrets import UserSecretsClient
         os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
-    except Exception:
-        pass
-    print("Hugging Face token:", "present" if os.environ.get("HF_TOKEN") else "absent (licence-gated repositories cannot be downloaded)")
+    except Exception as exc:
+        TOKEN_NOTE = f"{type(exc).__name__}: {str(exc)[:200]}"          # says why the secret was not readable; never contains it
+    print("Hugging Face token:", "present" if os.environ.get("HF_TOKEN") else f"absent (licence-gated repositories cannot be downloaded) [{TOKEN_NOTE}]")
+    HW["hf_token_note"] = TOKEN_NOTE
     os.environ["HF_HOME"] = str(TEMP / "hf")
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
@@ -144,6 +147,15 @@ if GO:
     line = next((l for l in rep.splitlines() if l.startswith("GPUREPORT")), None)
     HW["torch"] = json.loads(line[len("GPUREPORT"):]) if line else {"cuda_available": False, "detail": rep[-300:]}
     print("torch sees:", json.dumps(HW["torch"]))
+    # The defect of 2026-11-21, checked on this GPU: a peak-memory reset before CUDA is initialised fails; after the
+    # provider registry has initialised CUDA it works. Neither command loads bitsandbytes or any model.
+    raw = subprocess.run(f"{PY} -c \"import torch; torch.cuda.reset_peak_memory_stats(0); print('RESET ok')\"", shell=True, capture_output=True, text=True, cwd=WORK)
+    fixed = subprocess.run(f"{PY} -c \"import torch; from visiprobe.evaluation.providers import ModelSpec, get_provider; "
+                           f"get_provider(ModelSpec('probe', 'hf_local', 'none/none', {{}})); torch.cuda.reset_peak_memory_stats(0); print('RESET ok')\"",
+                           shell=True, capture_output=True, text=True, cwd=WORK)
+    HW["counter_reset_before_cuda_init"] = "works" if "RESET ok" in raw.stdout else "fails: " + (raw.stderr.strip().splitlines() or ["?"])[-1][:160]
+    HW["counter_reset_after_registry_init"] = "works" if "RESET ok" in fixed.stdout else "fails: " + (fixed.stderr.strip().splitlines() or ["?"])[-1][:160]
+    print("peak-memory reset before CUDA init:", HW["counter_reset_before_cuda_init"], "| after the registry initialised CUDA:", HW["counter_reset_after_registry_init"])
     if not HW["torch"].get("cuda_available") and not os.environ.get("VISIPROBE_NB_FAKE_GPU"):
         GO, STOP_REASON = False, "torch reports no usable CUDA device; nothing was run"
     elif HW["torch"].get("cuda_smoke") is False and not os.environ.get("VISIPROBE_NB_FAKE_GPU"):
@@ -197,7 +209,7 @@ SMOKE = r'''
 SMOKE = {}
 if GO and STAGE in ("smoke", "auto"):
     import yaml
-    cfg = yaml.safe_load(open(f"{EXP}/smoke_candidates.yaml"))
+    cfg = yaml.safe_load(open(f"{EXP}/{CANDIDATES}"))
     families = {}
     for m in cfg["models"]:
         families.setdefault(m["family"], []).append(m)
@@ -208,7 +220,7 @@ if GO and STAGE in ("smoke", "auto"):
         for cand in candidates:
             name = cand["name"]
             res = OUT / "smoke" / name
-            rc = run(f"smoke_{name}", f"{VP} evaluate --config configs/v3.yaml --eval-config {EXP}/smoke_candidates.yaml --results {res} "
+            rc = run(f"smoke_{name}", f"{VP} evaluate --config configs/v3.yaml --eval-config {EXP}/{CANDIDATES} --results {res} "
                      f"--subset {DEV_SUBSET} --models {name} --check-first --also-blind --max-check-seconds {MAX_CHECK_SECONDS}", tail=30)
             chk, img, blind = check_facts(res, name), run_facts(res, name), run_facts(res, name + "__blind")
             reasons = []
@@ -253,7 +265,7 @@ AUTO = r'''
 AUTO = {}
 if GO and STAGE == "auto":
     import yaml
-    cfg = yaml.safe_load(open(f"{EXP}/smoke_candidates.yaml"))
+    cfg = yaml.safe_load(open(f"{EXP}/{CANDIDATES}"))
     by_name = {m["name"]: m for m in cfg["models"]}
     (OUT / "protocols").mkdir(exist_ok=True)
     (OUT / "configs").mkdir(exist_ok=True)
@@ -383,9 +395,10 @@ If the session is not given a T4, or the time budget runs out, the notebook stop
 was completed. It never substitutes a model or invents a result."""
 
 
-def cells(stage: str, version: str, tasks_sha256: str, families=None, protocol_tag: str = "v4"):
+def cells(stage: str, version: str, tasks_sha256: str, families=None, protocol_tag: str = "v4", candidates: str = "smoke_candidates.yaml"):
     setup = (SETUP.replace("@@STAGE@@", stage).replace("@@VERSION@@", version).replace("@@SHA@@", tasks_sha256)
-             .replace("@@FAMILIES@@", repr(list(families)) if families else "None").replace("@@TAG@@", protocol_tag))
+             .replace("@@FAMILIES@@", repr(list(families)) if families else "None").replace("@@TAG@@", protocol_tag)
+             .replace("@@CANDIDATES@@", candidates))
     return [("md", INTRO), ("code", setup.strip()), ("md", "## 1. Hardware"), ("code", HARDWARE.strip()),
             ("md", "## 2. Libraries, credentials, and what torch sees"), ("code", INSTALL.strip()), ("code", HELPERS.strip()),
             ("md", "## 3. Smoke stage: candidate settings on the development split"), ("code", SMOKE.strip()),

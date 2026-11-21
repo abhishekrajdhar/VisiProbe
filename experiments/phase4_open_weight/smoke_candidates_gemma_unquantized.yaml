@@ -1,0 +1,45 @@
+# Phase 4, follow-up: Gemma 3 4B IT WITHOUT quantization on one Kaggle T4.
+#
+# Why this file exists. In the first Gemma run the two unquantized settings stopped on a defect in this repository's
+# loader before any weight was loaded, and the model was evaluated in 4-bit (protocol v4). The defect is fixed in
+# VisiProbe 1.2.1 (CUDA is initialised before the local-inference provider is used). This file lists only the
+# unquantized settings, under their own family name, so that their results sit next to the 4-bit results and can
+# never be confused with them, and so that the 4-bit setting is not run a second time.
+#
+# Order and rule are the ones fixed before any open-weight run (smoke_candidates.yaml): the publisher's documented
+# precision first (bfloat16), then float16; the first that passes the provider check, has at least 90% of 60
+# development replies readable by the frozen parser and a median request of at most 45 s is kept. Accuracy is not a
+# criterion. If neither is accepted, nothing is evaluated and that is the result: there is no fallback in this file.
+#
+# What is not known in advance: whether 4.3 B parameters at 16-bit (8.6 GB) plus activations fit in practice; whether
+# bfloat16, which a T4 only emulates, is fast enough; whether float16 computes correctly for this model.
+results_root: experiments/phase4_open_weight/smoke
+split: dev
+confident_threshold: 0.8
+bootstrap_samples: 2000
+retry: {max_attempts: 1, base_delay: 1.0, max_delay: 1.0}
+
+models:
+  - name: gemma-3-4b-it-unquantized__bf16
+    family: gemma-3-4b-it-unquantized
+    provider: hf_local
+    model: google/gemma-3-4b-it
+    rpm: 1000000
+    concurrency: 1
+    params:
+      revision: 093f9f388b31de276ce2de164bdc2081324b9767
+      model_class: Gemma3ForConditionalGeneration
+      dtype: bfloat16
+      max_new_tokens: 512
+
+  - name: gemma-3-4b-it-unquantized__fp16
+    family: gemma-3-4b-it-unquantized
+    provider: hf_local
+    model: google/gemma-3-4b-it
+    rpm: 1000000
+    concurrency: 1
+    params:
+      revision: 093f9f388b31de276ce2de164bdc2081324b9767
+      model_class: Gemma3ForConditionalGeneration
+      dtype: float16
+      max_new_tokens: 512

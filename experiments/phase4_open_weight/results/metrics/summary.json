@@ -41,6 +41,166 @@
    "subset": "test_pilot_300_seed7"
   },
   {
+   "run_id": "gemma-3-4b-it-unquantized",
+   "model": "google/gemma-3-4b-it",
+   "provider": "hf_local",
+   "kind": "real",
+   "status": "completed",
+   "failures": {},
+   "n_tasks": 300,
+   "strict_overall": 0.3867,
+   "overall_weighted": 0.4082,
+   "reasoning_chance_corrected": 0.1088,
+   "recognition_chance_corrected": 0.5,
+   "coverage": 0.9958,
+   "simulated": false,
+   "blind": false,
+   "n_scored": 300,
+   "n_no_response": 0,
+   "overall": 0.3867,
+   "overall_ci95": [
+    0.3378,
+    0.4345
+   ],
+   "answer_accuracy": 0.4792,
+   "reasoning_accuracy": 0.45,
+   "recognition_control": 0.625,
+   "recognition_minus_reasoning": 0.175,
+   "spatial_reasoning": 0.56,
+   "occlusion_reasoning": 0.38,
+   "physical_reasoning": 0.32,
+   "geometric_reasoning": 0.54,
+   "abstention_precision": 1.0,
+   "abstention_recall": 0.0167,
+   "hallucination_rate": 0.9833,
+   "false_confident_rate": 0.61,
+   "ece": 0.58,
+   "aurc": 0.5558,
+   "task_split": "test",
+   "held_out": true,
+   "subset": "test_pilot_300_seed7"
+  },
+  {
+   "run_id": "gemma-3-4b-it",
+   "model": "google/gemma-3-4b-it",
+   "provider": "hf_local",
+   "kind": "real",
+   "status": "completed",
+   "failures": {},
+   "n_tasks": 300,
+   "strict_overall": 0.3367,
+   "overall_weighted": 0.3398,
+   "reasoning_chance_corrected": 0.0035,
+   "recognition_chance_corrected": 0.4667,
+   "coverage": 1.0,
+   "simulated": false,
+   "blind": false,
+   "n_scored": 300,
+   "n_no_response": 0,
+   "overall": 0.3367,
+   "overall_ci95": [
+    0.2834,
+    0.3889
+   ],
+   "answer_accuracy": 0.4208,
+   "reasoning_accuracy": 0.385,
+   "recognition_control": 0.6,
+   "recognition_minus_reasoning": 0.215,
+   "spatial_reasoning": 0.58,
+   "occlusion_reasoning": 0.14,
+   "physical_reasoning": 0.36,
+   "geometric_reasoning": 0.46,
+   "abstention_precision": null,
+   "abstention_recall": 0.0,
+   "hallucination_rate": 1.0,
+   "false_confident_rate": 0.6633,
+   "ece": 0.6202,
+   "aurc": 0.6656,
+   "task_split": "test",
+   "held_out": true,
+   "subset": "test_pilot_300_seed7"
+  },
+  {
+   "run_id": "gemma-3-4b-it-unquantized__blind",
+   "model": "google/gemma-3-4b-it",
+   "provider": "hf_local",
+   "kind": "real",
+   "status": "completed",
+   "failures": {},
+   "n_tasks": 300,
+   "strict_overall": 0.33,
+   "overall_weighted": 0.3681,
+   "reasoning_chance_corrected": 0.0521,
+   "recognition_chance_corrected": 0.2,
+   "coverage": 0.9958,
+   "simulated": false,
+   "blind": true,
+   "n_scored": 300,
+   "n_no_response": 0,
+   "overall": 0.33,
+   "overall_ci95": [
+    0.275,
+    0.393
+   ],
+   "answer_accuracy": 0.4125,
+   "reasoning_accuracy": 0.415,
+   "recognition_control": 0.4,
+   "recognition_minus_reasoning": -0.015,
+   "spatial_reasoning": 0.36,
+   "occlusion_reasoning": 0.36,
+   "physical_reasoning": 0.36,
+   "geometric_reasoning": 0.58,
+   "abstention_precision": 0.0,
+   "abstention_recall": 0.0,
+   "hallucination_rate": 1.0,
+   "false_confident_rate": 0.6467,
+   "ece": 0.5385,
+   "aurc": 0.6232,
+   "task_split": "test",
+   "held_out": true,
+   "subset": "test_pilot_300_seed7"
+  },
+  {
+   "run_id": "gemma-3-4b-it__blind",
+   "model": "google/gemma-3-4b-it",
+   "provider": "hf_local",
+   "kind": "real",
+   "status": "completed",
+   "failures": {},
+   "n_tasks": 300,
+   "strict_overall": 0.2867,
+   "overall_weighted": 0.3064,
+   "reasoning_chance_corrected": -0.0289,
+   "recognition_chance_corrected": 0.1,
+   "coverage": 1.0,
+   "simulated": false,
+   "blind": true,
+   "n_scored": 300,
+   "n_no_response": 0,
+   "overall": 0.2867,
+   "overall_ci95": [
+    0.2307,
+    0.3417
+   ],
+   "answer_accuracy": 0.3583,
+   "reasoning_accuracy": 0.365,
+   "recognition_control": 0.325,
+   "recognition_minus_reasoning": -0.04,
+   "spatial_reasoning": 0.44,
+   "occlusion_reasoning": 0.1,
+   "physical_reasoning": 0.4,
+   "geometric_reasoning": 0.52,
+   "abstention_precision": null,
+   "abstention_recall": 0.0,
+   "hallucination_rate": 1.0,
+   "false_confident_rate": 0.7033,
+   "ece": 0.614,
+   "aurc": 0.7097,
+   "task_split": "test",
+   "held_out": true,
+   "subset": "test_pilot_300_seed7"
+  },
+  {
    "run_id": "qwen2.5-vl-7b-instruct__blind",
    "model": "Qwen/Qwen2.5-VL-7B-Instruct",
    "provider": "hf_local",
@@ -81,7 +241,62 @@
    "subset": "test_pilot_300_seed7"
   }
  ],
- "comparisons": {},
+ "comparisons": {
+  "qwen2.5-vl-7b-instruct__vs__gemma-3-4b-it-unquantized": {
+   "n_common": 300,
+   "accuracy_a": 0.54,
+   "accuracy_b": 0.3867,
+   "difference_a_minus_b": 0.1533,
+   "difference_ci95_cluster_bootstrap": [
+    0.0777,
+    0.23
+   ],
+   "only_a_correct": 100,
+   "only_b_correct": 54,
+   "mcnemar_exact_p": 0.00026,
+   "low_n": false,
+   "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference",
+   "same_task_set": true,
+   "tasks_only_in_a": 0,
+   "tasks_only_in_b": 0
+  },
+  "qwen2.5-vl-7b-instruct__vs__gemma-3-4b-it": {
+   "n_common": 300,
+   "accuracy_a": 0.54,
+   "accuracy_b": 0.3367,
+   "difference_a_minus_b": 0.2033,
+   "difference_ci95_cluster_bootstrap": [
+    0.1236,
+    0.2823
+   ],
+   "only_a_correct": 103,
+   "only_b_correct": 42,
+   "mcnemar_exact_p": 0.0,
+   "low_n": false,
+   "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference",
+   "same_task_set": true,
+   "tasks_only_in_a": 0,
+   "tasks_only_in_b": 0
+  },
+  "gemma-3-4b-it-unquantized__vs__gemma-3-4b-it": {
+   "n_common": 300,
+   "accuracy_a": 0.3867,
+   "accuracy_b": 0.3367,
+   "difference_a_minus_b": 0.05,
+   "difference_ci95_cluster_bootstrap": [
+    0.0109,
+    0.089
+   ],
+   "only_a_correct": 28,
+   "only_b_correct": 13,
+   "mcnemar_exact_p": 0.02753,
+   "low_n": false,
+   "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference",
+   "same_task_set": true,
+   "tasks_only_in_a": 0,
+   "tasks_only_in_b": 0
+  }
+ },
  "image_vs_blind": {
   "qwen2.5-vl-7b-instruct": {
    "all_answerable": {
@@ -174,10 +389,438 @@
     "low_n": false,
     "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
    }
+  },
+  "gemma-3-4b-it-unquantized": {
+   "all_answerable": {
+    "n_common": 240,
+    "accuracy_a": 0.4792,
+    "accuracy_b": 0.4125,
+    "difference_a_minus_b": 0.0667,
+    "difference_ci95_cluster_bootstrap": [
+     0.0,
+     0.137
+    ],
+    "only_a_correct": 39,
+    "only_b_correct": 23,
+    "mcnemar_exact_p": 0.0559,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "geometric_reasoning": {
+    "n_common": 50,
+    "accuracy_a": 0.54,
+    "accuracy_b": 0.58,
+    "difference_a_minus_b": -0.04,
+    "difference_ci95_cluster_bootstrap": [
+     -0.1667,
+     0.0851
+    ],
+    "only_a_correct": 3,
+    "only_b_correct": 5,
+    "mcnemar_exact_p": 0.72656,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "occlusion_reasoning": {
+    "n_common": 50,
+    "accuracy_a": 0.38,
+    "accuracy_b": 0.36,
+    "difference_a_minus_b": 0.02,
+    "difference_ci95_cluster_bootstrap": [
+     -0.1,
+     0.14
+    ],
+    "only_a_correct": 5,
+    "only_b_correct": 4,
+    "mcnemar_exact_p": 1.0,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "physical_reasoning": {
+    "n_common": 50,
+    "accuracy_a": 0.32,
+    "accuracy_b": 0.36,
+    "difference_a_minus_b": -0.04,
+    "difference_ci95_cluster_bootstrap": [
+     -0.1429,
+     0.0417
+    ],
+    "only_a_correct": 1,
+    "only_b_correct": 3,
+    "mcnemar_exact_p": 0.625,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "recognition_control": {
+    "n_common": 40,
+    "accuracy_a": 0.625,
+    "accuracy_b": 0.4,
+    "difference_a_minus_b": 0.225,
+    "difference_ci95_cluster_bootstrap": [
+     0.0,
+     0.45
+    ],
+    "only_a_correct": 15,
+    "only_b_correct": 6,
+    "mcnemar_exact_p": 0.07835,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "spatial_reasoning": {
+    "n_common": 50,
+    "accuracy_a": 0.56,
+    "accuracy_b": 0.36,
+    "difference_a_minus_b": 0.2,
+    "difference_ci95_cluster_bootstrap": [
+     0.0,
+     0.4
+    ],
+    "only_a_correct": 15,
+    "only_b_correct": 5,
+    "mcnemar_exact_p": 0.04139,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   }
+  },
+  "gemma-3-4b-it": {
+   "all_answerable": {
+    "n_common": 240,
+    "accuracy_a": 0.4208,
+    "accuracy_b": 0.3583,
+    "difference_a_minus_b": 0.0625,
+    "difference_ci95_cluster_bootstrap": [
+     0.0041,
+     0.126
+    ],
+    "only_a_correct": 35,
+    "only_b_correct": 20,
+    "mcnemar_exact_p": 0.05806,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "geometric_reasoning": {
+    "n_common": 50,
+    "accuracy_a": 0.46,
+    "accuracy_b": 0.52,
+    "difference_a_minus_b": -0.06,
+    "difference_ci95_cluster_bootstrap": [
+     -0.18,
+     0.0417
+    ],
+    "only_a_correct": 2,
+    "only_b_correct": 5,
+    "mcnemar_exact_p": 0.45312,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "occlusion_reasoning": {
+    "n_common": 50,
+    "accuracy_a": 0.14,
+    "accuracy_b": 0.1,
+    "difference_a_minus_b": 0.04,
+    "difference_ci95_cluster_bootstrap": [
+     -0.06,
+     0.14
+    ],
+    "only_a_correct": 5,
+    "only_b_correct": 3,
+    "mcnemar_exact_p": 0.72656,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "physical_reasoning": {
+    "n_common": 50,
+    "accuracy_a": 0.36,
+    "accuracy_b": 0.4,
+    "difference_a_minus_b": -0.04,
+    "difference_ci95_cluster_bootstrap": [
+     -0.1509,
+     0.0417
+    ],
+    "only_a_correct": 1,
+    "only_b_correct": 3,
+    "mcnemar_exact_p": 0.625,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "recognition_control": {
+    "n_common": 40,
+    "accuracy_a": 0.6,
+    "accuracy_b": 0.325,
+    "difference_a_minus_b": 0.275,
+    "difference_ci95_cluster_bootstrap": [
+     0.075,
+     0.475
+    ],
+    "only_a_correct": 15,
+    "only_b_correct": 4,
+    "mcnemar_exact_p": 0.01921,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   },
+   "spatial_reasoning": {
+    "n_common": 50,
+    "accuracy_a": 0.58,
+    "accuracy_b": 0.44,
+    "difference_a_minus_b": 0.14,
+    "difference_ci95_cluster_bootstrap": [
+     -0.04,
+     0.3265
+    ],
+    "only_a_correct": 12,
+    "only_b_correct": 5,
+    "mcnemar_exact_p": 0.14346,
+    "low_n": false,
+    "note": "McNemar treats tasks as independent; prefer the cluster-bootstrap interval for inference"
+   }
   }
  },
  "not_run": [],
  "runs": {
+  "gemma-3-4b-it-unquantized": {
+   "run_id": "gemma-3-4b-it-unquantized",
+   "status": "completed",
+   "failures": {},
+   "n_failed": 0,
+   "n_scored": 300,
+   "subset": {
+    "name": "test_pilot_300_seed7",
+    "split": "test",
+    "size": 300,
+    "seed": 7,
+    "task_ids_sha256": "e63e4133fe2498804eabffe551e0ebbbd208a56c5d8e9288b12a4e21482cd8f2",
+    "file": "protocol/subsets/test_pilot_300_seed7.json"
+   },
+   "visiprobe_version": "1.2.1",
+   "python": "3.13.16",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "model_versions_reported": [
+    "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+   ],
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "bfloat16",
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "blind": false,
+   "prompt_version": "v1",
+   "prompt_fingerprint": "4a048bd5b1a2",
+   "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+   "dataset": {
+    "root": "dataset_v3",
+    "config_hash": "ee01acc36cef",
+    "dataset_version": "1.0",
+    "protocol": "protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json"
+   },
+   "split": "test",
+   "task_splits": {
+    "test": 300
+   },
+   "n_tasks": 300,
+   "task_ids_sha256": "e63e4133fe249880",
+   "counts": {
+    "cached": 0,
+    "called": 300,
+    "errors": 0
+   },
+   "started": "2026-11-21T09:17:23",
+   "finished": "2026-11-21T10:01:48",
+   "tokens": {
+    "input": 178484,
+    "output": 17453
+   },
+   "rate_limit_rpm": 1000000,
+   "concurrency": 1
+  },
+  "gemma-3-4b-it-unquantized__blind": {
+   "run_id": "gemma-3-4b-it-unquantized__blind",
+   "status": "completed",
+   "failures": {},
+   "n_failed": 0,
+   "n_scored": 300,
+   "subset": {
+    "name": "test_pilot_300_seed7",
+    "split": "test",
+    "size": 300,
+    "seed": 7,
+    "task_ids_sha256": "e63e4133fe2498804eabffe551e0ebbbd208a56c5d8e9288b12a4e21482cd8f2",
+    "file": "protocol/subsets/test_pilot_300_seed7.json"
+   },
+   "visiprobe_version": "1.2.1",
+   "python": "3.13.16",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "model_versions_reported": [
+    "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+   ],
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "bfloat16",
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "blind": true,
+   "prompt_version": "v1",
+   "prompt_fingerprint": "4a048bd5b1a2",
+   "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+   "dataset": {
+    "root": "dataset_v3",
+    "config_hash": "ee01acc36cef",
+    "dataset_version": "1.0",
+    "protocol": "protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json"
+   },
+   "split": "test",
+   "task_splits": {
+    "test": 300
+   },
+   "n_tasks": 300,
+   "task_ids_sha256": "e63e4133fe249880",
+   "counts": {
+    "cached": 0,
+    "called": 300,
+    "errors": 0
+   },
+   "started": "2026-11-21T10:01:48",
+   "finished": "2026-11-21T10:24:58",
+   "tokens": {
+    "input": 108584,
+    "output": 16064
+   },
+   "rate_limit_rpm": 1000000,
+   "concurrency": 1
+  },
+  "gemma-3-4b-it": {
+   "run_id": "gemma-3-4b-it",
+   "status": "completed",
+   "failures": {},
+   "n_failed": 0,
+   "n_scored": 300,
+   "subset": {
+    "name": "test_pilot_300_seed7",
+    "split": "test",
+    "size": 300,
+    "seed": 7,
+    "task_ids_sha256": "e63e4133fe2498804eabffe551e0ebbbd208a56c5d8e9288b12a4e21482cd8f2",
+    "file": "protocol/subsets/test_pilot_300_seed7.json"
+   },
+   "visiprobe_version": "1.2.0",
+   "python": "3.13.16",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "model_versions_reported": [
+    "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+   ],
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "float32",
+    "quantization": {
+     "load_in_4bit": true,
+     "bnb_4bit_quant_type": "nf4",
+     "bnb_4bit_use_double_quant": true,
+     "bnb_4bit_compute_dtype": "float32"
+    },
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "blind": false,
+   "prompt_version": "v1",
+   "prompt_fingerprint": "4a048bd5b1a2",
+   "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+   "dataset": {
+    "root": "dataset_v3",
+    "config_hash": "ee01acc36cef",
+    "dataset_version": "1.0",
+    "protocol": "protocol/eval_protocol_v4_gemma-3-4b-it.json"
+   },
+   "split": "test",
+   "task_splits": {
+    "test": 300
+   },
+   "n_tasks": 300,
+   "task_ids_sha256": "e63e4133fe249880",
+   "counts": {
+    "cached": 0,
+    "called": 300,
+    "errors": 0
+   },
+   "started": "2026-11-21T06:41:45",
+   "finished": "2026-11-21T07:23:29",
+   "tokens": {
+    "input": 178484,
+    "output": 19194
+   },
+   "rate_limit_rpm": 1000000,
+   "concurrency": 1
+  },
+  "gemma-3-4b-it__blind": {
+   "run_id": "gemma-3-4b-it__blind",
+   "status": "completed",
+   "failures": {},
+   "n_failed": 0,
+   "n_scored": 300,
+   "subset": {
+    "name": "test_pilot_300_seed7",
+    "split": "test",
+    "size": 300,
+    "seed": 7,
+    "task_ids_sha256": "e63e4133fe2498804eabffe551e0ebbbd208a56c5d8e9288b12a4e21482cd8f2",
+    "file": "protocol/subsets/test_pilot_300_seed7.json"
+   },
+   "visiprobe_version": "1.2.0",
+   "python": "3.13.16",
+   "provider": "hf_local",
+   "model": "google/gemma-3-4b-it",
+   "model_versions_reported": [
+    "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+   ],
+   "params": {
+    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "model_class": "Gemma3ForConditionalGeneration",
+    "dtype": "float32",
+    "quantization": {
+     "load_in_4bit": true,
+     "bnb_4bit_quant_type": "nf4",
+     "bnb_4bit_use_double_quant": true,
+     "bnb_4bit_compute_dtype": "float32"
+    },
+    "max_new_tokens": 512
+   },
+   "simulated": false,
+   "blind": true,
+   "prompt_version": "v1",
+   "prompt_fingerprint": "4a048bd5b1a2",
+   "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+   "dataset": {
+    "root": "dataset_v3",
+    "config_hash": "ee01acc36cef",
+    "dataset_version": "1.0",
+    "protocol": "protocol/eval_protocol_v4_gemma-3-4b-it.json"
+   },
+   "split": "test",
+   "task_splits": {
+    "test": 300
+   },
+   "n_tasks": 300,
+   "task_ids_sha256": "e63e4133fe249880",
+   "counts": {
+    "cached": 0,
+    "called": 300,
+    "errors": 0
+   },
+   "started": "2026-11-21T07:23:29",
+   "finished": "2026-11-21T07:48:25",
+   "tokens": {
+    "input": 108584,
+    "output": 15904
+   },
+   "rate_limit_rpm": 1000000,
+   "concurrency": 1
+  },
   "qwen2.5-vl-7b-instruct": {
    "run_id": "qwen2.5-vl-7b-instruct",
    "status": "completed",

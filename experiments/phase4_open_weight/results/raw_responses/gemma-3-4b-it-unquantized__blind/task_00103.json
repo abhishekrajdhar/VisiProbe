@@ -1,0 +1,48 @@
+{
+ "task_id": "task_00103",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "e2a60466d490a9f102cd",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:02:17",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object F27 to the left of object P73?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:02:22",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Object F27 is to the left of object P73 based on their positions in the image.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 342,
+  "output_tokens": 50
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.317,
+  "tokens_per_second": 11.58,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10744,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "3038c3fca05e3d3d",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.322,
+ "attempts": 1,
+ "error": null
+}

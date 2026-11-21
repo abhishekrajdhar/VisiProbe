@@ -1,0 +1,56 @@
+{
+ "task_id": "task_01192",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "0d19f3bd9745ccb7b174",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:29:13",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object J77 is nearer to the camera than object A92. Is any part of A92 hidden behind J77 in this image?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0043_v1.png",
+  "image_sha256": "dda4e5b9171e8973ab4910779b3abf6f899ec48164322b8c6f9da9b99a091155",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:29:21",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"no\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"J77 is positioned to the left of A92, and A92 is fully visible.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 585,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.649,
+  "tokens_per_second": 6.36,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "372c9878b5fa5178",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 8.681,
+ "attempts": 1,
+ "error": null
+}

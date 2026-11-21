@@ -1,0 +1,48 @@
+{
+ "task_id": "task_01572",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "4773ddf101d11e8ae061",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:09:57",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: E98, K27, U32, S36?\nOptions:\n1) 0\n2) 1\n3) 2\n4) 3\n5) 4",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:10:02",
+ "status": "ok",
+ "response_text": "{\"answer\": \"2\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"Based on the visible objects, E98 is partially obscured by K27, and U32 is partially obscured by S36.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 366,
+  "output_tokens": 58
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.828,
+  "tokens_per_second": 12.01,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "b0103bd6a4fe09df",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.833,
+ "attempts": 1,
+ "error": null
+}

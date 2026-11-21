@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02116",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "4ded738add6f9f65373c",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:13:23",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged T44? Compare distances along the floor.\nOptions:\n1) G71\n2) W68\n3) B75\n4) Y36",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:13:27",
+ "status": "ok",
+ "response_text": "{\"answer\": \"W68\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"W68 is located directly adjacent to the doorway T44.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 359,
+  "output_tokens": 45
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 3.989,
+  "tokens_per_second": 11.28,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "9fd226dac1fbe255",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 3.994,
+ "attempts": 1,
+ "error": null
+}

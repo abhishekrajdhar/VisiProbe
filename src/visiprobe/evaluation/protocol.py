@@ -24,7 +24,8 @@ SCORING_KEYS = ("confident_threshold", "bootstrap_samples")
 
 _PKG = Path(__file__).resolve().parent
 # What is sent, how a reply is parsed and scored, how runs are executed and how the numbers are computed.
-CODE_FILES = ("prompts.py", "parsing.py", "runner.py", "metrics.py", "failures.py", "subsets.py", "providers/base.py")
+CODE_FILES = ("prompts.py", "parsing.py", "runner.py", "metrics.py", "failures.py", "subsets.py", "providers/base.py",
+              "providers/__init__.py")           # the registry is pinned from protocol v5 on: it initialises CUDA for local models
 _PROVIDER_FILES = {"anthropic": "providers/anthropic_provider.py", "openai": "providers/openai_provider.py",
                    "openai_compatible": "providers/openai_provider.py", "gemini": "providers/gemini_provider.py",
                    "mock": "providers/mock.py", "hf_local": "providers/hf_local_provider.py"}

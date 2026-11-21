@@ -1,0 +1,56 @@
+{
+ "task_id": "task_02037",
+ "run_id": "gemma-3-4b-it-unquantized__bf16",
+ "cache_key": "50ee88f0b23c370faada",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:07:26",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object X44?\nOptions:\n1) blue\n2) purple\n3) red\n4) yellow",
+  "image_path": "images/s0074_v0.png",
+  "image_sha256": "cd33eb53e8d0ad26d1cfd13c0a6ff32941c214a9dded627bd6c2ebac98316094",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:07:34",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"blue\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object X44 is tagged with a blue cylinder.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 45
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.814,
+  "tokens_per_second": 5.76,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "1196057fef13635a",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 7.846,
+ "attempts": 1,
+ "error": null
+}

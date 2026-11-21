@@ -1,0 +1,56 @@
+{
+ "task_id": "task_01389",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "f54473de896276534d74",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:30:39",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object U23?\nOptions:\n1) green\n2) purple\n3) yellow\n4) red",
+  "image_path": "images/s0050_v1.png",
+  "image_sha256": "c44f5276571e172fd4d699d440fa23650c7931d6158ee28b6417b59296a1bcc5",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:30:47",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"purple\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object U23 is tagged with a purple label.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 45
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.83,
+  "tokens_per_second": 5.75,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "6d7a86cffc0575c1",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 7.861,
+ "attempts": 1,
+ "error": null
+}

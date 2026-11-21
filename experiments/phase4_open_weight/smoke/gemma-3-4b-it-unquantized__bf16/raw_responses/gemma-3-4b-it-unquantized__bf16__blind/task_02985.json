@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02985",
+ "run_id": "gemma-3-4b-it-unquantized__bf16__blind",
+ "cache_key": "ab1a7f94bcfc654c6d37",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:15:36",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged W55 drive straight through the gap between object B92 and object U59, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:15:42",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The distance between B92 and U59 is approximately 1.6 meters, and the narrowest point of the gap is 0.5 meters, allowing for 0.1 meters on each side.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 396,
+  "output_tokens": 73
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.961,
+  "tokens_per_second": 12.25,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "156cfe149491431c",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 5.967,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02732",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "7f99074bade668073e10",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:16:54",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 0.70 m wide must drive straight through the gap between object M39 and object T35, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:17:00",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of M39 and T35 is 0.70 m + 0.10 m + 0.10 m = 0.90 m, which is greater than 0.90 m.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 405,
+  "output_tokens": 83
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 6.683,
+  "tokens_per_second": 12.42,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "699426801d3e2ac6",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 6.688,
+ "attempts": 1,
+ "error": null
+}

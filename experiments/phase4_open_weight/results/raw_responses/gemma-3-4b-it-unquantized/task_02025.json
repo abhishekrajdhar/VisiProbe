@@ -1,0 +1,56 @@
+{
+ "task_id": "task_02025",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "5568940ac72fd6fc361a",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:38:12",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object A14? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) B29\n2) nothing\n3) X27\n4) L09",
+  "image_path": "images/s0073_v2.png",
+  "image_sha256": "59c7ff7f436f3eb7914e0e3270662b8a906c223730850d89ba15516aaa801231",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:38:21",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"nothing\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object A14 is a small box on the floor, and no other object is directly on top of it.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 593,
+  "output_tokens": 57
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.764,
+  "tokens_per_second": 6.5,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "a499415b0023d2b4",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 8.795,
+ "attempts": 1,
+ "error": null
+}

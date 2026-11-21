@@ -1,0 +1,56 @@
+{
+ "task_id": "task_02319",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "67e6aa97f519260f3fd0",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:41:55",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged Z35? Compare distances along the floor.\nOptions:\n1) B56\n2) N75\n3) G70\n4) A40",
+  "image_path": "images/s0085_a_full.png",
+  "image_sha256": "ff534a1b9751d295be37baf28405c023947aeee83bde5ece1ca6496978c5deb7",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:42:04",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"A40\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"I measured the distance from the center of A40 to the edge of the doorway Z35, which is 1.7 meters.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 66
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 9.373,
+  "tokens_per_second": 7.04,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "3067781c7371bbe6",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 9.404,
+ "attempts": 1,
+ "error": null
+}

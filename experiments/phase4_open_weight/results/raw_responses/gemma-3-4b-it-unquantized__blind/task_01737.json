@@ -1,0 +1,48 @@
+{
+ "task_id": "task_01737",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "5caf6b380af8396faa73",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:10:52",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects Z92 and E96 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:10:57",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Objects Z92 and E96 are separated by a gap of approximately 3.5 meters.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 335,
+  "output_tokens": 50
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.319,
+  "tokens_per_second": 11.58,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "86ecf027f9a4dfe4",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.325,
+ "attempts": 1,
+ "error": null
+}

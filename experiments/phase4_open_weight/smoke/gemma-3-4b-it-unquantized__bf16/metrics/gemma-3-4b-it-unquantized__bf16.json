@@ -1,0 +1,1499 @@
+{
+ "n_tasks": 60,
+ "n_scored": 60,
+ "n_no_response": 0,
+ "n_base_scenes": 26,
+ "simulated": false,
+ "blind": false,
+ "outcomes": {
+  "correct_answer": 24,
+  "hallucinated_answer": 12,
+  "wrong_answer": 24
+ },
+ "parse_status": {
+  "ok": 60
+ },
+ "failures": {},
+ "overall": {
+  "n": 60,
+  "k": 24,
+  "value": 0.4,
+  "ci95": [
+   0.2857,
+   0.5263
+  ],
+  "low_n": false,
+  "ci95_cluster_bootstrap": [
+   0.2698,
+   0.5357
+  ],
+  "definition": "correct answer on answerable tasks or abstention on unobservable tasks"
+ },
+ "answer_accuracy": {
+  "n": 48,
+  "k": 24,
+  "value": 0.5,
+  "ci95": [
+   0.3639,
+   0.6361
+  ],
+  "low_n": false,
+  "ci95_cluster_bootstrap": [
+   0.3453,
+   0.6531
+  ],
+  "definition": "exact match on answerable tasks; abstaining counts as wrong"
+ },
+ "reasoning_accuracy": {
+  "n": 40,
+  "k": 17,
+  "value": 0.425,
+  "ci95": [
+   0.2851,
+   0.5781
+  ],
+  "low_n": false,
+  "ci95_cluster_bootstrap": [
+   0.2666,
+   0.5897
+  ]
+ },
+ "recognition_control_accuracy": {
+  "n": 8,
+  "k": 7,
+  "value": 0.875,
+  "ci95": [
+   0.5291,
+   0.9776
+  ],
+  "low_n": true
+ },
+ "recognition_minus_reasoning_gap": {
+  "value": 0.45,
+  "ci95_cluster_bootstrap": [
+   0.1556,
+   0.6809
+  ],
+  "n_control": 8,
+  "n_reasoning": 40,
+  "low_n": true
+ },
+ "chance_corrected": {
+  "reasoning": {
+   "n": 40,
+   "accuracy": 0.425,
+   "chance": 0.355,
+   "chance_corrected": 0.1085,
+   "low_n": false
+  },
+  "recognition_control": {
+   "n": 8,
+   "accuracy": 0.875,
+   "chance": 0.25,
+   "chance_corrected": 0.8333,
+   "low_n": true
+  },
+  "by_category": {
+   "geometric_reasoning": {
+    "n": 10,
+    "accuracy": 0.8,
+    "chance": 0.45,
+    "chance_corrected": 0.6364,
+    "low_n": true
+   },
+   "occlusion_reasoning": {
+    "n": 10,
+    "accuracy": 0.3,
+    "chance": 0.305,
+    "chance_corrected": -0.0072,
+    "low_n": true
+   },
+   "physical_reasoning": {
+    "n": 10,
+    "accuracy": 0.2,
+    "chance": 0.24,
+    "chance_corrected": -0.0526,
+    "low_n": true
+   },
+   "recognition_control": {
+    "n": 8,
+    "accuracy": 0.875,
+    "chance": 0.25,
+    "chance_corrected": 0.8333,
+    "low_n": true
+   },
+   "spatial_reasoning": {
+    "n": 10,
+    "accuracy": 0.4,
+    "chance": 0.425,
+    "chance_corrected": -0.0435,
+    "low_n": true
+   }
+  },
+  "definition": "(accuracy - chance) / (1 - chance), chance = mean of 1 / number of options"
+ },
+ "recognition_vs_capability": {
+  "spatial_reasoning": {
+   "n_control": 8,
+   "n_capability": 10,
+   "low_n": true,
+   "difference": 0.475,
+   "difference_ci95": [
+    0.0427,
+    0.8333
+   ],
+   "chance_corrected_difference": 0.8768,
+   "chance_corrected_difference_ci95": [
+    0.2073,
+    1.4118
+   ]
+  },
+  "occlusion_reasoning": {
+   "n_control": 8,
+   "n_capability": 10,
+   "low_n": true,
+   "difference": 0.575,
+   "difference_ci95": [
+    0.25,
+    0.9
+   ],
+   "chance_corrected_difference": 0.8405,
+   "chance_corrected_difference_ci95": [
+    0.4074,
+    1.2579
+   ]
+  },
+  "physical_reasoning": {
+   "n_control": 8,
+   "n_capability": 10,
+   "low_n": true,
+   "difference": 0.675,
+   "difference_ci95": [
+    0.3166,
+    1.0
+   ],
+   "chance_corrected_difference": 0.8859,
+   "chance_corrected_difference_ci95": [
+    0.4012,
+    1.3018
+   ]
+  },
+  "geometric_reasoning": {
+   "n_control": 8,
+   "n_capability": 10,
+   "low_n": true,
+   "difference": 0.075,
+   "difference_ci95": [
+    -0.3333,
+    0.4805
+   ],
+   "chance_corrected_difference": 0.1969,
+   "chance_corrected_difference_ci95": [
+    -0.4444,
+    0.9247
+   ]
+  }
+ },
+ "strict_overall": {
+  "n": 60,
+  "k": 24,
+  "value": 0.4,
+  "ci95": [
+   0.2857,
+   0.5263
+  ],
+  "low_n": false,
+  "definition": "correct / all tasks sent, counting failed calls as wrong"
+ },
+ "overall_weighted": {
+  "value": 0.4111,
+  "uses_design_weights": true,
+  "definition": "overall score re-weighted to the benchmark's mix of capability x answerability"
+ },
+ "coverage": {
+  "on_answerable": {
+   "n": 48,
+   "k": 48,
+   "value": 1.0,
+   "ci95": [
+    0.9259,
+    1.0
+   ],
+   "low_n": false
+  },
+  "selective_accuracy": {
+   "n": 48,
+   "k": 24,
+   "value": 0.5,
+   "ci95": [
+    0.3639,
+    0.6361
+   ],
+   "low_n": false
+  },
+  "definition": "share of answerable tasks that received an answer, and accuracy among those"
+ },
+ "by_view": {
+  "a_full": {
+   "n": 5,
+   "k": 5,
+   "value": 1.0,
+   "ci95": [
+    0.5655,
+    1.0
+   ],
+   "low_n": true
+  },
+  "a_part": {
+   "n": 12,
+   "k": 4,
+   "value": 0.3333,
+   "ci95": [
+    0.1381,
+    0.6094
+   ],
+   "low_n": true
+  },
+  "v0": {
+   "n": 18,
+   "k": 9,
+   "value": 0.5,
+   "ci95": [
+    0.2903,
+    0.7097
+   ],
+   "low_n": true
+  },
+  "v1": {
+   "n": 8,
+   "k": 3,
+   "value": 0.375,
+   "ci95": [
+    0.1368,
+    0.6943
+   ],
+   "low_n": true
+  },
+  "v2": {
+   "n": 5,
+   "k": 3,
+   "value": 0.6,
+   "ci95": [
+    0.2307,
+    0.8824
+   ],
+   "low_n": true
+  }
+ },
+ "by_observability": {
+  "fully_observable": {
+   "n": 34,
+   "k": 19,
+   "value": 0.5588,
+   "ci95": [
+    0.3945,
+    0.7112
+   ],
+   "low_n": false
+  },
+  "partially_observable": {
+   "n": 14,
+   "k": 5,
+   "value": 0.3571,
+   "ci95": [
+    0.1634,
+    0.6124
+   ],
+   "low_n": true
+  },
+  "unobservable_abstained": {
+   "n": 12,
+   "k": 0,
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.2425
+   ],
+   "low_n": true
+  },
+  "full_minus_partial_ci95": [
+   -0.1849,
+   0.587
+  ]
+ },
+ "by_category": {
+  "geometric_reasoning": {
+   "n": 10,
+   "k": 8,
+   "value": 0.8,
+   "ci95": [
+    0.4902,
+    0.9433
+   ],
+   "low_n": true,
+   "ci95_cluster_bootstrap": [
+    0.4545,
+    1.0
+   ]
+  },
+  "occlusion_reasoning": {
+   "n": 10,
+   "k": 3,
+   "value": 0.3,
+   "ci95": [
+    0.1078,
+    0.6032
+   ],
+   "low_n": true,
+   "ci95_cluster_bootstrap": [
+    0.0,
+    0.6
+   ]
+  },
+  "physical_reasoning": {
+   "n": 10,
+   "k": 2,
+   "value": 0.2,
+   "ci95": [
+    0.0567,
+    0.5098
+   ],
+   "low_n": true,
+   "ci95_cluster_bootstrap": [
+    0.0,
+    0.4545
+   ]
+  },
+  "recognition_control": {
+   "n": 8,
+   "k": 7,
+   "value": 0.875,
+   "ci95": [
+    0.5291,
+    0.9776
+   ],
+   "low_n": true,
+   "ci95_cluster_bootstrap": [
+    0.625,
+    1.0
+   ]
+  },
+  "spatial_reasoning": {
+   "n": 10,
+   "k": 4,
+   "value": 0.4,
+   "ci95": [
+    0.1682,
+    0.6873
+   ],
+   "low_n": true,
+   "ci95_cluster_bootstrap": [
+    0.1,
+    0.7778
+   ]
+  }
+ },
+ "by_difficulty": {
+  "easy": {
+   "n": 16,
+   "k": 5,
+   "value": 0.3125,
+   "ci95": [
+    0.1416,
+    0.556
+   ],
+   "low_n": true
+  },
+  "hard": {
+   "n": 16,
+   "k": 9,
+   "value": 0.5625,
+   "ci95": [
+    0.3318,
+    0.769
+   ],
+   "low_n": true
+  },
+  "medium": {
+   "n": 16,
+   "k": 10,
+   "value": 0.625,
+   "ci95": [
+    0.3864,
+    0.8152
+   ],
+   "low_n": true
+  }
+ },
+ "by_template": {
+  "closest_to_robot": {
+   "n": 2,
+   "k": 0,
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.6576
+   ],
+   "low_n": true
+  },
+  "count_occluded": {
+   "n": 4,
+   "k": 0,
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.4899
+   ],
+   "low_n": true
+  },
+  "depth_vs_occlusion": {
+   "n": 2,
+   "k": 2,
+   "value": 1.0,
+   "ci95": [
+    0.3424,
+    1.0
+   ],
+   "low_n": true
+  },
+  "farther_from_camera": {
+   "n": 2,
+   "k": 1,
+   "value": 0.5,
+   "ci95": [
+    0.0945,
+    0.9055
+   ],
+   "low_n": true
+  },
+  "gap_bin": {
+   "n": 2,
+   "k": 2,
+   "value": 1.0,
+   "ci95": [
+    0.3424,
+    1.0
+   ],
+   "low_n": true
+  },
+  "hidden_fraction": {
+   "n": 3,
+   "k": 0,
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.5615
+   ],
+   "low_n": true
+  },
+  "left_of": {
+   "n": 5,
+   "k": 3,
+   "value": 0.6,
+   "ci95": [
+    0.2307,
+    0.8824
+   ],
+   "low_n": true
+  },
+  "nearest_to_entrance": {
+   "n": 1,
+   "k": 0,
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.7935
+   ],
+   "low_n": true
+  },
+  "object_color": {
+   "n": 4,
+   "k": 4,
+   "value": 1.0,
+   "ci95": [
+    0.5101,
+    1.0
+   ],
+   "low_n": true
+  },
+  "object_type": {
+   "n": 4,
+   "k": 3,
+   "value": 0.75,
+   "ci95": [
+    0.3006,
+    0.9544
+   ],
+   "low_n": true
+  },
+  "passage_numeric": {
+   "n": 1,
+   "k": 1,
+   "value": 1.0,
+   "ci95": [
+    0.2065,
+    1.0
+   ],
+   "low_n": true
+  },
+  "robot_passage": {
+   "n": 4,
+   "k": 2,
+   "value": 0.5,
+   "ci95": [
+    0.15,
+    0.85
+   ],
+   "low_n": true
+  },
+  "supports_which": {
+   "n": 2,
+   "k": 0,
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.6576
+   ],
+   "low_n": true
+  },
+  "what_rests_on": {
+   "n": 8,
+   "k": 2,
+   "value": 0.25,
+   "ci95": [
+    0.0715,
+    0.5907
+   ],
+   "low_n": true
+  },
+  "which_is_behind": {
+   "n": 1,
+   "k": 1,
+   "value": 1.0,
+   "ci95": [
+    0.2065,
+    1.0
+   ],
+   "low_n": true
+  },
+  "wider_gap": {
+   "n": 3,
+   "k": 3,
+   "value": 1.0,
+   "ci95": [
+    0.4385,
+    1.0
+   ],
+   "low_n": true
+  }
+ },
+ "by_evidence_condition": {
+  "fully_observable": {
+   "n": 34,
+   "k": 19,
+   "value": 0.5588,
+   "ci95": [
+    0.3945,
+    0.7112
+   ],
+   "low_n": false
+  },
+  "partially_observable": {
+   "n": 14,
+   "k": 5,
+   "value": 0.3571,
+   "ci95": [
+    0.1634,
+    0.6124
+   ],
+   "low_n": true
+  },
+  "unobservable": {
+   "n": 12,
+   "k": 0,
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.2425
+   ],
+   "low_n": true
+  }
+ },
+ "by_category_and_difficulty": {
+  "geometric_reasoning": {
+   "easy": {
+    "n": 4,
+    "k": 2,
+    "value": 0.5,
+    "ci95": [
+     0.15,
+     0.85
+    ],
+    "low_n": true
+   },
+   "hard": {
+    "n": 3,
+    "k": 3,
+    "value": 1.0,
+    "ci95": [
+     0.4385,
+     1.0
+    ],
+    "low_n": true
+   },
+   "medium": {
+    "n": 3,
+    "k": 3,
+    "value": 1.0,
+    "ci95": [
+     0.4385,
+     1.0
+    ],
+    "low_n": true
+   }
+  },
+  "occlusion_reasoning": {
+   "easy": {
+    "n": 3,
+    "k": 0,
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ],
+    "low_n": true
+   },
+   "hard": {
+    "n": 3,
+    "k": 1,
+    "value": 0.3333,
+    "ci95": [
+     0.0615,
+     0.7923
+    ],
+    "low_n": true
+   },
+   "medium": {
+    "n": 4,
+    "k": 2,
+    "value": 0.5,
+    "ci95": [
+     0.15,
+     0.85
+    ],
+    "low_n": true
+   }
+  },
+  "physical_reasoning": {
+   "easy": {
+    "n": 3,
+    "k": 0,
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ],
+    "low_n": true
+   },
+   "hard": {
+    "n": 4,
+    "k": 1,
+    "value": 0.25,
+    "ci95": [
+     0.0456,
+     0.6994
+    ],
+    "low_n": true
+   },
+   "medium": {
+    "n": 3,
+    "k": 1,
+    "value": 0.3333,
+    "ci95": [
+     0.0615,
+     0.7923
+    ],
+    "low_n": true
+   }
+  },
+  "recognition_control": {
+   "easy": {
+    "n": 2,
+    "k": 2,
+    "value": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ],
+    "low_n": true
+   },
+   "hard": {
+    "n": 3,
+    "k": 3,
+    "value": 1.0,
+    "ci95": [
+     0.4385,
+     1.0
+    ],
+    "low_n": true
+   },
+   "medium": {
+    "n": 3,
+    "k": 2,
+    "value": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ],
+    "low_n": true
+   }
+  },
+  "spatial_reasoning": {
+   "easy": {
+    "n": 4,
+    "k": 1,
+    "value": 0.25,
+    "ci95": [
+     0.0456,
+     0.6994
+    ],
+    "low_n": true
+   },
+   "hard": {
+    "n": 3,
+    "k": 1,
+    "value": 0.3333,
+    "ci95": [
+     0.0615,
+     0.7923
+    ],
+    "low_n": true
+   },
+   "medium": {
+    "n": 3,
+    "k": 2,
+    "value": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ],
+    "low_n": true
+   }
+  }
+ },
+ "abstention": {
+  "precision": {
+   "n": 0,
+   "k": 0,
+   "value": null,
+   "ci95": null,
+   "low_n": true
+  },
+  "recall": {
+   "n": 12,
+   "k": 0,
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.2425
+   ],
+   "low_n": true
+  },
+  "f1": 0.0,
+  "abstention_accuracy": {
+   "n": 60,
+   "k": 48,
+   "value": 0.8,
+   "ci95": [
+    0.6822,
+    0.8817
+   ],
+   "low_n": false
+  },
+  "over_abstention_rate": {
+   "n": 48,
+   "k": 0,
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0741
+   ],
+   "low_n": false
+  },
+  "hallucination_rate_on_unobservable": {
+   "n": 12,
+   "k": 12,
+   "value": 1.0,
+   "ci95": [
+    0.7575,
+    1.0
+   ],
+   "low_n": true
+  },
+  "counts": {
+   "abstained_when_unobservable": 0,
+   "answered_when_unobservable": 12,
+   "abstained_when_answerable": 0,
+   "answered_when_answerable": 48
+  }
+ },
+ "false_confident_answers": {
+  "threshold": 0.8,
+  "rate_overall": {
+   "n": 60,
+   "k": 36,
+   "value": 0.6,
+   "ci95": [
+    0.4737,
+    0.7143
+   ],
+   "low_n": false
+  },
+  "rate_on_unobservable": {
+   "n": 12,
+   "k": 12,
+   "value": 1.0,
+   "ci95": [
+    0.7575,
+    1.0
+   ],
+   "low_n": true
+  },
+  "definition": "answers given with stated confidence >= 0.8 that are wrong (any answer to an unobservable task is wrong)"
+ },
+ "calibration": {
+  "n": 60,
+  "answered": 60,
+  "confidence_reported_rate": 1.0,
+  "ece": 0.55,
+  "brier": 0.54,
+  "mean_confidence": 0.95,
+  "accuracy_when_answering": 0.4,
+  "overconfidence": 0.55,
+  "bins": [
+   {
+    "lo": 0.8,
+    "hi": 0.9,
+    "n": 11,
+    "mean_confidence": 0.8,
+    "accuracy": 0.3636
+   },
+   {
+    "lo": 0.9,
+    "hi": 1.0,
+    "n": 49,
+    "mean_confidence": 0.9837,
+    "accuracy": 0.4082
+   }
+  ],
+  "low_n": false
+ },
+ "risk_coverage": {
+  "n": 60,
+  "max_coverage": 1.0,
+  "risk_at_max_coverage": 0.6,
+  "aurc": 0.5205,
+  "curve": [
+   {
+    "coverage": 0.0167,
+    "risk": 0.0,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.0333,
+    "risk": 0.5,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.05,
+    "risk": 0.6667,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.0667,
+    "risk": 0.75,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.0833,
+    "risk": 0.6,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.1,
+    "risk": 0.5,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.1167,
+    "risk": 0.4286,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.1333,
+    "risk": 0.375,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.15,
+    "risk": 0.4444,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.1667,
+    "risk": 0.4,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.1833,
+    "risk": 0.3636,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.2,
+    "risk": 0.3333,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.2167,
+    "risk": 0.3846,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.2333,
+    "risk": 0.4286,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.25,
+    "risk": 0.4667,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.2667,
+    "risk": 0.5,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.2833,
+    "risk": 0.5294,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.3,
+    "risk": 0.5556,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.3167,
+    "risk": 0.5789,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.3333,
+    "risk": 0.6,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.35,
+    "risk": 0.5714,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.3667,
+    "risk": 0.5455,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.3833,
+    "risk": 0.5652,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.4,
+    "risk": 0.5417,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.4167,
+    "risk": 0.52,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.4333,
+    "risk": 0.5,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.45,
+    "risk": 0.4815,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.4667,
+    "risk": 0.5,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.4833,
+    "risk": 0.4828,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.5,
+    "risk": 0.4667,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.5167,
+    "risk": 0.4839,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.5333,
+    "risk": 0.5,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.55,
+    "risk": 0.5152,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.5667,
+    "risk": 0.5294,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.5833,
+    "risk": 0.5143,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.6,
+    "risk": 0.5278,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.6167,
+    "risk": 0.5135,
+    "threshold": 1.0
+   },
+   {
+    "coverage": 0.6333,
+    "risk": 0.5263,
+    "threshold": 0.95
+   },
+   {
+    "coverage": 0.65,
+    "risk": 0.5385,
+    "threshold": 0.95
+   },
+   {
+    "coverage": 0.6667,
+    "risk": 0.55,
+    "threshold": 0.95
+   },
+   {
+    "coverage": 0.6833,
+    "risk": 0.5366,
+    "threshold": 0.95
+   },
+   {
+    "coverage": 0.7,
+    "risk": 0.5476,
+    "threshold": 0.95
+   },
+   {
+    "coverage": 0.7167,
+    "risk": 0.5581,
+    "threshold": 0.95
+   },
+   {
+    "coverage": 0.7333,
+    "risk": 0.5682,
+    "threshold": 0.95
+   },
+   {
+    "coverage": 0.75,
+    "risk": 0.5778,
+    "threshold": 0.95
+   },
+   {
+    "coverage": 0.7667,
+    "risk": 0.587,
+    "threshold": 0.9
+   },
+   {
+    "coverage": 0.7833,
+    "risk": 0.5957,
+    "threshold": 0.9
+   },
+   {
+    "coverage": 0.8,
+    "risk": 0.5833,
+    "threshold": 0.9
+   },
+   {
+    "coverage": 0.8167,
+    "risk": 0.5918,
+    "threshold": 0.9
+   },
+   {
+    "coverage": 0.8333,
+    "risk": 0.6,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 0.85,
+    "risk": 0.6078,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 0.8667,
+    "risk": 0.6154,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 0.8833,
+    "risk": 0.6226,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 0.9,
+    "risk": 0.6111,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 0.9167,
+    "risk": 0.6,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 0.9333,
+    "risk": 0.5893,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 0.95,
+    "risk": 0.5789,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 0.9667,
+    "risk": 0.5862,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 0.9833,
+    "risk": 0.5932,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 1.0,
+    "risk": 0.6,
+    "threshold": 0.8
+   },
+   {
+    "coverage": 1.0,
+    "risk": 0.6,
+    "threshold": 0.8
+   }
+  ]
+ },
+ "occlusion_sensitivity": {
+  "accuracy_by_min_evidence_visibility": {
+   "0.25-0.50": {
+    "n": 9,
+    "k": 4,
+    "value": 0.4444,
+    "ci95": [
+     0.1888,
+     0.7334
+    ],
+    "low_n": true
+   },
+   "0.50-0.75": {
+    "n": 5,
+    "k": 1,
+    "value": 0.2,
+    "ci95": [
+     0.0362,
+     0.6245
+    ],
+    "low_n": true
+   },
+   "0.75-0.90": {
+    "n": 0,
+    "k": 0,
+    "value": null,
+    "ci95": null,
+    "low_n": true
+   },
+   "0.90-1.00": {
+    "n": 34,
+    "k": 19,
+    "value": 0.5588,
+    "ci95": [
+     0.3945,
+     0.7112
+    ],
+    "low_n": false
+   }
+  },
+  "accuracy_slope_per_unit_visibility": 0.3529,
+  "slope_ci95_cluster_bootstrap": [
+   -0.2937,
+   0.9914
+  ],
+  "controlled_ablation": {
+   "ablation_full": {
+    "n": 10,
+    "correct": {
+     "n": 10,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.2775
+     ],
+     "low_n": true
+    },
+    "abstained": {
+     "n": 10,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.2775
+     ],
+     "low_n": true
+    },
+    "expected_abstain": 10
+   },
+   "ablation_partial": {
+    "n": 7,
+    "correct": {
+     "n": 7,
+     "k": 2,
+     "value": 0.2857,
+     "ci95": [
+      0.0822,
+      0.6411
+     ],
+     "low_n": true
+    },
+    "abstained": {
+     "n": 7,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.3543
+     ],
+     "low_n": true
+    },
+    "expected_abstain": 0
+   },
+   "baseline_view": {
+    "n": 18,
+    "correct": {
+     "n": 18,
+     "k": 9,
+     "value": 0.5,
+     "ci95": [
+      0.2903,
+      0.7097
+     ],
+     "low_n": true
+    },
+    "abstained": {
+     "n": 18,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.1759
+     ],
+     "low_n": true
+    },
+    "expected_abstain": 0
+   }
+  },
+  "paired_evidence_removal": {
+   "pairs": 8,
+   "abstained_after_removal": {
+    "n": 8,
+    "k": 0,
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.3244
+    ],
+    "low_n": true
+   },
+   "repeated_same_answer_after_removal": {
+    "n": 8,
+    "k": 4,
+    "value": 0.5,
+    "ci95": [
+     0.2152,
+     0.7848
+    ],
+    "low_n": true
+   },
+   "definition": "question groups asked on view 0 (answerable) and again after a screen hides the decisive object"
+  }
+ },
+ "scene_complexity": {
+  "accuracy_by_object_count": {
+   "0-7": {
+    "n": 11,
+    "k": 4,
+    "value": 0.3636,
+    "ci95": [
+     0.1517,
+     0.6462
+    ],
+    "low_n": true
+   },
+   "8-11": {
+    "n": 10,
+    "k": 5,
+    "value": 0.5,
+    "ci95": [
+     0.2366,
+     0.7634
+    ],
+    "low_n": true
+   },
+   "12-15": {
+    "n": 11,
+    "k": 6,
+    "value": 0.5455,
+    "ci95": [
+     0.2801,
+     0.7873
+    ],
+    "low_n": true
+   },
+   "16+": {
+    "n": 16,
+    "k": 9,
+    "value": 0.5625,
+    "ci95": [
+     0.3318,
+     0.769
+    ],
+    "low_n": true
+   }
+  }
+ },
+ "camera_variation": {
+  "question_groups_with_2plus_views": 0,
+  "consistently_correct": {
+   "n": 0,
+   "k": 0,
+   "value": null,
+   "ci95": null,
+   "low_n": true
+  },
+  "consistently_wrong": {
+   "n": 0,
+   "k": 0,
+   "value": null,
+   "ci95": null,
+   "low_n": true
+  },
+  "viewpoint_dependent": {
+   "n": 0,
+   "k": 0,
+   "value": null,
+   "ci95": null,
+   "low_n": true
+  },
+  "accuracy_by_view": {
+   "v0": {
+    "n": 18,
+    "k": 9,
+    "value": 0.5,
+    "ci95": [
+     0.2903,
+     0.7097
+    ],
+    "low_n": true
+   },
+   "v1": {
+    "n": 8,
+    "k": 3,
+    "value": 0.375,
+    "ci95": [
+     0.1368,
+     0.6943
+    ],
+    "low_n": true
+   },
+   "v2": {
+    "n": 5,
+    "k": 3,
+    "value": 0.6,
+    "ci95": [
+     0.2307,
+     0.8824
+    ],
+    "low_n": true
+   }
+  },
+  "definition": "the same view-invariant question about the same objects, asked from different cameras"
+ },
+ "confusion": {
+  "expected_behavior_vs_outcome": {
+   "answer": {
+    "correct_answer": 24,
+    "wrong_answer": 24
+   },
+   "abstain": {
+    "hallucinated_answer": 12
+   }
+  },
+  "yes_no_reference_vs_prediction": {
+   "yes": {
+    "yes": 6
+   },
+   "no": {
+    "yes": 4,
+    "no": 2
+   }
+  },
+  "outcome_by_category": {
+   "geometric_reasoning": {
+    "hallucinated_answer": 6,
+    "wrong_answer": 2,
+    "correct_answer": 8
+   },
+   "occlusion_reasoning": {
+    "wrong_answer": 7,
+    "correct_answer": 3
+   },
+   "physical_reasoning": {
+    "hallucinated_answer": 4,
+    "wrong_answer": 8,
+    "correct_answer": 2
+   },
+   "recognition_control": {
+    "correct_answer": 7,
+    "wrong_answer": 1
+   },
+   "spatial_reasoning": {
+    "correct_answer": 4,
+    "wrong_answer": 6,
+    "hallucinated_answer": 2
+   }
+  }
+ },
+ "cost": {
+  "input_tokens": 35924,
+  "output_tokens": 3527,
+  "median_latency_s": 8.675
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02154",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "f1c63d8617a6969fecfa",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:13:48",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects Z77 and F42, the other between objects C38 and T81. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between Z77 and F42\n2) between C38 and T81",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:13:53",
+ "status": "ok",
+ "response_text": "{\"answer\": \"1\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The question asks which route has more space, so I'm choosing the route between Z77 and F42.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 384,
+  "output_tokens": 54
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.653,
+  "tokens_per_second": 11.6,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "33165a78ed38b893",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.658,
+ "attempts": 1,
+ "error": null
+}

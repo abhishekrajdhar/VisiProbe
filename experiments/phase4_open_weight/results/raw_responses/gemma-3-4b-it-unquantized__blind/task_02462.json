@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02462",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "641431c4a5cfda523cd4",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:15:29",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 1.20 m wide must drive straight through the gap between object B09 and object K33, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:15:34",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of B09 and K33 is measured, and it is less than 0.10 m.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 405,
+  "output_tokens": 58
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.051,
+  "tokens_per_second": 11.48,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "197e2e7c86905129",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 5.056,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,48 @@
+{
+ "task_id": "task_01949",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "cf0d52cc8dc4e9fe581a",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:11:52",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Exactly one of the listed objects is partially hidden behind another object. Which one?\nOptions:\n1) E75\n2) W98\n3) Y18\n4) S84",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:11:56",
+ "status": "ok",
+ "response_text": "{\"answer\": \"Y18\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Y18 is partially obscured by the object tagged W98.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 353,
+  "output_tokens": 45
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.007,
+  "tokens_per_second": 11.23,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "beb83032c67cbccd",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.011,
+ "attempts": 1,
+ "error": null
+}

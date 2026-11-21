@@ -1,0 +1,56 @@
+{
+ "task_id": "probe_0001",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "fb544bf51176522d74d0",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:17:14",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which tag is on the red rectangle?\nOptions:\n1) H49\n2) A50\n3) H83\n4) J30",
+  "image_path": "images/probe.png",
+  "image_sha256": "1f1e45cd331d8641041fbdb5ec5cce8d500daa421d87f41f474a1dd33ca5e2e9",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:17:22",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"H49\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The red rectangle is labeled with the tag 'H49'.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 578,
+  "output_tokens": 49
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.339,
+  "tokens_per_second": 5.88,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10684,
+  "device": "cuda:0",
+  "image_size": [
+   640,
+   480
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "16d7c1f9f18a6d9d",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 8.388,
+ "attempts": 1,
+ "error": null
+}

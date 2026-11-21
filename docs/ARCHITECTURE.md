@@ -17,7 +17,7 @@ The project was built in milestones, each finished with working, executed code b
 | 8 | Report, figures, dashboard | `evaluation/report.py`, `figures.py`, `dashboard/app.py` | all eight pages opened in a browser, no exceptions |
 | 9 | Blender backend | `render/blender_backend.py`, `blender_script.py` | Eevee and Cycles, silhouette agreement ≥ 99.98% |
 | 10 | Fault injection | `validation/selftest.py` | exposed a gap (stale images), which was then closed |
-| 11 | Tests, notebook, docs | `tests/`, `notebooks/`, `docs/` | 134 tests passing |
+| 11 | Tests, notebook, docs | `tests/`, `notebooks/`, `docs/` | 136 tests passing |
 | 12 | Full build on Kaggle (v1) | 150 scenes, 4,103 tasks | all steps exit 0; prior audit showed skewed answers |
 | 13 | Answer balancing, corrected audit, rebuild (v2) | 150 scenes, 4,065 rows | blind prior 39.2% vs. 35.7% chance; 4 duplicate rows found by comparing with the local build |
 | 14 | Duplicate filter, rebuild (v3) | 150 scenes, 4,065 distinct tasks | 0 duplicates, 4,164 of 4,164 verdicts reproduced, blind prior 39.0% vs. 35.6% chance |
@@ -25,7 +25,7 @@ The project was built in milestones, each finished with working, executed code b
 | 16 | First real requests (Anthropic only) | provider check, 60-task dev subset | check passed 7 of 7 steps; 60 of 60 calls succeeded and parsed; parser unchanged. Found and fixed: dev runs were not labelled as development-split in manifest, report and dashboard. OpenAI and Gemini: no credentials, not run. |
 | 17 | Protocol v1 frozen; held-out pilot (Anthropic only) | `protocol/eval_protocol_v1.json`, `results_real/` | 300 test tasks with and without the image, 600 calls, 0 failed; pinned code unchanged at report time; results and limits in the README |
 | 18 | Phase 3: second model (Gemini 4 Carbon) | `experiments/phase3_cross_model/`, `evaluation/compare.py`, `clearance.py` | identifier confirmed by the account registry; smoke test failed with HTTP 429, free-tier quota zero; **not evaluated, nothing substituted**; comparison and clearance code tested, clearance investigation run on Claude |
-| 19 | Phase 4: open-weight models on a Kaggle T4 | `providers/hf_local_provider.py`, `evaluation/cross_model.py`, `scripts/notebook_openweight.py`, `experiments/phase4_open_weight/` | checkpoints and licences verified from official pages; smoke run on a Tesla T4 (VRAM, latency, placement, parsing measured); Qwen2.5-VL-7B in 4-bit evaluated on the identical 300 tasks under protocol v3, 300 of 300 in both conditions; paired comparison with Claude; Gemma 3 4B evaluated the same way under protocol v4 after the account owner supplied the licence token, **in 4-bit because the unquantized settings hit a loader defect and were never tested** |
+| 19 | Phase 4: open-weight models on a Kaggle T4 | `providers/hf_local_provider.py`, `evaluation/cross_model.py`, `scripts/notebook_openweight.py`, `experiments/phase4_open_weight/` | checkpoints and licences verified from official pages; smoke run on a Tesla T4 (VRAM, latency, placement, parsing measured); Qwen2.5-VL-7B in 4-bit evaluated on the identical 300 tasks under protocol v3, 300 of 300 in both conditions; paired comparison with Claude; Gemma 3 4B evaluated the same way under protocol v4 after the account owner supplied the licence token, in 4-bit because the unquantized settings hit a loader defect; the defect was then fixed outside the pinned files and Gemma was also run unquantized under protocol v5 (+5.0 points over the 4-bit run on the same tasks) |
 
 ## Data flow
 

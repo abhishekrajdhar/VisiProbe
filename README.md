@@ -28,10 +28,10 @@ interactive dashboard.
 | Real model evaluation: Anthropic | **Run: pilot.** On 2026-11-21 `claude-opus-5-5` passed the provider check, was debugged on 60 development tasks, and was then evaluated under frozen protocol v1 on **300 held-out tasks**, with and without the image. All 600 held-out calls succeeded. Results and their limits are in [Pilot results](#pilot-results-one-real-model-300-held-out-tasks). One model, one response per task: this is a pilot, not a model comparison. |
 | Real model evaluation: Gemini | **Not run: blocked at the smoke test (2026-11-21).** The account's model registry confirms `gemini-4-carbon`, and requests reach the service, but the project behind the supplied key is on the free tier, whose quota for this model is zero (HTTP 429, `limit: 0`). No other model was substituted and no Gemini result exists. The client reads quota errors and stops cleanly; that behaviour is tested against the error body the service returned. Details: [`experiments/phase3_cross_model/`](experiments/phase3_cross_model/README.md). |
 | Real model evaluation: OpenAI | **Not run.** No credentials, so no request has been sent. The client is tested only against a local server that imitates the documented request and response shapes. Its model identifier is unconfirmed. |
-| Open-weight models, local inference (Phase 4) | **Run, both.** `Qwen/Qwen2.5-VL-7B-Instruct` and `google/gemma-3-4b-it`, each in 4-bit on one Kaggle Tesla T4 with no CPU fallback, answered the identical 300 held-out tasks with and without the image: 300 of 300 in both conditions for each, no failed calls (protocols v3 and v4). Gemma ran in 4-bit only because its two unquantized settings stopped on a defect in this repository's loader; unquantized Gemma is untested. Results: [Cross-model results](#cross-model-results-claude-opus-55-qwen25-vl-7b-and-gemma-3-4b). |
-| Cross-model comparison | **Two pairs compared with Claude.** Paired statistics (scene-clustered interval and permutation test, exact McNemar, effect sizes, Holm adjustment), a geometric clearance investigation with a failure gallery, report generators and a dashboard page. Gemini (Phase 3) has no result and is shown as not run. |
+| Open-weight models, local inference (Phase 4) | **Run, three configurations.** `Qwen/Qwen2.5-VL-7B-Instruct` (4-bit) and `google/gemma-3-4b-it` (4-bit, and unquantized), each on one Kaggle Tesla T4 with no CPU fallback, answered the identical 300 held-out tasks with and without the image: 300 of 300 in both conditions for each, no failed calls (protocols v3, v4, v5). Gemma first ran in 4-bit because a defect in this repository's loader stopped its unquantized settings; after the fix it was run unquantized as well. Results: [Cross-model results](#cross-model-results-claude-opus-55-qwen25-vl-7b-and-gemma-3-4b). |
+| Cross-model comparison | **Three runs compared with Claude, and Gemma with itself.** Paired statistics (scene-clustered interval and permutation test, exact McNemar, effect sizes, Holm adjustment), a geometric clearance investigation with a failure gallery, report generators and a dashboard page. Gemini (Phase 3) has no result and is shown as not run. |
 | Evaluation protocol (version 1.1.0) | Audited before any real run: [`docs/AUDIT_PHASE2.md`](docs/AUDIT_PHASE2.md). Frozen as `protocol/eval_protocol_v1.json` before any held-out request: dataset hash, prompt, model settings, scoring thresholds, the 300-task subset, the primary analysis, and a hash of every source file that builds requests, parses replies, scores them and computes metrics. `evaluate` refuses to run if any of them differs. |
-| Tests | 134 passing locally (`docs/logs/06_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the 47 tests added since have only been run locally. |
+| Tests | 136 passing locally (`docs/logs/06_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the 49 tests added since have only been run locally. |
 
 Everything in `results/` (and in the Kaggle run's results) comes from simulated models that never look at an image. Those files exist to show that the
 evaluation software works; they are labelled `SIMULATED` in every table, chart and record and must not be read as findings.
@@ -104,31 +104,35 @@ request), the same parser and scorer. The two open-weight models ran locally in 
 Full report: [`experiments/phase4_open_weight/comparison/CROSS_MODEL_REPORT.md`](experiments/phase4_open_weight/comparison/CROSS_MODEL_REPORT.md);
 how each was run and what to know about it: [`experiments/phase4_open_weight/`](experiments/phase4_open_weight/README.md).
 
-| Measure | Claude Opus 5.5 | Qwen2.5-VL-7B (4-bit) | Gemma 3 4B (4-bit) |
-|---|---|---|---|
-| Overall (primary) | 93.0% (279/300) | 54.0% (162/300) | 33.7% (101/300) |
-| Recognition control | 100% (40/40) | 82.5% (33/40) | 60.0% (24/40) |
-| Spatial | 100% (50/50) | 62.0% (31/50) | 58.0% (29/50) |
-| Physical | 98.0% (49/50) | 52.0% (26/50) | 36.0% (18/50) |
-| Occlusion | 92.0% (46/50) | 24.0% (12/50) | 14.0% (7/50) |
-| Geometric clearance | 72.0% (36/50) | 30.0% (15/50) | 46.0% (23/50) |
-| Reasoning, pooled (guessing gives about 38%) | 90.5% (181/200) | 42.0% (84/200) | 38.5% (77/200) |
-| Correct abstention | 96.7% (58/60) | 75.0% (45/60) | 0% (0/60) |
-| False confident answers (lower is better) | 1.0% (3/300) | 31.7% (95/300) | 66.3% (199/300) |
-| Image withheld, answerable tasks correct | 31.2% (75/240) | 8.8% (21/240); abstained on 193 | 35.8% (86/240) |
-| Paired difference from Claude, overall | | +39.0 points [+32.8, +45.0] | +59.3 points [+53.3, +65.5] |
+| Measure | Claude Opus 5.5 | Qwen2.5-VL-7B (4-bit) | Gemma 3 4B (4-bit) | Gemma 3 4B (unquantized) |
+|---|---|---|---|---|
+| **Overall** (primary) | 93.0% (279/300) | 54.0% (162/300) | 33.7% (101/300) | 38.7% (116/300) |
+| Recognition control | 100.0% (40/40) | 82.5% (33/40) | 60.0% (24/40) | 62.5% (25/40) |
+| Spatial | 100.0% (50/50) | 62.0% (31/50) | 58.0% (29/50) | 56.0% (28/50) |
+| Physical | 98.0% (49/50) | 52.0% (26/50) | 36.0% (18/50) | 32.0% (16/50) |
+| Occlusion | 92.0% (46/50) | 24.0% (12/50) | 14.0% (7/50) | 38.0% (19/50) |
+| Geometric clearance | 72.0% (36/50) | 30.0% (15/50) | 46.0% (23/50) | 54.0% (27/50) |
+| Reasoning, pooled (guessing gives about 38%) | 90.5% (181/200) | 42.0% (84/200) | 38.5% (77/200) | 45.0% (90/200) |
+| Correct abstention (unobservable) | 96.7% (58/60) | 75.0% (45/60) | 0.0% (0/60) | 1.7% (1/60) |
+| False confident answers (lower is better) | 1.0% (3/300) | 31.7% (95/300) | 66.3% (199/300) | 61.0% (183/300) |
+| Abstained on answerable tasks | 0.4% (1/240) | 16.2% (39/240) | 0.0% (0/240) | 0.0% (0/240) |
+| Image withheld, answerable tasks correct | 31.2% (75/240) | 8.8% (21/240) | 35.8% (86/240) | 41.2% (99/240) |
 
-- Claude scored higher than both open-weight models on every measure; every paired interval (scenes resampled)
-  excludes zero, the narrowest case being Gemma on geometric clearance (+26.0 [+4.0, +48.1]).
-- **Recognition without reasoning.** Both open-weight models recognise tagged objects well above chance and answer the
-  reasoning questions at about the guessing level. Chance-corrected recognition minus reasoning: Qwen +0.71
-  [+0.50, +0.89], Gemma +0.46 [+0.22, +0.70], Claude +0.15 [+0.10, +0.22].
-- **On passability the open-weight models do not judge the gap** (exploratory): each gives one constant answer per
-  question type, so their clearance scores reflect the answer key. Gemma says "yes" to every robot-passage question,
-  including five of the seven gaps that are too narrow; Claude passes none of those.
-- **Gemma's result has two caveats that matter**: it ran in 4-bit because of a loader defect in this repository, not
-  by design, and its processor reduces each image to 896 x 896 pixels and 256 tokens, at which it read the tagged
-  object in only 24 of 40 control questions. It also never abstained and barely used the image (+6 points over no image).
+Paired differences from Claude overall (points, 95% interval, scenes resampled): Qwen +39.0 [+32.8, +45.0]; Gemma 4-bit
++59.3 [+53.3, +65.5]; Gemma unquantized +54.3 [+48.9, +60.1].
+
+- Claude scored higher than every open-weight run overall and on every capability, with one exception: against
+  unquantized Gemma on geometric clearance the paired interval includes zero (+18.0 [-3.9, +39.2]).
+- **Recognition without reasoning.** The open-weight runs recognise tagged objects well above chance and answer the
+  reasoning questions at or near the guessing level. Chance-corrected recognition minus reasoning: Qwen +0.71
+  [+0.50, +0.89], Gemma 4-bit +0.46 [+0.22, +0.70], Gemma unquantized +0.39 [+0.15, +0.62], Claude +0.15 [+0.10, +0.22].
+- **On passability the open-weight models do not judge the gap** (exploratory): they give a constant or near-constant
+  answer per question type, so their clearance scores reflect the answer key. Unquantized Gemma passes all seven gaps
+  that are too narrow; Claude passes none. Accuracy alone does not show the difference.
+- **Quantization cost Gemma about 5 points here and changed nothing qualitative.** Unquantized against 4-bit on the
+  same tasks: +5.0 [+1.1, +8.9], mostly occlusion. Recognition (25 against 24 of 40), abstention (1 against 0 of 60)
+  and the small gain from the image (about 6 points) are the same. Gemma's processor reduces each image to 896 x 896
+  pixels and 256 tokens, which limits how well it can read the tags and therefore how its reasoning scores can be read.
 - **This is not evidence about model size.** The systems differ in training, architecture, parameter count, precision
   and quantization, image preprocessing and reasoning budget at once. One response per task, 300 synthetic tasks.
 
@@ -150,7 +154,7 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requi
 # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -e .
 
 .venv/bin/visiprobe smoke                                      # 10 s self-check of the whole pipeline
-.venv/bin/python -m pytest                                     # 134 tests, about 45 s
+.venv/bin/python -m pytest                                     # 136 tests, about 45 s
 .venv/bin/visiprobe generate --config configs/sample.yaml --workers 4      # 12 scenes -> 60 images -> ~330 tasks, about 35 s
 .venv/bin/visiprobe selftest --config configs/sample.yaml      # fault injection: does the validator catch bad data?
 .venv/bin/visiprobe validate --config configs/sample.yaml      # re-run every check on the stored files
@@ -520,7 +524,7 @@ Measured on an Apple M4 (10 cores), sample configuration, 960×720 images:
 | 12 base scenes, 4 workers | 35 s wall clock |
 | Fault-injection self-test (3 scenes) | 44 s |
 | Re-validation of 339 tasks from disk | 17 s |
-| Test suite (134 tests) | 43 s |
+| Test suite (136 tests) | 43 s |
 | Blender Eevee, per image | ≈ 1.5 s (Cycles fallback: about 75 s per image on this machine) |
 
 Measured on Kaggle (4 CPU cores, accelerator off) for the full 150-scene build (v3):
@@ -598,7 +602,7 @@ the same label, along with models that were not run and provider checks that did
 
 | Criterion | Evidence |
 |---|---|
-| Working implementation and repeatability (25%) | `visiprobe smoke`, 134 tests, bit-identical regeneration test, resumable batches, logs in `docs/logs/` |
+| Working implementation and repeatability (25%) | `visiprobe smoke`, 136 tests, bit-identical regeneration test, resumable batches, logs in `docs/logs/` |
 | Validity and validation evidence (25%) | two independent derivations per answer, explicit observability checks, fault-injection table, validation report, prior audit |
 | Meaningful variation (20%) | three difficulty levels, three cameras per scene, evidence-ablation variants, four controlled experiments |
 | Original approach and engineering judgement (15%) | reference rasteriser as the single source of pixels and truth; Blender accepted only when its silhouettes match; validator tested by injected faults; abstention expected only when missing evidence is detectable |
@@ -611,9 +615,9 @@ the same label, along with models that were not run and provider checks that did
   evidence about geometric and physical reasoning under clean rendering, not a prediction of performance on real footage.
 - **Tags.** Naming objects with drawn tags removes referring-expression ambiguity but adds a tag-reading step and covers
   part of small objects (tasks where a tag hides more than 55% of an object are rejected).
-- **Three models, one pilot each.** `claude-opus-5-5`, a 4-bit `Qwen2.5-VL-7B-Instruct` and a 4-bit `gemma-3-4b-it` have
-  each been evaluated once on the same 300 held-out tasks. There is no confirmatory run on the full test split, no
-  repeated run, and neither open-weight model was run unquantized.
+- **Three models, one pilot each.** `claude-opus-5-5`, a 4-bit `Qwen2.5-VL-7B-Instruct` and `gemma-3-4b-it` (4-bit and
+  unquantized) have each been evaluated once on the same 300 held-out tasks. There is no confirmatory run on the full
+  test split and no repeated run, and Qwen was not run unquantized (it does not fit a 16 GB card at 16-bit).
 - **Tag legibility is not guaranteed for every model.** Gemma's default preprocessing leaves the tags only partly
   readable (24 of 40 on the recognition control), so its reasoning scores mix perception with reasoning.
 - **No human baseline.** Whether a person can answer each question from the single image has not been measured. The
@@ -652,8 +656,8 @@ src/visiprobe/
                     protocol, runner, parsing, metrics, primary analysis, failure taxonomy, paired and multi-model
                     comparison, clearance analysis, figures, reports
   dashboard/        Streamlit app
-tests/              134 tests
-protocol/           frozen evaluation subsets and frozen protocols (v1: claude-opus-5-5; v3: Qwen2.5-VL-7B; v4: Gemma 3 4B)
+tests/              136 tests
+protocol/           frozen evaluation subsets and frozen protocols (v1: claude-opus-5-5; v3: Qwen2.5-VL-7B; v4, v5: Gemma 3 4B)
 notebooks/          Kaggle notebooks: benchmark build, hosted-model evaluation, open-weight models on a T4
 scripts/            run_smoke.sh, run_full.sh, package_for_kaggle.sh, make_notebook.py
 docs/               architecture and plan, pre-evaluation audit, presentation outline, demo script, logs

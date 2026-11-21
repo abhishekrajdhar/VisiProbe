@@ -1,0 +1,56 @@
+{
+ "task_id": "task_00607",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "9f454dbc7a6aa04d4065",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:23:34",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged S24? Compare distances along the floor.\nOptions:\n1) A05\n2) T24\n3) A64\n4) K46",
+  "image_path": "images/s0022_a_full.png",
+  "image_sha256": "04b57451d7f0108503e3b609243279b31a588430cdf9d4486b3395b2e2405833",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:23:43",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"A05\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"I measured the distance between the S24 robot and each of the listed objects, finding that A05 is the closest.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 63
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 9.269,
+  "tokens_per_second": 6.8,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "1b1d36e13e643890",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 9.299,
+ "attempts": 1,
+ "error": null
+}

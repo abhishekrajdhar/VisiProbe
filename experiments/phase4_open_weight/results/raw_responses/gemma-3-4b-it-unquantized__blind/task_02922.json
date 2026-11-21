@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02922",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "55c9e8501865b4cb5f16",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:18:13",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects A94 and A08, the other between objects F56 and S75. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between A94 and A08\n2) between F56 and S75",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:18:19",
+ "status": "ok",
+ "response_text": "{\"answer\": \"between A94 and A08\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"Based on the image, the gap between A94 and A08 appears wider than the gap between F56 and S75.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 384,
+  "output_tokens": 65
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.338,
+  "tokens_per_second": 12.18,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "acd907fb1269b8df",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 5.343,
+ "attempts": 1,
+ "error": null
+}

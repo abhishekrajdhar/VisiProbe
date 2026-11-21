@@ -410,7 +410,8 @@ def open_weight_cells():
     from visiprobe import __version__
     families = [f for f in os.environ.get("VISIPROBE_OPEN_FAMILIES", "").split(",") if f] or None
     return notebook_openweight.cells(os.environ.get("VISIPROBE_OPEN_STAGE", "smoke"), __version__, V3_TASKS_SHA256, families,
-                                     os.environ.get("VISIPROBE_OPEN_PROTOCOL_TAG", "v4"))
+                                     os.environ.get("VISIPROBE_OPEN_PROTOCOL_TAG", "v4"),
+                                     os.environ.get("VISIPROBE_OPEN_CANDIDATES", "smoke_candidates.yaml"))
 
 
 def build() -> Path:

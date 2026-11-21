@@ -2,7 +2,8 @@
  "models": [
   "claude-opus-5-5",
   "qwen2.5-vl-7b-instruct",
-  "gemma-3-4b-it"
+  "gemma-3-4b-it",
+  "gemma-3-4b-it-unquantized"
  ],
  "n_clearance_tasks": 71,
  "n_answerable": 50,
@@ -1845,6 +1846,611 @@
     "different_answers": 0,
     "definition": "the plain view and the same view with a screen partly hiding one of the objects"
    }
+  },
+  "gemma-3-4b-it-unquantized": {
+   "all_clearance_answerable": {
+    "n": 50,
+    "k": 27,
+    "value": 0.54,
+    "ci95": [
+     0.404,
+     0.6703
+    ],
+    "low_n": false
+   },
+   "passability": {
+    "accuracy": {
+     "n": 33,
+     "k": 18,
+     "value": 0.5455,
+     "ci95": [
+      0.3799,
+      0.7016
+     ],
+     "low_n": false
+    },
+    "false_fail": {
+     "n": 26,
+     "k": 8,
+     "value": 0.3077,
+     "ci95": [
+      0.165,
+      0.4999
+     ],
+     "low_n": true,
+     "definition": "the gap is wide enough and the model said it is not"
+    },
+    "false_pass": {
+     "n": 7,
+     "k": 7,
+     "value": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ],
+     "low_n": true,
+     "definition": "the gap is too narrow and the model said it is wide enough"
+    },
+    "abstained_or_unparsed": 0,
+    "confusion": {
+     "truth_yes": {
+      "yes": 18,
+      "no": 8,
+      "ABSTAIN": 0,
+      "UNPARSED": 0
+     },
+     "truth_no": {
+      "yes": 7,
+      "no": 0,
+      "ABSTAIN": 0,
+      "UNPARSED": 0
+     }
+    }
+   },
+   "by_gap_width": {
+    "0-0.5 m": {
+     "n": 1,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "low_n": true
+    },
+    "0.5-1 m": {
+     "n": 10,
+     "k": 2,
+     "value": 0.2,
+     "ci95": [
+      0.0567,
+      0.5098
+     ],
+     "low_n": true
+    },
+    "1-1.5 m": {
+     "n": 14,
+     "k": 10,
+     "value": 0.7143,
+     "ci95": [
+      0.4535,
+      0.8828
+     ],
+     "low_n": true
+    },
+    "1.5-2 m": {
+     "n": 6,
+     "k": 6,
+     "value": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ],
+     "low_n": true
+    },
+    "over 2 m": {
+     "n": 2,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.6576
+     ],
+     "low_n": true
+    }
+   },
+   "by_gap_to_requirement_ratio": {
+    "0-0.8x": {
+     "n": 4,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.4899
+     ],
+     "low_n": true
+    },
+    "0.8-1x": {
+     "n": 3,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ],
+     "low_n": true
+    },
+    "1-1.2x": {
+     "n": 3,
+     "k": 2,
+     "value": 0.6667,
+     "ci95": [
+      0.2077,
+      0.9385
+     ],
+     "low_n": true
+    },
+    "1.2-1.5x": {
+     "n": 11,
+     "k": 6,
+     "value": 0.5455,
+     "ci95": [
+      0.2801,
+      0.7873
+     ],
+     "low_n": true
+    },
+    "1.5-2x": {
+     "n": 8,
+     "k": 6,
+     "value": 0.75,
+     "ci95": [
+      0.4093,
+      0.9285
+     ],
+     "low_n": true
+    },
+    "over 2x": {
+     "n": 4,
+     "k": 4,
+     "value": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ],
+     "low_n": true
+    }
+   },
+   "by_view": {
+    "a_full": {
+     "n": 2,
+     "k": 0,
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.6576
+     ],
+     "low_n": true
+    },
+    "a_part": {
+     "n": 11,
+     "k": 7,
+     "value": 0.6364,
+     "ci95": [
+      0.3538,
+      0.8483
+     ],
+     "low_n": true
+    },
+    "v0": {
+     "n": 16,
+     "k": 9,
+     "value": 0.5625,
+     "ci95": [
+      0.3318,
+      0.769
+     ],
+     "low_n": true
+    },
+    "v1": {
+     "n": 3,
+     "k": 1,
+     "value": 0.3333,
+     "ci95": [
+      0.0615,
+      0.7923
+     ],
+     "low_n": true
+    },
+    "v2": {
+     "n": 1,
+     "k": 1,
+     "value": 1.0,
+     "ci95": [
+      0.2065,
+      1.0
+     ],
+     "low_n": true
+    }
+   },
+   "by_template": {
+    "robot_passage": {
+     "n": 22,
+     "k": 17,
+     "value": 0.7727,
+     "ci95": [
+      0.5656,
+      0.8988
+     ],
+     "low_n": true
+    },
+    "passage_numeric": {
+     "n": 11,
+     "k": 1,
+     "value": 0.0909,
+     "ci95": [
+      0.0162,
+      0.3774
+     ],
+     "low_n": true
+    }
+   },
+   "answers_by_template": {
+    "robot_passage": {
+     "reference": {
+      "yes": 17,
+      "no": 5
+     },
+     "given": {
+      "yes": 22,
+      "no": 0,
+      "ABSTAIN": 0,
+      "UNPARSED": 0
+     },
+     "distinct_answers_given": 1
+    },
+    "passage_numeric": {
+     "reference": {
+      "yes": 9,
+      "no": 2
+     },
+     "given": {
+      "yes": 3,
+      "no": 8,
+      "ABSTAIN": 0,
+      "UNPARSED": 0
+     },
+     "distinct_answers_given": 2
+    }
+   },
+   "by_pair_visibility": {
+    "less than half visible": {
+     "n": 2,
+     "k": 2,
+     "value": 1.0,
+     "ci95": [
+      0.3424,
+      1.0
+     ],
+     "low_n": true
+    },
+    "half to 90% visible": {
+     "n": 16,
+     "k": 10,
+     "value": 0.625,
+     "ci95": [
+      0.3864,
+      0.8152
+     ],
+     "low_n": true
+    },
+    "90% or more visible": {
+     "n": 15,
+     "k": 6,
+     "value": 0.4,
+     "ci95": [
+      0.1982,
+      0.6425
+     ],
+     "low_n": true
+    }
+   },
+   "by_apparent_gap_length": {
+    "low (up to 85.80 px)": {
+     "n": 12,
+     "k": 5,
+     "value": 0.4167,
+     "ci95": [
+      0.1933,
+      0.6805
+     ],
+     "low_n": true
+    },
+    "middle (85.80-120.40 px)": {
+     "n": 11,
+     "k": 6,
+     "value": 0.5455,
+     "ci95": [
+      0.2801,
+      0.7873
+     ],
+     "low_n": true
+    },
+    "high (over 120.40 px)": {
+     "n": 10,
+     "k": 7,
+     "value": 0.7,
+     "ci95": [
+      0.3968,
+      0.8922
+     ],
+     "low_n": true
+    }
+   },
+   "by_camera_distance": {
+    "low (up to 6.02 m)": {
+     "n": 12,
+     "k": 4,
+     "value": 0.3333,
+     "ci95": [
+      0.1381,
+      0.6094
+     ],
+     "low_n": true
+    },
+    "middle (6.02-7.21 m)": {
+     "n": 11,
+     "k": 8,
+     "value": 0.7273,
+     "ci95": [
+      0.4343,
+      0.9025
+     ],
+     "low_n": true
+    },
+    "high (over 7.21 m)": {
+     "n": 10,
+     "k": 6,
+     "value": 0.6,
+     "ci95": [
+      0.3127,
+      0.8318
+     ],
+     "low_n": true
+    }
+   },
+   "by_alignment_with_line_of_sight": {
+    "low (up to 0.34)": {
+     "n": 11,
+     "k": 1,
+     "value": 0.0909,
+     "ci95": [
+      0.0162,
+      0.3774
+     ],
+     "low_n": true
+    },
+    "middle (0.34-0.66)": {
+     "n": 11,
+     "k": 10,
+     "value": 0.9091,
+     "ci95": [
+      0.6226,
+      0.9838
+     ],
+     "low_n": true
+    },
+    "high (over 0.66)": {
+     "n": 11,
+     "k": 7,
+     "value": 0.6364,
+     "ci95": [
+      0.3538,
+      0.8483
+     ],
+     "low_n": true
+    }
+   },
+   "threshold": {
+    "errors": 15,
+    "errors_near_threshold": 10,
+    "error_rate_near_threshold": {
+     "n": 12,
+     "k": 10,
+     "value": 0.8333,
+     "ci95": [
+      0.552,
+      0.953
+     ],
+     "low_n": true
+    },
+    "error_rate_away_from_threshold": {
+     "n": 21,
+     "k": 5,
+     "value": 0.2381,
+     "ci95": [
+      0.1063,
+      0.4509
+     ],
+     "low_n": true
+    },
+    "ratios_of_wrong_answers": [
+     0.5596,
+     0.6777,
+     0.7682,
+     0.77,
+     0.8004,
+     0.8004,
+     0.8254,
+     1.1723,
+     1.2159,
+     1.2159,
+     1.2189,
+     1.2582,
+     1.2946,
+     1.7204,
+     1.7204
+    ],
+    "largest_ratio_answered_wrong": 1.7204,
+    "smallest_ratio_answered_wrong": 0.5596
+   },
+   "by_flag": {
+    "near_threshold": {
+     "flagged": {
+      "n": 12,
+      "k": 10,
+      "value": 0.8333,
+      "ci95": [
+       0.552,
+       0.953
+      ],
+      "low_n": true
+     },
+     "not_flagged": {
+      "n": 21,
+      "k": 5,
+      "value": 0.2381,
+      "ci95": [
+       0.1063,
+       0.4509
+      ],
+      "low_n": true
+     },
+     "measure": "error rate"
+    },
+    "third_object_in_gap": {
+     "flagged": {
+      "n": 0,
+      "k": 0,
+      "value": null,
+      "ci95": null,
+      "low_n": true
+     },
+     "not_flagged": {
+      "n": 33,
+      "k": 15,
+      "value": 0.4545,
+      "ci95": [
+       0.2984,
+       0.6201
+      ],
+      "low_n": false
+     },
+     "measure": "error rate"
+    },
+    "depth_aligned": {
+     "flagged": {
+      "n": 5,
+      "k": 1,
+      "value": 0.2,
+      "ci95": [
+       0.0362,
+       0.6245
+      ],
+      "low_n": true
+     },
+     "not_flagged": {
+      "n": 28,
+      "k": 14,
+      "value": 0.5,
+      "ci95": [
+       0.3263,
+       0.6737
+      ],
+      "low_n": true
+     },
+     "measure": "error rate"
+    },
+    "low_visibility": {
+     "flagged": {
+      "n": 2,
+      "k": 0,
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.6576
+      ],
+      "low_n": true
+     },
+     "not_flagged": {
+      "n": 31,
+      "k": 15,
+      "value": 0.4839,
+      "ci95": [
+       0.3197,
+       0.6516
+      ],
+      "low_n": false
+     },
+     "measure": "error rate"
+    }
+   },
+   "clear_versus_potentially_ambiguous": {
+    "clear_items": {
+     "error_rate": {
+      "n": 17,
+      "k": 5,
+      "value": 0.2941,
+      "ci95": [
+       0.1328,
+       0.5313
+      ],
+      "low_n": true
+     }
+    },
+    "potentially_ambiguous_items": {
+     "error_rate": {
+      "n": 16,
+      "k": 10,
+      "value": 0.625,
+      "ci95": [
+       0.3864,
+       0.8152
+      ],
+      "low_n": true
+     }
+    },
+    "errors_on_clear_items": [
+     "task_00880",
+     "task_02462",
+     "task_02466",
+     "task_02546",
+     "task_04029"
+    ],
+    "errors_on_potentially_ambiguous_items": [
+     "task_00295",
+     "task_00738",
+     "task_02489",
+     "task_02494",
+     "task_02732",
+     "task_02760",
+     "task_02766",
+     "task_03335",
+     "task_03402",
+     "task_03493"
+    ]
+   },
+   "clearance_bins": {
+    "accuracy": {
+     "n": 13,
+     "k": 5,
+     "value": 0.3846,
+     "ci95": [
+      0.1771,
+      0.6448
+     ],
+     "low_n": true
+    },
+    "placed_in_a_narrower_bin": 6,
+    "placed_in_a_wider_bin": 2,
+    "errors_near_a_bin_edge": 6,
+    "errors": 8
+   },
+   "same_gap_asked_twice": {
+    "pairs": 9,
+    "different_answers": 0,
+    "definition": "the plain view and the same view with a screen partly hiding one of the objects"
+   }
   }
  },
  "tercile_edges_passage_items": {
@@ -2148,6 +2754,148 @@
      "task_02732",
      "task_03493"
     ]
+   },
+   "gemma-3-4b-it-unquantized": {
+    "a": "claude-opus-5-5",
+    "b": "gemma-3-4b-it-unquantized",
+    "passability": {
+     "n": 33,
+     "n_base_scenes": 24,
+     "a": {
+      "n": 33,
+      "k": 22,
+      "value": 0.6667,
+      "ci95": [
+       0.4961,
+       0.8025
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 33,
+      "k": 18,
+      "value": 0.5455,
+      "ci95": [
+       0.3799,
+       0.7016
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.1212,
+     "difference_ci95_cluster_bootstrap": [
+      -0.1715,
+      0.4325
+     ],
+     "ci_excludes_zero": false,
+     "table": {
+      "both_correct": 11,
+      "only_a_correct": 11,
+      "only_b_correct": 7,
+      "both_wrong": 4
+     },
+     "discordant_pairs": 18,
+     "cluster_permutation_p": 0.56517,
+     "mcnemar_exact_p": 0.48068,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.1212,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.6111,
+       "ci95_exact": [
+        0.3575,
+        0.827
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 1.571,
+      "cohens_g": 0.1111
+     },
+     "low_n": false
+    },
+    "all_clearance": {
+     "n": 50,
+     "n_base_scenes": 39,
+     "a": {
+      "n": 50,
+      "k": 36,
+      "value": 0.72,
+      "ci95": [
+       0.5833,
+       0.8253
+      ],
+      "low_n": false
+     },
+     "b": {
+      "n": 50,
+      "k": 27,
+      "value": 0.54,
+      "ci95": [
+       0.404,
+       0.6703
+      ],
+      "low_n": false
+     },
+     "difference_a_minus_b": 0.18,
+     "difference_ci95_cluster_bootstrap": [
+      -0.0392,
+      0.3922
+     ],
+     "ci_excludes_zero": false,
+     "table": {
+      "both_correct": 19,
+      "only_a_correct": 17,
+      "only_b_correct": 8,
+      "both_wrong": 6
+     },
+     "discordant_pairs": 25,
+     "cluster_permutation_p": 0.16729,
+     "mcnemar_exact_p": 0.10775,
+     "effect_sizes": {
+      "difference_in_accuracy": 0.18,
+      "share_of_discordant_pairs_won_by_a": {
+       "value": 0.68,
+       "ci95_exact": [
+        0.465,
+        0.8505
+       ]
+      },
+      "matched_odds_ratio_a_over_b": 2.125,
+      "cohens_g": 0.18
+     },
+     "low_n": false
+    },
+    "missed_by_both": [
+     "task_00295",
+     "task_00738",
+     "task_02732",
+     "task_03493"
+    ],
+    "missed_only_by_reference": [
+     "task_00204",
+     "task_00210",
+     "task_01413",
+     "task_01570",
+     "task_01984",
+     "task_02011",
+     "task_02522"
+    ],
+    "missed_only_by_model": [
+     "task_00880",
+     "task_02462",
+     "task_02466",
+     "task_02489",
+     "task_02494",
+     "task_02546",
+     "task_02760",
+     "task_02766",
+     "task_03335",
+     "task_03402",
+     "task_04029"
+    ],
+    "missed_by_both_and_flagged": [
+     "task_00295",
+     "task_00738",
+     "task_02732",
+     "task_03493"
+    ]
    }
   },
   "n_items_scored_by_all": 33,
@@ -2230,6 +2978,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.95,
      "reasoning_summary": "The gap between P46 and B25 is visible, and the robot's narrowest side can fit through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of P46 and B25 is approximately 1.5 meters, and the gap is wide enough for the robot to pass through."
     }
    }
   },
@@ -2307,6 +3062,13 @@
      "outcome": "correct_answer",
      "confidence": 0.95,
      "reasoning_summary": "The distance between the edges of P46 and B25 is approximately 0.8 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of objects P46 and B25 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path."
     }
    }
   },
@@ -2384,6 +3146,13 @@
      "outcome": "correct_answer",
      "confidence": 0.95,
      "reasoning_summary": "The gap between P46 and B25 is visible, and the robot's narrowest side can fit through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of P46 and B25 is approximately 1.5 meters, and the gap is wide enough for the robot to pass through."
     }
    }
   },
@@ -2460,6 +3229,13 @@
      "outcome": "wrong_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between T70 and J55 is measured to be approximately 0.80 m, which is less than the required 1.0 m."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of T70 and J55 is 0.80 m, which is less than the required 1.0 m."
     }
    }
   },
@@ -2536,6 +3312,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between S94 and J28 is approximately 1.5 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of S94 and J28 is visible and appears to be greater than 0.10 m."
     }
    }
   },
@@ -2610,6 +3393,13 @@
      "outcome": "wrong_answer",
      "confidence": 1.0,
      "reasoning_summary": "I measured the distance between the edges of P76 and P84."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of P76 and P84 is 0.70 m, which is greater than 0.50 m + 0.10 m + 0.10 m = 0.70 m."
     }
    }
   },
@@ -2683,6 +3473,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between the edges of K83 and A47 is less than 0.5 m."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 0.9,
+     "reasoning_summary": "The distance between the edges of K83 and A47 is approximately 0.8 meters."
     }
    }
   },
@@ -2754,6 +3551,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between R69 and D07 is less than 0.5 meters."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between the edges of R69 and D07 is approximately 0.7 meters, which falls within the 0.5-1 meter range."
     }
    }
   },
@@ -2831,6 +3635,13 @@
      "outcome": "wrong_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between A06 and W28 is measured as approximately 1.4 meters."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of A06 and W28 is 0.80 m, which is less than the required 1.10 m."
     }
    }
   },
@@ -2905,6 +3716,13 @@
      "outcome": "correct_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between Y97 and G31 is measured directly between their nearest edges."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Y97 and G31 is 0.80 m, which is greater than 0.10 m on each side."
     }
    }
   },
@@ -2979,6 +3797,13 @@
      "outcome": "correct_answer",
      "confidence": 0.95,
      "reasoning_summary": "The distance between the edges of V36 and Y02 is approximately 0.80 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of U06 and Y02 is less than 0.10 m, allowing the robot to pass through."
     }
    }
   },
@@ -3053,6 +3878,13 @@
      "outcome": "correct_answer",
      "confidence": 1.0,
      "reasoning_summary": "The distance between the edges of C49 and V53 is approximately 1.5 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of C49 and V53 is approximately 1.5 meters, which is greater than 0.10 meters."
     }
    }
   },
@@ -3129,6 +3961,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 1.0,
      "reasoning_summary": "The distance between E98 and U18 is approximately 2.1 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of E98 and U18 is approximately 0.8 meters, which is greater than 0.1 meters on each side."
     }
    }
   },
@@ -3205,6 +4044,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between E98 and U18 is approximately 1.5 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of E98 and U18 is approximately 1.6 meters, and the narrowest point of the gap is 0.3 meters, allowing for sufficient clearance."
     }
    }
   },
@@ -3279,6 +4125,13 @@
      "outcome": "correct_answer",
      "confidence": 0.95,
      "reasoning_summary": "The distance between the edges of E98 and U18 is approximately 0.8 meters, which is greater than 0.10 meters."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of objects E98 and U18 is approximately 0.8 meters, which is greater than 0.1 meters on each side."
     }
    }
   },
@@ -3353,6 +4206,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
      "reasoning_summary": "The objects R87 and P88 are separated by a gap of less than 0.5 meters."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "more than 2 m",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of R87 and P88 is greater than 2 meters."
     }
    }
   },
@@ -3427,6 +4287,13 @@
      "outcome": "correct_answer",
      "confidence": 0.8,
      "reasoning_summary": "The distance between R87 and P88 is approximately 0.7 meters."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 0.9,
+     "reasoning_summary": "The distance between the edges of R87 and P88 is approximately 0.8 meters."
     }
    }
   },
@@ -3500,6 +4367,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between R87 and P88 is less than 0.5 meters."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 0.9,
+     "reasoning_summary": "The distance between the edges of R87 and P88 is approximately 0.8 meters."
     }
    }
   },
@@ -3536,6 +4410,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between X04 and C10 appears wider than the gap between S95 and E18."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between S95 and E18",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between S95 and E18 is shorter than the distance between X04 and C10."
     }
    }
   },
@@ -3572,6 +4453,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between X04 and C10 appears wider than the gap between S95 and E18."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between S95 and E18",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between X04 and C10 is approximately 3 meters, while the distance between S95 and E18 is approximately 4 meters."
     }
    }
   },
@@ -3608,6 +4496,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between X04 and C10 appears wider than the gap between S95 and E18."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between S95 and E18",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The gap between S95 and E18 appears wider than the gap between X04 and C10."
     }
    }
   },
@@ -3643,6 +4538,13 @@
      "correct": false,
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
+     "reasoning_summary": "The gap between X04 and C10 appears wider than the gap between S95 and E18."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between X04 and C10",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 0.8,
      "reasoning_summary": "The gap between X04 and C10 appears wider than the gap between S95 and E18."
     }
    }
@@ -3720,6 +4622,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between X83 and D79 is visible, and the robot can pass through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of X83 and D79 is approximately 0.8 meters, which is greater than 0.1 meters on each side."
     }
    }
   },
@@ -3794,6 +4703,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between S60 and D79 is approximately 1.5 meters, allowing the robot to pass through."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of S60 and D79 is approximately 0.8 meters, which is greater than 0.1 meters on each side."
     }
    }
   },
@@ -3868,6 +4784,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between S60 and D79 is approximately 1.6 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of S60 and D79 is approximately 1.5 meters, which is greater than 0.10 meters on each side."
     }
    }
   },
@@ -3944,6 +4867,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between C49 and F44 is approximately 1.5 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of C49 and F44 is greater than 0.10 m."
     }
    }
   },
@@ -4020,6 +4950,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between C49 and F44 is approximately 1.4 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of C49 and F44 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for the robot to pass through."
     }
    }
   },
@@ -4096,6 +5033,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between C49 and F44 is visible, and the robot can pass through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of C18 and C49 is 0.81 m, which is greater than 0.20 m, allowing for the robot to pass through."
     }
    }
   },
@@ -4169,6 +5113,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between Z93 and G75 is less than 0.5 meters."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between the edges of Z93 and G75 along the floor is approximately 0.8 meters, which falls within the 0.5 m to 1 m range."
     }
    }
   },
@@ -4205,6 +5156,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between Z77 and F42 appears wider than the gap between C38 and T81."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between Z77 and F42",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between Z77 and F42 is smaller than the distance between C38 and T81."
     }
    }
   },
@@ -4279,6 +5237,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between S27 and S07 is approximately 1.1 meters wide, allowing the robot to pass."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of S27 and S07 is approximately 1.5 meters, allowing for a clear path for the robot."
     }
    }
   },
@@ -4353,6 +5318,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between S27 and S07 is approximately 1.1 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of S27 and S07 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path."
     }
    }
   },
@@ -4427,6 +5399,13 @@
      "outcome": "correct_answer",
      "confidence": 0.95,
      "reasoning_summary": "The distance between S27 and S07 is approximately 1.3 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of S27 and S07 is approximately 1.5 meters, allowing for a passage with 0.10m on each side."
     }
    }
   },
@@ -4501,6 +5480,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "I measured the distance between the edges of L99 and F54 along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 0.9,
+     "reasoning_summary": "The distance between the edges of L99 and F54 is approximately 0.8 meters."
     }
    }
   },
@@ -4537,6 +5523,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between Z55 and B63 appears wider than the gap between C91 and C89."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between Z55 and B63",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between Z55 and B63 is shorter than the distance between C91 and C89."
     }
    }
   },
@@ -4611,6 +5604,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.8,
      "reasoning_summary": "I measured the distance between the edges of objects D45 and R12 along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between the edges of D45 and R12 is approximately 0.8 meters, which falls within the 0.5-1 m range."
     }
    }
   },
@@ -4687,6 +5687,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between B09 and K33 is measured to be approximately 1.60 m."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of K33 and B09 is 0.80 m, which is less than the required 1.20 m."
     }
    }
   },
@@ -4761,6 +5768,13 @@
      "outcome": "wrong_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between B09 and K33 is measured directly between their nearest edges."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of K09 and K33 is 0.80 m, which is less than the required 1.20 m."
     }
    }
   },
@@ -4835,6 +5849,13 @@
      "outcome": "wrong_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between B09 and K33 is measured directly from the nearest edges of the objects."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of B09 and K33 is measured to be 0.80 m."
     }
    }
   },
@@ -4912,6 +5933,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 1.0,
      "reasoning_summary": "The distance between Y22 and D60 is measured along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Y22 and D60 is 0.80 m, which is less than the required 1.10 m."
     }
    }
   },
@@ -4988,6 +6016,13 @@
      "outcome": "wrong_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between Y22 and D60 is measured to be approximately 1.60 m, which is less than the required 1.10 m."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Y22 and D60 is 0.80 m, which is less than the required 0.10 m on each side."
     }
    }
   },
@@ -5064,6 +6099,13 @@
      "outcome": "wrong_answer",
      "confidence": 1.0,
      "reasoning_summary": "The distance between the edges of Y22 and D60 is measured along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Y22 and D60 is 0.80 m, which is less than the required 0.10 m on each side."
     }
    }
   },
@@ -5138,6 +6180,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.95,
      "reasoning_summary": "The gap between K52 and P90 is visible, and the robot's narrowest side can fit through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of K52 and P90 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path."
     }
    }
   },
@@ -5212,6 +6261,13 @@
      "outcome": "correct_answer",
      "confidence": 0.95,
      "reasoning_summary": "The gap between K52 and P90 is visible, and the robot's narrowest side can fit through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of K52 and P90 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path."
     }
    }
   },
@@ -5286,6 +6342,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 1.0,
      "reasoning_summary": "The distance between Z97 and A02 is approximately 0.8 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Z97 and A02 is measured and is greater than 0.10 m."
     }
    }
   },
@@ -5360,6 +6423,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between Z97 and A02 is visible, and the robot's narrowest side can fit through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Z97 and A02 is visible and is approximately 0.80 m, which is greater than 0.10 m on each side."
     }
    }
   },
@@ -5436,6 +6506,13 @@
      "outcome": "wrong_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between M39 and T35 is measured directly between their nearest edges."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of M39 and T35 is 0.70 m, which is less than the required 0.80 m."
     }
    }
   },
@@ -5512,6 +6589,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between T79 and S02 is visible, and the robot's narrowest side can fit through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of T79 and S02 is approximately 0.8 meters, which is greater than 0.10 meters on each side."
     }
    }
   },
@@ -5588,6 +6672,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between T79 and S02 is approximately 0.8 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of T79 and S02 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path."
     }
    }
   },
@@ -5664,6 +6755,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between T79 and S02 is visible, and the robot's narrowest side can fit through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of T79 and S02 is approximately 0.8 meters, which is greater than 0.2 meters, allowing for a straight path."
     }
    }
   },
@@ -5737,6 +6835,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "I measured the distance between the edges of B06 and P40 along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 0.9,
+     "reasoning_summary": "The distance between the edges of B06 and P40 is approximately 0.8 meters."
     }
    }
   },
@@ -5810,6 +6915,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "I measured the distance between the edges of R88 and U99 along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between the edges of R88 and U99 is approximately 0.7 meters."
     }
    }
   },
@@ -5884,6 +6996,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "I measured the distance between the edges of objects S32 and K62 along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between the edges of S32 and K62 along the floor is approximately 0.7 meters, which falls within the 0.5-1 m range."
     }
    }
   },
@@ -5920,6 +7039,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between F56 and S75 appears wider than the gap between A94 and A08."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between F56 and S75",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The gap between F56 and S75 appears wider than the gap between A94 and A08."
     }
    }
   },
@@ -5955,6 +7081,13 @@
      "correct": true,
      "outcome": "correct_answer",
      "confidence": 0.9,
+     "reasoning_summary": "The gap between F56 and S75 appears wider than the gap between A94 and A08."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between F56 and S75",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 0.8,
      "reasoning_summary": "The gap between F56 and S75 appears wider than the gap between A94 and A08."
     }
    }
@@ -6027,6 +7160,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between S70 and S74 is measured along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 0.9,
+     "reasoning_summary": "The distance between the edges of S70 and S74 is approximately 0.8 meters."
     }
    }
   },
@@ -6104,6 +7244,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between U57 and K71 is approximately 1.40 m wide, which is less than 1.50 m, so it is not wide enough."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of U57 and K71 is 0.80 m, which is less than the required 0.20 m on each side."
     }
    }
   },
@@ -6177,6 +7324,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between the edges of C30 and X47 is approximately 0.7 meters."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 0.9,
+     "reasoning_summary": "The distance between the edges of C30 and X47 is approximately 0.8 meters."
     }
    }
   },
@@ -6251,6 +7405,13 @@
      "outcome": "correct_answer",
      "confidence": 0.95,
      "reasoning_summary": "The distance between the edges of X84 and Y60 is approximately 0.8 meters, which is greater than 0.10 meters on each side."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of objects X84 and Y60 is approximately 0.8 meters, which is greater than 0.2 meters, allowing the robot to pass through."
     }
    }
   },
@@ -6327,6 +7488,13 @@
      "outcome": "correct_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between S66 and M89 is measured along the floor between their nearest edges."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of S66 and M89 is 0.80 m, which is greater than 0.10 m on each side."
     }
    }
   },
@@ -6403,6 +7571,13 @@
      "outcome": "wrong_answer",
      "confidence": 1.0,
      "reasoning_summary": "The distance between L50 and J06 is measured along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of L50 and J06 is 0.80 m, which is less than the required 1.0 m."
     }
    }
   },
@@ -6439,6 +7614,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between D35 and N41 appears wider than the gap between V50 and A96."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between D35 and N41",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The distance between D35 and N41 is smaller than the distance between V50 and A96."
     }
    }
   },
@@ -6515,6 +7697,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.95,
      "reasoning_summary": "The gap between D78 and B30 is visible, and the robot's narrowest side can fit through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of D78 and B30 is approximately 0.82 meters, which is greater than 0.20 meters, allowing for a straight path."
     }
    }
   },
@@ -6591,6 +7780,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "The gap between D78 and B30 is visible, and the robot's narrowest side can fit through it."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of D78 and B30 is visible and appears to be greater than 0.10 m."
     }
    }
   },
@@ -6667,6 +7863,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 1.0,
      "reasoning_summary": "The gap between Z93 and M44 is measured to be approximately 1.60 m."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "no",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Z51 and M44 is 0.80 m, which is less than the required 1.0 m."
     }
    }
   },
@@ -6741,6 +7944,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 1.0,
      "reasoning_summary": "The distance between the edges of Y28 and N12 is approximately 0.8 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Y28 and N12 is approximately 0.8 meters, which is greater than 0.10 meters on each side."
     }
    }
   },
@@ -6815,6 +8025,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between Y28 and N12 is approximately 1.5 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Y28 and N12 is approximately 0.8 meters, which is greater than 0.1 meters on each side."
     }
    }
   },
@@ -6889,6 +8106,13 @@
      "outcome": "correct_answer",
      "confidence": 0.9,
      "reasoning_summary": "The distance between Y28 and N12 is approximately 1.5 meters, allowing for passage."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": true,
+     "outcome": "correct_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of Y28 and N12 is approximately 0.8 meters, which is greater than 0.2 meters, allowing the robot to pass through."
     }
    }
   },
@@ -6925,6 +8149,13 @@
      "outcome": "hallucinated_answer",
      "confidence": 0.9,
      "reasoning_summary": "I visually assessed the width of the gaps between the two routes."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between J77 and X66",
+     "correct": false,
+     "outcome": "hallucinated_answer",
+     "confidence": 0.8,
+     "reasoning_summary": "The gap between J77 and X66 is wider than the gap between L83 and E69."
     }
    }
   },
@@ -6998,6 +8229,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "I measured the distance between the nearest edges of S31 and J11 along the floor."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "between 0.5 m and 1 m",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 0.9,
+     "reasoning_summary": "The distance between the edges of S31 and J11 is approximately 0.8 meters."
     }
    }
   },
@@ -7072,6 +8310,13 @@
      "outcome": "wrong_answer",
      "confidence": 0.9,
      "reasoning_summary": "I visually assessed the distance between the objects E10 and R73."
+    },
+    "gemma-3-4b-it-unquantized": {
+     "answer": "yes",
+     "correct": false,
+     "outcome": "wrong_answer",
+     "confidence": 1.0,
+     "reasoning_summary": "The distance between the edges of E10 and R73 is approximately 0.8 meters, which is greater than 0.2 meters, allowing the robot to pass through."
     }
    }
   }

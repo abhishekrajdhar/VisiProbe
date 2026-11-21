@@ -1,0 +1,49 @@
+{
+ "run_id": "gemma-3-4b-it-unquantized__invalid_model_probe",
+ "status": "failed",
+ "failures": {
+  "api_error": 1
+ },
+ "n_failed": 1,
+ "n_scored": 0,
+ "subset": {
+  "name": "all tasks of the split",
+  "file": null
+ },
+ "visiprobe_version": "1.2.1",
+ "python": "3.13.16",
+ "provider": "hf_local",
+ "model": "visiprobe-nonexistent-model-000",
+ "model_versions_reported": [],
+ "params": {
+  "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+  "model_class": "Gemma3ForConditionalGeneration",
+  "dtype": "bfloat16",
+  "max_new_tokens": 512
+ },
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "prompt_fingerprint": "4a048bd5b1a2",
+ "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+ "dataset": {},
+ "split": "probe",
+ "task_splits": {
+  "probe": 1
+ },
+ "n_tasks": 1,
+ "task_ids_sha256": "deebb87490a86d3c",
+ "counts": {
+  "cached": 0,
+  "called": 1,
+  "errors": 1
+ },
+ "started": "2026-11-21T09:17:22",
+ "finished": "2026-11-21T09:17:23",
+ "tokens": {
+  "input": 0,
+  "output": 0
+ },
+ "rate_limit_rpm": 1000000,
+ "concurrency": 1
+}

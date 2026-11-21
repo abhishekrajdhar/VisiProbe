@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02344",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "bf8bb13aff70199d9f0e",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:14:54",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object N75 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:14:58",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Object N75 is directly on the floor with no other objects on top of it.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 340,
+  "output_tokens": 47
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.155,
+  "tokens_per_second": 11.31,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "c5c3f0aec26f4d34",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.16,
+ "attempts": 1,
+ "error": null
+}

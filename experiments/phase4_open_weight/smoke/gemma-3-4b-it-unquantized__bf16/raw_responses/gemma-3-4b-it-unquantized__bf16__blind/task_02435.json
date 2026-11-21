@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02435",
+ "run_id": "gemma-3-4b-it-unquantized__bf16__blind",
+ "cache_key": "d84464c1c7fe233c45b3",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:14:54",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects U15 and B96, the other between objects N67 and Z57. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between U15 and B96\n2) between N67 and Z57",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:14:58",
+ "status": "ok",
+ "response_text": "{\"answer\": \"1\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The image shows a wider gap between U15 and B96 than between N67 and Z57.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 384,
+  "output_tokens": 53
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.508,
+  "tokens_per_second": 11.76,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "7ec822e6078959a7",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.512,
+ "attempts": 1,
+ "error": null
+}

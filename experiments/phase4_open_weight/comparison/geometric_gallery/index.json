@@ -10,12 +10,14 @@
   "answers": {
    "claude-opus-5-5": "less than 0.5 m",
    "qwen2.5-vl-7b-instruct": "between 0.5 m and 1 m",
-   "gemma-3-4b-it": "between 0.5 m and 1 m"
+   "gemma-3-4b-it": "between 0.5 m and 1 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -31,12 +33,14 @@
   "answers": {
    "claude-opus-5-5": "between 1 m and 2 m",
    "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
-   "gemma-3-4b-it": "between 0.5 m and 1 m"
+   "gemma-3-4b-it": "between 0.5 m and 1 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -53,12 +57,14 @@
   "answers": {
    "claude-opus-5-5": "less than 0.5 m",
    "qwen2.5-vl-7b-instruct": "between 0.5 m and 1 m",
-   "gemma-3-4b-it": "between 0.5 m and 1 m"
+   "gemma-3-4b-it": "between 0.5 m and 1 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -75,12 +81,14 @@
   "answers": {
    "claude-opus-5-5": "between 0.5 m and 1 m",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "between 0.5 m and 1 m"
+   "gemma-3-4b-it": "between 0.5 m and 1 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -96,12 +104,14 @@
   "answers": {
    "claude-opus-5-5": "between 0.5 m and 1 m",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "less than 0.5 m"
+   "gemma-3-4b-it": "less than 0.5 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -118,12 +128,14 @@
   "answers": {
    "claude-opus-5-5": "between 1 m and 2 m",
    "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
-   "gemma-3-4b-it": "between 0.5 m and 1 m"
+   "gemma-3-4b-it": "between 0.5 m and 1 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -140,12 +152,14 @@
   "answers": {
    "claude-opus-5-5": "between 1 m and 2 m",
    "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
-   "gemma-3-4b-it": "between 0.5 m and 1 m"
+   "gemma-3-4b-it": "between 0.5 m and 1 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -161,12 +175,14 @@
   "answers": {
    "claude-opus-5-5": "between 1 m and 2 m",
    "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
-   "gemma-3-4b-it": "between 0.5 m and 1 m"
+   "gemma-3-4b-it": "between 0.5 m and 1 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -182,12 +198,14 @@
   "answers": {
    "claude-opus-5-5": "more than 2 m",
    "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
-   "gemma-3-4b-it": "between 0.5 m and 1 m"
+   "gemma-3-4b-it": "between 0.5 m and 1 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -203,12 +221,14 @@
   "answers": {
    "claude-opus-5-5": "less than 0.5 m",
    "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
-   "gemma-3-4b-it": "less than 0.5 m"
+   "gemma-3-4b-it": "less than 0.5 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -224,12 +244,14 @@
   "answers": {
    "claude-opus-5-5": "between 0.5 m and 1 m",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "less than 0.5 m"
+   "gemma-3-4b-it": "less than 0.5 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -243,12 +265,14 @@
   "answers": {
    "claude-opus-5-5": "more than 2 m",
    "qwen2.5-vl-7b-instruct": "between 1 m and 2 m",
-   "gemma-3-4b-it": "less than 0.5 m"
+   "gemma-3-4b-it": "less than 0.5 m",
+   "gemma-3-4b-it-unquantized": "between 0.5 m and 1 m"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -262,12 +286,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -283,12 +309,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -304,12 +332,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "no"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -325,12 +355,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "no"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -346,12 +378,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "no"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -368,12 +402,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "no"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -389,12 +425,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "no"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -410,12 +448,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "no"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -429,12 +469,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -448,12 +490,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "no"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -467,12 +511,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "yes",
-   "gemma-3-4b-it": "no"
+   "gemma-3-4b-it": "no",
+   "gemma-3-4b-it-unquantized": "no"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -486,12 +532,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -505,12 +553,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -526,12 +576,14 @@
   "answers": {
    "claude-opus-5-5": "ABSTAIN",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": true,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -547,12 +599,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -568,12 +622,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": false
+   "gemma-3-4b-it": false,
+   "gemma-3-4b-it-unquantized": false
   }
  },
  {
@@ -590,12 +646,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -612,12 +670,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -633,12 +693,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -652,12 +714,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -671,12 +735,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -690,12 +756,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -709,12 +777,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -728,12 +798,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -747,12 +819,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -768,12 +842,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -789,12 +865,14 @@
   "answers": {
    "claude-opus-5-5": "no",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": false,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -808,12 +886,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -827,12 +907,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -848,12 +930,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -867,12 +951,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "no",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -886,12 +972,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  },
  {
@@ -905,12 +993,14 @@
   "answers": {
    "claude-opus-5-5": "yes",
    "qwen2.5-vl-7b-instruct": "ABSTAIN",
-   "gemma-3-4b-it": "yes"
+   "gemma-3-4b-it": "yes",
+   "gemma-3-4b-it-unquantized": "yes"
   },
   "correct": {
    "claude-opus-5-5": true,
    "qwen2.5-vl-7b-instruct": false,
-   "gemma-3-4b-it": true
+   "gemma-3-4b-it": true,
+   "gemma-3-4b-it-unquantized": true
   }
  }
 ]

@@ -1,0 +1,48 @@
+{
+ "task_id": "task_02082",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "ee5bb18bcef31a5b4f2f",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:12:51",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged U02? Compare distances along the floor.\nOptions:\n1) G96\n2) B93\n3) W63\n4) P17",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:12:57",
+ "status": "ok",
+ "response_text": "{\"answer\": \"G96\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"Based on the image, U02 is located near the left side of the warehouse, and G96 is the closest object to it.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 359,
+  "output_tokens": 60
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.082,
+  "tokens_per_second": 11.81,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "ab8058113bd4e557",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 5.086,
+ "attempts": 1,
+ "error": null
+}

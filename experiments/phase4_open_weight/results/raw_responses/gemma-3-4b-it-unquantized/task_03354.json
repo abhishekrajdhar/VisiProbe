@@ -1,0 +1,56 @@
+{
+ "task_id": "task_03354",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "2c6a96306269a275f2d8",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:53:51",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Are objects V51 and H94 physically touching each other?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0123_a_part.png",
+  "image_sha256": "c2859e8cd87e48bb731da6576aea4635c260a85c1e421993831f547129bf71c0",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:53:59",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"no\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of V51 and H94 is greater than 1 meter.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 568,
+  "output_tokens": 54
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.397,
+  "tokens_per_second": 6.43,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "9e7161e9f2ff4d48",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 8.427,
+ "attempts": 1,
+ "error": null
+}

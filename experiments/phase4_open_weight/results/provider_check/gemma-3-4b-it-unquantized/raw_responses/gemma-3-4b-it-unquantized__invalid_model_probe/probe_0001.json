@@ -1,0 +1,32 @@
+{
+ "task_id": "probe_0001",
+ "run_id": "gemma-3-4b-it-unquantized__invalid_model_probe",
+ "cache_key": "3db2d45c2f80238e5279",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:17:22",
+ "model": "visiprobe-nonexistent-model-000",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which tag is on the red rectangle?\nOptions:\n1) H49\n2) A50\n3) H83\n4) J30",
+  "image_path": "images/probe.png",
+  "image_sha256": "1f1e45cd331d8641041fbdb5ec5cce8d500daa421d87f41f474a1dd33ca5e2e9",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:17:23",
+ "status": "error",
+ "response_text": null,
+ "model_version": null,
+ "usage": {},
+ "finish_reason": null,
+ "provider_meta": {},
+ "latency_s": 0.511,
+ "attempts": 1,
+ "error": "repository 'visiprobe-nonexistent-model-000' was not found on the Hugging Face Hub (or is private)"
+}

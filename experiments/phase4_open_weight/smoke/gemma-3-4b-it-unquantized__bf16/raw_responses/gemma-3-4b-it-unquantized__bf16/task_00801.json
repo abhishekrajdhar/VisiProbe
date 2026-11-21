@@ -1,0 +1,56 @@
+{
+ "task_id": "task_00801",
+ "run_id": "gemma-3-4b-it-unquantized__bf16",
+ "cache_key": "3fc8bc974caa79dfcdf1",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:04:46",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged A84? Compare distances along the floor.\nOptions:\n1) D46\n2) B62\n3) S60\n4) K62",
+  "image_path": "images/s0029_a_full.png",
+  "image_sha256": "7eb79be5bb8dea3d30ec976f589c97ca4bd7e14feb19f0ad9cf2f5b8645e02df",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:04:55",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"S60\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The distance between S60 and A84 is the shortest along the floor.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 54
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.817,
+  "tokens_per_second": 6.12,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "71d8229fe01dede2",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 8.85,
+ "attempts": 1,
+ "error": null
+}

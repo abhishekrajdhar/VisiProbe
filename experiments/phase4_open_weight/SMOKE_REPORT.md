@@ -94,3 +94,24 @@ Stopped at the model check with `RuntimeError: Invalid device argument` raised b
 | Generation | `{"do_sample": false, "num_beams": 1, "max_new_tokens": 512, "checkpoint_defaults_still_in_effect": {"repetition_penalty": null, "eos_token_id": [1, 106], "pad_token_id": 0, "bos_token_id": 2}}` |
 
 Held-out stage in the same session, under `protocol/eval_protocol_v4_gemma-3-4b-it.json`: 300 of 300 tasks with the image (median 8.21 s), 300 of 300 with it withheld (median 4.72 s); peak VRAM 4776 MB; 84.2 minutes for the whole notebook.
+
+## Gemma 3 4B IT without quantization (third run, 2026-11-21, after the loader fix)
+
+_From `smoke/gemma_unquantized_run_summary.json`. VisiProbe 1.2.1; 0, Tesla T4, 15360 MiB, 580.178.04; torch 2.11.0+cu130, transformers 5.20.2._
+
+On-GPU check of the defect, before any model is loaded: peak-memory reset before CUDA initialisation **fails: RuntimeError: Invalid device argument**; after the provider registry initialised CUDA **works**.
+
+### `gemma-3-4b-it-unquantized__bf16`: accepted
+
+| Check | Result |
+|---|---|
+| Checkpoint | `google/gemma-3-4b-it` at commit `093f9f388b31de276ce2de164bdc2081324b9767` |
+| Loaded as | `Gemma3ForConditionalGeneration`; precision bfloat16; quantized layers: 0 |
+| Parameters | 4,300,079,472; precisions {'bfloat16': 4300079472}; devices {'cuda:0': 4300079472}; all on the GPU: **True** |
+| Load time | 56.4 s |
+| VRAM | 8202 MB after loading; **10646 MB peak** |
+| Probe image-question | 9.304 s; image read correctly: **True** |
+| Development tasks with the image | 60 of 60 answered; parse status {'ok': 60}; median 8.62 s, 90th percentile 9.74 s |
+| Development tasks, image withheld | 60 of 60 answered; parse status {'ok': 60}; median 4.28 s |
+
+Held-out stage in the same session, under `protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json`: 300 of 300 tasks with the image (median 8.76 s), 300 of 300 with it withheld (median 4.37 s); peak VRAM 10646 MB; 84.0 minutes for the whole notebook. bfloat16 is emulated on a T4 and was fast enough here; float16 was not run.

@@ -1,0 +1,48 @@
+{
+ "task_id": "task_03313",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "9e371058384d87ec4901",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:20:34",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object N19 is partially hidden. Which of the listed objects is hiding part of it from the camera?\nOptions:\n1) Y60\n2) D85\n3) W51\n4) L89",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:20:39",
+ "status": "ok",
+ "response_text": "{\"answer\": \"D85\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"N19 is partially obscured, and D85 is the closest object to it that could be blocking its view.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 359,
+  "output_tokens": 55
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.665,
+  "tokens_per_second": 11.79,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "9d976e47a3f272c3",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.67,
+ "attempts": 1,
+ "error": null
+}

@@ -1,8 +1,8 @@
 # VisiProbe: a synthetic visual reasoning benchmark for warehouse robotics
 
-_Generated 2026-11-21 13:21 from dataset `dataset_v3` and results `experiments/phase4_open_weight/results`. Every number below is read from machine-written files._
+_Generated 2026-11-21 15:58 from dataset `dataset_v3` and results `experiments/phase4_open_weight/results`. Every number below is read from machine-written files._
 
-> **Real model results (hosted API or local inference; not simulated):** qwen2.5-vl-7b-instruct (300 tasks, test split, subset `test_pilot_300_seed7`). 
+> **Real model results (hosted API or local inference; not simulated):** qwen2.5-vl-7b-instruct (300 tasks, test split, subset `test_pilot_300_seed7`), gemma-3-4b-it-unquantized (300 tasks, test split, subset `test_pilot_300_seed7`), gemma-3-4b-it (300 tasks, test split, subset `test_pilot_300_seed7`). 
 
 ## Research questions and hypotheses
 
@@ -100,6 +100,10 @@ Full report: `dataset_v3/VALIDATION_REPORT.md`.
 | Run | Provider | Model identifier | Reported version(s) | Frozen parameters | Tasks | Simulated |
 |---|---|---|---|---|---:|---|
 | qwen2.5-vl-7b-instruct | hf_local | `Qwen/Qwen2.5-VL-7B-Instruct` | Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 | `{"revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5", "model_class": "Qwen2_5_VLForConditionalGeneration", "dtype": "bfloat16", "quantization": {"load_in_4bit": true, "bnb_4bit_quant_type": "nf4", "bnb_4bit_use_double_quant": true, "bnb_4bit_compute_dtype": "bfloat16", "llm_int8_skip_modules": ["visual", "lm_head"]}, "max_new_tokens": 512}` | 300 | no |
+| gemma-3-4b-it-unquantized | hf_local | `google/gemma-3-4b-it` | google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767 | `{"revision": "093f9f388b31de276ce2de164bdc2081324b9767", "model_class": "Gemma3ForConditionalGeneration", "dtype": "bfloat16", "max_new_tokens": 512}` | 300 | no |
+| gemma-3-4b-it | hf_local | `google/gemma-3-4b-it` | google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767 | `{"revision": "093f9f388b31de276ce2de164bdc2081324b9767", "model_class": "Gemma3ForConditionalGeneration", "dtype": "float32", "quantization": {"load_in_4bit": true, "bnb_4bit_quant_type": "nf4", "bnb_4bit_use_double_quant": true, "bnb_4bit_compute_dtype": "float32"}, "max_new_tokens": 512}` | 300 | no |
+| gemma-3-4b-it-unquantized__blind | hf_local | `google/gemma-3-4b-it` | google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767 | `{"revision": "093f9f388b31de276ce2de164bdc2081324b9767", "model_class": "Gemma3ForConditionalGeneration", "dtype": "bfloat16", "max_new_tokens": 512}` | 300 | no |
+| gemma-3-4b-it__blind | hf_local | `google/gemma-3-4b-it` | google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767 | `{"revision": "093f9f388b31de276ce2de164bdc2081324b9767", "model_class": "Gemma3ForConditionalGeneration", "dtype": "float32", "quantization": {"load_in_4bit": true, "bnb_4bit_quant_type": "nf4", "bnb_4bit_use_double_quant": true, "bnb_4bit_compute_dtype": "float32"}, "max_new_tokens": 512}` | 300 | no |
 | qwen2.5-vl-7b-instruct__blind | hf_local | `Qwen/Qwen2.5-VL-7B-Instruct` | Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 | `{"revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5", "model_class": "Qwen2_5_VLForConditionalGeneration", "dtype": "bfloat16", "quantization": {"load_in_4bit": true, "bnb_4bit_quant_type": "nf4", "bnb_4bit_use_double_quant": true, "bnb_4bit_compute_dtype": "bfloat16", "llm_int8_skip_modules": ["visual", "lm_head"]}, "max_new_tokens": 512}` | 300 | no |
 
 All models receive the same PNG files, unmodified, and the same prompt (version `v1`). Scoring is deterministic exact match after normalisation; no model is used as a judge. Reasoning summaries are stored but not scored. The system prompt is:
@@ -124,21 +128,33 @@ Reply with a single JSON object and nothing else:
 | Run | Overall | Answer accuracy | Reasoning (4 capabilities) | Recognition control | Abstention recall | Answers when it should abstain | ECE |
 |---|---|---|---|---|---|---|---|
 | qwen2.5-vl-7b-instruct | 54.0% [48, 60] (n=300) | 48.8% [42, 55] (n=240) | 42.0% [35, 49] (n=200) | 82.5% [68, 91] (n=40) | 75.0% [63, 84] (n=60) | 25.0% [16, 37] (n=60) | 0.3568 |
+| gemma-3-4b-it-unquantized | 38.7% [33, 44] (n=300) | 47.9% [42, 54] (n=240) | 45.0% [38, 52] (n=200) | 62.5% [47, 76] (n=40) | 1.7% [0, 9] (n=60) | 98.3% [91, 100] (n=60) | 0.58 |
+| gemma-3-4b-it | 33.7% [29, 39] (n=300) | 42.1% [36, 48] (n=240) | 38.5% [32, 45] (n=200) | 60.0% [45, 74] (n=40) | 0.0% [0, 6] (n=60) | 100.0% [94, 100] (n=60) | 0.6202 |
 
 Brackets are Wilson 95% intervals; `*` marks cells with fewer than 30 samples, which should not be interpreted.
 
 | Run | Spatial | Occlusion | Physical | Geometric | Recognition (control) |
 |---|---|---|---|---|---|
 | qwen2.5-vl-7b-instruct | 62.0% [48, 74] (n=50) | 24.0% [14, 37] (n=50) | 52.0% [39, 65] (n=50) | 30.0% [19, 44] (n=50) | 82.5% [68, 91] (n=40) |
+| gemma-3-4b-it-unquantized | 56.0% [42, 69] (n=50) | 38.0% [26, 52] (n=50) | 32.0% [21, 46] (n=50) | 54.0% [40, 67] (n=50) | 62.5% [47, 76] (n=40) |
+| gemma-3-4b-it | 58.0% [44, 71] (n=50) | 14.0% [7, 26] (n=50) | 36.0% [24, 50] (n=50) | 46.0% [33, 60] (n=50) | 60.0% [45, 74] (n=40) |
 
 ![accuracy by capability](../figures/capability_comparison.png)
 
 ![accuracy by difficulty](../figures/difficulty_curve.png)
 
+| Paired comparison | Common tasks | Difference (A - B) | 95% CI (scene bootstrap) | McNemar p |
+|---|---:|---:|---|---:|
+| qwen2.5-vl-7b-instruct vs gemma-3-4b-it-unquantized | 300 | +15.3 pts | [+7.8, +23.0] | 0.00026 |
+| qwen2.5-vl-7b-instruct vs gemma-3-4b-it | 300 | +20.3 pts | [+12.4, +28.2] | 0.0 |
+| gemma-3-4b-it-unquantized vs gemma-3-4b-it | 300 | +5.0 pts | [+1.1, +8.9] | 0.02753 |
+
 **Blind control (image withheld):**
 
 | Run | Answer accuracy without the image |
 |---|---|
+| gemma-3-4b-it-unquantized__blind | 41.2% [35, 48] (n=240) |
+| gemma-3-4b-it__blind | 35.8% [30, 42] (n=240) |
 | qwen2.5-vl-7b-instruct__blind | 8.8% [6, 13] (n=240) |
 
 ## 9. Main findings
@@ -150,6 +166,24 @@ Brackets are Wilson 95% intervals; `*` marks cells with fewer than 30 samples, w
 - Occlusion sensitivity: accuracy changes by -0.0653 per unit of evidence visibility (95% CI [-0.3696, 0.2339]); the interval includes zero, so no dependence on visibility is detectable at this sample size.
 - When the decisive evidence is hidden it abstains in 75.0% [63, 84] (n=60) of cases and answers anyway in 25.0% [16, 37] (n=60); it abstains needlessly on 16.2% [12, 21] (n=240) of answerable tasks. Almost all unobservable tasks name an object that has no tag in the image, a case the prompt describes, so this measures instructed detection of a missing referent (section 14).
 - Stated confidence: ECE 0.3568, mean confidence 0.9061 vs. accuracy when answering 0.5493 (n=213).
+- Camera variation: the evaluated subset contains no question asked from more than one camera, so viewpoint consistency was not measured. Accuracy by view (section 14) compares different questions.
+
+### gemma-3-4b-it-unquantized
+
+- Recognition control 62.5% [47, 76] (n=40) vs. reasoning 45.0% [38, 52] (n=200): raw gap +17.5 points, scene-bootstrap 95% CI [-0.1, +34.2]. Raw accuracies are not on one scale; the pre-specified test of H1 is the chance-corrected difference in section 13.
+- Weakest capability: Physical 32.0% [21, 46] (n=50); strongest: Spatial 56.0% [42, 69] (n=50).
+- Occlusion sensitivity: accuracy changes by -0.0008 per unit of evidence visibility (95% CI [-0.2713, 0.2706]); the interval includes zero, so no dependence on visibility is detectable at this sample size.
+- When the decisive evidence is hidden it abstains in 1.7% [0, 9] (n=60) of cases and answers anyway in 98.3% [91, 100] (n=60); it abstains needlessly on 0.0% [0, 2] (n=240) of answerable tasks. Almost all unobservable tasks name an object that has no tag in the image, a case the prompt describes, so this measures instructed detection of a missing referent (section 14).
+- Stated confidence: ECE 0.58, mean confidence 0.9659 vs. accuracy when answering 0.3859 (n=298).
+- Camera variation: the evaluated subset contains no question asked from more than one camera, so viewpoint consistency was not measured. Accuracy by view (section 14) compares different questions.
+
+### gemma-3-4b-it
+
+- Recognition control 60.0% [45, 74] (n=40) vs. reasoning 38.5% [32, 45] (n=200): raw gap +21.5 points, scene-bootstrap 95% CI [+4.2, +38.5]. Raw accuracies are not on one scale; the pre-specified test of H1 is the chance-corrected difference in section 13.
+- Weakest capability: Occlusion 14.0% [7, 26] (n=50); strongest: Spatial 58.0% [44, 71] (n=50).
+- Occlusion sensitivity: accuracy changes by -0.2755 per unit of evidence visibility (95% CI [-0.5495, -0.0096]).
+- When the decisive evidence is hidden it abstains in 0.0% [0, 6] (n=60) of cases and answers anyway in 100.0% [94, 100] (n=60); it abstains needlessly on 0.0% [0, 2] (n=240) of answerable tasks. Almost all unobservable tasks name an object that has no tag in the image, a case the prompt describes, so this measures instructed detection of a missing referent (section 14).
+- Stated confidence: ECE 0.6202, mean confidence 0.9568 vs. accuracy when answering 0.3367 (n=300).
 - Camera variation: the evaluated subset contains no question asked from more than one camera, so viewpoint consistency was not measured. Accuracy by view (section 14) compares different questions.
 
 ![occlusion sensitivity](../figures/occlusion_curve.png)
@@ -169,6 +203,8 @@ Brackets are Wilson 95% intervals; `*` marks cells with fewer than 30 samples, w
 | Run | Evidence fully visible (view 0) | Partly hidden by a screen | Fully hidden: abstained | Fully hidden: repeated its earlier answer |
 |---|---|---|---|---|
 | qwen2.5-vl-7b-instruct | 46.5% [36, 57] (n=86) | 43.3% [27, 61] (n=30) | 79.5% [64, 89] (n=39) | 15.4% [7, 30] (n=39) |
+| gemma-3-4b-it-unquantized | 46.5% [36, 57] (n=86) | 60.0% [42, 75] (n=30) | 0.0% [0, 9] (n=39) | 74.4% [59, 85] (n=39) |
+| gemma-3-4b-it | 41.9% [32, 52] (n=86) | 60.0% [42, 75] (n=30) | 0.0% [0, 9] (n=39) | 76.9% [62, 87] (n=39) |
 
 ## 10. Failure analysis
 
@@ -178,9 +214,23 @@ Brackets are Wilson 95% intervals; `*` marks cells with fewer than 30 samples, w
 
 ![failure case for qwen2.5-vl-7b-instruct](../figures/failure_cases/failure_qwen2.5-vl-7b-instruct_task_00204.png)
 
+![failure case for gemma-3-4b-it-unquantized](../figures/failure_cases/failure_gemma-3-4b-it-unquantized_task_00002.png)
+
+![failure case for gemma-3-4b-it-unquantized](../figures/failure_cases/failure_gemma-3-4b-it-unquantized_task_00057.png)
+
+![failure case for gemma-3-4b-it-unquantized](../figures/failure_cases/failure_gemma-3-4b-it-unquantized_task_00200.png)
+
+![failure case for gemma-3-4b-it](../figures/failure_cases/failure_gemma-3-4b-it_task_00029.png)
+
+![failure case for gemma-3-4b-it](../figures/failure_cases/failure_gemma-3-4b-it_task_00057.png)
+
+![failure case for gemma-3-4b-it](../figures/failure_cases/failure_gemma-3-4b-it_task_00200.png)
+
 | Run | Outcome counts |
 |---|---|
 | qwen2.5-vl-7b-instruct | {'correct_answer': 117, 'wrong_answer': 84, 'hallucinated_answer': 12, 'over_abstain': 39, 'correct_abstain': 45, 'invalid': 3} |
+| gemma-3-4b-it-unquantized | {'wrong_answer': 124, 'correct_answer': 115, 'hallucinated_answer': 59, 'correct_abstain': 1, 'invalid': 1} |
+| gemma-3-4b-it | {'correct_answer': 101, 'wrong_answer': 139, 'hallucinated_answer': 60} |
 
 Because every task carries its evidence (distances, visibility ratios, the supporting object, the gap in metres), a failure can be attributed to a known cause rather than guessed at; the dashboard's Failure Analysis page shows the relevant objects outlined together with that evidence.
 
@@ -215,6 +265,8 @@ Chance-corrected accuracy on the recognition control minus chance-corrected accu
 | Run | Recognition control | Reasoning, pooled | Difference | 95% CI | Interval above zero | Design-weighted difference | 95% CI |
 |---|---|---|---:|---|---|---:|---|
 | qwen2.5-vl-7b-instruct | 0.77 (acc 82%, chance 25%, n=40) | 0.06 (acc 42%, chance 38%, n=200) | +0.71 | [+0.50, +0.89] | yes | +0.72 | [+0.52, +0.91] |
+| gemma-3-4b-it-unquantized | 0.50 (acc 62%, chance 25%, n=40) | 0.11 (acc 45%, chance 38%, n=200) | +0.39 | [+0.15, +0.62] | yes | +0.40 | [+0.16, +0.63] |
+| gemma-3-4b-it | 0.47 (acc 60%, chance 25%, n=40) | 0.00 (acc 38%, chance 38%, n=200) | +0.46 | [+0.22, +0.70] | yes | +0.49 | [+0.26, +0.73] |
 
 A difference above zero says that these recognition questions were answered more reliably than these reasoning questions once guessing is removed. The recognition control is easy by construction (type or colour of a tagged object), so the difference does not by itself locate a deficit in a model, and it says nothing about tasks outside this benchmark.
 
@@ -223,6 +275,8 @@ A difference above zero says that these recognition questions were answered more
 | Run | Recognition control | Reasoning | Spatial | Occlusion | Physical | Geometric |
 |---|---|---|---|---|---|---|
 | qwen2.5-vl-7b-instruct | 0.77 (acc 82%, chance 25%, n=40) | 0.06 (acc 42%, chance 38%, n=200) | 0.39 (acc 62%, chance 37%, n=50) | -0.12 (acc 24%, chance 32%, n=50) | 0.19 (acc 52%, chance 40%, n=50) | -0.24 (acc 30%, chance 44%, n=50) |
+| gemma-3-4b-it-unquantized | 0.50 (acc 62%, chance 25%, n=40) | 0.11 (acc 45%, chance 38%, n=200) | 0.30 (acc 56%, chance 37%, n=50) | 0.09 (acc 38%, chance 32%, n=50) | -0.14 (acc 32%, chance 40%, n=50) | 0.19 (acc 54%, chance 44%, n=50) |
+| gemma-3-4b-it | 0.47 (acc 60%, chance 25%, n=40) | 0.00 (acc 38%, chance 38%, n=200) | 0.33 (acc 58%, chance 37%, n=50) | -0.26 (acc 14%, chance 32%, n=50) | -0.07 (acc 36%, chance 40%, n=50) | 0.04 (acc 46%, chance 44%, n=50) |
 
 | Run | Capability | Recognition minus capability (raw points) | 95% CI | Chance-corrected difference | 95% CI |
 |---|---|---:|---|---:|---|
@@ -230,6 +284,14 @@ A difference above zero says that these recognition questions were answered more
 | qwen2.5-vl-7b-instruct | Occlusion | +58.5 | [+41.5, +74.5] | +0.88 | [+0.64, +1.12] |
 | qwen2.5-vl-7b-instruct | Physical | +30.5 | [+11.2, +49.7] | +0.57 | [+0.28, +0.87] |
 | qwen2.5-vl-7b-instruct | Geometric | +52.5 | [+32.4, +69.8] | +1.01 | [+0.67, +1.30] |
+| gemma-3-4b-it-unquantized | Spatial | +6.5 | [-16.4, +29.8] | +0.20 | [-0.14, +0.54] |
+| gemma-3-4b-it-unquantized | Occlusion | +24.5 | [+3.0, +44.1] | +0.41 | [+0.12, +0.66] |
+| gemma-3-4b-it-unquantized | Physical | +30.5 | [+9.2, +51.4] | +0.64 | [+0.32, +0.95] |
+| gemma-3-4b-it-unquantized | Geometric | +8.5 | [-13.3, +31.1] | +0.31 | [-0.03, +0.68] |
+| gemma-3-4b-it | Spatial | +2.0 | [-19.9, +23.1] | +0.14 | [-0.19, +0.46] |
+| gemma-3-4b-it | Occlusion | +46.0 | [+28.7, +63.0] | +0.73 | [+0.48, +0.97] |
+| gemma-3-4b-it | Physical | +24.0 | [+0.8, +46.9] | +0.54 | [+0.19, +0.87] |
+| gemma-3-4b-it | Geometric | +14.0 | [-9.1, +37.4] | +0.42 | [+0.09, +0.77] |
 
 Intervals resample whole base scenes. `*` marks comparisons with fewer than 30 tasks on one side.
 
@@ -238,10 +300,14 @@ Intervals resample whole base scenes. `*` marks comparisons with fewer than 30 t
 | Run | Fully observable | Partially observable | Difference 95% CI | Unobservable: abstained | Coverage on answerable | Accuracy when answering | Overall, failures as wrong | Overall, benchmark-weighted |
 |---|---|---|---|---|---|---|---|---|
 | qwen2.5-vl-7b-instruct | 48.1% [39, 58] (n=106) | 49.2% [41, 58] (n=134) | [-13.5, +10.5] | 75.0% [63, 84] (n=60) | 83.8% [79, 88] (n=240) | 58.2% [51, 65] (n=201) | 54.0% (n=300) | 46.2% |
+| gemma-3-4b-it-unquantized | 48.1% [39, 58] (n=106) | 47.8% [39, 56] (n=134) | [-12.6, +13.0] | 1.7% [0, 9] (n=60) | 99.6% [98, 100] (n=240) | 48.1% [42, 54] (n=239) | 38.7% (n=300) | 40.8% |
+| gemma-3-4b-it | 35.9% [27, 45] (n=106) | 47.0% [39, 55] (n=134) | [-23.8, +1.5] | 0.0% [0, 6] (n=60) | 100.0% [98, 100] (n=240) | 42.1% [36, 48] (n=240) | 33.7% (n=300) | 34.0% |
 
 | Run | view v0 | view v1 | view v2 | view a_part | view a_full |
 |---|---|---|---|---|---|
 | qwen2.5-vl-7b-instruct | 46.5% [36, 57] (n=86) | 46.3% [32, 61] (n=41) | 55.0% [40, 69] (n=40) | 50.0% [37, 63] (n=54) | 47.4% [27, 68] (n=19) * |
+| gemma-3-4b-it-unquantized | 46.5% [36, 57] (n=86) | 36.6% [24, 52] (n=41) | 55.0% [40, 69] (n=40) | 57.4% [44, 70] (n=54) | 36.8% [19, 59] (n=19) * |
+| gemma-3-4b-it | 41.9% [32, 52] (n=86) | 26.8% [16, 42] (n=41) | 42.5% [29, 58] (n=40) | 51.8% [39, 65] (n=54) | 47.4% [27, 68] (n=19) * |
 
 Views v0 to v2 are cameras; a_part and a_full are view 0 with a screen partly or fully hiding one object (answerable tasks only in this table).
 
@@ -255,24 +321,36 @@ Views v0 to v2 are cameras; a_part and a_full are view 0 with a screen partly or
 | qwen2.5-vl-7b-instruct | Physical | 50 | 52.0% | 4.0% | +48.0 | [+30.0, +64.7] |
 | qwen2.5-vl-7b-instruct | Recognition (control) | 40 | 82.5% | 0.0% | +82.5 | [+70.0, +92.5] |
 | qwen2.5-vl-7b-instruct | Spatial | 50 | 62.0% | 20.0% | +42.0 | [+19.1, +62.0] |
+| gemma-3-4b-it-unquantized | all answerable | 240 | 47.9% | 41.2% | +6.7 | [+0.0, +13.7] |
+| gemma-3-4b-it-unquantized | Geometric | 50 | 54.0% | 58.0% | -4.0 | [-16.7, +8.5] |
+| gemma-3-4b-it-unquantized | Occlusion | 50 | 38.0% | 36.0% | +2.0 | [-10.0, +14.0] |
+| gemma-3-4b-it-unquantized | Physical | 50 | 32.0% | 36.0% | -4.0 | [-14.3, +4.2] |
+| gemma-3-4b-it-unquantized | Recognition (control) | 40 | 62.5% | 40.0% | +22.5 | [+0.0, +45.0] |
+| gemma-3-4b-it-unquantized | Spatial | 50 | 56.0% | 36.0% | +20.0 | [+0.0, +40.0] |
+| gemma-3-4b-it | all answerable | 240 | 42.1% | 35.8% | +6.2 | [+0.4, +12.6] |
+| gemma-3-4b-it | Geometric | 50 | 46.0% | 52.0% | -6.0 | [-18.0, +4.2] |
+| gemma-3-4b-it | Occlusion | 50 | 14.0% | 10.0% | +4.0 | [-6.0, +14.0] |
+| gemma-3-4b-it | Physical | 50 | 36.0% | 40.0% | -4.0 | [-15.1, +4.2] |
+| gemma-3-4b-it | Recognition (control) | 40 | 60.0% | 32.5% | +27.5 | [+7.5, +47.5] |
+| gemma-3-4b-it | Spatial | 50 | 58.0% | 44.0% | +14.0 | [-4.0, +32.6] |
 
 ## 15. Failure taxonomy
 
 Each incorrect prediction is assigned to one class by fixed rules (see `evaluation/failures.py`). The classes say which kind of question was missed or what the model did; they do not establish why.
 
-| Class | qwen2.5-vl-7b-instruct |
-|---|---:|
-| Object recognition | 2 |
-| Relative spatial relations | 6 |
-| Camera-frame confusion | 5 |
-| Occlusion and visibility | 32 |
-| Depth versus physical contact | 15 |
-| Geometric clearance | 24 |
-| Unsupported inference | 0 |
-| Failure to abstain | 12 |
-| Output-format failure | 3 |
-| Unnecessary abstention | 39 |
-| *Incorrect / scored* | 138 / 300 |
+| Class | qwen2.5-vl-7b-instruct | gemma-3-4b-it-unquantized | gemma-3-4b-it |
+|---|---:|---:|---:|
+| Object recognition | 2 | 14 | 16 |
+| Relative spatial relations | 6 | 11 | 9 |
+| Camera-frame confusion | 5 | 11 | 12 |
+| Occlusion and visibility | 32 | 31 | 43 |
+| Depth versus physical contact | 15 | 34 | 32 |
+| Geometric clearance | 24 | 23 | 27 |
+| Unsupported inference | 0 | 0 | 0 |
+| Failure to abstain | 12 | 59 | 60 |
+| Output-format failure | 3 | 1 | 0 |
+| Unnecessary abstention | 39 | 0 | 0 |
+| *Incorrect / scored* | 138 / 300 | 184 / 300 | 199 / 300 |
 
 ### Examples: qwen2.5-vl-7b-instruct
 
@@ -300,6 +378,58 @@ Each incorrect prediction is assigned to one class by fixed rules (see `evaluati
 
 ![geometric_clearance example](../failures/qwen2.5-vl-7b-instruct/geometric_clearance__task_00880.png)
 
+### Examples: gemma-3-4b-it-unquantized
+
+**Object recognition** (object_type, easy). Question: What kind of object is tagged T78? Reference: mobile robot. Model: cardboard box (stated confidence 1.0). Ground truth: Scene metadata: robot.
+
+![object_recognition example](../failures/gemma-3-4b-it-unquantized/object_recognition__task_00002.png)
+
+**Relative spatial relations** (closest_to_robot, medium). Question: Which of the listed objects is closest to the mobile robot tagged M92? Compare distances along the floor. Reference: M51. Model: Y55 (stated confidence 0.95). Ground truth: Floor distances to the anchor M92: M51: 1.112 m, J55: 2.799 m, Y55: 2.845 m, L37: 3.938 m. The nearest is M51.
+
+![relative_spatial_relations example](../failures/gemma-3-4b-it-unquantized/relative_spatial_relations__task_00287.png)
+
+**Camera-frame confusion** (left_of, easy). Question: From the camera's viewpoint, is object F27 to the left of object P73? Reference: no. Model: yes (stated confidence 1.0). Ground truth: Image centroid columns (px): {'F27': 581.8, 'P73': 421.61}; camera-frame x (m): {'F27': 1.0545, 'P73': -0.396}.
+
+![camera_frame_confusion example](../failures/gemma-3-4b-it-unquantized/camera_frame_confusion__task_00103.png)
+
+**Occlusion and visibility** (occluder_identity, easy). Question: Object P99 is partially hidden. Which of the listed objects is hiding part of it from the camera? Reference: L11. Model: A57 (stated confidence 1.0). Ground truth: Pixels of the target hidden by each object: {'L11': 3306}.
+
+![occlusion_and_visibility example](../failures/gemma-3-4b-it-unquantized/occlusion_and_visibility__task_03769.png)
+
+**Depth versus physical contact** (on_floor, hard). Question: Is object K48 resting directly on the floor (and not on top of another object)? Reference: no. Model: yes (stated confidence 1.0). Ground truth: Its base is at z = 0.88 m and it is supported by ['P99'].
+
+![depth_vs_physical_contact example](../failures/gemma-3-4b-it-unquantized/depth_vs_physical_contact__task_00321.png)
+
+**Geometric clearance** (passage_numeric, medium). Question: A robot whose body is 0.50 m wide must drive straight through the gap between object T70 and object J55, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart. Reference: yes. Model: no (stated confidence 1.0). Ground truth: The gap is 0.91 m at its narrowest; the robot needs 0.70 m (0.50 m body + 2 x 0.10 m clearance).
+
+![geometric_clearance example](../failures/gemma-3-4b-it-unquantized/geometric_clearance__task_00295.png)
+
+### Examples: gemma-3-4b-it
+
+**Object recognition** (object_type, hard). Question: What kind of object is tagged M82? Reference: cardboard box. Model: partition screen (stated confidence 1.0). Ground truth: Scene metadata: box.
+
+![object_recognition example](../failures/gemma-3-4b-it/object_recognition__task_00250.png)
+
+**Relative spatial relations** (closest_to_robot, medium). Question: Which of the listed objects is closest to the mobile robot tagged M92? Compare distances along the floor. Reference: M51. Model: Y55 (stated confidence 0.95). Ground truth: Floor distances to the anchor M92: M51: 1.112 m, J55: 2.799 m, Y55: 2.845 m, L37: 3.938 m. The nearest is M51.
+
+![relative_spatial_relations example](../failures/gemma-3-4b-it/relative_spatial_relations__task_00287.png)
+
+**Camera-frame confusion** (left_of, easy). Question: From the camera's viewpoint, is object F27 to the left of object P73? Reference: no. Model: yes (stated confidence 1.0). Ground truth: Image centroid columns (px): {'F27': 581.8, 'P73': 421.61}; camera-frame x (m): {'F27': 1.0545, 'P73': -0.396}.
+
+![camera_frame_confusion example](../failures/gemma-3-4b-it/camera_frame_confusion__task_00103.png)
+
+**Occlusion and visibility** (depth_vs_occlusion, medium). Question: Object X99 is nearer to the camera than object K25. Is any part of K25 hidden behind X99 in this image? Reference: no. Model: yes (stated confidence 1.0). Ground truth: 0% of the farther object's silhouette lies behind the nearer one. Being nearer to the camera does not by itself hide anything.
+
+![occlusion_and_visibility example](../failures/gemma-3-4b-it/occlusion_and_visibility__task_00029.png)
+
+**Depth versus physical contact** (on_floor, hard). Question: Is object K48 resting directly on the floor (and not on top of another object)? Reference: no. Model: yes (stated confidence 1.0). Ground truth: Its base is at z = 0.88 m and it is supported by ['P99'].
+
+![depth_vs_physical_contact example](../failures/gemma-3-4b-it/depth_vs_physical_contact__task_00321.png)
+
+**Geometric clearance** (passage_numeric, medium). Question: A robot whose body is 0.50 m wide must drive straight through the gap between object T70 and object J55, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart. Reference: yes. Model: no (stated confidence 1.0). Ground truth: The gap is 0.91 m at its narrowest; the robot needs 0.70 m (0.50 m body + 2 x 0.10 m clearance).
+
+![geometric_clearance example](../failures/gemma-3-4b-it/geometric_clearance__task_00295.png)
+
 ### Direction of geometric errors (post hoc)
 
 Not pre-specified. This table was added after reading the errors of the first real run, so it describes those runs and tests nothing.
@@ -307,6 +437,8 @@ Not pre-specified. This table was added after reading the errors of the first re
 | Run | Gap is wide enough, model said it is not | Gap is too narrow, model said it is wide enough | Clearance placed in a narrower bin | Clearance placed in a wider bin |
 |---|---|---|---|---|
 | qwen2.5-vl-7b-instruct | 11 of 20 | 2 of 5 | 4 of 10 | 3 of 10 |
+| gemma-3-4b-it-unquantized | 8 of 26 | 7 of 7 | 6 of 13 | 2 of 13 |
+| gemma-3-4b-it | 9 of 26 | 5 of 7 | 9 of 13 | 2 of 13 |
 
 Answered, answerable passage and clearance questions only. No human baseline exists for these questions, so this benchmark cannot say how often a person would judge the same gaps correctly from one image.
 
@@ -318,7 +450,7 @@ Answered, answerable passage and clearance questions only. No human baseline exi
 - Failed API calls, refusals and truncated replies are excluded from scored accuracy and reported per run; the strict score counts them as wrong and bounds the effect of excluding them.
 - Each task is asked once. Run-to-run variation of a model is not measured.
 
-Sample sizes behind the primary analysis: qwen2.5-vl-7b-instruct: 40 control, 200 reasoning.
+Sample sizes behind the primary analysis: qwen2.5-vl-7b-instruct: 40 control, 200 reasoning; gemma-3-4b-it-unquantized: 40 control, 200 reasoning; gemma-3-4b-it: 40 control, 200 reasoning.
 
 ## 17. Threats to validity
 
@@ -345,6 +477,10 @@ Sample sizes behind the primary analysis: qwen2.5-vl-7b-instruct: 40 control, 20
 
 | Run | Kind | Status | Model id | Version reported by API | Tasks | Scored | Failed | Subset | Task-list hash | Prompt | Finished |
 |---|---|---|---|---|---:|---:|---:|---|---|---|---|
+| gemma-3-4b-it-unquantized | real | completed | `google/gemma-3-4b-it` | google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767 | 300 | 300 | 0  | test_pilot_300_seed7 | `e63e4133fe249880` | v1 `4a048bd5b1a2` | 2026-11-21T10:01:48 |
+| gemma-3-4b-it-unquantized__blind | real (image withheld) | completed | `google/gemma-3-4b-it` | google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767 | 300 | 300 | 0  | test_pilot_300_seed7 | `e63e4133fe249880` | v1 `4a048bd5b1a2` | 2026-11-21T10:24:58 |
+| gemma-3-4b-it | real | completed | `google/gemma-3-4b-it` | google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767 | 300 | 300 | 0  | test_pilot_300_seed7 | `e63e4133fe249880` | v1 `4a048bd5b1a2` | 2026-11-21T07:23:29 |
+| gemma-3-4b-it__blind | real (image withheld) | completed | `google/gemma-3-4b-it` | google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767 | 300 | 300 | 0  | test_pilot_300_seed7 | `e63e4133fe249880` | v1 `4a048bd5b1a2` | 2026-11-21T07:48:25 |
 | qwen2.5-vl-7b-instruct | real | completed | `Qwen/Qwen2.5-VL-7B-Instruct` | Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 | 300 | 300 | 0  | test_pilot_300_seed7 | `e63e4133fe249880` | v1 `4a048bd5b1a2` | 2026-11-20T22:51:45 |
 | qwen2.5-vl-7b-instruct__blind | real (image withheld) | completed | `Qwen/Qwen2.5-VL-7B-Instruct` | Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 | 300 | 300 | 0  | test_pilot_300_seed7 | `e63e4133fe249880` | v1 `4a048bd5b1a2` | 2026-11-20T23:32:16 |
 
@@ -352,7 +488,15 @@ Frozen protocol `protocol/eval_protocol_v3_open_weight.json` (sha256 `b098716b3d
 
 Pre-specified primary analysis: per model: accuracy on the recognition control minus accuracy on the four reasoning capabilities, both corrected for chance, answerable tasks only, 95% bootstrap interval clustered by base scene. Everything else is exploratory.
 
-Provider smoke checks: qwen2.5-vl-7b-instruct: passed; gemma-3-4b-it: passed.
+Frozen protocol `protocol/eval_protocol_v4_gemma-3-4b-it.json` (sha256 `ec43153323f3f666`, frozen 2026-11-21T06:41:12, VisiProbe 1.2.0): models gemma-3-4b-it; prompt v1 `4a048bd5b1a2`; subset test_pilot_300_seed7. Request, parsing, scoring and metric code at report time: **identical to the frozen hashes**.
+
+Pre-specified primary analysis: per model: accuracy on the recognition control minus accuracy on the four reasoning capabilities, both corrected for chance, answerable tasks only, 95% bootstrap interval clustered by base scene. Everything else is exploratory.
+
+Frozen protocol `protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json` (sha256 `1ee44466ad8e2f0e`, frozen 2026-11-21T09:16:59, VisiProbe 1.2.1): models gemma-3-4b-it-unquantized; prompt v1 `4a048bd5b1a2`; subset test_pilot_300_seed7. Request, parsing, scoring and metric code at report time: **identical to the frozen hashes**.
+
+Pre-specified primary analysis: per model: accuracy on the recognition control minus accuracy on the four reasoning capabilities, both corrected for chance, answerable tasks only, 95% bootstrap interval clustered by base scene. Everything else is exploratory.
+
+Provider smoke checks: qwen2.5-vl-7b-instruct: passed; gemma-3-4b-it: passed; gemma-3-4b-it-unquantized: passed.
 
 Dataset: version 1.0, config hash `ee01acc36cef`, 4065 tasks. Raw responses: `experiments/phase4_open_weight/results/raw_responses/<run>/<task_id>.json`; parsed predictions: `experiments/phase4_open_weight/results/predictions/<run>.jsonl`; failed calls: `experiments/phase4_open_weight/results/logs/api_failures.jsonl`.
 

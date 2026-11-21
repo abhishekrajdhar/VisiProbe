@@ -1,0 +1,48 @@
+{
+ "task_id": "task_01892",
+ "run_id": "gemma-3-4b-it-unquantized__bf16__blind",
+ "cache_key": "74bad1d5436ec47551c3",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:14:07",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object T06, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) W38\n2) D36\n3) S73\n4) the floor\n5) D05",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:14:11",
+ "status": "ok",
+ "response_text": "{\"answer\": \"the floor\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"T06 is directly above the floor, as indicated by its position in the image.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 368,
+  "output_tokens": 49
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 4.253,
+  "tokens_per_second": 11.52,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10746,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "3169a8dba508d47c",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 4.258,
+ "attempts": 1,
+ "error": null
+}

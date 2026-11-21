@@ -1,0 +1,48 @@
+{
+ "task_id": "task_03758",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "79ca01aec8de3197eb9a",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:23:27",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged P60? Compare distances along the floor.\nOptions:\n1) P99\n2) A57\n3) F01",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:23:32",
+ "status": "ok",
+ "response_text": "{\"answer\": \"P99\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"Based on the image, P60 is located near the left side of the warehouse, and P99 is also on the left side, closer than A57 or F01.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 353,
+  "output_tokens": 70
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.672,
+  "tokens_per_second": 12.34,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "bf00c72ae9b2299c",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 5.677,
+ "attempts": 1,
+ "error": null
+}

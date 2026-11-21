@@ -1,0 +1,48 @@
+{
+ "task_id": "task_00935",
+ "run_id": "gemma-3-4b-it-unquantized__bf16__blind",
+ "cache_key": "cd2a37a6a1cb0dd902f2",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:13:13",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object M41?\nOptions:\n1) yellow\n2) green\n3) blue\n4) purple",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:13:17",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yellow\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Object M41 has a yellow tag on it.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 340,
+  "output_tokens": 40
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 3.622,
+  "tokens_per_second": 11.04,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10744,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "bcd77ebe90e44940",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 3.627,
+ "attempts": 1,
+ "error": null
+}

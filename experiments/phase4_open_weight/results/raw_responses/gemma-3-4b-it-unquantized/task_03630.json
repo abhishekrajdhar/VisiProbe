@@ -1,0 +1,56 @@
+{
+ "task_id": "task_03630",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "fb30d5d409302191f20e",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:57:23",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object A22 to the left of object M16?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0133_v1.png",
+  "image_sha256": "b016d5d65b3a1895f5f0da08c2aa3d8204914bb11437bd109324409c578cd68b",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:57:31",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"yes\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object A22 is located to the left of object M16 based on their positions in the image.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 575,
+  "output_tokens": 56
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.541,
+  "tokens_per_second": 6.56,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "11a86d341b8a9387",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 8.573,
+ "attempts": 1,
+ "error": null
+}

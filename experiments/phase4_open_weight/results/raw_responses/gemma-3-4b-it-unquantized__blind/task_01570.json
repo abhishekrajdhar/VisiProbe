@@ -1,0 +1,48 @@
+{
+ "task_id": "task_01570",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "88511b0b0150683fbc01",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:09:51",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged S36 drive straight through the gap between object E98 and object U18, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:09:57",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of E98 and U18 is approximately 0.80 m, and the gap is at least 0.80 m wide, allowing for the robot to pass.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 396,
+  "output_tokens": 72
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 5.96,
+  "tokens_per_second": 12.08,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "5d5556572a7b108e",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 5.965,
+ "attempts": 1,
+ "error": null
+}

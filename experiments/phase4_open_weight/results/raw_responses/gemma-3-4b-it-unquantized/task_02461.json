@@ -1,0 +1,56 @@
+{
+ "task_id": "task_02461",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "3d6211a597299dd68532",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:43:25",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object B09?\nOptions:\n1) yellow\n2) green\n3) red\n4) white",
+  "image_path": "images/s0090_a_part.png",
+  "image_sha256": "54c5518364396879e49f30d12d575a8c78191290e12cbad0c14b4e75f50343ba",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:43:33",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"red\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object B09 is a red cylinder.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 43
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 7.798,
+  "tokens_per_second": 5.51,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "09902840640c9d9f",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 7.83,
+ "attempts": 1,
+ "error": null
+}

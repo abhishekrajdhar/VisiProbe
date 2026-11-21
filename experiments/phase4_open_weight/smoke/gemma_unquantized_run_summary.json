@@ -1,0 +1,435 @@
+{
+ "stage": "auto",
+ "families": [
+  "gemma-3-4b-it-unquantized"
+ ],
+ "proceeded": true,
+ "stopped_because": null,
+ "hardware": {
+  "nvidia_smi": "0, Tesla T4, 15360 MiB, 580.178.04\n1, Tesla T4, 15360 MiB, 580.178.04",
+  "cpu_count": 4,
+  "disk_free_gb": 2514.1,
+  "ram_gb": 31.3,
+  "gpu_names": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "is_t4": true,
+  "hf_token_note": null,
+  "torch": {
+   "cuda_available": true,
+   "torch": "2.11.0+cu130",
+   "cuda_runtime": "13.0",
+   "device_count": 2,
+   "devices": [
+    {
+     "index": 0,
+     "name": "Tesla T4",
+     "total_memory_mb": 14912,
+     "compute_capability": "7.5"
+    },
+    {
+     "index": 1,
+     "name": "Tesla T4",
+     "total_memory_mb": 14912,
+     "compute_capability": "7.5"
+    }
+   ],
+   "bf16_supported_natively": false,
+   "bf16_usable": true,
+   "cuda_smoke": true
+  },
+  "counter_reset_before_cuda_init": "fails: RuntimeError: Invalid device argument",
+  "counter_reset_after_registry_init": "works"
+ },
+ "versions": {
+  "visiprobe": "1.2.1",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "accelerate": "1.15.0",
+  "bitsandbytes": "0.50.2",
+  "huggingface_hub": "1.33.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.1.3",
+  "python": "3.13.16",
+  "installed_now": [
+   "bitsandbytes"
+  ]
+ },
+ "steps": {
+  "00_install_visiprobe": {
+   "seconds": 7.4,
+   "exit_code": 0
+  },
+  "01_pip": {
+   "seconds": 4.0,
+   "exit_code": 0
+  },
+  "smoke_gemma-3-4b-it-unquantized__bf16": {
+   "seconds": 881.1,
+   "exit_code": 0
+  },
+  "freeze_gemma-3-4b-it-unquantized": {
+   "seconds": 0.5,
+   "exit_code": 0
+  },
+  "eval_gemma-3-4b-it-unquantized": {
+   "seconds": 4080.6,
+   "exit_code": 0
+  },
+  "metrics": {
+   "seconds": 0.8,
+   "exit_code": 0
+  }
+ },
+ "auto": {
+  "gemma-3-4b-it-unquantized": {
+   "exit_code": 0,
+   "protocol": "protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json",
+   "selected": "gemma-3-4b-it-unquantized__bf16",
+   "check": {
+    "ran": true,
+    "passed": true,
+    "failed_steps": [],
+    "model": {
+     "repo_id": "google/gemma-3-4b-it",
+     "commit_sha": "093f9f388b31de276ce2de164bdc2081324b9767",
+     "gated": "manual",
+     "license": "gemma",
+     "license_name": null,
+     "model_class": "Gemma3ForConditionalGeneration",
+     "processor_class": "Gemma3Processor",
+     "dtype_requested": "bfloat16",
+     "quantization": null,
+     "quantized_linear_layers": 0,
+     "parameters": 4300079472,
+     "parameter_devices": {
+      "cuda:0": 4300079472
+     },
+     "parameter_dtypes": {
+      "bfloat16": 4300079472
+     },
+     "all_parameters_on_gpu": true,
+     "gpu_name": "Tesla T4",
+     "device": "cuda:0",
+     "load_seconds": 8.5,
+     "vram_after_load_mb": 8202,
+     "vram_reserved_after_load_mb": 8204,
+     "image_preprocessing": {
+      "image_processor_type": "Gemma3ImageProcessor",
+      "size": {
+       "height": 896,
+       "width": 896
+      },
+      "do_resize": true,
+      "resample": 2,
+      "do_rescale": true,
+      "rescale_factor": 0.00392156862745098,
+      "do_normalize": true,
+      "image_mean": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "image_std": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "do_convert_rgb": null,
+      "image_seq_length": 256
+     },
+     "processor_call_arguments": {},
+     "chat_template_sha256": "7de1c58e208eda46",
+     "generation": {
+      "do_sample": false,
+      "num_beams": 1,
+      "max_new_tokens": 512,
+      "checkpoint_defaults_still_in_effect": {
+       "repetition_penalty": null,
+       "eos_token_id": [
+        1,
+        106
+       ],
+       "pad_token_id": 0,
+       "bos_token_id": 2
+      }
+     },
+     "versions": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "huggingface_hub": "1.33.0",
+      "tokenizers": "0.23.3",
+      "PIL": "13.0.0"
+     },
+     "problems": []
+    },
+    "probe_seconds": 8.388,
+    "probe_error": null,
+    "image_read_correctly": true,
+    "probe_expected": "H49",
+    "probe_got": "H49"
+   },
+   "with_image": {
+    "run_id": "gemma-3-4b-it-unquantized",
+    "status": "completed",
+    "reason": null,
+    "n_tasks": 300,
+    "n_scored": 300,
+    "n_failed": 0,
+    "failures": {},
+    "model_versions_reported": [
+     "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+    ],
+    "parse_status": {
+     "ok": 299,
+     "unmatched_answer": 1
+    },
+    "finish_reason": {
+     "stop": 300
+    },
+    "outcomes": {
+     "correct_abstain": 1,
+     "correct_answer": 115,
+     "hallucinated_answer": 59,
+     "invalid": 1,
+     "wrong_answer": 124
+    },
+    "parsed_share": 0.9967,
+    "median_seconds": 8.76,
+    "p90_seconds": 9.68,
+    "max_seconds": 10.8,
+    "median_tokens_per_second": 6.51,
+    "peak_vram_mb": 10646,
+    "tokens": {
+     "input": 178484,
+     "output": 17453
+    },
+    "split": "test",
+    "first_errors": []
+   },
+   "image_withheld": {
+    "run_id": "gemma-3-4b-it-unquantized__blind",
+    "status": "completed",
+    "reason": null,
+    "n_tasks": 300,
+    "n_scored": 300,
+    "n_failed": 0,
+    "failures": {},
+    "model_versions_reported": [
+     "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+    ],
+    "parse_status": {
+     "ok": 300
+    },
+    "finish_reason": {
+     "stop": 300
+    },
+    "outcomes": {
+     "correct_answer": 99,
+     "hallucinated_answer": 60,
+     "over_abstain": 1,
+     "wrong_answer": 140
+    },
+    "parsed_share": 1.0,
+    "median_seconds": 4.37,
+    "p90_seconds": 5.54,
+    "max_seconds": 7.84,
+    "median_tokens_per_second": 11.51,
+    "peak_vram_mb": 10646,
+    "tokens": {
+     "input": 108584,
+     "output": 16064
+    },
+    "split": "test",
+    "first_errors": []
+   }
+  }
+ },
+ "limits": {
+  "require_t4": true,
+  "max_hours": 8.0,
+  "max_check_seconds": 40,
+  "max_median_seconds": 45,
+  "min_parsed": 0.9
+ },
+ "smoke": {
+  "gemma-3-4b-it-unquantized": {
+   "candidates": [
+    {
+     "name": "gemma-3-4b-it-unquantized__bf16",
+     "params": {
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "model_class": "Gemma3ForConditionalGeneration",
+      "dtype": "bfloat16",
+      "max_new_tokens": 512
+     },
+     "exit_code": 0,
+     "accepted": true,
+     "rejected_because": [],
+     "check": {
+      "ran": true,
+      "passed": true,
+      "failed_steps": [],
+      "model": {
+       "repo_id": "google/gemma-3-4b-it",
+       "commit_sha": "093f9f388b31de276ce2de164bdc2081324b9767",
+       "gated": "manual",
+       "license": "gemma",
+       "license_name": null,
+       "model_class": "Gemma3ForConditionalGeneration",
+       "processor_class": "Gemma3Processor",
+       "dtype_requested": "bfloat16",
+       "quantization": null,
+       "quantized_linear_layers": 0,
+       "parameters": 4300079472,
+       "parameter_devices": {
+        "cuda:0": 4300079472
+       },
+       "parameter_dtypes": {
+        "bfloat16": 4300079472
+       },
+       "all_parameters_on_gpu": true,
+       "gpu_name": "Tesla T4",
+       "device": "cuda:0",
+       "load_seconds": 56.4,
+       "vram_after_load_mb": 8202,
+       "vram_reserved_after_load_mb": 8204,
+       "image_preprocessing": {
+        "image_processor_type": "Gemma3ImageProcessor",
+        "size": {
+         "height": 896,
+         "width": 896
+        },
+        "do_resize": true,
+        "resample": 2,
+        "do_rescale": true,
+        "rescale_factor": 0.00392156862745098,
+        "do_normalize": true,
+        "image_mean": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "image_std": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "do_convert_rgb": null,
+        "image_seq_length": 256
+       },
+       "processor_call_arguments": {},
+       "chat_template_sha256": "7de1c58e208eda46",
+       "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 512,
+        "checkpoint_defaults_still_in_effect": {
+         "repetition_penalty": null,
+         "eos_token_id": [
+          1,
+          106
+         ],
+         "pad_token_id": 0,
+         "bos_token_id": 2
+        }
+       },
+       "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "accelerate": "1.15.0",
+        "bitsandbytes": "0.50.2",
+        "huggingface_hub": "1.33.0",
+        "tokenizers": "0.23.3",
+        "PIL": "13.0.0"
+       },
+       "problems": []
+      },
+      "probe_seconds": 9.304,
+      "probe_error": null,
+      "image_read_correctly": true,
+      "probe_expected": "P90",
+      "probe_got": "P90"
+     },
+     "dev_with_image": {
+      "run_id": "gemma-3-4b-it-unquantized__bf16",
+      "status": "completed",
+      "reason": null,
+      "n_tasks": 60,
+      "n_scored": 60,
+      "n_failed": 0,
+      "failures": {},
+      "model_versions_reported": [
+       "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+      ],
+      "parse_status": {
+       "ok": 60
+      },
+      "finish_reason": {
+       "stop": 60
+      },
+      "outcomes": {
+       "correct_answer": 24,
+       "hallucinated_answer": 12,
+       "wrong_answer": 24
+      },
+      "parsed_share": 1.0,
+      "median_seconds": 8.62,
+      "p90_seconds": 9.74,
+      "max_seconds": 10.21,
+      "median_tokens_per_second": 6.6,
+      "peak_vram_mb": 10646,
+      "tokens": {
+       "input": 35924,
+       "output": 3527
+      },
+      "split": "dev",
+      "first_errors": []
+     },
+     "dev_image_withheld": {
+      "run_id": "gemma-3-4b-it-unquantized__bf16__blind",
+      "status": "completed",
+      "reason": null,
+      "n_tasks": 60,
+      "n_scored": 60,
+      "n_failed": 0,
+      "failures": {},
+      "model_versions_reported": [
+       "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767"
+      ],
+      "parse_status": {
+       "ok": 60
+      },
+      "finish_reason": {
+       "stop": 60
+      },
+      "outcomes": {
+       "correct_answer": 22,
+       "hallucinated_answer": 12,
+       "wrong_answer": 26
+      },
+      "parsed_share": 1.0,
+      "median_seconds": 4.28,
+      "p90_seconds": 5.81,
+      "max_seconds": 6.75,
+      "median_tokens_per_second": 11.66,
+      "peak_vram_mb": 10646,
+      "tokens": {
+       "input": 21944,
+       "output": 3212
+      },
+      "split": "dev",
+      "first_errors": []
+     }
+    }
+   ],
+   "selected": "gemma-3-4b-it-unquantized__bf16"
+  }
+ },
+ "eval": {},
+ "total_minutes": 84.0,
+ "hf_token_present": true
+}

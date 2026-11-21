@@ -1,0 +1,56 @@
+{
+ "task_id": "task_01877",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "f8353b02aeeb4c8dc048",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:35:21",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object S76 is nearer to the camera than object V76. Is any part of V76 hidden behind S76 in this image?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0068_v1.png",
+  "image_sha256": "7689d668e566e71db5f5f032eca1b330a1cdae293724c91c9ec1e00bfd5394fb",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:35:30",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"no\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"S76 is positioned in front of V76, so no part of V76 is hidden by S76.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 585,
+  "output_tokens": 60
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.996,
+  "tokens_per_second": 6.67,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "cb0c537253a1b2a3",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 9.027,
+ "attempts": 1,
+ "error": null
+}

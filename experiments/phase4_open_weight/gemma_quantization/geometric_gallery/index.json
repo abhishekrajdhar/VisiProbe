@@ -1,0 +1,503 @@
+[
+ {
+  "task_id": "task_03022",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_03022.png",
+  "flags": [],
+  "ratio": null,
+  "gap_m": 0.2507,
+  "reference_answer": "less than 0.5 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_03953",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_03953.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 1.5432,
+  "reference_answer": "between 1 m and 2 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02218",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_02218.png",
+  "flags": [
+   "near_threshold",
+   "low_visibility"
+  ],
+  "ratio": null,
+  "gap_m": 0.4166,
+  "reference_answer": "less than 0.5 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_01595",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_01595.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 0.8358,
+  "reference_answer": "between 0.5 m and 1 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "less than 0.5 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": true,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02907",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_02907.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": null,
+  "gap_m": 2.2559,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02366",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_02366.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": null,
+  "gap_m": 2.2695,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_03197",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_03197.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 1.1721,
+  "reference_answer": "between 1 m and 2 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02789",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_02789.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 2.3986,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "between 0.5 m and 1 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02131",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_02131.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": null,
+  "gap_m": 0.6094,
+  "reference_answer": "between 0.5 m and 1 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "less than 0.5 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": true,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_00638",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_00638.png",
+  "flags": [
+   "depth_aligned"
+  ],
+  "ratio": null,
+  "gap_m": 0.6797,
+  "reference_answer": "between 0.5 m and 1 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "less than 0.5 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": true,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_00701",
+  "template": "gap_bin",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/gap_bin__task_00701.png",
+  "flags": [],
+  "ratio": null,
+  "gap_m": 2.7907,
+  "reference_answer": "more than 2 m",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "between 0.5 m and 1 m",
+   "gemma-3-4b-it (4-bit)": "less than 0.5 m"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_00880",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_00880.png",
+  "flags": [],
+  "ratio": 0.6777,
+  "gap_m": 0.5422,
+  "reference_answer": "no",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "yes",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": true
+  }
+ },
+ {
+  "task_id": "task_03335",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_03335.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 0.8254,
+  "gap_m": 0.5778,
+  "reference_answer": "no",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "yes",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": true
+  }
+ },
+ {
+  "task_id": "task_02732",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_02732.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.1723,
+  "gap_m": 1.0551,
+  "reference_answer": "yes",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "no",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02489",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_02489.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.2159,
+  "gap_m": 1.4591,
+  "reference_answer": "yes",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "no",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02494",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_02494.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.2159,
+  "gap_m": 1.4591,
+  "reference_answer": "yes",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "no",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_00738",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_00738.png",
+  "flags": [
+   "near_threshold",
+   "depth_aligned"
+  ],
+  "ratio": 1.2189,
+  "gap_m": 0.9751,
+  "reference_answer": "yes",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "no",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_03402",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_03402.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.2582,
+  "gap_m": 1.384,
+  "reference_answer": "yes",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "no",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_00295",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_00295.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 1.2946,
+  "gap_m": 0.9062,
+  "reference_answer": "yes",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "no",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_00523",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_00523.png",
+  "flags": [],
+  "ratio": 1.6676,
+  "gap_m": 1.1673,
+  "reference_answer": "yes",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "yes",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": true,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02462",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_02462.png",
+  "flags": [],
+  "ratio": 1.7204,
+  "gap_m": 2.4085,
+  "reference_answer": "yes",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "no",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02466",
+  "template": "passage_numeric",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/passage_numeric__task_02466.png",
+  "flags": [],
+  "ratio": 1.7204,
+  "gap_m": 2.4085,
+  "reference_answer": "yes",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "no",
+   "gemma-3-4b-it (4-bit)": "no"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_04029",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/robot_passage__task_04029.png",
+  "flags": [],
+  "ratio": 0.5596,
+  "gap_m": 0.4589,
+  "reference_answer": "no",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "yes",
+   "gemma-3-4b-it (4-bit)": "yes"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02546",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/robot_passage__task_02546.png",
+  "flags": [],
+  "ratio": 0.7682,
+  "gap_m": 0.6299,
+  "reference_answer": "no",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "yes",
+   "gemma-3-4b-it (4-bit)": "yes"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_03493",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/robot_passage__task_03493.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 0.77,
+  "gap_m": 0.6314,
+  "reference_answer": "no",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "yes",
+   "gemma-3-4b-it (4-bit)": "yes"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02760",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/robot_passage__task_02760.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 0.8004,
+  "gap_m": 0.6563,
+  "reference_answer": "no",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "yes",
+   "gemma-3-4b-it (4-bit)": "yes"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ },
+ {
+  "task_id": "task_02766",
+  "template": "robot_passage",
+  "panel": "experiments/phase4_open_weight/gemma_quantization/geometric_gallery/robot_passage__task_02766.png",
+  "flags": [
+   "near_threshold"
+  ],
+  "ratio": 0.8004,
+  "gap_m": 0.6563,
+  "reference_answer": "no",
+  "answers": {
+   "gemma-3-4b-it (unquantized)": "yes",
+   "gemma-3-4b-it (4-bit)": "yes"
+  },
+  "correct": {
+   "gemma-3-4b-it (unquantized)": false,
+   "gemma-3-4b-it (4-bit)": false
+  }
+ }
+]

@@ -1,0 +1,48 @@
+{
+ "task_id": "task_03693",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "823d9e9e9384e086752d",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:23:04",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged H35?\nOptions:\n1) barrel\n2) partition screen\n3) cardboard box\n4) plastic crate",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:23:08",
+ "status": "ok",
+ "response_text": "{\"answer\": \"cardboard box\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"H35 is tagged and positioned near a stack of boxes.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 342,
+  "output_tokens": 44
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 3.981,
+  "tokens_per_second": 11.05,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "5885ef7f13fe36ff",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 3.986,
+ "attempts": 1,
+ "error": null
+}

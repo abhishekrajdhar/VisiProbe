@@ -1,0 +1,48 @@
+{
+ "task_id": "task_01651",
+ "run_id": "gemma-3-4b-it-unquantized__blind",
+ "cache_key": "1485e21b84a617f79cd4",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T10:10:23",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged T80?\nOptions:\n1) barrel\n2) partition screen\n3) wooden pallet\n4) shelf rack",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T10:10:27",
+ "status": "ok",
+ "response_text": "{\"answer\": \"wooden pallet\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object tagged T80 is a wooden pallet.\"}",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 342,
+  "output_tokens": 41
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 3.845,
+  "tokens_per_second": 10.66,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10772,
+  "device": "cuda:0",
+  "image_size": null,
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "4d012113bfbf0b77",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 3.85,
+ "attempts": 1,
+ "error": null
+}

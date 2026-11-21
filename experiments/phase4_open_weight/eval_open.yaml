@@ -48,3 +48,20 @@ models:
       dtype: float32
       quantization: {load_in_4bit: true, bnb_4bit_quant_type: nf4, bnb_4bit_use_double_quant: true, bnb_4bit_compute_dtype: float32}
       max_new_tokens: 512
+
+  # Follow-up run of 2026-11-21, after the loader defect was fixed (VisiProbe 1.2.1): the same checkpoint WITHOUT
+  # quantization, as its own model name so that it can never be confused with the 4-bit run above. First candidate of
+  # smoke_candidates_gemma_unquantized.yaml (bfloat16) accepted: all 4,300,079,472 parameters in bfloat16 on cuda:0, no
+  # quantized layer; 8,202 MB after loading, 10,646 MB peak; 56 s to load; median 8.6 s per request with the image,
+  # 4.3 s without; 60 of 60 development replies parsed. float16 was therefore never run.
+  # Frozen in protocol/eval_protocol_v5_gemma-3-4b-it-unquantized.json, inside the Kaggle session.
+  - name: gemma-3-4b-it-unquantized
+    provider: hf_local
+    model: google/gemma-3-4b-it
+    rpm: 1000000
+    concurrency: 1
+    params:
+      revision: 093f9f388b31de276ce2de164bdc2081324b9767
+      model_class: Gemma3ForConditionalGeneration
+      dtype: bfloat16
+      max_new_tokens: 512

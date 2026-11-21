@@ -1,0 +1,56 @@
+{
+ "task_id": "task_03033",
+ "run_id": "gemma-3-4b-it-unquantized",
+ "cache_key": "60c3618dbf7a893cd8b5",
+ "provider": "hf_local",
+ "started_at": "2026-11-21T09:50:12",
+ "model": "google/gemma-3-4b-it",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object K71? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": "images/s0111_a_part.png",
+  "image_sha256": "174c83e9b504d4a60fd6225d66c2661f2d2ae05a4010620727068c8ac3b3553f",
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "timestamp": "2026-11-21T09:50:20",
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"2\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object U27 and object Z99 are stacked on top of object K71.\"}\n```",
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 53
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "generation_seconds": 8.511,
+  "tokens_per_second": 6.23,
+  "peak_vram_mb": 10646,
+  "peak_vram_reserved_mb": 10672,
+  "device": "cuda:0",
+  "image_size": [
+   960,
+   720
+  ],
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "2029726c35c87de5",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "latency_s": 8.541,
+ "attempts": 1,
+ "error": null
+}

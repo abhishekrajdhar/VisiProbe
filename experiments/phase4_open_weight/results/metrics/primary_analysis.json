@@ -40,5 +40,89 @@
     0.907
    ]
   }
+ },
+ "gemma-3-4b-it-unquantized": {
+  "recognition": {
+   "accuracy": 0.625,
+   "chance": 0.25,
+   "chance_corrected": 0.5
+  },
+  "reasoning": {
+   "accuracy": 0.45,
+   "chance": 0.3828,
+   "chance_corrected": 0.1088
+  },
+  "difference": 0.3912,
+  "difference_ci95": [
+   0.1474,
+   0.6237
+  ],
+  "definition": "chance-corrected accuracy on the recognition control minus chance-corrected accuracy on the four reasoning capabilities pooled; answerable, scored tasks; chance-corrected = (accuracy - chance) / (1 - chance) with chance = mean of 1 / number of options; 95% percentile interval from resampling base scenes",
+  "n_recognition": 40,
+  "n_reasoning": 200,
+  "n_base_scenes": 111,
+  "low_n": false,
+  "n_failed_calls_excluded": 0,
+  "interval_above_zero": true,
+  "interval_excludes_zero": true,
+  "design_weighted_sensitivity": {
+   "recognition": {
+    "accuracy": 0.625,
+    "chance": 0.25,
+    "chance_corrected": 0.5
+   },
+   "reasoning": {
+    "accuracy": 0.4398,
+    "chance": 0.3777,
+    "chance_corrected": 0.0998
+   },
+   "difference": 0.4002,
+   "difference_ci95": [
+    0.1627,
+    0.6282
+   ]
+  }
+ },
+ "gemma-3-4b-it": {
+  "recognition": {
+   "accuracy": 0.6,
+   "chance": 0.25,
+   "chance_corrected": 0.4667
+  },
+  "reasoning": {
+   "accuracy": 0.385,
+   "chance": 0.3828,
+   "chance_corrected": 0.0035
+  },
+  "difference": 0.4632,
+  "difference_ci95": [
+   0.224,
+   0.7028
+  ],
+  "definition": "chance-corrected accuracy on the recognition control minus chance-corrected accuracy on the four reasoning capabilities pooled; answerable, scored tasks; chance-corrected = (accuracy - chance) / (1 - chance) with chance = mean of 1 / number of options; 95% percentile interval from resampling base scenes",
+  "n_recognition": 40,
+  "n_reasoning": 200,
+  "n_base_scenes": 111,
+  "low_n": false,
+  "n_failed_calls_excluded": 0,
+  "interval_above_zero": true,
+  "interval_excludes_zero": true,
+  "design_weighted_sensitivity": {
+   "recognition": {
+    "accuracy": 0.6,
+    "chance": 0.25,
+    "chance_corrected": 0.4667
+   },
+   "reasoning": {
+    "accuracy": 0.3606,
+    "chance": 0.3777,
+    "chance_corrected": -0.0274
+   },
+   "difference": 0.4941,
+   "difference_ci95": [
+    0.2583,
+    0.7255
+   ]
+  }
  }
 }
