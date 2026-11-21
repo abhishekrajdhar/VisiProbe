@@ -1,0 +1,74 @@
+{
+ "task_id": "task_01069",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "full_options_reversed",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T17:17:44",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 0.60 m wide must drive straight through the gap between object E19 and object R58, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) no\n2) yes",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0039_a_full.png"
+  ],
+  "image_sha256": [
+   "9706bf681f59dc7ebc3a5619c5b052e304514835e61852a07a53f3230545ae72"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_options_reversed",
+   "source_image": "images/s0039_a_full.png",
+   "source_sha256": "9706bf681f59dc7ebc3a5619c5b052e304514835e61852a07a53f3230545ae72",
+   "options_as_listed": [
+    "no",
+    "yes"
+   ]
+  },
+  "params": {
+   "dtype": "float32",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "float32",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "load_in_4bit": true
+   },
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"no\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The gap between E19 and R58 is measured to be approximately 1.20 m.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.195,
+ "usage": {
+  "input_tokens": 638,
+  "output_tokens": 66
+ },
+ "provider_meta": {
+  "generation_seconds": 9.16,
+  "peak_vram_mb": 4772,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "8dd7d3da527df819",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

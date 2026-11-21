@@ -24,8 +24,29 @@ input (tokens, encoder tensor, memory). A model whose plain `full` request fails
 reported with the reason and counted, never dropped.
 """
 
+INTRO_HIRES = """# VisiProbe: image ablation, follow-up run
+
+**Development tasks only. Exploratory. Not a benchmark score and not a frozen protocol.**
+
+The first ablation run could not evaluate the higher-resolution condition: every request ran out of GPU memory. This
+run repeats that condition in configurations that should fit a 16 GB T4, on the same 90 development tasks:
+
+- **Gemma 3 4B, 4-bit** (the protocol v4 configuration): full image, full image with pan-and-scan, and the yes/no
+  questions with the two options listed in reverse order.
+- **Qwen2.5-VL-7B, 4-bit**: full image, and the full image upsampled by the largest of 1.4x and 1.25x that fits in
+  memory. The factor is chosen on the first task by memory alone.
+
+Before running:
+1. *Settings > Accelerator*: **GPU T4 x2** (one is used). Any other GPU stops the run.
+2. *Add-ons > Secrets*: `HF_TOKEN`, attached to this notebook, from an account that accepted the Gemma licence.
+3. Start it with **Save & Run All** in the editor. A run pushed through the Kaggle API cannot read the secret.
+
+A condition that fails is reported with the reason and counted, never dropped, and never shown as a score of zero.
+"""
+
 RUN = r'''
 ABL = "experiments/phase5_validation/ablation"
+CONFIG = "@@CONFIG@@"        # which run this notebook performs
 MODELS = @@MODELS@@          # None: every enabled model in ablation.yaml
 RES = OUT / "ablation_results"
 SMOKE_RES = OUT / "ablation_smoke"
@@ -33,7 +54,7 @@ ABLATION = {"preflight": None, "smoke": {}, "run": {}, "stopped": None}
 
 def write_cfg(results_root, name):
     import yaml
-    cfg = yaml.safe_load((WORK / ABL / "ablation.yaml").read_text())
+    cfg = yaml.safe_load((WORK / ABL / CONFIG).read_text())
     cfg["results_root"] = str(results_root)
     path = TEMP / name
     path.write_text(yaml.safe_dump(cfg))
@@ -64,7 +85,8 @@ init = WORK / "src" / "visiprobe" / "__init__.py"
 PRE["source_version"] = (re.search(r'__version__ = "([^"]+)"', init.read_text()) or [None, None])[1] if init.exists() else None
 PRE["ablation_code_present"] = all((WORK / "src" / "visiprobe" / "evaluation" / f).exists() for f in ("ablation.py", "ablation_backends.py"))
 sub_path = WORK / ABL / "dev_ablation_subset.json"
-if sub_path.exists() and (WORK / ABL / "ablation.yaml").exists():
+PRE["config"] = CONFIG
+if sub_path.exists() and (WORK / ABL / CONFIG).exists():
     _sub = json.loads(sub_path.read_text())
     _tasks = {}
     for _line in (DATA / "questions" / "tasks.jsonl").read_text().splitlines():
@@ -116,6 +138,10 @@ if GO:
         run(f"20_ablation_{name}", f"{PY} -m visiprobe.evaluation.ablation run --config {full_cfg} --dataset {DATA} --models {name}", tail=10)
         table = per_condition(RES, name)
         ABLATION["run"][name] = {c: {k: v for k, v in e.items()} for c, e in table.items()}
+        choice = RES / "hires_choice" / f"{name}.json"
+        if choice.exists():
+            ABLATION.setdefault("hires_factor_choice", {})[name] = json.loads(choice.read_text())
+            print(f"  {name}: upsampling factor used for full_hires:", ABLATION["hires_factor_choice"][name]["used"], "| tried:", ABLATION["hires_factor_choice"][name]["tried"])
     run("30_ablation_report", f"{PY} -m visiprobe.evaluation.ablation report --config {full_cfg} --dataset {DATA}", tail=3)
     if (RES / "ABLATION_RESULTS.md").exists():
         print((RES / "ABLATION_RESULTS.md").read_text()[:6000])
@@ -137,10 +163,11 @@ print("outputs:", sorted(p.name for p in OUT.iterdir()))
 '''
 
 
-def cells(version: str, tasks_sha256: str, models=None):
+def cells(version: str, tasks_sha256: str, models=None, config: str = "ablation.yaml"):
     setup = (ow.SETUP.replace("@@STAGE@@", "ablation").replace("@@VERSION@@", version).replace("@@SHA@@", tasks_sha256)
              .replace("@@FAMILIES@@", "None").replace("@@TAG@@", "none").replace("@@CANDIDATES@@", "none"))
-    return [("md", INTRO), ("code", setup.strip()), ("md", "## 1. Hardware"), ("code", ow.HARDWARE.strip()),
+    intro = INTRO if config == "ablation.yaml" else INTRO_HIRES
+    return [("md", intro), ("code", setup.strip()), ("md", "## 1. Hardware"), ("code", ow.HARDWARE.strip()),
             ("md", "## 2. Libraries and credentials"), ("code", ow.INSTALL.strip()),
-            ("md", "## 3. Smoke step, then the ablation, one model at a time"), ("code", RUN.replace("@@MODELS@@", repr(list(models)) if models else "None").strip()),
+            ("md", "## 3. Smoke step, then the ablation, one model at a time"), ("code", RUN.replace("@@MODELS@@", repr(list(models)) if models else "None").replace("@@CONFIG@@", config).strip()),
             ("md", "## 4. Summary and archives"), ("code", SUMMARY.strip())]

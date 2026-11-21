@@ -14,7 +14,7 @@ this phase. The blinded human review is built and has not been run: it needs peo
 |---|---|---|---|
 | 1 | Independent metric audit | `metric_audit/AUDIT_METRICS.md`, `independent_audit.json` | done |
 | 2 | Raw-response verification | `raw_response_verification/RAW_RESPONSE_VERIFICATION.md`, `verification.json` | done |
-| 3 | Image-resolution and crop ablation | `ablation/results/ABLATION_RESULTS.md`, `ablation/DESIGN.md`, `ablation.yaml`, `dev_ablation_subset.json`; code in `src/visiprobe/evaluation/ablation*.py` | **run on 90 development tasks.** Crop, full plus crop and the option-order control completed for both models; the higher-resolution condition ran out of GPU memory on every request and has no result |
+| 3 | Image-resolution and crop ablation | `ablation/results/ABLATION_RESULTS.md`, `ablation/DESIGN.md`, `ablation.yaml`, `dev_ablation_subset.json`; code in `src/visiprobe/evaluation/ablation*.py` | **run on 90 development tasks, in two sessions.** First run: crop, full plus crop and the option-order control completed for both models; the higher-resolution condition ran out of GPU memory on every request. Follow-up run (`ablation/results_hires/ABLATION_RESULTS.md`, `ablation_hires.yaml`): higher resolution evaluated for 4-bit Gemma (pan-and-scan) and for Qwen (upsampled 1.4x), all 389 requests answered |
 | 4 | Geometric clearance validation | `clearance/CLEARANCE_VALIDATION.md`, `clearance_validation.json`, `visual_inspection.json`, `panels/` | done; inspection is unblinded and by an AI model |
 | 4b | Blinded human review | `human_review/README.md`, `kit/`, `key/` | kit built; **not run** |
 | 5 | Revised statistical report | `statistics/STATISTICAL_REPORT.md`, `statistics.json` | done |
@@ -41,6 +41,11 @@ this phase. The blinded human review is built and has not been run: it needs peo
    Gemma's reply to all 14 robot-passage tasks changes from "yes" to "no": it gives the first-listed option. Qwen gives
    the second-listed option in all 8 tasks it answered in both orders. So for that question type the reply follows the
    option's position, not the picture.
+   The follow-up run adds: the 4-bit Gemma configuration, the one behind the held-out observation, shows the same habit
+   (first-listed option in 14 of 14). With pan-and-scan its recognition is 21 against 15 of 30 (+20.0 points
+   [+3.2, +38.2], exact McNemar p = 0.070): a difference worth testing again, not an established one. Its geometric
+   answers and Qwen's results under 1.4x upsampling show no detectable change. Qwen's full-image replies are identical
+   in the two sessions on all 90 tasks.
 7. All 71 geometric references are correct as geometry. Of the reference model's 11 passability errors, an unblinded
    inspection finds 5 on references the image supports, 2 borderline, 3 ambiguous and 1 where the reference is not
    defensible. A blinded human review is needed to settle these and has not been run.
@@ -114,7 +119,29 @@ bash scripts/package_for_kaggle.sh
 ```
 
 The run's `ablation_results.zip` is unpacked in `ablation/results/` (raw replies, crops, predictions). To regenerate
-the report from it:
+the report from it, run the `report` command below.
+
+**Follow-up run (run; development tasks only).** The higher-resolution condition had no result, so it was run again in
+configurations that fit: pan-and-scan under 4-bit Gemma with its own full-image baseline and the option-order control,
+and Qwen upsampled at 1.4x (the first of the listed factors 1.4 and 1.25 that fitted in memory) with its full-image
+baseline repeated in the same session (`ablation/ablation_hires.yaml`; design and outcome in `ablation/DESIGN.md`,
+sections "Follow-up run" and "Outcome of the follow-up run"). It ran in the Kaggle notebook
+`abhishekrajdhardubey/visiprobe-image-ablation-hires` with the 1.3.1 source, started from the Kaggle editor like the
+first run, in 1.94 hours. All 389 requests were answered. Its `ablation_results.zip` is unpacked in
+`ablation/results_hires/`; the upsampled copies of the images in `image_cache/` are not kept in git (each request
+records the SHA-256 of the file it used). To rebuild the notebook that was uploaded:
+
+```bash
+VISIPROBE_ABLATION_CONFIG=ablation_hires.yaml python scripts/make_ablation_notebook.py
+```
+
+Report for the follow-up run (it also compares Qwen's full-image replies across the two sessions):
+
+```bash
+python -m visiprobe.evaluation.ablation report --config experiments/phase5_validation/ablation/ablation_hires.yaml
+```
+
+Report for the first run:
 
 ```bash
 python -m visiprobe.evaluation.ablation report

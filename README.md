@@ -31,8 +31,8 @@ interactive dashboard.
 | Open-weight models, local inference (Phase 4) | **Run, three configurations.** `Qwen/Qwen2.5-VL-7B-Instruct` (4-bit) and `google/gemma-3-4b-it` (4-bit, and unquantized), each on one Kaggle Tesla T4 with no CPU fallback, answered the identical 300 held-out tasks with and without the image: 300 of 300 in both conditions for each, no failed calls (protocols v3, v4, v5). Gemma first ran in 4-bit because a defect in this repository's loader stopped its unquantized settings; after the fix it was run unquantized as well. Results: [Cross-model results](#cross-model-results-claude-opus-55-qwen25-vl-7b-and-gemma-3-4b). |
 | Cross-model comparison | **Three runs compared with Claude, and Gemma with itself.** Paired statistics (scene-clustered interval and permutation test, exact McNemar, effect sizes, Holm adjustment), a geometric clearance investigation with a failure gallery, report generators and a dashboard page. Gemini (Phase 3) has no result and is shown as not run. |
 | Evaluation protocol (version 1.1.0) | Audited before any real run: [`docs/AUDIT_PHASE2.md`](docs/AUDIT_PHASE2.md). Frozen as `protocol/eval_protocol_v1.json` before any held-out request: dataset hash, prompt, model settings, scoring thresholds, the 300-task subset, the primary analysis, and a hash of every source file that builds requests, parses replies, scores them and computes metrics. `evaluate` refuses to run if any of them differs. |
-| Independent validation (Phase 5) | **Done.** An audit that shares no code with the pipeline reproduced 137 of 139 reported numbers from the stored replies, verified the Gemma robot-passage behaviour, re-derived all 71 geometric references, and revised the statistics. Three earlier statements were corrected (see [Independent audit](#independent-audit-phase-5-what-holds-and-what-was-corrected)). An image ablation was then **run on 90 development tasks** (Gemma and Qwen, one Kaggle T4): crop, full plus crop and an option-order control completed; the higher-resolution condition ran out of GPU memory on every request and has no result. **Not run:** the blinded human review (kit built, needs people). Report: [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md). |
-| Tests | 144 passing locally (`docs/logs/15_phase5_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the 57 tests added since have only been run locally. |
+| Independent validation (Phase 5) | **Done.** An audit that shares no code with the pipeline reproduced 137 of 139 reported numbers from the stored replies, verified the Gemma robot-passage behaviour, re-derived all 71 geometric references, and revised the statistics. Three earlier statements were corrected (see [Independent audit](#independent-audit-phase-5-what-holds-and-what-was-corrected)). An image ablation was then **run on 90 development tasks** (Gemma and Qwen, one Kaggle T4): crop, full plus crop and an option-order control completed; the higher-resolution condition ran out of GPU memory on every request. A follow-up run evaluated that condition in configurations that fit (4-bit Gemma with pan-and-scan, Qwen upsampled 1.4x; 389 of 389 requests answered) and repeated the option-order control for 4-bit Gemma. **Not run:** the blinded human review (kit built, needs people). Report: [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md). |
+| Tests | 147 passing locally (`docs/logs/15_phase5_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the 60 tests added since have only been run locally. |
 
 Everything in `results/` (and in the Kaggle run's results) comes from simulated models that never look at an image. Those files exist to show that the
 evaluation software works; they are labelled `SIMULATED` in every table, chart and record and must not be read as findings.
@@ -222,18 +222,43 @@ question, system prompt, parser and scorer. Results:
   reply changes from "yes" to "no" on all 14 tasks; Qwen gives the second-listed option whichever word it is. For this
   question type the reply follows the option's position, not the picture. For the stated-width passage question both
   models mostly keep the word (12 of 15 and 11 of 12).
-- **The higher-resolution condition has no result.** Gemma's pan-and-scan and a 1.5x upsampling for Qwen were built and
-  ran out of memory on a 16 GB T4 on every request. This is reported as not evaluated, not as a score of zero.
+- **The higher-resolution condition had no result in this run.** Gemma's pan-and-scan and a 1.5x upsampling for Qwen
+  were built and ran out of memory on a 16 GB T4 on every request. This is reported as not evaluated, not as a score
+  of zero. It was then run in configurations that fit (next table).
 - The crop is cut at a position taken from the annotation, so none of this is a benchmark score. One run, 12 to 40
-  tasks per cell; differences are stated only where the paired interval excludes zero. The control covers two
-  configurations on development tasks; it was not run for 4-bit Gemma or for Claude.
+  tasks per cell; differences are stated only where the paired interval excludes zero.
+
+**Follow-up run: higher resolution in configurations that fit (exploratory).** The same 90 development tasks, in a
+second Kaggle T4 session. Gemma 3 4B in the 4-bit configuration of protocol v4, with pan-and-scan (three 896 x 896
+views in place of one); Qwen2.5-VL-7B with the image upsampled 1.4x, the first listed factor that fitted in memory.
+Each model has its own full-image baseline in the same session; the 4-bit and bfloat16 Gemma results are not pooled.
+All 389 requests were answered. Results:
+[`ABLATION_RESULTS.md`](experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md).
+
+| | Gemma 3 4B (4-bit), pan-and-scan | Qwen2.5-VL-7B (4-bit), upsampled 1.4x |
+|---|---|---|
+| Recognition: full image / higher resolution (of 30) | 15 / 21, +20.0 points [+3.2, +38.2], exact McNemar p = 0.070 | 25 / 28, +10.0 points [-3.3, +25.9] |
+| Geometric: full image / higher resolution (of 40) | 19 / 17, -5.0 points [-13.2, +0.0] | 16 / 13, -7.5 points [-23.1, +5.9] |
+| Correct abstention: full image / higher resolution (of 20) | 0 / 0 | 11 / 12 |
+| Robot passage, options `yes / no` then `no / yes` | "yes" to all 14, then "no" to all 14 | not repeated |
+| Same replies as in the first session (full image) | not applicable: a different configuration | identical reply text on 90 of 90 tasks |
+
+- **The 4-bit Gemma configuration shows the same position habit.** This is the configuration that answered "yes" to all
+  32 held-out robot-passage questions. With the options in the other order it answered "no" to all 14 development
+  tasks. The control was not run on the held-out tasks or for Claude.
+- **Pan-and-scan and Gemma's recognition: a difference worth testing again, not an established one.** 7 tasks gained
+  and 1 lost. The interval of the paired difference excludes zero; the exact test on those 8 tasks does not reach
+  0.05, and the comparisons are not adjusted for their number. Protocols v4 and v5 used the checkpoint's default
+  preprocessing (pan-and-scan off). No held-out number changes.
+- **No detectable change elsewhere:** Gemma's geometric answers and abstention, and all three of Qwen's strata. With
+  30 to 40 tasks per cell only large effects are visible. Upsampling adds encoder pixels, not detail.
 
 **Not run**
 
 | Step | State | What it needs |
 |---|---|---|
 | Blinded human review of the 71 geometric tasks | kit built ([`human_review/`](experiments/phase5_validation/human_review/README.md)) | at least two people who have not seen the results |
-| Higher-resolution condition in a configuration that fits a T4 | not run | a new Kaggle session, for example pan-and-scan under 4-bit Gemma with its own full-image baseline |
+| Image ablation for Claude; crop conditions for 4-bit Gemma; higher resolution for unquantized Gemma | not run | API credit (Claude arm is switched off in `ablation.yaml`); the last does not fit a 16 GB T4 |
 | Controlled precision experiment for Gemma | designed, not recommended | a clear reason to want a quantization claim |
 
 ## Quick start

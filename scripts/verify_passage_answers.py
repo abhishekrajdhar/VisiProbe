@@ -455,24 +455,47 @@ def write_markdown(v, tasks, path):
         add("Control (b) is part of the ablation run (deliverable 3). It has not been run.\n")
     else:
         abl = json.loads(abl_path.read_text())
+        import os
+        hires_path = Path(os.environ.get("VISIPROBE_PHASE5_HIRES_RESULTS") or ROOT / "experiments/phase5_validation/ablation/results_hires/ablation_results.json")
         add("## 8. Addendum: control (b) was run on development tasks\n")
         add(f"After this report was first written, the option-order control was run as part of the image ablation: {abl['subset']['size']} development tasks (`{abl['subset']['name']}`), none in the "
             "held-out subset, the same image and question asked once with the options listed `yes / no` and once `no / yes`. Controls (a) and (b) only; the rewording (c) was not run. "
-            "Source: `experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md`.\n")
-        add("| System | Question type | Tasks | Answered yes or no in both orders | Kept its word | Kept its position | Replies, yes-first order -> no-first order |\n|---|---|---:|---:|---:|---:|---|")
-        for run, m in abl["models"].items():
-            for tpl, q in (m.get("option_order_control") or {}).items():
-                add(f"| {run} | {tpl} | {q['tasks']} | {q['answered_yes_or_no_in_both_orders']} | {q['same_word_in_both_orders']} | {q['same_position_in_both_orders']} | "
-                    f"{', '.join(f'{k}: {n}' for k, n in q['replies_yes_first_then_no_first'].items())} |")
-        rp = {run: (m.get("option_order_control") or {}).get("robot_passage") for run, m in abl["models"].items()}
-        all_position = [run for run, q in rp.items() if q and q["answered_yes_or_no_in_both_orders"] and q["same_position_in_both_orders"] == q["answered_yes_or_no_in_both_orders"]]
+            "Source: `experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md`"
+            + (", and for the 4-bit Gemma configuration, run in a second session on the same tasks, `experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md`" if hires_path.exists() else "")
+            + ".\n")
+        runs_ = [("first run", abl)] + ([("follow-up run", json.loads(hires_path.read_text()))] if hires_path.exists() else [])
+        label = {"gemma-3-4b-it-unquantized": "Gemma 3 4B, bfloat16", "gemma-3-4b-it": "Gemma 3 4B, 4-bit", "qwen2.5-vl-7b-instruct": "Qwen2.5-VL-7B, 4-bit"}
+        add("| Run | System | Question type | Tasks | Answered yes or no in both orders | Kept its word | Kept its position | Replies, yes-first order -> no-first order |\n|---|---|---|---:|---:|---:|---:|---|")
+        controls = []
+        for which, data in runs_:
+            for run, m in data["models"].items():
+                for tpl, q in (m.get("option_order_control") or {}).items():
+                    controls.append((which, run, tpl, q))
+                    add(f"| {which} | {label.get(run, run)} | {tpl} | {q['tasks']} | {q['answered_yes_or_no_in_both_orders']} | {q['same_word_in_both_orders']} | {q['same_position_in_both_orders']} | "
+                        f"{', '.join(f'{k}: {n}' for k, n in q['replies_yes_first_then_no_first'].items())} |")
+        rp = [(run, q) for _, run, tpl, q in controls if tpl == "robot_passage" and q["answered_yes_or_no_in_both_orders"]]
+        def where(q):
+            reps = q["replies_yes_first_then_no_first"]
+            return "the first-listed option" if reps.get("yes -> no") and not reps.get("no -> yes") else "the second-listed option" if reps.get("no -> yes") and not reps.get("yes -> no") else "a fixed position"
+        all_position = [f"{label.get(run, run)} ({where(q)}, {q['same_position_in_both_orders']} of {q['answered_yes_or_no_in_both_orders']})"
+                        for run, q in rp if q["same_position_in_both_orders"] == q["answered_yes_or_no_in_both_orders"]]
+        others = [f"{label.get(run, run)} (position {q['same_position_in_both_orders']}, word {q['same_word_in_both_orders']} of {q['answered_yes_or_no_in_both_orders']})"
+                  for run, q in rp if q["same_position_in_both_orders"] != q["answered_yes_or_no_in_both_orders"]]
+        tested = sorted({label.get(run, run) for run, _ in rp})
+        pn = [(run, q) for _, run, tpl, q in controls if tpl == "passage_numeric" and q["answered_yes_or_no_in_both_orders"]]
         if all_position:
-            add(f"\n**For the robot-passage question the reply follows the option's position, not the word**, in every task answered in both orders, for {' and '.join(all_position)}. "
-                "To the same picture and the same question, the unquantized Gemma configuration gives whichever option is listed first and Qwen whichever is listed second. "
-                "For the stated-width passage question the same systems mostly keep the word.\n")
-            add("What this changes in the conclusion above: the first of the two open explanations (word or position) is now decided for this question type, on development tasks, for the configurations "
-                "tested (the unquantized Gemma configuration and Qwen; the 4-bit Gemma configuration and the reference model were not part of the control). The reply is a position habit. "
-                "It is still a failure to use the image, and it still says nothing about how these models would judge a gap they attended to.\n")
+            add(f"\n**For the robot-passage question the reply follows the option's position, not the word**, in every task answered in both orders, for: {'; '.join(all_position)}. "
+                "The picture and the question are the same in both orders; only the order of the two options differs."
+                + (f" Not so, or not entirely, for: {'; '.join(others)}." if others else ""))
+            if pn:
+                add("\nFor the stated-width passage question the word is kept more often than the position: "
+                    + "; ".join(f"{label.get(run, run)} word {q['same_word_in_both_orders']}, position {q['same_position_in_both_orders']} of {q['answered_yes_or_no_in_both_orders']}" for run, q in pn) + ".")
+            add("\nWhat this changes in the conclusion above: the first of the two open explanations (word or position) is now decided for this question type, on development tasks, for the configurations "
+                f"tested ({'; '.join(tested)}). " + ("The 4-bit Gemma configuration, the one behind the held-out observation, was not part of the control. " if not any(run == "gemma-3-4b-it" and tpl == "robot_passage" for _, run, tpl, _ in controls) else "")
+                + "The reference model was not part of the control. Where the reply follows position it is a position habit: still a failure to use the image, and still no evidence about how these "
+                "models would judge a gap they attended to.\n")
+        elif rp:
+            add("\nIn no configuration tested did the robot-passage reply follow position in every task: " + "; ".join(others) + ".\n")
 
     Path(path).write_text("\n".join(L), encoding="utf-8")
 

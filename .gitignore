@@ -245,3 +245,5 @@ experiments/phase5_validation/human_review/kit/images/
 # Phase 5 ablation: upsampled copies of dataset images made for the higher-resolution condition (which ran out of memory).
 # Regenerable: bicubic 1.5x of the v3 image; each request record stores the SHA-256 of the file it used.
 experiments/phase5_validation/ablation/results/image_cache/*__x*.png
+# Same for the follow-up run (bicubic 1.4x).
+experiments/phase5_validation/ablation/results_hires/image_cache/*__x*.png

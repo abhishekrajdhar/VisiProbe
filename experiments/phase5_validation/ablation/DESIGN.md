@@ -148,9 +148,90 @@ python -m visiprobe.evaluation.ablation report
   replies. An independent re-scoring of all 778 replies agrees with the stored scores.
 - **Not evaluated:** `full_hires`, both models. The larger inputs were built (pan-and-scan through the processor call did
   take effect: about 1,150 input tokens against 617) and generation then ran out of memory. For Gemma one 896 x 896 view
-  peaks at 10.6 GB and two at 13.1 GB on a card with 14.6 GB usable. The smoke step showed the failure on its three tasks
+  peaks at 10,646 MB and two at 13,080 MB on a card with 14,912 MB. The smoke step showed the failure on its three tasks
   and the run went on, as designed: only a failure of the plain `full` request stops a model. The 90 failures are
   stored and counted, and the report gives the condition no accuracy.
-- **What would fit, not run:** pan-and-scan under the 4-bit Gemma configuration (4.8 GB at one view), paired with its
+- **What would fit, not run:** pan-and-scan under the 4-bit Gemma configuration (about 4,800 MB at one view), paired with its
   own full-image baseline under that configuration; a smaller upsampling factor for Qwen. Either is a new run.
+  (Both were run afterwards: see the follow-up sections below.)
 - Software on the session: torch 2.11.0+cu130, transformers 5.20.2, bitsandbytes 0.50.2 (`results/kaggle_run_record.json`).
+
+## Follow-up run: the higher-resolution condition in configurations that fit (written before the run)
+
+**Status: run on 2026-11-21 on one Kaggle Tesla T4 (1.94 hours). Results: `results_hires/ABLATION_RESULTS.md`.** The
+design below is as written before the run; only this status line and the outcome section at the end were added
+afterwards. The first run's files in `results/` are not touched.
+
+**Why.** The higher-resolution condition is the one comparison of the four that has no result. It failed for memory,
+not for anything about the models. And the option-order control was run for the bfloat16 Gemma configuration only,
+while the held-out observation that started this ("yes" to all 32 robot-passage questions) came from the 4-bit one.
+
+**What is run.** The same 90 development tasks (`dev_ablation_subset.json`), the same frozen question, system prompt,
+parser and scorer. Config: `ablation_hires.yaml`.
+
+| Model and configuration | Conditions | Requests |
+|---|---|---:|
+| Gemma 3 4B, 4-bit NF4 with float32 compute (the protocol v4 configuration, 4.8 GB at one view) | `full`, `full_hires` (pan-and-scan), `full_options_reversed` | 209 |
+| Qwen2.5-VL-7B, 4-bit (the protocol v3 configuration, as in the first run) | `full`, `full_hires` (upsampling) | 180 |
+
+- **Each model gets its own `full` baseline in the same session**, so every comparison is paired within one
+  configuration and one session. The 4-bit Gemma baseline is new. The Qwen baseline repeats the first run's `full`
+  condition, which also gives a check the precision note asked for: whether two sessions of one configuration return
+  the same replies.
+- **Qwen's upsampling factor is chosen by memory alone.** 1.5x did not fit. The factors 1.4 and 1.25 are tried in that
+  order on the first task; the first whose request completes is used for all 90 tasks and recorded. Accuracy plays no
+  part in the choice, and the factor is not changed mid-run: if a later request fails at the chosen factor it is
+  recorded as failed. If neither factor completes, the condition is again reported as not evaluated.
+- Nothing is assumed to fit. The smoke step asks one task per stratum under every condition first and prints tokens,
+  encoder tensor and peak memory.
+
+**What it can show.** For 4-bit Gemma: whether the checkpoint's own way of using more pixels (no annotation needed)
+changes recognition, geometric answers or abstention, and whether its robot-passage reply follows option position as
+the bfloat16 configuration's did. For Qwen: whether more encoder pixels of the same picture change anything.
+
+**What it cannot show.** It does not compare pan-and-scan with the oracle crop within one configuration (the crop
+conditions are not repeated for 4-bit Gemma). Upsampling adds pixels, not detail. The 4-bit and bfloat16 Gemma results
+come from different configurations and are not pooled. Everything stays exploratory, on development tasks, one run.
+
+**Analysis.** As above: each condition paired with `full` on the same tasks, interval from resampling scenes, exact
+McNemar; a difference is stated only where the interval excludes zero; a condition with no answered request is "not
+evaluated". Added: for the repeated Qwen baseline, the number of tasks on which the two sessions returned the same
+reply text and the same scored answer.
+
+**Cost (an estimate, not a measurement).** About 40 minutes for Gemma and 75 for Qwen on one T4, roughly two hours.
+
+## Outcome of the follow-up run (added afterwards)
+
+- **Completed: everything.** 389 of 389 requests answered, 0 failed, 0 unreadable replies. An independent re-scoring
+  of all 389 replies agrees with the stored scores. Model commits, prompts and image hashes are as configured
+  (`results_hires/kaggle_run_record.json`). No deviation from the design above.
+- **What "higher resolution" was, as recorded at inference.** Gemma with pan-and-scan: three 896 x 896 views (the
+  whole image and two sub-views) in place of one, about 1,156 input tokens against 617, peak memory 5,041 MB. Qwen: the
+  first listed factor, 1.4, completed on the first task and was used throughout (1344 x 1008 pixels, about 2,080 input
+  tokens against 1,236, peak memory 12,481 MB of the card's 14,912 MB). The factor 1.25 was not needed and not tried.
+- **Gemma 3 4B, 4-bit, pan-and-scan against its own full-image baseline:**
+  - Recognition 21 against 15 of 30: +20.0 points [+3.2, +38.2]; 7 tasks gained, 1 lost; exact McNemar p = 0.070. By
+    the rule fixed above (interval excludes zero) this is stated as a difference. The exact test does not reach 0.05
+    and the comparisons are not adjusted, so it is reported as a difference worth testing again, not an established
+    one. By question type: object colour 13 against 9 of 15, object type 8 against 6 of 15.
+  - Geometric 17 against 19 of 40 (none gained, 2 lost): no detectable change. Correct abstention 0 of 20 both ways.
+  - One reply to every answerable robot-passage question ("yes") and every answerable stated-width question ("no"),
+    with pan-and-scan and without.
+- **Option order, Gemma 3 4B, 4-bit.** Robot passage: "yes" with the options listed `yes / no` and "no" with `no / yes`
+  in 14 of 14 tasks, so the reply is the first-listed option, as for the bfloat16 configuration in the first run. This
+  is the configuration that answered "yes" to all 32 held-out robot-passage questions. Stated-width passage: "no" in
+  both orders in 15 of 15, so there the reply keeps the word.
+- **Qwen2.5-VL-7B, 4-bit, upsampled 1.4x against its full-image baseline:** recognition 28 against 25 of 30
+  (+10.0 points [-3.3, +25.9]), geometric 13 against 16 of 40 (-7.5 points [-23.1, +5.9]), correct abstention 12
+  against 11 of 20 (+5.0 points [-11.1, +21.7]). No detectable change in any of the three.
+- **Two sessions of one configuration.** Qwen's `full` condition returned identical reply text on 90 of 90 tasks in the
+  first run and in this one (greedy decoding, a Tesla T4 and the same library versions in both sessions).
+- **Implication for comparability.** Protocols v4 and v5 used the checkpoint's default preprocessing: pan-and-scan
+  off, one 896 x 896 view. If the recognition difference is real, Gemma's recognition score depends on that setting.
+  No held-out number is changed by this. A result obtained with pan-and-scan on would need its own protocol, frozen
+  before any held-out request, and would not be comparable number for number with v4 or v5.
+- **Still not run:** the crop conditions for the 4-bit Gemma configuration (so pan-and-scan and the oracle crop are
+  not compared within one configuration); higher resolution for the bfloat16 Gemma configuration (does not fit a
+  16 GB T4); any condition for the reference model; a repetition of the Gemma comparison.
+- The cost estimate above was about two hours; the run took 1.94 hours (Gemma 40 minutes, Qwen 66 minutes for the
+  main steps).

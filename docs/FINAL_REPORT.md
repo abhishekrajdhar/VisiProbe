@@ -20,18 +20,21 @@ _Assembled by `scripts/phase5_report.py` from the result files of the Phase 5 au
 3. **Qwen's recognition score rests on a reading rule.** It gave most recognition answers as option numbers. With exact option text only, its primary difference is -0.02 [-0.24, +0.22]. The rule predates the held-out run and agrees with the model's own stated reason in every case, so the frozen score stands.
 4. **Two factual errors in earlier write-ups** (three Qwen replies of a bare `null` were on unobservable tasks, not answerable ones; one false-confident count was 184, not 183).
 
-**What the development-set ablation added (exploratory; 90 development tasks, two open-weight configurations, one run each).**
+**What the development-set ablation added (exploratory; 90 development tasks, three open-weight configurations, two Kaggle sessions, each condition asked once per session).**
 
 - **gemma-3-4b-it-unquantized: the robot-passage reply follows the position of the option, not its content.** With the two options listed in the other order, the reply kept its position in 14 of the 14 tasks answered in both orders (the first-listed option) and kept its word in 0.
 - **gemma-3-4b-it-unquantized: recognition rises when the named object is enlarged** (`crop`: 28 of 30 against 18 of 30 with the full image, +33.3 points [+6.7, +59.4]); geometric answers do not change (17 against 16 of 40).
 - **qwen2.5-vl-7b-instruct: the robot-passage reply follows the position of the option, not its content.** With the two options listed in the other order, the reply kept its position in 8 of the 8 tasks answered in both orders (the second-listed option) and kept its word in 0.
-- **Not evaluated:** `full_hires` for gemma-3-4b-it-unquantized; `full_hires` for qwen2.5-vl-7b-instruct (every request ran out of GPU memory on the 16 GB T4).
+- **Not evaluated in the first run:** `full_hires` for gemma-3-4b-it-unquantized; `full_hires` for qwen2.5-vl-7b-instruct (every request ran out of GPU memory on the 16 GB T4). The follow-up run evaluated the condition for gemma-3-4b-it and qwen2.5-vl-7b-instruct in setups that fit; gemma-3-4b-it-unquantized still has no higher-resolution result.
+- **gemma-3-4b-it (4-bit, the configuration behind the held-out observation), option order:** of 14 robot-passage tasks answered in both orders, the reply kept its position in 14 (the first-listed option) and its word in 0.
+- **gemma-3-4b-it, higher resolution (follow-up run):** recognition 21 against 15 of 30 (+20.0 points [+3.2, +38.2]: higher; exact McNemar p = 0.070 on 7 tasks gained and 1 lost); geometric 17 against 19 of 40 (-5.0 points [-13.2, +0.0]: no detectable change); abstention 0 against 0 of 20 (+0.0 points [+0.0, +0.0]: no detectable change).
+- **qwen2.5-vl-7b-instruct, higher resolution (follow-up run):** recognition 28 against 25 of 30 (+10.0 points [-3.3, +25.9]: no detectable change); geometric 13 against 16 of 40 (-7.5 points [-23.1, +5.9]: no detectable change); abstention 12 against 11 of 20 (+5.0 points [-11.1, +21.7]: no detectable change).
 
 **What is not established.**
 
 - Whether people can read the geometric answers from the pictures. The references are correct as geometry; a blinded human review kit is built and **has not been run**.
-- Whether more encoder pixels for the full image change anything. That condition (`full_hires`) ran out of GPU memory on every request for both models and has no result.
-- Whether the option-order effect holds on the held-out tasks, for the 4-bit Gemma configuration, or for the reference model. The control was run on development tasks with two configurations only.
+- Whether more encoder pixels help. For the 4-bit Gemma configuration with pan-and-scan, recognition was higher on 30 development tasks by an interval that excludes zero while the exact test gives p = 0.070; it has not been repeated. Geometric answers showed no detectable change in either configuration tested, with 40 tasks per cell, which can show only large effects. The bfloat16 Gemma configuration and the reference model were not tested, and v3 images hold no more detail than 960 x 720 pixels.
+- Whether the option-order effect holds on the held-out tasks or for the reference model. The control was run on development tasks with open-weight configurations only.
 - Why a model's reply follows option position for one question type and the word for another.
 - Anything about model size, architecture or training. Systems differ in many ways at once; no causal claim is made.
 - Anything beyond these 300 synthetic tasks, this one prompt and one run per system.
@@ -264,10 +267,54 @@ Checked before calling this a reasoning failure: the parser reads all 108 yes/no
 - **Qwen shows the mirror image.** In all 8 robot-passage tasks it answered in both orders it gave the second-listed option: "no" when the options read `yes / no`, "yes" when they read `no / yes`.
 - **Qwen's abstention moves with the image input as a whole.** It abstained on 11 of 20 unobservable and 11 of 70 answerable tasks with the full image, 17 of 20 unobservable and 20 of 70 answerable with the crop alone, and 6 of 20 unobservable and 1 of 70 answerable with both. The crop alone raises its abstention and the full image plus the crop lowers it, on answerable and unobservable tasks alike: the input shifts how readily it abstains, more than it sharpens when.
 - **It is not one rule.** For the stated-width passage question the same two models mostly keep the word when the order changes (12 of 15; 11 of 12). Which of word or position a reply follows depends on the question type.
-- **The higher-resolution condition has no result.** The larger inputs were built and generation ran out of memory on every request, for both models. For Gemma, one 896 x 896 view peaks at 10,646 MB and two at 13,080 MB; pan-and-scan roughly doubled the input (about 1,156 tokens against 617), which is more views than fit beside the unquantized weights. The condition is not supported by these configurations on a 16 GB T4. A configuration that would fit (for example the 4-bit Gemma configuration with its own full-image baseline) has not been run.
+- **The higher-resolution condition has no result in this run.** The larger inputs were built and generation ran out of memory on every request, for both models. For Gemma, one 896 x 896 view peaks at 10,646 MB and two at 13,080 MB; pan-and-scan roughly doubled the input (about 1,156 tokens against 617), which is more views than fit beside the unquantized weights. The condition is not supported by these configurations on a 16 GB T4. It was run afterwards in setups that fit (follow-up run, below).
 - **Consequence for the benchmark.** A yes/no question whose options always appear in one order cannot distinguish a judgement from a position habit. Randomising option order and balancing references (proposed version 4, changes A1 and C1) are necessary, not cosmetic.
 
 **Limits.** 90 development tasks, 12 to 40 per cell, one run, comparisons not adjusted for their number. The crop is cut at a position taken from the annotation, so it removes the need to find the objects and is not a benchmark condition; `full_plus_crop` also adds a sentence to the prompt. v3 images hold 960 x 720 pixels of detail. Nothing here may be used to change preprocessing for the held-out set under an existing protocol.
+
+### Follow-up run: higher resolution in configurations that fit
+
+The first run could not evaluate the higher-resolution condition, so it was run again where it should fit a 16 GB T4, on the same 90 development tasks and with a design written down beforehand (`experiments/phase5_validation/ablation/DESIGN.md`, section "Follow-up run"). Each model has its own full-image baseline in the same session. The 4-bit Gemma configuration is the one of protocol v4; its results are not pooled with the bfloat16 configuration's. Full tables: `experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md`.
+
+**Status: run** on one Kaggle Tesla T4 in 1.94 hours (library versions as in the first run: torch 2.11.0+cu130, transformers 5.20.2). 389 of 389 requests were answered and 0 failed. An independent re-scoring of all 389 replies agrees with the stored scores. All 90 tasks are development tasks; 0 are in the held-out subset.
+
+| System | Condition | Requests answered | Recognition | Geometric | Correct abstention | Peak GPU memory (MB) |
+|---|---|---|---|---|---|---:|
+| gemma-3-4b-it | `full` | 90 of 90 | 50% (15/30) | 48% (19/40) | 0% (0/20) | 4772 |
+| gemma-3-4b-it | `full_hires` | 90 of 90 | 70% (21/30) | 42% (17/40) | 0% (0/20) | 5041 |
+| gemma-3-4b-it | `full_options_reversed` | 29 of 29 | n/a | 50% (12/24) | 0% (0/5) | 4772 |
+| qwen2.5-vl-7b-instruct | `full` | 90 of 90 | 83% (25/30) | 40% (16/40) | 55% (11/20) | 7511 |
+| qwen2.5-vl-7b-instruct | `full_hires` | 90 of 90 | 93% (28/30) | 32% (13/40) | 60% (12/20) | 12481 |
+
+**What the tables show:**
+
+*gemma-3-4b-it*
+
+- Recognition under `full_hires`: 21 of 30 against 15 of 30 under `full`, +20.0 points [+3.2, +38.2]: higher than with the full image.
+- Geometric under `full_hires`: 17 of 40 against 19 of 40 under `full`: no detectable change (-5.0 points [-13.2, +0.0]).
+- Abstention, unobservable / answerable tasks: `full` 0 of 20 / 0 of 70; `full_hires` 0 of 20 / 0 of 70.
+- `passage_numeric` (answerable tasks): one reply to every question under `full` (no), `full_hires` (no).
+- `robot_passage` (answerable tasks): one reply to every question under `full` (yes), `full_hires` (yes).
+- Option-order control, `passage_numeric`: of 15 tasks answered yes or no in both orders, the reply kept its position in 0 and kept its word in 15.
+- Option-order control, `robot_passage`: of 14 tasks answered yes or no in both orders, the reply kept its position in 14 (the first-listed option) and kept its word in 0.
+
+*qwen2.5-vl-7b-instruct*
+
+- Recognition under `full_hires`: 28 of 30 against 25 of 30 under `full`: no detectable change (+10.0 points [-3.3, +25.9]).
+- Geometric under `full_hires`: 13 of 40 against 16 of 40 under `full`: no detectable change (-7.5 points [-23.1, +5.9]).
+- Abstention, unobservable / answerable tasks: `full` 11 of 20 / 11 of 70; `full_hires` 12 of 20 / 14 of 70.
+- `full_hires` upsampling factor: 1.4 (tried in order: 1.4: completed), chosen by memory alone.
+- Same configuration in two sessions (`full`): of 90 tasks answered in both, the reply text is identical in 90 and the scored answer is the same in 90.
+
+**Reading.**
+
+- **Pan-and-scan under the 4-bit Gemma configuration (input of 1,156 tokens against 617):** recognition 21 against 15 of 30 (+20.0 points [+3.2, +38.2]: higher; exact McNemar p = 0.070 on 7 tasks gained and 1 lost); geometric 17 against 19 of 40 (-5.0 points [-13.2, +0.0]: no detectable change); abstention 0 against 0 of 20 (+0.0 points [+0.0, +0.0]: no detectable change). This is the checkpoint's own way of using more pixels and needs no annotation. The oracle crop of the first run was tested on a different configuration; the two are not pooled.
+- **How far the recognition difference can be taken.** The interval of the paired difference excludes zero, but the exact test on the 8 tasks that changed does not reach 0.05 (p = 0.070), and the comparisons in this section are not adjusted for their number. It is a difference worth testing again, not an established one. It points the same way as the first run's crop result for the bfloat16 configuration (more pixels on the object, more recognition answers correct), in a different configuration and without the oracle position. For comparability: the frozen protocols v4 and v5 used the checkpoint's default preprocessing, in which pan-and-scan is off and the encoder receives one 896 x 896 view. If the difference is real, Gemma's recognition score depends on that setting. No held-out number changes; a later protocol would have to fix the setting before any held-out request, and a result with pan-and-scan on would not be comparable number for number with v4 or v5.
+- **The 4-bit configuration shows the same position habit.** This is the configuration that answered "yes" to all 32 held-out robot-passage questions. With the options in the other order its reply kept its position in all 14 development tasks answered in both orders (the first-listed option). The habit found for the bfloat16 configuration is therefore not peculiar to that configuration.
+- **Upsampling at 1.4x for Qwen** (the largest listed factor that fitted in memory): recognition 28 against 25 of 30 (+10.0 points [-3.3, +25.9]: no detectable change); geometric 13 against 16 of 40 (-7.5 points [-23.1, +5.9]: no detectable change); abstention 12 against 11 of 20 (+5.0 points [-11.1, +21.7]: no detectable change). Interpolation adds encoder pixels, not detail in the picture.
+- **Two sessions of one configuration agree exactly.** Qwen's full-image condition, asked in both runs, returned identical reply text on all 90 tasks. Both sessions used greedy decoding, a Tesla T4 and the same library versions. For this configuration on this setup, a condition's replies do not vary from one session to the next, so the differences between conditions reported for it are not session-to-session variation. Other setups were not tested.
+
+The same limits apply: development tasks, one run, small cells, comparisons not adjusted. Upsampling adds encoder pixels, not detail.
 
 ## 10. Statistical uncertainty
 
@@ -312,7 +359,7 @@ Checked before calling this a reasoning failure: the parser reads all 108 yes/no
 | Evaluated task ids | `protocol/subsets/test_pilot_300_seed7.json`, ids SHA-256 `e63e4133fe249880…` |
 | Prompt | version `v1`, fingerprint `4a048bd5b1a2` |
 | Raw replies | `results_real/raw_responses/` (reference model), `experiments/phase4_open_weight/results/raw_responses/` (open-weight runs); every request and reply is stored |
-| Ablation (development tasks) | subset `dev_ablation_90_seed11`, ids SHA-256 `06e5c9dc8498d9cd…`; replies, crops and the run record in `experiments/phase5_validation/ablation/results/` |
+| Ablation (development tasks) | subset `dev_ablation_90_seed11`, ids SHA-256 `06e5c9dc8498d9cd…`; replies, crops and the run record in `experiments/phase5_validation/ablation/results/` (first run) and `experiments/phase5_validation/ablation/results_hires/` (follow-up run) |
 | Open-weight checkpoints | `Qwen/Qwen2.5-VL-7B-Instruct` at `cc594898`; `google/gemma-3-4b-it` at `093f9f38`; one Kaggle Tesla T4; greedy decoding, 512 new tokens |
 | Audit randomness | fixed seeds; 5,000 bootstrap draws and 50,000 permutations |
 
@@ -337,6 +384,7 @@ All commands, including those for the ablation and for the human review that has
 | Independent metric audit | `experiments/phase5_validation/metric_audit/AUDIT_METRICS.md` |
 | Raw-response verification | `experiments/phase5_validation/raw_response_verification/RAW_RESPONSE_VERIFICATION.md` |
 | Image-resolution and crop ablation: results | `experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md` |
+| Image-resolution ablation, follow-up run: results | `experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md` |
 | Geometric clearance validation | `experiments/phase5_validation/clearance/CLEARANCE_VALIDATION.md` |
 | Blinded human review kit (not run) | `experiments/phase5_validation/human_review/README.md` |
 | Revised statistical report | `experiments/phase5_validation/statistics/STATISTICAL_REPORT.md` |

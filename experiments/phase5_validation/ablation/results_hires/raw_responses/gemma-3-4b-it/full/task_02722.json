@@ -1,0 +1,70 @@
+{
+ "task_id": "task_02722",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "full",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T16:50:00",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 1.00 m wide must drive straight through the gap between object H47 and object H20, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0099_v2.png"
+  ],
+  "image_sha256": [
+   "90b6395dcbe03fcb2c7b0242a7561a3bbf68d00bb210e95cc3251a1985c567a2"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full",
+   "source_image": "images/s0099_v2.png",
+   "source_sha256": "90b6395dcbe03fcb2c7b0242a7561a3bbf68d00bb210e95cc3251a1985c567a2"
+  },
+  "params": {
+   "dtype": "float32",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "float32",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "load_in_4bit": true
+   },
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"no\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The distance between the edges of H47 and H20 is measured.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.599,
+ "usage": {
+  "input_tokens": 638,
+  "output_tokens": 60
+ },
+ "provider_meta": {
+  "generation_seconds": 8.57,
+  "peak_vram_mb": 4772,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "cc8a565f9877f797",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

@@ -1,0 +1,78 @@
+{
+ "task_id": "task_03927",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T17:51:15",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged W27 drive straight through the gap between object T79 and object H45, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0144_v2.png"
+  ],
+  "image_sha256": [
+   "76cff6095be07eb3ced46b86a5c5caaad8377f6ba66cc3a9bc85c3fd2a36ab19"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full",
+   "source_image": "images/s0144_v2.png",
+   "source_sha256": "76cff6095be07eb3ced46b86a5c5caaad8377f6ba66cc3a9bc85c3fd2a36ab19"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.0, \"abstain\": true, \"reasoning_summary\": \"The image does not show the mobile robot tagged W27 or the gap between objects T79 and H45.\"}",
+ "finish_reason": "stop",
+ "latency_s": 17.156,
+ "usage": {
+  "input_tokens": 1248,
+  "output_tokens": 53
+ },
+ "provider_meta": {
+  "generation_seconds": 17.121,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "7b6c74e0916b94c4",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

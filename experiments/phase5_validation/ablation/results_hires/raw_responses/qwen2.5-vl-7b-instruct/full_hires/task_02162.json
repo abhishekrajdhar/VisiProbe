@@ -1,0 +1,87 @@
+{
+ "task_id": "task_02162",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T18:12:50",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged E87? Compare distances along the floor.\nOptions:\n1) T89\n2) C89\n3) T41\n4) C68",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0079_a_full__x1.400.png"
+  ],
+  "image_sha256": [
+   "bfba19771eccfe904c16a43afbcfc4dfd96889260556fc3b330b1500c6fd1288"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0079_a_full.png",
+   "source_sha256": "83b7518a7678561cac8ec5b56d83e0ef537d5bc8b97846a047f4fe5e44d6ed35",
+   "method": "upscale",
+   "resample": "bicubic",
+   "factor": 1.4,
+   "size": [
+    1344,
+    1008
+   ],
+   "sha256": "bfba19771eccfe904c16a43afbcfc4dfd96889260556fc3b330b1500c6fd1288",
+   "note": "interpolation adds encoder pixels, not scene detail"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"C89\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object tagged C89 is positioned directly in front of the entrance doorway E87.\"}",
+ "finish_reason": "stop",
+ "latency_s": 26.271,
+ "usage": {
+  "input_tokens": 2056,
+  "output_tokens": 50
+ },
+ "provider_meta": {
+  "generation_seconds": 26.211,
+  "peak_vram_mb": 12481,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    1344,
+    1008
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    72,
+    96
+   ]
+  ],
+  "pixel_values_shape": [
+   6912,
+   1176
+  ],
+  "prompt_sha256": "cac8542df7bb4784",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

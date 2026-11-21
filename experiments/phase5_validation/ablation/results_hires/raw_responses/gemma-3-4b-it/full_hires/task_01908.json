@@ -1,0 +1,79 @@
+{
+ "task_id": "task_01908",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T17:05:00",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged M19 drive straight through the gap between object S73 and object W38, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0069_v1.png"
+  ],
+  "image_sha256": [
+   "a9ed2de6800f7af451724275adcbf4cdd5814963585af8b0497313eaec1a87df"
+  ],
+  "processor_call": {
+   "do_pan_and_scan": true
+  },
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0069_v1.png",
+   "source_sha256": "a9ed2de6800f7af451724275adcbf4cdd5814963585af8b0497313eaec1a87df",
+   "method": "pan_and_scan",
+   "processor_call": {
+    "do_pan_and_scan": true
+   },
+   "note": "the processor adds enlarged sub-views of the image; the image file is unchanged"
+  },
+  "params": {
+   "dtype": "float32",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "float32",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "load_in_4bit": true
+   },
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The image shows the gap between S73 and W38, and M19 is positioned to drive through it.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 15.621,
+ "usage": {
+  "input_tokens": 1168,
+  "output_tokens": 69
+ },
+ "provider_meta": {
+  "generation_seconds": 15.528,
+  "peak_vram_mb": 5038,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {
+   "do_pan_and_scan": true
+  },
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   3,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "e4f0ad7db5cd0af2",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

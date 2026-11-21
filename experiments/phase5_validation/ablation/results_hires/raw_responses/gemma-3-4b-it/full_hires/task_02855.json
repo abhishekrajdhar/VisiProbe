@@ -1,0 +1,79 @@
+{
+ "task_id": "task_02855",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T17:10:39",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged C25?\nOptions:\n1) mobile robot\n2) wooden pallet\n3) shelf rack\n4) cardboard box",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0104_v1.png"
+  ],
+  "image_sha256": [
+   "d2772a1a3edbdf2266cc02b95a8e97c4c658042e6eafdd7782f851ca1da283a1"
+  ],
+  "processor_call": {
+   "do_pan_and_scan": true
+  },
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0104_v1.png",
+   "source_sha256": "d2772a1a3edbdf2266cc02b95a8e97c4c658042e6eafdd7782f851ca1da283a1",
+   "method": "pan_and_scan",
+   "processor_call": {
+    "do_pan_and_scan": true
+   },
+   "note": "the processor adds enlarged sub-views of the image; the image file is unchanged"
+  },
+  "params": {
+   "dtype": "float32",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "float32",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "load_in_4bit": true
+   },
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"shelf rack\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The object tagged C25 is part of a shelf rack structure.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 13.742,
+ "usage": {
+  "input_tokens": 1115,
+  "output_tokens": 59
+ },
+ "provider_meta": {
+  "generation_seconds": 13.657,
+  "peak_vram_mb": 5038,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {
+   "do_pan_and_scan": true
+  },
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   3,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "eb57813220a94657",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

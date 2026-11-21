@@ -236,6 +236,43 @@ def prepare(condition: str, task: Dict[str, Any], dataset_root: Path, cache_dir:
 
 
 # ------------------------------------------------------------------------------------------------ running
+def _free_gpu() -> None:
+    try:
+        import gc
+
+        import torch
+        gc.collect()
+        torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
+def choose_upscale_factor(backend, task: Dict[str, Any], dataset_root: Path, cache: Path, hires: Dict[str, Any], system: str) -> Dict[str, Any]:
+    """Try the listed factors in order on one task; the first whose request completes is the one to use.
+
+    The choice depends on whether the request fits in memory and on nothing else: the reply is discarded unread.
+    A failure that is not a memory failure ends the search, because a smaller image would not cure it.
+    """
+    tried: List[Dict[str, Any]] = []
+    chosen = None
+    for factor in hires["factors"]:
+        prep = prepare("full_hires", task, dataset_root, cache, {**hires, "factor": factor})
+        try:
+            backend.generate_images(system, prompts.build_user_prompt(prep["task"]), prep["images"], prep["processor_call"])
+            tried.append({"factor": factor, "outcome": "completed"})
+            chosen = factor
+            break
+        except Exception as exc:
+            msg = str(exc)
+            tried.append({"factor": factor, "outcome": f"{type(exc).__name__}: {msg[:200]}"})
+            _free_gpu()
+            if "out of memory" not in msg.lower():
+                break
+    return {"factors_listed": list(hires["factors"]), "tried_on_task": task["task_id"], "tried": tried, "chosen": chosen,
+            "rule": "the first listed factor whose request completed on the first task; memory only, the reply was not read",
+            "used": chosen if chosen is not None else hires["factors"][-1]}
+
+
 def run_ablation(spec: ModelSpec, backend, tasks: List[Dict[str, Any]], dataset_root: Path, out_dir: Path, conditions: List[str],
                  hires: Optional[Dict[str, Any]] = None, deadline: Optional[float] = None, log=print) -> Dict[str, Any]:
     """One model, every task under every condition. Resumable: a stored reply is never requested again.
@@ -254,8 +291,19 @@ def run_ablation(spec: ModelSpec, backend, tasks: List[Dict[str, Any]], dataset_
     raw_dir, cache = out_dir / "raw_responses" / spec.name, out_dir / "image_cache"
     rows: List[Dict[str, Any]] = []
     counts: Counter = Counter()
+    choice: Optional[Dict[str, Any]] = None
     for cond in conditions:
         (raw_dir / cond).mkdir(parents=True, exist_ok=True)
+        if cond == "full_hires" and hires.get("method") == "upscale" and hires.get("factors"):
+            choice_path = out_dir / "hires_choice" / f"{spec.name}.json"
+            if choice_path.exists():                                   # resumed run: keep the factor already in use
+                choice = json.loads(choice_path.read_text())
+            else:
+                choice = choose_upscale_factor(backend, tasks[0], dataset_root, cache, hires, system)
+                choice_path.parent.mkdir(parents=True, exist_ok=True)
+                choice_path.write_text(json.dumps(choice, indent=1), encoding="utf-8")
+            hires = {**hires, "factor": choice["used"]}
+            log(f"[{spec.name}] full_hires: upsampling factor {choice['used']} ({'; '.join(str(t['factor']) + ': ' + t['outcome'][:60] for t in choice['tried'])})")
         for task in tasks:
             if cond == "full_options_reversed" and task["answer_type"] != "yesno":
                 continue
@@ -302,7 +350,8 @@ def run_ablation(spec: ModelSpec, backend, tasks: List[Dict[str, Any]], dataset_
         log(f"[{spec.name}] {cond}: {sum(r['status'] == 'ok' for r in done)} of {len(done)} answered, {sum(r['correct'] for r in done)} correct")
     (out_dir / "predictions").mkdir(parents=True, exist_ok=True)
     (out_dir / "predictions" / f"{spec.name}.jsonl").write_text("\n".join(json.dumps(r, default=str) for r in rows) + "\n", encoding="utf-8")
-    return {"run": spec.name, "rows": len(rows), "requests": dict(counts), "errors": sum(r["status"] != "ok" for r in rows)}
+    return {"run": spec.name, "rows": len(rows), "requests": dict(counts), "errors": sum(r["status"] != "ok" for r in rows),
+            "conditions": list(conditions), "hires_factor_choice": choice}
 
 
 # ------------------------------------------------------------------------------------------------ analysis
@@ -327,6 +376,31 @@ def _paired(a: List[float], b: List[float], clusters: List[str], rng, n_boot: in
     p = 1.0 if n == 0 else min(1.0, 2 * sum(math.comb(n, i) for i in range(0, min(only_a, only_b) + 1)) / 2 ** n)
     return {"n": len(a), "difference": (sum(a) - sum(b)) / len(a), "ci95": [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))],
             "only_condition": only_a, "only_full": only_b, "mcnemar_exact_p": p}
+
+
+def compare_sessions(dir_a: Path, dir_b: Path, tasks_by_id: Dict[str, Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Two folders of stored replies for one model and condition, from two sessions: how many replies are the same?"""
+    dir_a, dir_b = Path(dir_a), Path(dir_b)
+    if not dir_a.exists() or not dir_b.exists():
+        return None
+    common = sorted({p.name for p in dir_a.glob("*.json")} & {p.name for p in dir_b.glob("*.json")})
+    same_text = same_answer = same_score = both_ok = 0
+    differing = []
+    for name in common:
+        a, b = json.loads((dir_a / name).read_text()), json.loads((dir_b / name).read_text())
+        if a.get("status") != "ok" or b.get("status") != "ok":
+            continue
+        both_ok += 1
+        task = tasks_by_id[a["task_id"]]
+        pa, pb = parsing.parse_response(a["response_text"], task), parsing.parse_response(b["response_text"], task)
+        same_text += a["response_text"] == b["response_text"]
+        same = (pa["answer"], pa["abstain"]) == (pb["answer"], pb["abstain"])
+        same_answer += same
+        same_score += parsing.score(task, pa)["correct"] == parsing.score(task, pb)["correct"]
+        if not same:
+            differing.append(a["task_id"])
+    return {"tasks_answered_in_both": both_ok, "same_reply_text": same_text, "same_scored_answer": same_answer, "same_correctness": same_score,
+            "tasks_with_a_different_answer": differing}
 
 
 def _reply(r: Dict[str, Any]) -> str:
@@ -486,16 +560,24 @@ def findings(summary: Dict[str, Any]) -> Dict[str, List[str]]:
             where = ("the first-listed option" if first and not second else "the second-listed option" if second and not first else "a fixed position") if q["same_position_in_both_orders"] else ""
             F.append(f"Option-order control, `{tpl}`: of {n} tasks answered yes or no in both orders, the reply kept its position in {q['same_position_in_both_orders']}"
                      + (f" ({where})" if where else "") + f" and kept its word in {q['same_word_in_both_orders']}.")
+        fc = m.get("hires_factor_choice")
+        if fc:
+            F.append("`full_hires` upsampling factor: " + ("none of the listed factors completed" if fc["chosen"] is None else f"{fc['chosen']}")
+                     + " (tried in order: " + "; ".join(f"{t['factor']}: {'completed' if t['outcome'] == 'completed' else 'failed'}" for t in fc["tried"]) + "), chosen by memory alone.")
+        rs = m.get("same_configuration_in_two_sessions")
+        if rs:
+            F.append(f"Same configuration in two sessions (`{rs['condition']}`): of {rs['tasks_answered_in_both']} tasks answered in both, the reply text is identical in {rs['same_reply_text']} "
+                     f"and the scored answer is the same in {rs['same_scored_answer']}.")
         out[run] = F
     return out
 
 
-def write_report(summary: Dict[str, Any], subset: Dict[str, Any], path: Path) -> None:
+def write_report(summary: Dict[str, Any], subset: Dict[str, Any], path: Path, title: Optional[str] = None) -> None:
     L: List[str] = []
     add = L.append
     pct = lambda e: "n/a" if not e or e.get("accuracy") is None else f"{100 * e['accuracy']:.0f}% ({e['k']}/{e['n']})"  # noqa: E731
     frac = lambda q: f"{q[0]} of {q[1]}"  # noqa: E731
-    add("# Image-resolution and crop ablation: results\n")
+    add(f"# {title or 'Image-resolution and crop ablation: results'}\n")
     add(f"_Development tasks only ({subset['size']} tasks, subset `{subset['name']}`). Exploratory. Nothing here is a benchmark score: the crop uses the annotation to find the objects, "
         "and one condition adds a sentence to the prompt. One run per model. See `DESIGN.md`._\n")
     add("| Condition | What the model is shown |\n|---|---|")
@@ -563,6 +645,15 @@ def write_report(summary: Dict[str, Any], subset: Dict[str, Any], path: Path) ->
             for tpl, y in m["yes_no"][c].items():
                 add(f"| `{c}` | {tpl} | {', '.join(f'{k} {n}' for k, n in sorted(y['replies'].items()))} | {'yes' if y['one_reply_throughout'] else 'no'} | "
                     f"{'n/a' if y['balanced_accuracy'] is None else format(y['balanced_accuracy'], '.2f')} |")
+        rs = m.get("same_configuration_in_two_sessions")
+        if rs:
+            add(f"\n**The same configuration in two sessions.** `{rs['condition']}` was also run in an earlier session (`{rs['earlier_results']}`). Of {rs['tasks_answered_in_both']} tasks answered in both: "
+                f"identical reply text in {rs['same_reply_text']}, the same scored answer in {rs['same_scored_answer']}, the same correctness in {rs['same_correctness']}."
+                + (f" Tasks with a different answer: {', '.join(rs['tasks_with_a_different_answer'])}." if rs["tasks_with_a_different_answer"] else ""))
+        fc = m.get("hires_factor_choice")
+        if fc:
+            add(f"\n**Upsampling factor for `full_hires`.** Listed: {fc['factors_listed']}. " + "; ".join(f"{t['factor']}: {t['outcome'][:120]}" for t in fc["tried"])
+                + f". Used: {fc['used']}" + ("" if fc["chosen"] is not None else " (no listed factor completed)") + f". Rule: {fc['rule']}.")
         if m.get("option_order_control"):
             add("\n**Option-order control.** The same image and question, asked once with the options listed `yes / no` and once `no / yes`. If a reply follows the word it is the same "
                 "word in both orders; if it follows the position it is the other word.\n")
@@ -618,8 +709,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             if not m.get("enabled", True) or (only and m["name"] not in only):
                 continue
             spec = ModelSpec(name=m["name"], provider=m["provider"], model=m["model"], params=m.get("params", {}))
-            conditions = [c for c in cfg["conditions"] if c != "full_hires" or (m.get("hires") or {}).get("method")]
-            skipped = [c for c in cfg["conditions"] if c not in conditions]
+            wanted = m.get("conditions") or cfg["conditions"]          # a model may list its own conditions
+            conditions = [c for c in wanted if c != "full_hires" or (m.get("hires") or {}).get("method")]
+            skipped = [c for c in wanted if c not in conditions]
             try:
                 backend = make_backend(spec)
                 res = run_ablation(spec, backend, chosen, root, out_dir, conditions, m.get("hires"), deadline)
@@ -640,10 +732,22 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("No ablation replies found: the ablation has not been run.")
         return 0
     summary = summarise(rows, int(cfg.get("bootstrap_samples", 5000)))
+    for m in cfg["models"]:
+        entry = summary["models"].get(m["name"])
+        if entry is None:
+            continue
+        choice_path = out_dir / "hires_choice" / f"{m['name']}.json"
+        if choice_path.exists():
+            entry["hires_factor_choice"] = json.loads(choice_path.read_text())
+        rep_of = m.get("repeat_of")
+        if rep_of:
+            cmp_ = compare_sessions(out_dir / "raw_responses" / m["name"] / rep_of["condition"], Path(rep_of["results_root"]) / "raw_responses" / m["name"] / rep_of["condition"], by_id)
+            if cmp_ is not None:
+                entry["same_configuration_in_two_sessions"] = {"condition": rep_of["condition"], "earlier_results": rep_of["results_root"], **cmp_}
     summary["findings"] = findings(summary)
     summary["subset"] = {k: subset[k] for k in ("name", "size", "split", "task_ids_sha256")}
     (out_dir / "ablation_results.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    write_report(summary, subset, out_dir / "ABLATION_RESULTS.md")
+    write_report(summary, subset, out_dir / "ABLATION_RESULTS.md", cfg.get("report_title"))
     print(f"wrote {out_dir / 'ABLATION_RESULTS.md'}")
     return 0
 

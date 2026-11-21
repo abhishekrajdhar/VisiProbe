@@ -11,13 +11,15 @@ Each change below names the finding that motivates it and where the evidence is.
 
 | # | Change | Why | Evidence |
 |---|---|---|---|
-| A1 | Randomise the order of the two options in yes/no questions, per task, from the seed | In v3 "yes" is option 1 in all 1,307 yes/no tasks, so a preference for the word and a preference for the position cannot be separated. **The ablation then showed the position matters:** with the order reversed, Gemma's reply to all 14 robot-passage development tasks changed from "yes" to "no", and Qwen gave the second-listed option in all 8 it answered in both orders | clearance validation, section 6; ablation results, option-order control |
+| A1 | Randomise the order of the two options in yes/no questions, per task, from the seed | In v3 "yes" is option 1 in all 1,307 yes/no tasks, so a preference for the word and a preference for the position cannot be separated. **The ablation then showed the position matters:** with the order reversed, Gemma's reply to all 14 robot-passage development tasks changed from "yes" to "no", in the bfloat16 configuration and, in the follow-up run, in the 4-bit one; Qwen gave the second-listed option in all 8 it answered in both orders | clearance validation, section 6; ablation results (both runs), option-order control |
 | A2 | State the passability requirement as one quantity: "the gap must be at least as wide as the robot's narrower side plus 0.20 m" | Stated reasons of two systems compare the gap with 0.1 m or 0.2 m and leave the robot's width out. The question is well defined, but it can be made harder to misread | raw-response verification, section 3 |
 | A3 | Add a twin of each passability question with the opposite polarity ("Is the gap too narrow for ...?") | A system that agrees with whatever is asked answers both twins "yes" and is caught | raw-response verification, section 7 |
 | A4 | In the output instruction, say which answer forms are accepted (the option's text, not its number) | One system gave 24 recognition answers as option numbers; its recognition score rests on a reading rule | metric audit, section 3 |
 | A5 | In the next protocol's parser, read a reply that is only `null` as an abstention, and say so before any data | Three such replies on unobservable tasks were scored as wrong because the JSON object was missing | metric audit, section 3 |
 
-A4 and A5 are protocol changes. They would be written into the new protocol before it is frozen.
+| A6 | Write each checkpoint's image preprocessing into the protocol (for Gemma: pan-and-scan on or off, and its limits), chosen on development tasks before the protocol is frozen | v4 and v5 used the checkpoint's default (pan-and-scan off, one 896 x 896 view). On 30 development tasks the 4-bit configuration recognised 21 objects with pan-and-scan against 15 without (+20.0 points [+3.2, +38.2], exact McNemar p = 0.070): not established, but enough that the setting should be a recorded choice and not a default nobody chose | ablation, follow-up run |
+
+A4, A5 and A6 are protocol changes. They would be written into the new protocol before it is frozen.
 
 ## B. Changes to which tasks are generated
 
@@ -49,7 +51,11 @@ reported with the v4 build.
    them. Then review a sample of v4 clearance items the same way before the v4 protocol is frozen.
 2. **The ablation has been run** on development tasks (`ablation/results/ABLATION_RESULTS.md`). The reversed-order control
    shows that replies to the robot-passage question follow option position in both open-weight configurations tested,
-   so A1 is necessary and not merely tidy. Its higher-resolution condition ran out of GPU memory and has no result.
+   so A1 is necessary and not merely tidy. Its higher-resolution condition ran out of GPU memory and was run again in
+   configurations that fit (`ablation/results_hires/ABLATION_RESULTS.md`): the 4-bit Gemma configuration shows the same
+   position habit, pan-and-scan may raise its recognition (A6), and neither it nor 1.4x upsampling for Qwen changed
+   geometric answers detectably. Before A6 is decided the pan-and-scan comparison should be repeated on a larger set
+   of development tasks.
 3. **Optional: a higher render size** (for example 1920 x 1440) as a second image set for the same scenes, so that a
    resolution ablation can change the detail in the picture and not only the number of encoder pixels.
 

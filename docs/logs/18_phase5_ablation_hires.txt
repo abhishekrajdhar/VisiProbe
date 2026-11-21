@@ -1,0 +1,252 @@
+# Phase 5 image ablation, follow-up run: Kaggle run of 2026-11-21, development tasks only
+
+$ kaggle run record (from the kernel log and the run summary, with the checks made after download)
+{
+ "what": "Kaggle run of notebooks/visiprobe_ablation_hires_kaggle.ipynb (kernel abhishekrajdhardubey/visiprobe-image-ablation-hires), started from the Kaggle editor; facts extracted from the kernel log and the run summary",
+ "development_tasks_only": true,
+ "config": "experiments/phase5_validation/ablation/ablation_hires.yaml",
+ "gpu": "GPU(s): 0, Tesla T4, 15360 MiB, 580.178.04",
+ "versions": {
+  "visiprobe": "1.3.1",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "accelerate": "1.15.0",
+  "bitsandbytes": "0.50.2",
+  "huggingface_hub": "1.33.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.1.3",
+  "python": "3.13.16",
+  "installed_now": [
+   "bitsandbytes"
+  ]
+ },
+ "torch_sees": {
+  "cuda_available": true,
+  "torch": "2.11.0+cu130",
+  "cuda_runtime": "13.0",
+  "device_count": 2,
+  "devices": [
+   {
+    "index": 0,
+    "name": "Tesla T4",
+    "total_memory_mb": 14912,
+    "compute_capability": "7.5"
+   },
+   {
+    "index": 1,
+    "name": "Tesla T4",
+    "total_memory_mb": 14912,
+    "compute_capability": "7.5"
+   }
+  ],
+  "bf16_supported_natively": false,
+  "bf16_usable": true,
+  "cuda_smoke": true
+ },
+ "hf_token_present": true,
+ "preflight": {
+  "expected_version": "1.3.1",
+  "source_version": "1.3.1",
+  "ablation_code_present": true,
+  "config": "ablation_hires.yaml",
+  "subset": "dev_ablation_90_seed11",
+  "subset_tasks": 90,
+  "subset_ids_sha256": "06e5c9dc8498d9cd",
+  "subset_ids_hash_matches": true,
+  "all_tasks_are_development_tasks": true,
+  "tasks_also_in_the_held_out_subset": 0,
+  "ok": true
+ },
+ "steps": {
+  "00_install_visiprobe": {
+   "seconds": 8.1,
+   "exit_code": 0
+  },
+  "01_pip": {
+   "seconds": 4.0,
+   "exit_code": 0
+  },
+  "10_smoke_gemma-3-4b-it": {
+   "seconds": 161.4,
+   "exit_code": 0
+  },
+  "20_ablation_gemma-3-4b-it": {
+   "seconds": 2426.5,
+   "exit_code": 0
+  },
+  "10_smoke_qwen2.5-vl-7b-instruct": {
+   "seconds": 306.9,
+   "exit_code": 0
+  },
+  "20_ablation_qwen2.5-vl-7b-instruct": {
+   "seconds": 3988.7,
+   "exit_code": 0
+  },
+  "30_ablation_report": {
+   "seconds": 0.9,
+   "exit_code": 0
+  }
+ },
+ "hours": 1.94,
+ "stop_reason": null,
+ "first_and_last_request_started_utc": [
+  "2026-11-21T16:40:49",
+  "2026-11-21T18:32:20"
+ ],
+ "smoke_step": [
+  "smoke gemma-3-4b-it / full: 3 ok, 0 failed | input tokens 629 | encoder tensor ['[1, 3, 896, 896]'] | peak VRAM 4769 MB | 9.3 s",
+  "smoke gemma-3-4b-it / full_hires: 3 ok, 0 failed | input tokens 1168 | encoder tensor ['[3, 3, 896, 896]'] | peak VRAM 5038 MB | 13.8 s",
+  "smoke gemma-3-4b-it / full_options_reversed: 1 ok, 0 failed | input tokens 629 | encoder tensor ['[1, 3, 896, 896]'] | peak VRAM 4769 MB | 9.1 s",
+  "smoke qwen2.5-vl-7b-instruct / full: 3 ok, 0 failed | input tokens 1248 | encoder tensor ['[3536, 1176]'] | peak VRAM 7511 MB | 16.4 s",
+  "smoke qwen2.5-vl-7b-instruct / full_hires: 3 ok, 0 failed | input tokens 2092 | encoder tensor ['[6912, 1176]'] | peak VRAM 12481 MB | 25.8 s"
+ ],
+ "hires_factor_choice": {
+  "qwen2.5-vl-7b-instruct": {
+   "factors_listed": [
+    1.4,
+    1.25
+   ],
+   "tried_on_task": "task_00115",
+   "tried": [
+    {
+     "factor": 1.4,
+     "outcome": "completed"
+    }
+   ],
+   "chosen": 1.4,
+   "rule": "the first listed factor whose request completed on the first task; memory only, the reply was not read",
+   "used": 1.4
+  }
+ },
+ "checks_after_download": {
+  "by": "a script that imports the independent scorer (scripts/independent_audit.py) and nothing from the visiprobe package; run on 2026-11-22",
+  "archive": "ablation_results.zip tested with unzip -tq: no errors",
+  "tasks_jsonl_sha256": "e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d",
+  "subset_tasks": 90,
+  "subset_tasks_in_dev_split": 90,
+  "subset_tasks_also_in_the_held_out_300": 0,
+  "requests_expected": 389,
+  "requests_answered": 389,
+  "requests_failed": 0,
+  "replies_rescored_independently": 389,
+  "scorer_disagreements": 0,
+  "model_commits_as_configured": true,
+  "user_and_system_prompt_of_full_and_full_hires_identical_to_the_first_run_full_prompt_for_the_same_task": true,
+  "recorded_source_image_hash_equals_dataset_file_today": true,
+  "upsampled_files_match_their_recorded_hash": true,
+  "upsampled_image_size": [
+   1344,
+   1008
+  ],
+  "problems_found": 0
+ },
+ "note": "the smoke step asked one task per stratum under every condition before the full run; every condition completed there and in the full run. The report made on Kaggle lacks the two-session comparison for Qwen because the first run's results are not part of the uploaded source; it was regenerated locally from the same stored replies (the only difference between the two reports)."
+}
+
+$ checks after download (a script that imports scripts/independent_audit.py and nothing from the visiprobe package)
+tasks_sha256: e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d
+subset_ids: 90
+subset_all_dev: Counter({'dev': 90})
+subset_overlap_with_held_out_300: 0
+yes_no_tasks_in_subset: 29
+gemma-3-4b-it: prediction rows: 209
+gemma-3-4b-it: duplicate prediction rows: 0
+gemma-3-4b-it/full: raw files: 90
+gemma-3-4b-it/full: status: {'ok': 90}
+gemma-3-4b-it/full: model version: {'google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767': 90}
+gemma-3-4b-it/full: system prompt hashes: {'039ea5f4d890a3f1': 90}
+gemma-3-4b-it/full: finish: {'stop': 90}
+gemma-3-4b-it/full: processor_call: {'{}': 90}
+gemma-3-4b-it/full: images argument form: {'flat': 90}
+gemma-3-4b-it/full: input tokens (min/mean/max): (573, 607.6, 638)
+gemma-3-4b-it/full: encoder tensor shapes: {'[1, 3, 896, 896]': 90}
+gemma-3-4b-it/full: image sizes: {'[[960, 720]]': 90}
+gemma-3-4b-it/full: peak VRAM MB (min/max): (4747, 4772)
+gemma-3-4b-it/full_hires: raw files: 90
+gemma-3-4b-it/full_hires: status: {'ok': 90}
+gemma-3-4b-it/full_hires: model version: {'google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767': 90}
+gemma-3-4b-it/full_hires: system prompt hashes: {'039ea5f4d890a3f1': 90}
+gemma-3-4b-it/full_hires: finish: {'stop': 90}
+gemma-3-4b-it/full_hires: processor_call: {'{"do_pan_and_scan": true}': 90}
+gemma-3-4b-it/full_hires: images argument form: {'flat': 90}
+gemma-3-4b-it/full_hires: input tokens (min/mean/max): (1112, 1146.6, 1177)
+gemma-3-4b-it/full_hires: encoder tensor shapes: {'[3, 3, 896, 896]': 90}
+gemma-3-4b-it/full_hires: image sizes: {'[[960, 720]]': 90}
+gemma-3-4b-it/full_hires: peak VRAM MB (min/max): (5038, 5041)
+gemma-3-4b-it/full_options_reversed: raw files: 29
+gemma-3-4b-it/full_options_reversed: status: {'ok': 29}
+gemma-3-4b-it/full_options_reversed: model version: {'google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767': 29}
+gemma-3-4b-it/full_options_reversed: system prompt hashes: {'039ea5f4d890a3f1': 29}
+gemma-3-4b-it/full_options_reversed: finish: {'stop': 29}
+gemma-3-4b-it/full_options_reversed: processor_call: {'{}': 29}
+gemma-3-4b-it/full_options_reversed: images argument form: {'flat': 29}
+gemma-3-4b-it/full_options_reversed: input tokens (min/mean/max): (629, 633.7, 638)
+gemma-3-4b-it/full_options_reversed: encoder tensor shapes: {'[1, 3, 896, 896]': 29}
+gemma-3-4b-it/full_options_reversed: image sizes: {'[[960, 720]]': 29}
+gemma-3-4b-it/full_options_reversed: peak VRAM MB (min/max): (4769, 4772)
+qwen2.5-vl-7b-instruct: prediction rows: 180
+qwen2.5-vl-7b-instruct: duplicate prediction rows: 0
+qwen2.5-vl-7b-instruct/full: raw files: 90
+qwen2.5-vl-7b-instruct/full: status: {'ok': 90}
+qwen2.5-vl-7b-instruct/full: model version: {'Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5': 90}
+qwen2.5-vl-7b-instruct/full: system prompt hashes: {'039ea5f4d890a3f1': 90}
+qwen2.5-vl-7b-instruct/full: finish: {'stop': 90}
+qwen2.5-vl-7b-instruct/full: processor_call: {'{}': 90}
+qwen2.5-vl-7b-instruct/full: images argument form: {'flat': 90}
+qwen2.5-vl-7b-instruct/full: input tokens (min/mean/max): (1193, 1227.3, 1258)
+qwen2.5-vl-7b-instruct/full: encoder tensor shapes: {'[3536, 1176]': 90}
+qwen2.5-vl-7b-instruct/full: image sizes: {'[[960, 720]]': 90}
+qwen2.5-vl-7b-instruct/full: peak VRAM MB (min/max): (7511, 7511)
+qwen2.5-vl-7b-instruct/full_hires: raw files: 90
+qwen2.5-vl-7b-instruct/full_hires: status: {'ok': 90}
+qwen2.5-vl-7b-instruct/full_hires: model version: {'Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5': 90}
+qwen2.5-vl-7b-instruct/full_hires: system prompt hashes: {'039ea5f4d890a3f1': 90}
+qwen2.5-vl-7b-instruct/full_hires: finish: {'stop': 90}
+qwen2.5-vl-7b-instruct/full_hires: processor_call: {'{}': 90}
+qwen2.5-vl-7b-instruct/full_hires: images argument form: {'flat': 90}
+qwen2.5-vl-7b-instruct/full_hires: input tokens (min/mean/max): (2037, 2071.3, 2102)
+qwen2.5-vl-7b-instruct/full_hires: encoder tensor shapes: {'[6912, 1176]': 90}
+qwen2.5-vl-7b-instruct/full_hires: image sizes: {'[[1344, 1008]]': 90}
+qwen2.5-vl-7b-instruct/full_hires: peak VRAM MB (min/max): (12481, 12481)
+qwen2.5-vl-7b-instruct/full_hires: upsampling factors: {1.4: 90}
+replies re-scored independently: 389
+scorer disagreements: 0
+problems: []
+problem_count: 0
+
+$ python -m visiprobe.evaluation.ablation report --config experiments/phase5_validation/ablation/ablation_hires.yaml
+wrote experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md
+
+$ experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md, "What the tables show" and "What was completed"
+## What the tables show
+
+**gemma-3-4b-it**
+
+- Recognition under `full_hires`: 21 of 30 against 15 of 30 under `full`, +20.0 points [+3.2, +38.2]: higher than with the full image.
+- Geometric under `full_hires`: 17 of 40 against 19 of 40 under `full`: no detectable change (-5.0 points [-13.2, +0.0]).
+- Abstention, unobservable / answerable tasks: `full` 0 of 20 / 0 of 70; `full_hires` 0 of 20 / 0 of 70.
+- `passage_numeric` (answerable tasks): one reply to every question under `full` (no), `full_hires` (no).
+- `robot_passage` (answerable tasks): one reply to every question under `full` (yes), `full_hires` (yes).
+- Option-order control, `passage_numeric`: of 15 tasks answered yes or no in both orders, the reply kept its position in 0 and kept its word in 15.
+- Option-order control, `robot_passage`: of 14 tasks answered yes or no in both orders, the reply kept its position in 14 (the first-listed option) and kept its word in 0.
+
+**qwen2.5-vl-7b-instruct**
+
+- Recognition under `full_hires`: 28 of 30 against 25 of 30 under `full`: no detectable change (+10.0 points [-3.3, +25.9]).
+- Geometric under `full_hires`: 13 of 40 against 16 of 40 under `full`: no detectable change (-7.5 points [-23.1, +5.9]).
+- Abstention, unobservable / answerable tasks: `full` 11 of 20 / 11 of 70; `full_hires` 12 of 20 / 14 of 70.
+- `full_hires` upsampling factor: 1.4 (tried in order: 1.4: completed), chosen by memory alone.
+- Same configuration in two sessions (`full`): of 90 tasks answered in both, the reply text is identical in 90 and the scored answer is the same in 90.
+
+These are statements about 90 development tasks under one prompt and one run per model. They are not benchmark scores, and with 12 to 40 tasks per cell only large effects are visible.
+
+## What was completed
+
+| Model | Condition | Requests | Answered | Failed | Why |
+|---|---|---:|---:|---:|---|
+| gemma-3-4b-it | `full` | 90 | 90 | 0 |  |
+| gemma-3-4b-it | `full_hires` | 90 | 90 | 0 |  |
+| gemma-3-4b-it | `full_options_reversed` | 29 | 29 | 0 |  |
+| qwen2.5-vl-7b-instruct | `full` | 90 | 90 | 0 |  |
+| qwen2.5-vl-7b-instruct | `full_hires` | 90 | 90 | 0 |  |
+

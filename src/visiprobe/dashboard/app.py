@@ -1190,21 +1190,32 @@ def page_independent_audit():
         if not abl:
             st.error("**Not run.** Designed, coded and tested with a stand-in backend; no model has been asked anything. See `experiments/phase5_validation/ablation/DESIGN.md`.", icon="🚫")
         else:
-            for run, sentences in (abl.get("findings") or {}).items():
-                st.markdown(f"**{run}**\n\n" + "\n".join(f"- {x}" for x in sentences))
-            for run, m in abl["models"].items():
-                show = lambda e, s_: ("not evaluated" if not e.get("evaluated", True) else "n/a" if not e[s_]["n"] else f"{100 * e[s_]['accuracy']:.0f}% ({e[s_]['k']}/{e[s_]['n']})")  # noqa: E731
-                stretch(st.dataframe, pd.DataFrame([{"model": run, "condition": c, "answered / requests": f"{e.get('answered', e['requests'] - e['errors'])} / {e['requests']}",
-                                                     **{s_: show(e, s_) for s_ in abl["strata"]}, "median input tokens": e["median_input_tokens"], "peak VRAM (MB)": e["peak_vram_mb"],
-                                                     "why requests failed": "; ".join(f"{k['count']} x {kind}" for kind, k in (m.get("failures") or {}).get(c, {}).items())}
-                                                    for c, e in m["by_condition"].items()]), hide_index=True)
-                if m.get("option_order_control"):
-                    stretch(st.dataframe, pd.DataFrame([{"model": run, "option-order control": tpl, "tasks": q["tasks"], "answered yes or no in both orders": q["answered_yes_or_no_in_both_orders"],
-                                                         "same word in both orders": q["same_word_in_both_orders"], "same position in both orders": q["same_position_in_both_orders"],
-                                                         "replies (yes-first -> no-first)": ", ".join(f"{k}: {n}" for k, n in q["replies_yes_first_then_no_first"].items())}
-                                                        for tpl, q in m["option_order_control"].items()]), hide_index=True)
-            st.caption("Exploratory, development tasks only. The crop uses the annotation to find the objects, so it is not a benchmark score. A condition whose requests all failed is "
-                       "shown as not evaluated, never as 0%. " + abl["reading"][0].upper() + abl["reading"][1:] + ".")
+            hires = jload(base / "ablation" / "results_hires" / "ablation_results.json")
+            for heading, abl in [("First run: crop, full plus crop, option order", abl)] + ([("Follow-up run: higher resolution in configurations that fit", hires)] if hires else []):
+                st.markdown(f"#### {heading}")
+                for run, sentences in (abl.get("findings") or {}).items():
+                    st.markdown(f"**{run}**\n\n" + "\n".join(f"- {x}" for x in sentences))
+                for run, m in abl["models"].items():
+                    show = lambda e, s_: ("not evaluated" if not e.get("evaluated", True) else "n/a" if not e[s_]["n"] else f"{100 * e[s_]['accuracy']:.0f}% ({e[s_]['k']}/{e[s_]['n']})")  # noqa: E731
+                    stretch(st.dataframe, pd.DataFrame([{"model": run, "condition": c, "answered / requests": f"{e.get('answered', e['requests'] - e['errors'])} / {e['requests']}",
+                                                         **{s_: show(e, s_) for s_ in abl["strata"]}, "median input tokens": e["median_input_tokens"], "peak VRAM (MB)": e["peak_vram_mb"],
+                                                         "why requests failed": "; ".join(f"{k['count']} x {kind}" for kind, k in (m.get("failures") or {}).get(c, {}).items())}
+                                                        for c, e in m["by_condition"].items()]), hide_index=True)
+                    paired = [{"model": run, "condition": c, "stratum": s_, "tasks": v["n"], "difference from full (points)": round(100 * v["difference"], 1),
+                               "95% interval (scenes resampled)": f"[{100 * v['ci95'][0]:+.1f}, {100 * v['ci95'][1]:+.1f}]", "tasks gained / lost": f"{v['only_condition']} / {v['only_full']}",
+                               "exact McNemar p": round(v["mcnemar_exact_p"], 3)}
+                              for c, e in m["by_condition"].items() if e.get("evaluated", True) for s_ in abl["strata"] for v in [(e.get(s_) or {}).get("versus_full")] if v]
+                    if paired:
+                        stretch(st.dataframe, pd.DataFrame(paired), hide_index=True)
+                        st.caption("Paired with the full image on the same tasks. A direction is stated above where the interval excludes zero; read it together with the exact test, "
+                                   "which can disagree in cells this small. Comparisons are not adjusted for their number.")
+                    if m.get("option_order_control"):
+                        stretch(st.dataframe, pd.DataFrame([{"model": run, "option-order control": tpl, "tasks": q["tasks"], "answered yes or no in both orders": q["answered_yes_or_no_in_both_orders"],
+                                                             "same word in both orders": q["same_word_in_both_orders"], "same position in both orders": q["same_position_in_both_orders"],
+                                                             "replies (yes-first -> no-first)": ", ".join(f"{k}: {n}" for k, n in q["replies_yes_first_then_no_first"].items())}
+                                                            for tpl, q in m["option_order_control"].items()]), hide_index=True)
+                st.caption("Exploratory, development tasks only. The crop uses the annotation to find the objects, so it is not a benchmark score. A condition whose requests all failed is "
+                           "shown as not evaluated, never as 0%. " + abl["reading"][0].upper() + abl["reading"][1:] + ".")
         st.subheader("Blinded human review")
         if human:
             st.json({k: human[k] for k in ("reviewers", "per_reviewer", "between_reviewers", "summary")})

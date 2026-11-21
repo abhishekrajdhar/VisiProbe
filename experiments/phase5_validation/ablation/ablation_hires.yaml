@@ -1,0 +1,42 @@
+# Phase 5, follow-up run: the higher-resolution condition in configurations that fit a 16 GB T4, and the option-order
+# control for the 4-bit Gemma configuration. Development tasks only; exploratory; not a frozen protocol.
+# Design: DESIGN.md, section "Follow-up run". The first run (ablation.yaml -> results/) is not touched.
+results_root: experiments/phase5_validation/ablation/results_hires
+subset_file: experiments/phase5_validation/ablation/dev_ablation_subset.json     # the same 90 development tasks
+seed: 11
+bootstrap_samples: 5000
+report_title: "Image ablation, follow-up run: higher resolution in configurations that fit"
+
+conditions: [full, full_hires]          # default; a model may list its own
+
+models:
+  # Same checkpoint, revision, quantization, dtype and decoding as protocol v4 (experiments/phase4_open_weight/eval_open.yaml).
+  # One view peaked at 4.8 GB in that run, so pan-and-scan's extra views should fit; that is measured, not assumed.
+  - name: gemma-3-4b-it
+    provider: hf_local
+    model: google/gemma-3-4b-it
+    conditions: [full, full_hires, full_options_reversed]
+    params:
+      revision: 093f9f388b31de276ce2de164bdc2081324b9767
+      model_class: Gemma3ForConditionalGeneration
+      dtype: float32
+      quantization: {load_in_4bit: true, bnb_4bit_quant_type: nf4, bnb_4bit_use_double_quant: true, bnb_4bit_compute_dtype: float32}
+      max_new_tokens: 512
+    hires: {method: pan_and_scan, processor_call: {do_pan_and_scan: true}}
+
+  # Same configuration as protocol v3 and as the first ablation run. `full` is asked again in this session so that the
+  # higher-resolution condition is paired within one session; it is also compared with the first run's replies.
+  - name: qwen2.5-vl-7b-instruct
+    provider: hf_local
+    model: Qwen/Qwen2.5-VL-7B-Instruct
+    conditions: [full, full_hires]
+    params:
+      revision: cc594898137f460bfe9f0759e9844b3ce807cfb5
+      model_class: Qwen2_5_VLForConditionalGeneration
+      dtype: bfloat16
+      quantization: {load_in_4bit: true, bnb_4bit_quant_type: nf4, bnb_4bit_use_double_quant: true, bnb_4bit_compute_dtype: bfloat16, llm_int8_skip_modules: [visual, lm_head]}
+      max_new_tokens: 512
+    # 1.5x ran out of memory in the first run. The factors below are tried in this order on the first task; the first
+    # whose request completes is used for every task. The choice depends on memory only, never on an answer.
+    hires: {method: upscale, factors: [1.4, 1.25]}
+    repeat_of: {results_root: experiments/phase5_validation/ablation/results, condition: full}

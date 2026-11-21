@@ -255,15 +255,19 @@ A control that would separate them, on **development** tasks only: ask each robo
 
 ## 8. Addendum: control (b) was run on development tasks
 
-After this report was first written, the option-order control was run as part of the image ablation: 90 development tasks (`dev_ablation_90_seed11`), none in the held-out subset, the same image and question asked once with the options listed `yes / no` and once `no / yes`. Controls (a) and (b) only; the rewording (c) was not run. Source: `experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md`.
+After this report was first written, the option-order control was run as part of the image ablation: 90 development tasks (`dev_ablation_90_seed11`), none in the held-out subset, the same image and question asked once with the options listed `yes / no` and once `no / yes`. Controls (a) and (b) only; the rewording (c) was not run. Source: `experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md`, and for the 4-bit Gemma configuration, run in a second session on the same tasks, `experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md`.
 
-| System | Question type | Tasks | Answered yes or no in both orders | Kept its word | Kept its position | Replies, yes-first order -> no-first order |
-|---|---|---:|---:|---:|---:|---|
-| gemma-3-4b-it-unquantized | passage_numeric | 15 | 15 | 12 | 3 | no -> no: 12, yes -> no: 3 |
-| gemma-3-4b-it-unquantized | robot_passage | 14 | 14 | 0 | 14 | yes -> no: 14 |
-| qwen2.5-vl-7b-instruct | passage_numeric | 15 | 12 | 11 | 1 | abstain -> abstain: 3, no -> yes: 1, yes -> yes: 11 |
-| qwen2.5-vl-7b-instruct | robot_passage | 14 | 8 | 0 | 8 | abstain -> abstain: 1, abstain -> no: 1, abstain -> yes: 4, no -> yes: 8 |
+| Run | System | Question type | Tasks | Answered yes or no in both orders | Kept its word | Kept its position | Replies, yes-first order -> no-first order |
+|---|---|---|---:|---:|---:|---:|---|
+| first run | Gemma 3 4B, bfloat16 | passage_numeric | 15 | 15 | 12 | 3 | no -> no: 12, yes -> no: 3 |
+| first run | Gemma 3 4B, bfloat16 | robot_passage | 14 | 14 | 0 | 14 | yes -> no: 14 |
+| first run | Qwen2.5-VL-7B, 4-bit | passage_numeric | 15 | 12 | 11 | 1 | abstain -> abstain: 3, no -> yes: 1, yes -> yes: 11 |
+| first run | Qwen2.5-VL-7B, 4-bit | robot_passage | 14 | 8 | 0 | 8 | abstain -> abstain: 1, abstain -> no: 1, abstain -> yes: 4, no -> yes: 8 |
+| follow-up run | Gemma 3 4B, 4-bit | passage_numeric | 15 | 15 | 15 | 0 | no -> no: 15 |
+| follow-up run | Gemma 3 4B, 4-bit | robot_passage | 14 | 14 | 0 | 14 | yes -> no: 14 |
 
-**For the robot-passage question the reply follows the option's position, not the word**, in every task answered in both orders, for gemma-3-4b-it-unquantized and qwen2.5-vl-7b-instruct. To the same picture and the same question, the unquantized Gemma configuration gives whichever option is listed first and Qwen whichever is listed second. For the stated-width passage question the same systems mostly keep the word.
+**For the robot-passage question the reply follows the option's position, not the word**, in every task answered in both orders, for: Gemma 3 4B, bfloat16 (the first-listed option, 14 of 14); Qwen2.5-VL-7B, 4-bit (the second-listed option, 8 of 8); Gemma 3 4B, 4-bit (the first-listed option, 14 of 14). The picture and the question are the same in both orders; only the order of the two options differs.
 
-What this changes in the conclusion above: the first of the two open explanations (word or position) is now decided for this question type, on development tasks, for the configurations tested (the unquantized Gemma configuration and Qwen; the 4-bit Gemma configuration and the reference model were not part of the control). The reply is a position habit. It is still a failure to use the image, and it still says nothing about how these models would judge a gap they attended to.
+For the stated-width passage question the word is kept more often than the position: Gemma 3 4B, bfloat16 word 12, position 3 of 15; Qwen2.5-VL-7B, 4-bit word 11, position 1 of 12; Gemma 3 4B, 4-bit word 15, position 0 of 15.
+
+What this changes in the conclusion above: the first of the two open explanations (word or position) is now decided for this question type, on development tasks, for the configurations tested (Gemma 3 4B, 4-bit; Gemma 3 4B, bfloat16; Qwen2.5-VL-7B, 4-bit). The reference model was not part of the control. Where the reply follows position it is a position habit: still a failure to use the image, and still no evidence about how these models would judge a gap they attended to.

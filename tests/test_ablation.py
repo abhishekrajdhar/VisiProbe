@@ -216,3 +216,97 @@ def test_phase5_audit_scripts_reproduce_their_stored_headline_numbers():
     got = json.loads(out.stdout.strip().splitlines()[-1])
     assert got == {"tasks": 300, "runs": 8, "scored_differently": 0, "parser_excluded": True, "yes": {"gemma-3-4b-it": 32, "gemma-3-4b-it-unquantized": 31},
                    "rederived": [71, 71], "errors": 14}
+
+
+class MemoryBoundBackend:
+    """Abstains on everything; runs out of memory on any image upsampled by more than 1.3x. Counts its calls."""
+
+    calls = 0
+    reply = '{"answer": null, "confidence": 0.5, "abstain": true, "reasoning_summary": "fake"}'
+
+    def __init__(self, spec):
+        self.spec = spec
+
+    def generate_images(self, system, prompt, image_paths, processor_call=None):
+        MemoryBoundBackend.calls += 1
+        for p in image_paths:
+            if "__x" in Path(p).name and float(Path(p).stem.split("__x")[1]) > 1.3:
+                raise ProviderError("CUDA out of memory during generation (1 image(s), 9999 input tokens): CUDA out of memory.", retryable=False)
+        if "BROKEN" in self.spec.name and any("__x" in Path(p).name for p in image_paths):
+            raise ProviderError("generation failed: RuntimeError: shape mismatch", retryable=False)
+        return {"text": self.reply, "finish_reason": "stop", "input_tokens": 100, "output_tokens": 10, "meta": {"peak_vram_mb": 1}, "model_version": "fake@0"}
+
+
+@needs_data
+def test_upsampling_factor_is_chosen_by_memory_alone_and_then_kept(tmp_path):
+    tasks = {t["task_id"]: t for t in ab._load_tasks(DATA)}
+    chosen = [tasks[i] for i in json.loads(SUBSET.read_text())["task_ids"]][:4]
+    spec = ModelSpec(name="fake-mem", provider="hf_local", model="fake/model")
+    hires = {"method": "upscale", "factors": [1.5, 1.4, 1.25, 1.1]}
+    res = ab.run_ablation(spec, MemoryBoundBackend(spec), chosen, DATA, tmp_path, ["full", "full_hires"], hires, log=lambda *_: None)
+    fc = res["hires_factor_choice"]
+    assert fc["chosen"] == fc["used"] == 1.25 and [t["factor"] for t in fc["tried"]] == [1.5, 1.4, 1.25]      # stops at the first that fits
+    assert [t["outcome"] == "completed" for t in fc["tried"]] == [False, False, True] and "memory only" in fc["rule"]
+    assert res["errors"] == 0
+    for t in chosen:                                                         # every request used the chosen factor, none another
+        rec = json.loads((tmp_path / "raw_responses" / "fake-mem" / "full_hires" / f"{t['task_id']}.json").read_text())
+        assert rec["request"]["transform"]["factor"] == 1.25 and rec["request"]["images"][0].endswith("__x1.250.png")
+    # a resumed run keeps the stored choice and asks nothing again
+    before = MemoryBoundBackend.calls
+    again = ab.run_ablation(spec, MemoryBoundBackend(spec), chosen, DATA, tmp_path, ["full", "full_hires"], hires, log=lambda *_: None)
+    assert MemoryBoundBackend.calls == before and again["hires_factor_choice"]["used"] == 1.25
+
+
+@needs_data
+def test_no_factor_fits_or_a_failure_that_is_not_about_memory(tmp_path):
+    tasks = {t["task_id"]: t for t in ab._load_tasks(DATA)}
+    chosen = [tasks[i] for i in json.loads(SUBSET.read_text())["task_ids"]][:3]
+    spec = ModelSpec(name="fake-none", provider="hf_local", model="fake/model")
+    res = ab.run_ablation(spec, MemoryBoundBackend(spec), chosen, DATA, tmp_path / "a", ["full", "full_hires"], {"method": "upscale", "factors": [1.5, 1.4]}, log=lambda *_: None)
+    assert res["hires_factor_choice"]["chosen"] is None and res["errors"] == 3      # nothing fitted: the condition fails, visibly
+    rows = [json.loads(line) for line in (tmp_path / "a" / "predictions" / "fake-none.jsonl").read_text().splitlines()]
+    assert ab.summarise(rows, n_boot=50)["models"]["fake-none"]["by_condition"]["full_hires"]["evaluated"] is False
+    broken = ModelSpec(name="fake-BROKEN", provider="hf_local", model="fake/model")
+    res = ab.run_ablation(broken, MemoryBoundBackend(broken), chosen, DATA, tmp_path / "b", ["full_hires"], {"method": "upscale", "factors": [1.25, 1.1]}, log=lambda *_: None)
+    assert len(res["hires_factor_choice"]["tried"]) == 1                             # a smaller image would not cure a shape error: stop looking
+
+
+@needs_data
+def test_follow_up_config_runs_end_to_end_with_per_model_conditions_and_a_session_check(tmp_path, monkeypatch):
+    import yaml
+    cfg = yaml.safe_load((ROOT / "experiments/phase5_validation/ablation/ablation_hires.yaml").read_text())
+    assert [m["name"] for m in cfg["models"]] == ["gemma-3-4b-it", "qwen2.5-vl-7b-instruct"]
+    assert cfg["models"][0]["conditions"] == ["full", "full_hires", "full_options_reversed"] and cfg["models"][1]["conditions"] == ["full", "full_hires"]
+    assert cfg["models"][1]["hires"] == {"method": "upscale", "factors": [1.4, 1.25]}
+    assert cfg["subset_file"].endswith("dev_ablation_subset.json") and cfg["results_root"].endswith("results_hires")      # the first run's folder is not this one
+    earlier = tmp_path / "earlier"
+    cfg["results_root"] = str(tmp_path / "out")
+    cfg["models"][1]["repeat_of"] = {"results_root": str(earlier), "condition": "full"}
+    path = tmp_path / "cfg.yaml"
+    path.write_text(yaml.safe_dump(cfg))
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(ablation_backends, "FACTORY_OVERRIDE", MemoryBoundBackend)
+    assert ab.main(["run", "--config", str(path), "--dataset", str(DATA), "--limit", "2"]) == 0
+    summary = {r["run"]: r for r in json.loads((tmp_path / "out" / "run_summary.json").read_text())}
+    assert summary["gemma-3-4b-it"]["conditions"] == ["full", "full_hires", "full_options_reversed"] and summary["gemma-3-4b-it"]["hires_factor_choice"] is None
+    assert summary["qwen2.5-vl-7b-instruct"]["conditions"] == ["full", "full_hires"] and summary["qwen2.5-vl-7b-instruct"]["hires_factor_choice"]["used"] == 1.25
+    # an "earlier session" of qwen's full condition: the same replies except one
+    src = tmp_path / "out" / "raw_responses" / "qwen2.5-vl-7b-instruct" / "full"
+    dst = earlier / "raw_responses" / "qwen2.5-vl-7b-instruct" / "full"
+    dst.mkdir(parents=True)
+    files = sorted(src.glob("*.json"))
+    for k, f in enumerate(files):
+        rec = json.loads(f.read_text())
+        if k == 0:
+            first = {t["task_id"]: t for t in ab._load_tasks(DATA)}[rec["task_id"]]["options"][0]
+            rec["response_text"] = json.dumps({"answer": first, "confidence": 0.9, "abstain": False, "reasoning_summary": "different"})
+        (dst / f.name).write_text(json.dumps(rec))
+    assert ab.main(["report", "--config", str(path), "--dataset", str(DATA)]) == 0
+    out = json.loads((tmp_path / "out" / "ablation_results.json").read_text())
+    two = out["models"]["qwen2.5-vl-7b-instruct"]["same_configuration_in_two_sessions"]
+    assert two["tasks_answered_in_both"] == len(files) and two["same_reply_text"] == len(files) - 1 and two["same_scored_answer"] == len(files) - 1
+    assert "same_configuration_in_two_sessions" not in out["models"]["gemma-3-4b-it"]
+    assert out["models"]["qwen2.5-vl-7b-instruct"]["hires_factor_choice"]["chosen"] == 1.25
+    text = (tmp_path / "out" / "ABLATION_RESULTS.md").read_text()
+    assert text.startswith("# Image ablation, follow-up run") and "The same configuration in two sessions" in text and "Upsampling factor for `full_hires`" in text
+    assert any("chosen by memory alone" in x for x in out["findings"]["qwen2.5-vl-7b-instruct"])

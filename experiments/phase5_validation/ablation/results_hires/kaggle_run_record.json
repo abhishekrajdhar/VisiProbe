@@ -1,0 +1,141 @@
+{
+ "what": "Kaggle run of notebooks/visiprobe_ablation_hires_kaggle.ipynb (kernel abhishekrajdhardubey/visiprobe-image-ablation-hires), started from the Kaggle editor; facts extracted from the kernel log and the run summary",
+ "development_tasks_only": true,
+ "config": "experiments/phase5_validation/ablation/ablation_hires.yaml",
+ "gpu": "GPU(s): 0, Tesla T4, 15360 MiB, 580.178.04",
+ "versions": {
+  "visiprobe": "1.3.1",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "accelerate": "1.15.0",
+  "bitsandbytes": "0.50.2",
+  "huggingface_hub": "1.33.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.1.3",
+  "python": "3.13.16",
+  "installed_now": [
+   "bitsandbytes"
+  ]
+ },
+ "torch_sees": {
+  "cuda_available": true,
+  "torch": "2.11.0+cu130",
+  "cuda_runtime": "13.0",
+  "device_count": 2,
+  "devices": [
+   {
+    "index": 0,
+    "name": "Tesla T4",
+    "total_memory_mb": 14912,
+    "compute_capability": "7.5"
+   },
+   {
+    "index": 1,
+    "name": "Tesla T4",
+    "total_memory_mb": 14912,
+    "compute_capability": "7.5"
+   }
+  ],
+  "bf16_supported_natively": false,
+  "bf16_usable": true,
+  "cuda_smoke": true
+ },
+ "hf_token_present": true,
+ "preflight": {
+  "expected_version": "1.3.1",
+  "source_version": "1.3.1",
+  "ablation_code_present": true,
+  "config": "ablation_hires.yaml",
+  "subset": "dev_ablation_90_seed11",
+  "subset_tasks": 90,
+  "subset_ids_sha256": "06e5c9dc8498d9cd",
+  "subset_ids_hash_matches": true,
+  "all_tasks_are_development_tasks": true,
+  "tasks_also_in_the_held_out_subset": 0,
+  "ok": true
+ },
+ "steps": {
+  "00_install_visiprobe": {
+   "seconds": 8.1,
+   "exit_code": 0
+  },
+  "01_pip": {
+   "seconds": 4.0,
+   "exit_code": 0
+  },
+  "10_smoke_gemma-3-4b-it": {
+   "seconds": 161.4,
+   "exit_code": 0
+  },
+  "20_ablation_gemma-3-4b-it": {
+   "seconds": 2426.5,
+   "exit_code": 0
+  },
+  "10_smoke_qwen2.5-vl-7b-instruct": {
+   "seconds": 306.9,
+   "exit_code": 0
+  },
+  "20_ablation_qwen2.5-vl-7b-instruct": {
+   "seconds": 3988.7,
+   "exit_code": 0
+  },
+  "30_ablation_report": {
+   "seconds": 0.9,
+   "exit_code": 0
+  }
+ },
+ "hours": 1.94,
+ "stop_reason": null,
+ "first_and_last_request_started_utc": [
+  "2026-11-21T16:40:49",
+  "2026-11-21T18:32:20"
+ ],
+ "smoke_step": [
+  "smoke gemma-3-4b-it / full: 3 ok, 0 failed | input tokens 629 | encoder tensor ['[1, 3, 896, 896]'] | peak VRAM 4769 MB | 9.3 s",
+  "smoke gemma-3-4b-it / full_hires: 3 ok, 0 failed | input tokens 1168 | encoder tensor ['[3, 3, 896, 896]'] | peak VRAM 5038 MB | 13.8 s",
+  "smoke gemma-3-4b-it / full_options_reversed: 1 ok, 0 failed | input tokens 629 | encoder tensor ['[1, 3, 896, 896]'] | peak VRAM 4769 MB | 9.1 s",
+  "smoke qwen2.5-vl-7b-instruct / full: 3 ok, 0 failed | input tokens 1248 | encoder tensor ['[3536, 1176]'] | peak VRAM 7511 MB | 16.4 s",
+  "smoke qwen2.5-vl-7b-instruct / full_hires: 3 ok, 0 failed | input tokens 2092 | encoder tensor ['[6912, 1176]'] | peak VRAM 12481 MB | 25.8 s"
+ ],
+ "hires_factor_choice": {
+  "qwen2.5-vl-7b-instruct": {
+   "factors_listed": [
+    1.4,
+    1.25
+   ],
+   "tried_on_task": "task_00115",
+   "tried": [
+    {
+     "factor": 1.4,
+     "outcome": "completed"
+    }
+   ],
+   "chosen": 1.4,
+   "rule": "the first listed factor whose request completed on the first task; memory only, the reply was not read",
+   "used": 1.4
+  }
+ },
+ "checks_after_download": {
+  "by": "a script that imports the independent scorer (scripts/independent_audit.py) and nothing from the visiprobe package; run on 2026-11-22",
+  "archive": "ablation_results.zip tested with unzip -tq: no errors",
+  "tasks_jsonl_sha256": "e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d",
+  "subset_tasks": 90,
+  "subset_tasks_in_dev_split": 90,
+  "subset_tasks_also_in_the_held_out_300": 0,
+  "requests_expected": 389,
+  "requests_answered": 389,
+  "requests_failed": 0,
+  "replies_rescored_independently": 389,
+  "scorer_disagreements": 0,
+  "model_commits_as_configured": true,
+  "user_and_system_prompt_of_full_and_full_hires_identical_to_the_first_run_full_prompt_for_the_same_task": true,
+  "recorded_source_image_hash_equals_dataset_file_today": true,
+  "upsampled_files_match_their_recorded_hash": true,
+  "upsampled_image_size": [
+   1344,
+   1008
+  ],
+  "problems_found": 0
+ },
+ "note": "the smoke step asked one task per stratum under every condition before the full run; every condition completed there and in the full run. The report made on Kaggle lacks the two-session comparison for Qwen because the first run's results are not part of the uploaded source; it was regenerated locally from the same stored replies (the only difference between the two reports)."
+}

@@ -1,0 +1,79 @@
+{
+ "task_id": "task_02033",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T17:05:15",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object X44?\nOptions:\n1) blue\n2) purple\n3) red\n4) yellow",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0074_a_part.png"
+  ],
+  "image_sha256": [
+   "f15c0e64f67fc28ae49be3a10f995fb59ec219e6230c5a1ec6bc72ba05ba7b72"
+  ],
+  "processor_call": {
+   "do_pan_and_scan": true
+  },
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0074_a_part.png",
+   "source_sha256": "f15c0e64f67fc28ae49be3a10f995fb59ec219e6230c5a1ec6bc72ba05ba7b72",
+   "method": "pan_and_scan",
+   "processor_call": {
+    "do_pan_and_scan": true
+   },
+   "note": "the processor adds enlarged sub-views of the image; the image file is unchanged"
+  },
+  "params": {
+   "dtype": "float32",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "float32",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "load_in_4bit": true
+   },
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"blue\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object X44 is tagged with a blue dot.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 13.494,
+ "usage": {
+  "input_tokens": 1112,
+  "output_tokens": 55
+ },
+ "provider_meta": {
+  "generation_seconds": 13.406,
+  "peak_vram_mb": 5038,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {
+   "do_pan_and_scan": true
+  },
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   3,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "1196057fef13635a",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

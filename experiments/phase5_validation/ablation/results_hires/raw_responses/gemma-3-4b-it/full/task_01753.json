@@ -1,0 +1,70 @@
+{
+ "task_id": "task_01753",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "full",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T16:46:34",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged U75?\nOptions:\n1) barrel\n2) shelf rack\n3) safety bollard\n4) mobile robot",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0064_a_part.png"
+  ],
+  "image_sha256": [
+   "4be2d5cd12bbabf46c941cc08b63db230065e448573d3c765a55cc3b5fe86c38"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full",
+   "source_image": "images/s0064_a_part.png",
+   "source_sha256": "4be2d5cd12bbabf46c941cc08b63db230065e448573d3c765a55cc3b5fe86c38"
+  },
+  "params": {
+   "dtype": "float32",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "float32",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "load_in_4bit": true
+   },
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"barrel\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The object tagged U75 is a green cylindrical object, which is identified as a barrel.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.915,
+ "usage": {
+  "input_tokens": 576,
+  "output_tokens": 63
+ },
+ "provider_meta": {
+  "generation_seconds": 8.88,
+  "peak_vram_mb": 4749,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "f25e51e3bcaa84b8",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

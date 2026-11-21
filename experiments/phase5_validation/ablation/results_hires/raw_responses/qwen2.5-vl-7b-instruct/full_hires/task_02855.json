@@ -1,0 +1,87 @@
+{
+ "task_id": "task_02855",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T18:21:41",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged C25?\nOptions:\n1) mobile robot\n2) wooden pallet\n3) shelf rack\n4) cardboard box",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0104_v1__x1.400.png"
+  ],
+  "image_sha256": [
+   "9604ed4b3e531fd3cf6f5efe2eb6d33b52bb4b3548b90da1b295874b18aec26a"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0104_v1.png",
+   "source_sha256": "d2772a1a3edbdf2266cc02b95a8e97c4c658042e6eafdd7782f851ca1da283a1",
+   "method": "upscale",
+   "resample": "bicubic",
+   "factor": 1.4,
+   "size": [
+    1344,
+    1008
+   ],
+   "sha256": "9604ed4b3e531fd3cf6f5efe2eb6d33b52bb4b3548b90da1b295874b18aec26a",
+   "note": "interpolation adds encoder pixels, not scene detail"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"cardboard box\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object tagged C25 is a rectangular box with a label, which is characteristic of a cardboard box.\"}",
+ "finish_reason": "stop",
+ "latency_s": 26.433,
+ "usage": {
+  "input_tokens": 2040,
+  "output_tokens": 53
+ },
+ "provider_meta": {
+  "generation_seconds": 26.374,
+  "peak_vram_mb": 12481,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    1344,
+    1008
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    72,
+    96
+   ]
+  ],
+  "pixel_values_shape": [
+   6912,
+   1176
+  ],
+  "prompt_sha256": "842d14e4dc894218",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

@@ -1,0 +1,16 @@
+{
+ "factors_listed": [
+  1.4,
+  1.25
+ ],
+ "tried_on_task": "task_00115",
+ "tried": [
+  {
+   "factor": 1.4,
+   "outcome": "completed"
+  }
+ ],
+ "chosen": 1.4,
+ "rule": "the first listed factor whose request completed on the first task; memory only, the reply was not read",
+ "used": 1.4
+}

@@ -1,0 +1,70 @@
+{
+ "task_id": "task_01889",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "full",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T16:47:19",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged M19? Compare distances along the floor.\nOptions:\n1) S73\n2) S05\n3) W38",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0069_a_full.png"
+  ],
+  "image_sha256": [
+   "4b5e47904dd807dbdfef26fd23bcb9ecbf7f36103267b7f0003f00d50266acda"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full",
+   "source_image": "images/s0069_a_full.png",
+   "source_sha256": "4b5e47904dd807dbdfef26fd23bcb9ecbf7f36103267b7f0003f00d50266acda"
+  },
+  "params": {
+   "dtype": "float32",
+   "max_new_tokens": 512,
+   "model_class": "Gemma3ForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "float32",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "load_in_4bit": true
+   },
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767"
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"W38\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I measured the distance between the robot M19 and each of the objects, and W38 is the closest.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.332,
+ "usage": {
+  "input_tokens": 586,
+  "output_tokens": 71
+ },
+ "provider_meta": {
+  "generation_seconds": 9.302,
+  "peak_vram_mb": 4753,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "7b0d74a5cc9c7dda",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

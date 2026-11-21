@@ -1,0 +1,245 @@
+{
+ "stage": "ablation",
+ "go": true,
+ "stop_reason": null,
+ "hardware": {
+  "nvidia_smi": "0, Tesla T4, 15360 MiB, 580.178.04\n1, Tesla T4, 15360 MiB, 580.178.04",
+  "cpu_count": 4,
+  "disk_free_gb": 2514.1,
+  "ram_gb": 31.3,
+  "gpu_names": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "is_t4": true,
+  "hf_token_note": null,
+  "torch": {
+   "cuda_available": true,
+   "torch": "2.11.0+cu130",
+   "cuda_runtime": "13.0",
+   "device_count": 2,
+   "devices": [
+    {
+     "index": 0,
+     "name": "Tesla T4",
+     "total_memory_mb": 14912,
+     "compute_capability": "7.5"
+    },
+    {
+     "index": 1,
+     "name": "Tesla T4",
+     "total_memory_mb": 14912,
+     "compute_capability": "7.5"
+    }
+   ],
+   "bf16_supported_natively": false,
+   "bf16_usable": true,
+   "cuda_smoke": true
+  },
+  "counter_reset_before_cuda_init": "fails: RuntimeError: Invalid device argument",
+  "counter_reset_after_registry_init": "works"
+ },
+ "versions": {
+  "visiprobe": "1.3.1",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "accelerate": "1.15.0",
+  "bitsandbytes": "0.50.2",
+  "huggingface_hub": "1.33.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.1.3",
+  "python": "3.13.16",
+  "installed_now": [
+   "bitsandbytes"
+  ]
+ },
+ "steps": {
+  "00_install_visiprobe": {
+   "seconds": 8.1,
+   "exit_code": 0
+  },
+  "01_pip": {
+   "seconds": 4.0,
+   "exit_code": 0
+  },
+  "10_smoke_gemma-3-4b-it": {
+   "seconds": 161.4,
+   "exit_code": 0
+  },
+  "20_ablation_gemma-3-4b-it": {
+   "seconds": 2426.5,
+   "exit_code": 0
+  },
+  "10_smoke_qwen2.5-vl-7b-instruct": {
+   "seconds": 306.9,
+   "exit_code": 0
+  },
+  "20_ablation_qwen2.5-vl-7b-instruct": {
+   "seconds": 3988.7,
+   "exit_code": 0
+  },
+  "30_ablation_report": {
+   "seconds": 0.9,
+   "exit_code": 0
+  }
+ },
+ "ablation": {
+  "preflight": {
+   "expected_version": "1.3.1",
+   "source_version": "1.3.1",
+   "ablation_code_present": true,
+   "config": "ablation_hires.yaml",
+   "subset": "dev_ablation_90_seed11",
+   "subset_tasks": 90,
+   "subset_ids_sha256": "06e5c9dc8498d9cd",
+   "subset_ids_hash_matches": true,
+   "all_tasks_are_development_tasks": true,
+   "tasks_also_in_the_held_out_subset": 0,
+   "ok": true
+  },
+  "smoke": {
+   "gemma-3-4b-it": {
+    "full": {
+     "ok": 3,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 629,
+     "peak_vram_mb": 4769,
+     "tensor": [
+      "[1, 3, 896, 896]"
+     ],
+     "seconds": 9.3
+    },
+    "full_hires": {
+     "ok": 3,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 1168,
+     "peak_vram_mb": 5038,
+     "tensor": [
+      "[3, 3, 896, 896]"
+     ],
+     "seconds": 13.8
+    },
+    "full_options_reversed": {
+     "ok": 1,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 629,
+     "peak_vram_mb": 4769,
+     "tensor": [
+      "[1, 3, 896, 896]"
+     ],
+     "seconds": 9.1
+    }
+   },
+   "qwen2.5-vl-7b-instruct": {
+    "full": {
+     "ok": 3,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 1248,
+     "peak_vram_mb": 7511,
+     "tensor": [
+      "[3536, 1176]"
+     ],
+     "seconds": 16.4
+    },
+    "full_hires": {
+     "ok": 3,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 2092,
+     "peak_vram_mb": 12481,
+     "tensor": [
+      "[6912, 1176]"
+     ],
+     "seconds": 25.8
+    }
+   }
+  },
+  "run": {
+   "gemma-3-4b-it": {
+    "full": {
+     "ok": 90,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 617,
+     "peak_vram_mb": 4772,
+     "tensor": [
+      "[1, 3, 896, 896]"
+     ],
+     "seconds": 9.0
+    },
+    "full_hires": {
+     "ok": 90,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 1156,
+     "peak_vram_mb": 5041,
+     "tensor": [
+      "[3, 3, 896, 896]"
+     ],
+     "seconds": 14.6
+    },
+    "full_options_reversed": {
+     "ok": 29,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 638,
+     "peak_vram_mb": 4772,
+     "tensor": [
+      "[1, 3, 896, 896]"
+     ],
+     "seconds": 9.1
+    }
+   },
+   "qwen2.5-vl-7b-instruct": {
+    "full": {
+     "ok": 90,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 1236,
+     "peak_vram_mb": 7511,
+     "tensor": [
+      "[3536, 1176]"
+     ],
+     "seconds": 16.8
+    },
+    "full_hires": {
+     "ok": 90,
+     "errors": 0,
+     "error": null,
+     "input_tokens": 2080,
+     "peak_vram_mb": 12481,
+     "tensor": [
+      "[6912, 1176]"
+     ],
+     "seconds": 26.5
+    }
+   }
+  },
+  "stopped": null,
+  "hires_factor_choice": {
+   "qwen2.5-vl-7b-instruct": {
+    "factors_listed": [
+     1.4,
+     1.25
+    ],
+    "tried_on_task": "task_00115",
+    "tried": [
+     {
+      "factor": 1.4,
+      "outcome": "completed"
+     }
+    ],
+    "chosen": 1.4,
+    "rule": "the first listed factor whose request completed on the first task; memory only, the reply was not read",
+    "used": 1.4
+   }
+  }
+ },
+ "hours": 1.94,
+ "hf_token_present": true,
+ "note": "development tasks only; exploratory; no frozen protocol or held-out result was read or written"
+}

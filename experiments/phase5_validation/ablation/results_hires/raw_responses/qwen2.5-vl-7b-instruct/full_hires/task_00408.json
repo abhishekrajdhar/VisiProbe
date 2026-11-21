@@ -1,0 +1,87 @@
+{
+ "task_id": "task_00408",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "full_hires",
+ "prompt_version": "v1",
+ "started_at": "2026-11-21T17:55:53",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object C88 and object X93, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "images": [
+   "s0014_v2__x1.400.png"
+  ],
+  "image_sha256": [
+   "72418345cf2568d3e9aba4118443caed875546c0d8a9e6a505a32ac10de19628"
+  ],
+  "processor_call": {},
+  "transform": {
+   "condition": "full_hires",
+   "source_image": "images/s0014_v2.png",
+   "source_sha256": "dd2ff5b79a252f2293445f2237167a2cecb47e8ba5a8107f0568c28e67de26d8",
+   "method": "upscale",
+   "resample": "bicubic",
+   "factor": 1.4,
+   "size": [
+    1344,
+    1008
+   ],
+   "sha256": "72418345cf2568d3e9aba4118443caed875546c0d8a9e6a505a32ac10de19628",
+   "note": "interpolation adds encoder pixels, not scene detail"
+  },
+  "params": {
+   "dtype": "bfloat16",
+   "max_new_tokens": 512,
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "quantization": {
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ],
+    "load_in_4bit": true
+   },
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.7, \"abstain\": true, \"reasoning_summary\": \"The image does not show the exact positions of objects C88 and X93 relative to each other, making it impossible to determine the minimum clearance.\"}",
+ "finish_reason": "stop",
+ "latency_s": 27.746,
+ "usage": {
+  "input_tokens": 2094,
+  "output_tokens": 59
+ },
+ "provider_meta": {
+  "generation_seconds": 27.661,
+  "peak_vram_mb": 12481,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    1344,
+    1008
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    72,
+    96
+   ]
+  ],
+  "pixel_values_shape": [
+   6912,
+   1176
+  ],
+  "prompt_sha256": "bd7368ba8fa09b8b",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

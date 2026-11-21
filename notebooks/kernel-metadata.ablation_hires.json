@@ -1,0 +1,17 @@
+{
+  "id": "abhishekrajdhardubey/visiprobe-image-ablation-hires",
+  "title": "VisiProbe image ablation hires",
+  "code_file": "visiprobe_ablation_hires_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "abhishekrajdhardubey/visiprobe-src"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "abhishekrajdhardubey/visiprobe-full-build"
+  ]
+}

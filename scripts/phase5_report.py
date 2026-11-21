@@ -12,6 +12,7 @@ none is typed in here. Run the other scripts first:
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -40,6 +41,8 @@ def build():
     selftest = load(A.DATASET / "validator_selftest.json")
     abl, human = load(P5 / "ablation/results/ablation_results.json"), load(P5 / "human_review/human_review_scores.json")
     subset_abl = load(P5 / "ablation/dev_ablation_subset.json")
+    # the follow-up run; the two environment variables exist only so the report code can be exercised on stand-in data outside the repository
+    hires = load(os.environ.get("VISIPROBE_PHASE5_HIRES_RESULTS") or P5 / "ablation/results_hires/ablation_results.json") if abl else None
     protos = {p.name: json.loads(p.read_text()) for p in sorted((ROOT / "protocol").glob("eval_protocol_v*.json"))}
     M = list(au["models"])
     L = []
@@ -90,18 +93,32 @@ def build():
         f"{sq['difference']:+.2f} [{sq['ci95'][0]:+.2f}, {sq['ci95'][1]:+.2f}]. The rule predates the held-out run and agrees with the model's own stated reason in every case, so the frozen score stands.")
     add("4. **Two factual errors in earlier write-ups** (three Qwen replies of a bare `null` were on unobservable tasks, not answerable ones; one false-confident count was 184, not 183).\n")
     if abl:
-        add("**What the development-set ablation added (exploratory; 90 development tasks, two open-weight configurations, one run each).**\n")
-        for line in ablation_headlines(abl):
+        configs = len(set(abl["models"]) | set(hires["models"] if hires else []))
+        add(f"**What the development-set ablation added (exploratory; 90 development tasks, {NUMBER_WORD.get(configs, configs)} open-weight configurations, "
+            + ("two Kaggle sessions, each condition asked once per session" if hires else "one run each") + ").**\n")
+        for line in ablation_headlines(abl, hires) + (followup_headlines(hires) if hires else []):
             add(f"- {line}")
         add("")
     add("**What is not established.**\n")
     add("- Whether people can read the geometric answers from the pictures. The references are correct as geometry; a blinded human review kit is built and **has not been run**.")
     if abl:
         not_eval = sorted({c for m in abl["models"].values() for c in m["conditions_run"] if not m["by_condition"][c]["evaluated"]})
-        if not_eval:
+        hires_done = bool(hires) and any(m["by_condition"].get("full_hires", {}).get("evaluated") for m in hires["models"].values())
+        if not_eval and not hires_done:
             add(f"- Whether more encoder pixels for the full image change anything. That condition ({', '.join('`' + c + '`' for c in not_eval)}) ran out of GPU memory on every request for both "
                 "models and has no result.")
-        add("- Whether the option-order effect holds on the held-out tasks, for the 4-bit Gemma configuration, or for the reference model. The control was run on development tasks with two configurations only.")
+        if hires_done:
+            gv = ((hires["models"].get("gemma-3-4b-it") or {}).get("by_condition", {}).get("full_hires", {}).get("recognition", {}).get("versus_full")) or {}
+            geo = [m["by_condition"]["full_hires"]["geometric"]["versus_full"] for m in hires["models"].values() if m["by_condition"].get("full_hires", {}).get("evaluated")]
+            flat = all(v["ci95"][0] <= 0 <= v["ci95"][1] for v in geo)
+            add("- Whether more encoder pixels help. "
+                + (f"For the 4-bit Gemma configuration with pan-and-scan, recognition was higher on 30 development tasks by an interval that excludes zero while the exact test gives p = "
+                   f"{gv['mcnemar_exact_p']:.3f}; it has not been repeated. " if gv and gv["ci95"][0] > 0 and gv["mcnemar_exact_p"] >= 0.05 else "")
+                + ("Geometric answers showed no detectable change in either configuration tested, with 40 tasks per cell, which can show only large effects. " if flat else "")
+                + "The bfloat16 Gemma configuration and the reference model were not tested, and v3 images hold no more detail than 960 x 720 pixels.")
+        four_bit_control = bool(hires) and bool((hires["models"].get("gemma-3-4b-it") or {}).get("option_order_control"))
+        add("- Whether the option-order effect holds on the held-out tasks" + ("" if four_bit_control else ", for the 4-bit Gemma configuration,") + " or for the reference model. "
+            "The control was run on development tasks with open-weight configurations only.")
         add("- Why a model's reply follows option position for one question type and the word for another.")
     else:
         add("- Whether image resolution or cropping changes any of this. The ablation is designed, coded and tested and **has not been run**.")
@@ -313,11 +330,47 @@ def build():
                 add(f"- {x}")
             add("")
         add("**Reading.**\n")
-        for line in ablation_reading(abl):
+        for line in ablation_reading(abl, hires):
             add(f"- {line}")
         add("\n**Limits.** 90 development tasks, 12 to 40 per cell, one run, comparisons not adjusted for their number. The crop is cut at a position taken from the annotation, so it "
             "removes the need to find the objects and is not a benchmark condition; `full_plus_crop` also adds a sentence to the prompt. v3 images hold 960 x 720 pixels of detail. Nothing here "
             "may be used to change preprocessing for the held-out set under an existing protocol.\n")
+        if hires:
+            add("### Follow-up run: higher resolution in configurations that fit\n")
+            add("The first run could not evaluate the higher-resolution condition, so it was run again where it should fit a 16 GB T4, on the same 90 development tasks and with a design written "
+                "down beforehand (`experiments/phase5_validation/ablation/DESIGN.md`, section \"Follow-up run\"). Each model has its own full-image baseline in the same session. The 4-bit Gemma "
+                "configuration is the one of protocol v4; its results are not pooled with the bfloat16 configuration's. Full tables: "
+                "`experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md`.\n")
+            rec = load(Path(os.environ["VISIPROBE_PHASE5_HIRES_RESULTS"]).parent / "kaggle_run_record.json" if os.environ.get("VISIPROBE_PHASE5_HIRES_RESULTS")
+                       else P5 / "ablation/results_hires/kaggle_run_record.json")
+            ck = (rec or {}).get("checks_after_download")
+            if ck:
+                add(f"**Status: run** on one Kaggle Tesla T4 in {rec['hours']} hours ({'library versions as in the first run: ' if _same_setup() else ''}torch {rec['versions']['torch']}, "
+                    f"transformers {rec['versions']['transformers']}). "
+                    f"{ck['requests_answered']} of {ck['requests_expected']} requests were answered and {ck['requests_failed']} failed. An independent re-scoring of all "
+                    f"{ck['replies_rescored_independently']} replies " + ("agrees with the stored scores" if ck["scorer_disagreements"] == 0 else f"differs from the stored scores on {ck['scorer_disagreements']}")
+                    + f". All {ck['subset_tasks_in_dev_split']} tasks are development tasks; {ck['subset_tasks_also_in_the_held_out_300']} are in the held-out subset.\n")
+            add("| System | Condition | Requests answered | Recognition | Geometric | Correct abstention | Peak GPU memory (MB) |\n|---|---|---|---|---|---|---:|")
+            for run, mm in hires["models"].items():
+                for c in mm["conditions_run"]:
+                    e = mm["by_condition"][c]
+                    if not e["evaluated"]:
+                        why = "; ".join(f"{k['count']} x {kind}" for kind, k in mm["failures"][c].items())
+                        add(f"| {run} | `{c}` | 0 of {e['requests']} | not evaluated | not evaluated | not evaluated | {why} |")
+                        continue
+                    f = lambda s_: "n/a" if not e[s_]["n"] else f"{100 * e[s_]['accuracy']:.0f}% ({e[s_]['k']}/{e[s_]['n']})"  # noqa: E731
+                    add(f"| {run} | `{c}`" + (f" ({e['errors']} failed, counted as wrong)" if e["errors"] else "") + f" | {e['answered']} of {e['requests']} | {f('recognition')} | {f('geometric')} | "
+                        f"{f('abstention')} | {e['peak_vram_mb'] or 'n/a'} |")
+            add("\n**What the tables show:**\n")
+            for run, sentences in hires["findings"].items():
+                add(f"*{run}*\n")
+                for x in sentences:
+                    add(f"- {x}")
+                add("")
+            add("**Reading.**\n")
+            for line in followup_reading(hires, abl):
+                add(f"- {line}")
+            add("\nThe same limits apply: development tasks, one run, small cells, comparisons not adjusted. Upsampling adds encoder pixels, not detail.\n")
     else:
         add("**Status: designed, implemented, tested with a stand-in backend; not run. There are no ablation results.**\n")
         add("What was recorded at inference in the frozen runs, and motivates the ablation:\n")
@@ -383,7 +436,8 @@ def build():
     add(f"| Prompt | version `{protos['eval_protocol_v1.json']['prompt']['version']}`, fingerprint `{protos['eval_protocol_v1.json']['prompt']['fingerprint']}` |")
     add("| Raw replies | `results_real/raw_responses/` (reference model), `experiments/phase4_open_weight/results/raw_responses/` (open-weight runs); every request and reply is stored |")
     if abl:
-        add(f"| Ablation (development tasks) | subset `{abl['subset']['name']}`, ids SHA-256 `{abl['subset']['task_ids_sha256'][:16]}…`; replies, crops and the run record in `experiments/phase5_validation/ablation/results/` |")
+        add(f"| Ablation (development tasks) | subset `{abl['subset']['name']}`, ids SHA-256 `{abl['subset']['task_ids_sha256'][:16]}…`; replies, crops and the run record in `experiments/phase5_validation/ablation/results/`"
+            + (" (first run) and `experiments/phase5_validation/ablation/results_hires/` (follow-up run)" if hires else "") + " |")
     add("| Open-weight checkpoints | `Qwen/Qwen2.5-VL-7B-Instruct` at `cc594898`; `google/gemma-3-4b-it` at `093f9f38`; one Kaggle Tesla T4; greedy decoding, 512 new tokens |")
     add(f"| Audit randomness | fixed seeds; {au['bootstrap_resamples']:,} bootstrap draws and {au['permutations']:,} permutations |")
     add("\nReproduce the audit from the stored replies (no model, no GPU, no network; about two minutes):\n")
@@ -401,6 +455,7 @@ def build():
                     ("Raw-response verification", "experiments/phase5_validation/raw_response_verification/RAW_RESPONSE_VERIFICATION.md"),
                     ("Image-resolution and crop ablation: results" if abl else "Image-resolution ablation: design and code (not run)",
                      "experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md" if abl else "experiments/phase5_validation/ablation/DESIGN.md"),
+                    *([("Image-resolution ablation, follow-up run: results", "experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md")] if hires else []),
                     ("Geometric clearance validation", "experiments/phase5_validation/clearance/CLEARANCE_VALIDATION.md"),
                     ("Blinded human review kit (not run)", "experiments/phase5_validation/human_review/README.md"),
                     ("Revised statistical report", "experiments/phase5_validation/statistics/STATISTICAL_REPORT.md"),
@@ -410,7 +465,7 @@ def build():
                     ("Final research report", "docs/FINAL_REPORT.md"), ("Reproduction commands", "experiments/phase5_validation/README.md")]:
         add(f"| {name} | `{f}` |" if "/" in f and "`" not in f else f"| {name} | {f} |")
     add("")
-    out = ROOT / "docs" / "FINAL_REPORT.md"
+    out = Path(os.environ.get("VISIPROBE_PHASE5_REPORT_OUT") or ROOT / "docs" / "FINAL_REPORT.md")
     out.write_text("\n".join(L), encoding="utf-8")
     return out, len(L)
 
@@ -419,7 +474,24 @@ def _order(abl, run, tpl):
     return (abl["models"][run].get("option_order_control") or {}).get(tpl)
 
 
-def ablation_headlines(abl):
+NUMBER_WORD = {1: "one", 2: "two", 3: "three", 4: "four"}
+
+
+def _same_setup():
+    """True if the run records of the two Kaggle sessions name the same GPU and the same library versions (the package's own version aside)."""
+    a, b = load(P5 / "ablation/results/kaggle_run_record.json"), load(P5 / "ablation/results_hires/kaggle_run_record.json")
+    if not a or not b or os.environ.get("VISIPROBE_PHASE5_HIRES_RESULTS"):
+        return False
+    strip = lambda v: {k: x for k, x in v.items() if k != "visiprobe"}  # noqa: E731
+    return strip(a["versions"]) == strip(b["versions"]) and a["gpu"] == b["gpu"]
+
+
+def _hires_evaluated(hires):
+    """Runs of the follow-up whose higher-resolution condition was evaluated."""
+    return [run for run, m in (hires or {}).get("models", {}).items() if m["by_condition"].get("full_hires", {}).get("evaluated")]
+
+
+def ablation_headlines(abl, hires=None):
     """Short statements for the summary, each gated on the numbers."""
     out = []
     for run, m in abl["models"].items():
@@ -439,11 +511,122 @@ def ablation_headlines(abl):
                 break
     failed = sorted({(run, c) for run, m in abl["models"].items() for c in m["conditions_run"] if not m["by_condition"][c]["evaluated"]})
     if failed:
-        out.append("**Not evaluated:** " + "; ".join(f"`{c}` for {run}" for run, c in failed) + " (every request ran out of GPU memory on the 16 GB T4).")
+        later = _hires_evaluated(hires)
+        still = sorted({run for run, c in failed if c == "full_hires" and run not in later})
+        out.append(("**Not evaluated in the first run:** " if later else "**Not evaluated:** ") + "; ".join(f"`{c}` for {run}" for run, c in failed)
+                   + " (every request ran out of GPU memory on the 16 GB T4)."
+                   + ((" The follow-up run evaluated the condition for " + " and ".join(later) + " in setups that fit"
+                       + (f"; {' and '.join(still)} still has no higher-resolution result." if still else ".")) if later else ""))
     return out
 
 
-def ablation_reading(abl):
+def _versus(entry, base, stratum):
+    """One clause for a condition against `full`: the counts, and a direction only if the paired interval excludes zero."""
+    e, b = entry[stratum], base[stratum]
+    v = e.get("versus_full")
+    if not v:
+        return f"{stratum} {e['k']} of {e['n']}"
+    lo, hi = v["ci95"]
+    word = "higher" if lo > 0 else "lower" if hi < 0 else "no detectable change"
+    both = "" if word == "no detectable change" else f"; exact McNemar p = {v['mcnemar_exact_p']:.3f} on {v['only_condition']} tasks gained and {v['only_full']} lost"
+    return f"{stratum} {e['k']} against {b['k']} of {b['n']} ({100 * v['difference']:+.1f} points [{100 * lo:+.1f}, {100 * hi:+.1f}]: {word}{both})"
+
+
+def _position_sentence(o):
+    n, pos, word = o["answered_yes_or_no_in_both_orders"], o["same_position_in_both_orders"], o["same_word_in_both_orders"]
+    reps = o["replies_yes_first_then_no_first"]
+    where = "first-listed" if reps.get("yes -> no") and not reps.get("no -> yes") else "second-listed" if reps.get("no -> yes") and not reps.get("yes -> no") else None
+    return n, pos, word, where
+
+
+def followup_headlines(h):
+    out = []
+    g = h["models"].get("gemma-3-4b-it")
+    o = (g or {}).get("option_order_control", {}).get("robot_passage") if g else None
+    if o and o["answered_yes_or_no_in_both_orders"]:
+        n, pos, word, where = _position_sentence(o)
+        out.append(f"**gemma-3-4b-it (4-bit, the configuration behind the held-out observation), option order:** of {n} robot-passage tasks answered in both orders, the reply kept its position in "
+                   f"{pos}" + (f" (the {where} option)" if where and pos else "") + f" and its word in {word}.")
+    for run, m in h["models"].items():
+        hi, full = m["by_condition"].get("full_hires"), m["by_condition"].get("full")
+        if not hi or not full or not full["evaluated"]:
+            continue
+        if not hi["evaluated"]:
+            out.append(f"**{run}, higher resolution (follow-up run): not evaluated** ({'; '.join(str(k['count']) + ' x ' + kind for kind, k in m['failures']['full_hires'].items())}).")
+        else:
+            out.append(f"**{run}, higher resolution (follow-up run):** " + "; ".join(_versus(hi, full, s_) for s_ in ("recognition", "geometric", "abstention")) + ".")
+    return out
+
+
+def followup_reading(h, abl=None):
+    """Interpretation of the follow-up run, each sentence gated on what the numbers are."""
+    out = []
+    g, q = h["models"].get("gemma-3-4b-it"), h["models"].get("qwen2.5-vl-7b-instruct")
+    if g and g["by_condition"].get("full", {}).get("evaluated"):
+        bc = g["by_condition"]
+        hi = bc.get("full_hires")
+        if hi and hi["evaluated"]:
+            t = g.get("full_hires_input_tokens") or {}
+            grew = f" (input of {t['full_hires_answered']:,} tokens against {t['full']:,})" if t.get("full_hires_answered") and t.get("full") else ""
+            failed = f" {hi['errors']} of its {hi['requests']} requests failed and are counted as wrong." if hi["errors"] else ""
+            out.append(f"**Pan-and-scan under the 4-bit Gemma configuration{grew}:** " + "; ".join(_versus(hi, bc["full"], s_) for s_ in ("recognition", "geometric", "abstention")) + "." + failed
+                       + " This is the checkpoint's own way of using more pixels and needs no annotation. The oracle crop of the first run was tested on a different configuration; the two are not pooled.")
+            v = hi["recognition"].get("versus_full") or {}
+            if v and (v["ci95"][0] > 0 or v["ci95"][1] < 0):
+                weak = v["mcnemar_exact_p"] >= 0.05
+                first = ((abl or {}).get("models", {}).get("gemma-3-4b-it-unquantized") or {}).get("by_condition", {}).get("crop", {})
+                fv = first.get("recognition", {}).get("versus_full") if first.get("evaluated") else None
+                same_way = bool(fv) and fv["ci95"][0] > 0 and v["ci95"][0] > 0
+                out.append("**How far the recognition difference can be taken.** "
+                           + (f"The interval of the paired difference excludes zero, but the exact test on the {v['only_condition'] + v['only_full']} tasks that changed does not reach 0.05 "
+                              f"(p = {v['mcnemar_exact_p']:.3f}), and the comparisons in this section are not adjusted for their number. It is a difference worth testing again, not an established one. "
+                              if weak else "The interval of the paired difference excludes zero and the exact test agrees; the comparisons in this section are not adjusted for their number. ")
+                           + ("It points the same way as the first run's crop result for the bfloat16 configuration (more pixels on the object, more recognition answers correct), in a different "
+                              "configuration and without the oracle position. " if same_way else "")
+                           + "For comparability: the frozen protocols v4 and v5 used the checkpoint's default preprocessing, in which pan-and-scan is off and the encoder receives one 896 x 896 view. "
+                           "If the difference is real, Gemma's recognition score depends on that setting. No held-out number changes; a later protocol would have to fix the setting before any held-out "
+                           "request, and a result with pan-and-scan on would not be comparable number for number with v4 or v5.")
+        elif hi:
+            out.append("**Pan-and-scan under the 4-bit Gemma configuration was not evaluated either:** " + "; ".join(f"{k['count']} x {kind}" for kind, k in g["failures"]["full_hires"].items())
+                       + ". The higher-resolution condition still has no result for Gemma.")
+        o = g.get("option_order_control", {}).get("robot_passage")
+        if o and o["answered_yes_or_no_in_both_orders"]:
+            n, pos, word, where = _position_sentence(o)
+            if pos == n:
+                out.append(f"**The 4-bit configuration shows the same position habit.** This is the configuration that answered \"yes\" to all 32 held-out robot-passage questions. With the options in "
+                           f"the other order its reply kept its position in all {n} development tasks answered in both orders" + (f" (the {where} option)" if where else "") + ". "
+                           "The habit found for the bfloat16 configuration is therefore not peculiar to that configuration.")
+            elif word == n:
+                out.append(f"**The 4-bit configuration does not show the position habit.** With the options in the other order it kept its word in all {n} robot-passage tasks answered in both orders. "
+                           "What was found for the bfloat16 configuration cannot be carried over to the configuration behind the held-out observation: for that one the reply follows the word.")
+            else:
+                out.append(f"**The 4-bit configuration is mixed.** Of {n} robot-passage tasks answered in both orders its reply kept its position in {pos} and its word in {word}.")
+    if q and q["by_condition"].get("full", {}).get("evaluated"):
+        bc = q["by_condition"]
+        hi, fc = bc.get("full_hires"), q.get("hires_factor_choice") or {}
+        factor = f" at {fc['used']}x" if fc.get("used") else ""
+        if hi and hi["evaluated"]:
+            failed = f" {hi['errors']} of its {hi['requests']} requests failed and are counted as wrong." if hi["errors"] else ""
+            out.append(f"**Upsampling{factor} for Qwen** (the largest listed factor that fitted in memory): " + "; ".join(_versus(hi, bc["full"], s_) for s_ in ("recognition", "geometric", "abstention"))
+                       + "." + failed + " Interpolation adds encoder pixels, not detail in the picture.")
+        elif hi:
+            out.append(f"**Upsampling for Qwen was not evaluated:** no listed factor ({fc.get('factors_listed')}) completed. " + "; ".join(f"{k['count']} x {kind}" for kind, k in q["failures"]["full_hires"].items()) + ".")
+        rs = q.get("same_configuration_in_two_sessions")
+        if rs and rs["tasks_answered_in_both"]:
+            n = rs["tasks_answered_in_both"]
+            if rs["same_reply_text"] == n:
+                out.append(f"**Two sessions of one configuration agree exactly.** Qwen's full-image condition, asked in both runs, returned identical reply text on all {n} tasks. "
+                           + ("Both sessions used greedy decoding, a Tesla T4 and the same library versions. " if _same_setup() else "Both sessions used greedy decoding. ")
+                           + "For this configuration on this setup, a condition's replies do not vary from one session to the next, so the differences between conditions reported for it "
+                           "are not session-to-session variation. Other setups were not tested.")
+            else:
+                out.append(f"**Two sessions of one configuration do not agree exactly.** Qwen's full-image condition, asked in both runs, returned identical reply text on {rs['same_reply_text']} of {n} tasks "
+                           f"and the same scored answer on {rs['same_scored_answer']}. A difference of {n - rs['same_scored_answer']} task(s) in {n} can therefore come from the session alone, and "
+                           "small differences between runs in this report should be read with that in mind.")
+    return out
+
+
+def ablation_reading(abl, hires=None):
     """Interpretation, each sentence gated on what the numbers are."""
     out = []
     g, q = abl["models"].get("gemma-3-4b-it-unquantized"), abl["models"].get("qwen2.5-vl-7b-instruct")
@@ -490,8 +673,12 @@ def ablation_reading(abl):
         t = (g or {}).get("full_hires_input_tokens") or {}
         mem = (f" For Gemma, one 896 x 896 view peaks at {g_one:,} MB and two at {g_two:,} MB; pan-and-scan roughly doubled the input (about {t.get('full_hires_attempted_in_failed_requests'):,} tokens "
                f"against {t.get('full'):,}), which is more views than fit beside the unquantized weights." if g_one and g_two and t.get("full_hires_attempted_in_failed_requests") else "")
-        out.append("**The higher-resolution condition has no result.** The larger inputs were built and generation ran out of memory on every request, for both models." + mem
-                   + " The condition is not supported by these configurations on a 16 GB T4. A configuration that would fit (for example the 4-bit Gemma configuration with its own full-image baseline) has not been run.")
+        later = _hires_evaluated(hires)
+        out.append(("**The higher-resolution condition has no result in this run.** " if later else "**The higher-resolution condition has no result.** ")
+                   + "The larger inputs were built and generation ran out of memory on every request, for both models." + mem
+                   + " The condition is not supported by these configurations on a 16 GB T4. "
+                   + ("It was run afterwards in setups that fit (follow-up run, below)." if later
+                      else "A configuration that would fit (for example the 4-bit Gemma configuration with its own full-image baseline) has not been run."))
     out.append("**Consequence for the benchmark.** A yes/no question whose options always appear in one order cannot distinguish a judgement from a position habit. Randomising option order "
                "and balancing references (proposed version 4, changes A1 and C1) are necessary, not cosmetic.")
     return out
