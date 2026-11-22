@@ -55,6 +55,8 @@ an empty home directory and the demo folder made read-only:
   not shown (the page says so) while its results, reports and protocols are present;
 * the test suite: 180 passed, 20 skipped (they need v3), 0 failed;
 * the demo files are byte-identical after all renders and the whole test suite; re-running a demo job is refused;
+* the same clone with v3 downloaded from the public Kaggle dataset (and the working tree's current files): **204 passed,
+  0 skipped**; 85 page renders (two git-ignored results folders are absent from a clone), 0 exceptions;
 * Claude is reported unavailable without a key and the open-weight models unavailable without CUDA, with the reason;
 * no tracked file contains a key-like string; one tracked log line contains a local path
   (`docs/logs/19_phase6_audit.txt`, text only, read by nothing).
@@ -87,9 +89,10 @@ an empty home directory and the demo folder made read-only:
 ## 7. Requires manual action
 
 1. **Commit** the fixes and the newly visible `experiments/phase6_order_and_review/permutation/manifest/`.
-2. **Make the v3 dataset available to judges**: it is only in the output of the private `visiprobe-full-build`
-   Kaggle notebook. Publish it (a public Kaggle dataset or a release asset) and put the link in the README; or accept
-   that a clone shows v3's results without its images.
+2. ~~Make the v3 dataset available to judges~~ **done**: published as the public Kaggle dataset
+   [`abhishekrajdhardubey/visiprobe-v3`](https://www.kaggle.com/datasets/abhishekrajdhardubey/visiprobe-v3) (CC BY-NC 4.0). The page answers without signing in
+   (HTTP 200); a download compared against the local build: all 3,439 files byte-identical to `dataset_v3/`, `tasks.jsonl` `e047b38b…`. The README
+   gives the download command.
 3. **Run the Phase 6 permutation experiment** from the Kaggle editor if its results are wanted (approved; not started).
 4. **Human review v2** needs two people (not run).
 5. Present from the machine that has `dataset_v3/`, an Anthropic key in `.env` for the live step, and network access;

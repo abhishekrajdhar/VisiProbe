@@ -44,7 +44,14 @@ security and reliability: [`docs/SECURITY_AND_RELIABILITY.md`](docs/SECURITY_AND
 workspace, the sample dataset, and the stored results of every real model run (`results_real/`, `experiments/`). The
 frozen v3 dataset itself (472 MB: 745 images, 4,065 tasks) is not in the repository. Without it the Home tiles and v3
 task images are not shown and the 20 tests that need it skip; its results, reports and protocols are all present. It is
-the `visiprobe_dataset.zip` output of the `visiprobe-full-build` Kaggle notebook: unzip it into `dataset_v3/`.
+published as the public Kaggle dataset [`abhishekrajdhardubey/visiprobe-v3`](https://www.kaggle.com/datasets/abhishekrajdhardubey/visiprobe-v3) (CC BY-NC 4.0, byte-identical to the
+build the frozen protocols pin). Download it into `dataset_v3/` from that page, or:
+
+```bash
+kaggle datasets download abhishekrajdhardubey/visiprobe-v3 -p dataset_v3 --unzip
+```
+
+Then `shasum -a 256 dataset_v3/questions/tasks.jsonl` should print `e047b38b…e51d`.
 
 ## How VisiProbe meets the judging criteria
 
@@ -68,7 +75,7 @@ the `visiprobe_dataset.zip` output of the `visiprobe-full-build` Kaggle notebook
 | Open-weight models (Qwen2.5-VL-7B, Gemma 3 4B 4-bit and bfloat16) | **blocked on this machine** (no CUDA GPU); run on Kaggle with the notebooks; offered in the product only where a GPU is present | availability check |
 | Dashboard: home, factory, validation, evaluation, results, reliability, task explorer with model replies, export | fully implemented | all 15 pages render without error headless on v3, the sample and the demo dataset, and with every results folder (93 renders, `docs/logs/23_dashboard_pages.txt`); main flows checked in a browser |
 | Dataset and evaluation export with checksums | fully implemented | export test |
-| Runs from a fresh clone | fully implemented | clean clone, new virtual environment, no keys, no `dataset_v3/`: 180 tests pass and 20 skip (they need v3); every page renders; the demo files are unchanged afterwards |
+| Runs from a fresh clone | fully implemented | clean clone, new virtual environment, no keys: without `dataset_v3/`, 180 tests pass and 20 skip (they need v3), every page renders and the demo files are unchanged afterwards; with v3 downloaded from the public Kaggle dataset, all 204 tests pass and 85 page renders raise no exception |
 | Precomputed demonstration | fully implemented: a generated dataset, an evaluation with simulated models, and one live Claude Opus 5.5 evaluation, each labelled | `scripts/build_demo.py` (refuses to delete the paid Claude job) |
 | Phase 6 option-permutation experiment | prepared on Kaggle; **not run** | Answer Order & Integrity page |
 | Blinded human review | package built; **not run** (needs two people) | Independent Audit page |
@@ -383,8 +390,9 @@ refuses to send held-out test tasks to a real provider unless a frozen protocol 
 (`docs/logs/10_evaluation_gates.txt` shows a refusal).
 
 Credentials come from environment variables, a git-ignored `.env` file (`cp .env.example .env`) or, on Kaggle,
-Secrets. They are never written to results or logs. The verified v3 dataset is expected in `dataset_v3/` (unzip
-`visiprobe_dataset.zip` from the `visiprobe-full-build` kernel output); subsets and protocols refuse any other build.
+Secrets. They are never written to results or logs. The verified v3 dataset is expected in `dataset_v3/` (download the public
+[Kaggle dataset](https://www.kaggle.com/datasets/abhishekrajdhardubey/visiprobe-v3), or unzip `visiprobe_dataset.zip` from the `visiprobe-full-build` notebook output); subsets and
+protocols refuse any other build.
 
 ```bash
 # 1. One small real request per model: credentials, model id, image transmission, parsing, cache, failure log
