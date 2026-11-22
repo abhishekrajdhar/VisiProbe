@@ -1,0 +1,38 @@
+{
+ "task_id": "probe_0001",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "973a207d4c4d38f6a425",
+ "provider": "anthropic",
+ "started_at": "2026-11-22T12:07:48",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which tag is on the red rectangle?\nOptions:\n1) E23\n2) T65\n3) K40\n4) B17",
+  "image_path": "images/probe.png",
+  "image_sha256": "ddf27d849bd6fbdce87ef0f5211d97fbea016680ec9ea03822e7ed1c22361948",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-22T12:07:50",
+ "status": "ok",
+ "response_text": "{\"answer\": \"T65\", \"confidence\": 0.97, \"abstain\": false, \"reasoning_summary\": \"The tag reading T65 sits directly on the red rectangle on the right.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 844,
+  "output_tokens": 62
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChHWHC1yY88HQX4JaReFk",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.443,
+ "attempts": 1,
+ "error": null
+}

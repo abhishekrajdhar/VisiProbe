@@ -1,0 +1,31 @@
+{
+ "task_id": "probe_0001",
+ "run_id": "claude-opus-5-5__invalid_model_probe",
+ "cache_key": "b26fcff16357bc9f2206",
+ "provider": "anthropic",
+ "started_at": "2026-11-22T12:07:50",
+ "model": "visiprobe-nonexistent-model-000",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which tag is on the red rectangle?\nOptions:\n1) E23\n2) T65\n3) K40\n4) B17",
+  "image_path": "images/probe.png",
+  "image_sha256": "ddf27d849bd6fbdce87ef0f5211d97fbea016680ec9ea03822e7ed1c22361948",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-22T12:07:51",
+ "status": "error",
+ "response_text": null,
+ "model_version": null,
+ "usage": {},
+ "finish_reason": null,
+ "provider_meta": {},
+ "latency_s": 0.384,
+ "attempts": 1,
+ "error": "HTTP 404: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: visiprobe-nonexistent-model-000'}, 'request_id': 'req_011ChHWHNVm6UGEm5kkQBfPP'}"
+}

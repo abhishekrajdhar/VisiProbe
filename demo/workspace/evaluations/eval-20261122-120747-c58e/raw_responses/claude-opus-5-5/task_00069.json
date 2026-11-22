@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00069",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "d8be945fbf7b51478868",
+ "provider": "anthropic",
+ "started_at": "2026-11-22T12:08:11",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How many objects are stacked on top of object B82? Count every object that rests on it directly or on something that rests on it.\nOptions:\n1) 0\n2) 1\n3) 2 or more",
+  "image_path": "images/s0002_v0.png",
+  "image_sha256": "970a4b9ca8ae46082c4ddbd800975812df521b0a1ae7243e9f6dd3b60d1bc147",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-22T12:08:15",
+ "status": "ok",
+ "response_text": "{\"answer\": \"0\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"B82 is a single cardboard box on the floor with nothing resting on its visible top surface.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1360,
+  "output_tokens": 67
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChHWK4GDKaVSeQ9KT9VyF",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.057,
+ "attempts": 1,
+ "error": null
+}

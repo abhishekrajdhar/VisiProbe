@@ -166,6 +166,7 @@ def test_evaluation_job_same_tasks_and_protocol_for_every_model_and_resumable(bu
     j = store.wait(job["id"], 600)
     assert j["status"] == "completed", j["error"]
     r = j["result"]
+    assert r["sample"]["size"] == 12                                            # exactly what was requested (and costed)
     assert {x["task_ids_sha256"] for x in r["runs"].values()} == {r["sample"]["task_ids_sha256"][:16]} and len(r["runs"]) == 4
     assert all(x["simulated"] for x in r["runs"].values()) and r["all_simulated"]
     assert store.path(j, "protocol").exists() and json.loads(store.path(j, "protocol").read_text())["subset"]["task_ids_sha256"] == r["sample"]["task_ids_sha256"]

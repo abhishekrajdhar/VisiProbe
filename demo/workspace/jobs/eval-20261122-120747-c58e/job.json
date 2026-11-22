@@ -1,0 +1,177 @@
+{
+ "id": "eval-20261122-120747-c58e",
+ "kind": "evaluation",
+ "title": "Claude Opus 5.5: live API run, 20 test tasks (real model)",
+ "created_at": "2026-11-22T12:07:47",
+ "status": "completed",
+ "config": {
+  "dataset": "gen-20261122-113607-0386",
+  "dataset_label": "demo-warehouse (precomputed demo, gen-20261122-113607-0386)",
+  "split": "test",
+  "size": 20,
+  "seed": 7,
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "image_withheld": true,
+  "reuse_sample_of": null,
+  "real_models": [
+   "claude-opus-5-5"
+  ],
+  "estimated_cost_usd": 0.32
+ },
+ "paths": {
+  "results": "evaluations/eval-20261122-120747-c58e",
+  "subset": "evaluations/eval-20261122-120747-c58e/subset.json",
+  "protocol": "evaluations/eval-20261122-120747-c58e/protocol.json",
+  "eval_config": "evaluations/eval-20261122-120747-c58e/eval.yaml"
+ },
+ "progress": {
+  "stage": "evaluate",
+  "done": 41,
+  "total": 42,
+  "message": "finished"
+ },
+ "sessions": [
+  {
+   "started_at": "2026-11-22T12:07:47",
+   "ended_at": "2026-11-22T12:09:00",
+   "exit": 0,
+   "pid": 9442,
+   "seconds": 73.5
+  }
+ ],
+ "result": {
+  "results_root": "evaluations/eval-20261122-120747-c58e",
+  "dataset_root": "demo/workspace/datasets/gen-20261122-113607-0386",
+  "sample": {
+   "name": "eval-20261122-120747-c58e_test_20",
+   "size": 21,
+   "split": "test",
+   "requested": 20,
+   "method": "stratified design of the frozen protocols (subsets.build_subset)",
+   "task_ids_sha256": "785cf590e68aa1da40e263eea07317820bc615238e0bbb9cabe0c7f5461946b2"
+  },
+  "protocol_sha256": "d7b26f032f40cb479397d5ab107a3b28e6af68db1e25bdbe60f36b73f9296dbd",
+  "leaderboard": [
+   {
+    "run_id": "claude-opus-5-5",
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "kind": "real",
+    "status": "completed",
+    "failures": {},
+    "n_tasks": 21,
+    "strict_overall": 0.9524,
+    "overall_weighted": 0.9907,
+    "reasoning_chance_corrected": 1.0,
+    "recognition_chance_corrected": 1.0,
+    "coverage": 1.0,
+    "simulated": false,
+    "blind": false,
+    "n_scored": 21,
+    "n_no_response": 0,
+    "overall": 0.9524,
+    "overall_ci95": [
+     0.7733,
+     0.9915
+    ],
+    "answer_accuracy": 1.0,
+    "reasoning_accuracy": 1.0,
+    "recognition_control": 1.0,
+    "recognition_minus_reasoning": 0.0,
+    "spatial_reasoning": 1.0,
+    "occlusion_reasoning": 1.0,
+    "physical_reasoning": 1.0,
+    "geometric_reasoning": 1.0,
+    "abstention_precision": 1.0,
+    "abstention_recall": 0.8,
+    "hallucination_rate": 0.2,
+    "false_confident_rate": 0.0,
+    "ece": 0.1212,
+    "aurc": 0.0054,
+    "task_split": "test",
+    "held_out": true,
+    "subset": "eval-20261122-120747-c58e_test_20"
+   },
+   {
+    "run_id": "claude-opus-5-5__blind",
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "kind": "real",
+    "status": "completed",
+    "failures": {},
+    "n_tasks": 21,
+    "strict_overall": 0.1905,
+    "overall_weighted": 0.2033,
+    "reasoning_chance_corrected": -0.2931,
+    "recognition_chance_corrected": 0.1111,
+    "coverage": 1.0,
+    "simulated": false,
+    "blind": true,
+    "n_scored": 21,
+    "n_no_response": 0,
+    "overall": 0.1905,
+    "overall_ci95": [
+     0.0767,
+     0.4
+    ],
+    "answer_accuracy": 0.25,
+    "reasoning_accuracy": 0.2308,
+    "recognition_control": 0.3333,
+    "recognition_minus_reasoning": 0.1025,
+    "spatial_reasoning": 0.6667,
+    "occlusion_reasoning": 0.0,
+    "physical_reasoning": 0.25,
+    "geometric_reasoning": 0.0,
+    "abstention_precision": null,
+    "abstention_recall": 0.0,
+    "hallucination_rate": 1.0,
+    "false_confident_rate": 0.0,
+    "ece": 0.251,
+    "aurc": 0.8114,
+    "task_split": "test",
+    "held_out": true,
+    "subset": "eval-20261122-120747-c58e_test_20"
+   }
+  ],
+  "runs": {
+   "claude-opus-5-5": {
+    "status": "completed",
+    "simulated": false,
+    "blind": false,
+    "counts": {
+     "cached": 0,
+     "called": 21,
+     "errors": 0
+    },
+    "n_tasks": 21,
+    "task_ids_sha256": "785cf590e68aa1da",
+    "tokens": {
+     "input": 28797,
+     "output": 4022
+    }
+   },
+   "claude-opus-5-5__blind": {
+    "status": "completed",
+    "simulated": false,
+    "blind": true,
+    "counts": {
+     "cached": 0,
+     "called": 21,
+     "errors": 0
+    },
+    "n_tasks": 21,
+    "task_ids_sha256": "785cf590e68aa1da",
+    "tokens": {
+     "input": 10401,
+     "output": 2870
+    }
+   }
+  },
+  "all_simulated": false,
+  "problems": []
+ },
+ "error": null,
+ "updated_at": "2026-11-22T12:09:00"
+}

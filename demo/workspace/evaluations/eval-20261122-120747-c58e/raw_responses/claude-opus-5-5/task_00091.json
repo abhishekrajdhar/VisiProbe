@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00091",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "617e05a73ce18b9c8041",
+ "provider": "anthropic",
+ "started_at": "2026-11-22T12:08:16",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects G38 and M11, the other between objects D68 and W82. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between G38 and M11\n2) between D68 and W82",
+  "image_path": "images/s0003_a_part.png",
+  "image_sha256": "501eee2883a5cccf30220e647b38fcb858fd462cbb61f1c3b91e0f6c18f9c0d9",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-22T12:08:22",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.9, \"abstain\": true, \"reasoning_summary\": \"No tag labelled M11 appears anywhere in the image, so the G38\u2013M11 gap cannot be measured and the two routes cannot be compared.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1384,
+  "output_tokens": 101
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChHWKW2WdLsDw6CiqGvkm",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.631,
+ "attempts": 1,
+ "error": null
+}

@@ -236,8 +236,10 @@ def run(job: Dict[str, Any], log) -> Dict[str, Any]:
             name = f"{job['id']}_{cfg['split']}_{cfg['size']}"
             sub = build_subset(tasks, cfg["split"], size=cfg["size"], seed=cfg["seed"], name=name)
             sub["design"]["method"] = "stratified design of the frozen protocols (subsets.build_subset)"
-            if sub["size"] < min(cfg["size"], sum(1 for t in tasks if t["split"] == cfg["split"])):
-                log(f"the stratified design filled {sub['size']} of {cfg['size']} (this dataset lacks some of its cells); using a proportional sample")
+            want = min(cfg["size"], sum(1 for t in tasks if t["split"] == cfg["split"]))
+            if sub["size"] != want:        # fewer: the dataset lacks some of its cells; more: its per-cell minimums round up
+                log(f"the stratified design gave {sub['size']} tasks for {want} requested; using a proportional sample of exactly {want}, "
+                    "so the requests sent (and their cost) match what was confirmed")
                 sub = proportional_sample(tasks, cfg["split"], cfg["size"], cfg["seed"], name)
             write_subset(sub, root, subset_path)
             log(f"sample: {sub['size']} tasks from the {cfg['split']} split (requested {cfg['size']}; {sub['design']['method']})")

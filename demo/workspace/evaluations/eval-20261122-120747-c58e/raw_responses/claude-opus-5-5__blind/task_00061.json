@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00061",
+ "run_id": "claude-opus-5-5__blind",
+ "cache_key": "e597025e67cfd0abcc9a",
+ "provider": "anthropic",
+ "started_at": "2026-11-22T12:08:40",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object R92?\nOptions:\n1) green\n2) purple\n3) blue\n4) yellow",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-22T12:08:46",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yellow\", \"confidence\": 0.28, \"abstain\": false, \"reasoning_summary\": \"No image was provided, so this is a guess from the question text alone; yellow is a common warehouse colour, but nothing in the text favours any option.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 462,
+  "output_tokens": 142
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChHWMLRrJ1cEvQStShJL2",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 1.873,
+ "attempts": 1,
+ "error": null
+}

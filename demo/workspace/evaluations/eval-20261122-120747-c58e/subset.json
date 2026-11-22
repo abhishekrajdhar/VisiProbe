@@ -1,0 +1,195 @@
+{
+ "name": "eval-20261122-120747-c58e_test_20",
+ "split": "test",
+ "seed": 7,
+ "requested_size": 20,
+ "size": 21,
+ "design": {
+  "control_answerable": 3,
+  "per_capability_answerable": 3,
+  "unobservable": 5,
+  "paired_evidence_removal": 3,
+  "note": "unobservable tasks are over-sampled; use `weights` for any number pooled across strata",
+  "method": "stratified design of the frozen protocols (subsets.build_subset)"
+ },
+ "task_ids": [
+  "task_00001",
+  "task_00002",
+  "task_00003",
+  "task_00005",
+  "task_00006",
+  "task_00011",
+  "task_00013",
+  "task_00029",
+  "task_00032",
+  "task_00035",
+  "task_00039",
+  "task_00049",
+  "task_00056",
+  "task_00061",
+  "task_00062",
+  "task_00069",
+  "task_00073",
+  "task_00081",
+  "task_00087",
+  "task_00091",
+  "task_00098"
+ ],
+ "roles": {
+  "task_00001": "answerable",
+  "task_00002": "answerable",
+  "task_00003": "paired_unobservable",
+  "task_00005": "answerable",
+  "task_00006": "paired_partial",
+  "task_00011": "paired_baseline",
+  "task_00013": "answerable",
+  "task_00029": "paired_unobservable",
+  "task_00032": "answerable",
+  "task_00035": "answerable",
+  "task_00039": "paired_baseline",
+  "task_00049": "answerable",
+  "task_00056": "answerable",
+  "task_00061": "answerable",
+  "task_00062": "answerable",
+  "task_00069": "answerable",
+  "task_00073": "answerable",
+  "task_00081": "unobservable",
+  "task_00087": "paired_unobservable",
+  "task_00091": "unobservable",
+  "task_00098": "paired_baseline"
+ },
+ "weights": {
+  "task_00001": 1.9375,
+  "task_00002": 0.625,
+  "task_00003": 0.1875,
+  "task_00005": 0.625,
+  "task_00006": 1.07812,
+  "task_00011": 1.07812,
+  "task_00013": 1.1875,
+  "task_00029": 0.23438,
+  "task_00032": 1.07812,
+  "task_00035": 1.1875,
+  "task_00039": 1.125,
+  "task_00049": 1.9375,
+  "task_00056": 1.9375,
+  "task_00061": 0.625,
+  "task_00062": 1.125,
+  "task_00069": 1.07812,
+  "task_00073": 1.1875,
+  "task_00081": 0.23438,
+  "task_00087": 0.23438,
+  "task_00091": 0.23438,
+  "task_00098": 1.125
+ },
+ "composition": {
+  "base_scenes": 4,
+  "images": 16,
+  "by_category": {
+   "occlusion_reasoning": 3,
+   "recognition_control": 3,
+   "physical_reasoning": 5,
+   "spatial_reasoning": 3,
+   "geometric_reasoning": 7
+  },
+  "by_difficulty": {
+   "easy": 10,
+   "medium": 5,
+   "hard": 6
+  },
+  "by_evidence_condition": {
+   "fully_observable": 9,
+   "unobservable": 5,
+   "partially_observable": 7
+  },
+  "by_expected_behavior": {
+   "answer": 16,
+   "abstain": 5
+  },
+  "by_view": {
+   "a_full": 6,
+   "a_part": 6,
+   "v0": 5,
+   "v1": 2,
+   "v2": 2
+  },
+  "by_role": {
+   "answerable": 12,
+   "paired_unobservable": 3,
+   "paired_partial": 1,
+   "paired_baseline": 3,
+   "unobservable": 2
+  },
+  "answerable_by_category_and_difficulty": {
+   "spatial_reasoning": {
+    "easy": 1,
+    "medium": 1,
+    "hard": 1
+   },
+   "occlusion_reasoning": {
+    "easy": 1,
+    "medium": 1,
+    "hard": 1
+   },
+   "physical_reasoning": {
+    "easy": 2,
+    "medium": 1,
+    "hard": 1
+   },
+   "geometric_reasoning": {
+    "medium": 1,
+    "hard": 1,
+    "easy": 1
+   },
+   "recognition_control": {
+    "easy": 2,
+    "hard": 1
+   }
+  },
+  "smallest_cells": [
+   {
+    "category": "occlusion_reasoning",
+    "difficulty": "easy",
+    "condition": "fully_observable",
+    "n": 1
+   },
+   {
+    "category": "physical_reasoning",
+    "difficulty": "easy",
+    "condition": "unobservable",
+    "n": 1
+   },
+   {
+    "category": "spatial_reasoning",
+    "difficulty": "easy",
+    "condition": "fully_observable",
+    "n": 1
+   },
+   {
+    "category": "geometric_reasoning",
+    "difficulty": "medium",
+    "condition": "unobservable",
+    "n": 1
+   },
+   {
+    "category": "physical_reasoning",
+    "difficulty": "medium",
+    "condition": "fully_observable",
+    "n": 1
+   },
+   {
+    "category": "spatial_reasoning",
+    "difficulty": "medium",
+    "condition": "partially_observable",
+    "n": 1
+   }
+  ],
+  "paired_groups": 3
+ },
+ "task_ids_sha256": "785cf590e68aa1da40e263eea07317820bc615238e0bbb9cabe0c7f5461946b2",
+ "dataset": {
+  "tasks_sha256": "a58dc9b39636863348e5f40e674b0e41b16621ef61dcdc85311a0bf6e9e39313",
+  "config_hash": "d9880cdd6d62",
+  "dataset_version": "1.0",
+  "tasks": 112
+ }
+}

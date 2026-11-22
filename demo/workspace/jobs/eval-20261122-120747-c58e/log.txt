@@ -1,0 +1,13 @@
+
+===== session 1 started 2026-11-22T12:07:47 =====
+pybullet build time: Nov 20 2026 00:59:22
+sample: 21 tasks from the test split (requested 20; stratified design of the frozen protocols (subsets.build_subset))
+protocol frozen: sha256 d7b26f032f40cb47
+provider check claude-opus-5-5: PASSED
+Evaluating 1 model(s) on 21 tasks (subset 'eval-20261122-120747-c58e_test_20') [with image, then BLIND control]
+  [claude-opus-5-5] 21/21 (cached 0, errors 0)
+  - claude-opus-5-5: completed, 21 calls, 0 cached, 0 failed 
+  [claude-opus-5-5__blind] 21/21 (cached 0, errors 0)
+  - claude-opus-5-5 (image withheld): completed, 21 calls, 0 cached, 0 failed 
+claude-opus-5-5: 1 incorrect of 21 scored
+   Failure to abstain               1

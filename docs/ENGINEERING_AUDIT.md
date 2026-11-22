@@ -67,7 +67,7 @@ are, and product code writes only under `workspace/`.
 | Persistent jobs with progress, logs, cancel, resume, a lock per job, a job limit | done | `factory/store.py`, `factory/worker.py` | factory tests (cancel, resume, duplicate start refused, interrupted worker, job limit) |
 | Task families and unobservable-evidence tasks selectable | done | `dataset.finalize_dataset` (inert without a `factory` section, so earlier builds are unchanged) | family-filter test |
 | Accepted and rejected candidates of any dataset, the reason drawn on the image | done | Validation page, `product.rejection_explainer` | page renders on generated, demo and v3 data |
-| Evaluate chosen models on a chosen sample from the interface | done for simulated models; Claude implemented, not run live; open-weight models only where a GPU is present | Evaluate page; `factory/evaluation.py` | evaluation job tests |
+| Evaluate chosen models on a chosen sample from the interface | done; Claude Opus 5.5 run live once (demo job, 42 requests, 0 failed); open-weight models only where a GPU is present | Evaluate page; `factory/evaluation.py` | evaluation job tests |
 | Same task set and protocol for every model | done: one sample and one frozen protocol per job | `factory/evaluation.py` | `test_evaluation_job_same_tasks_and_protocol_for_every_model_and_resumable` |
 | Export as a download | done, with SHA256SUMS verified before download | Export page; `factory/export.py` | export test |
 | Landing page and precomputed demonstration | done | Home page; `demo/workspace`, `scripts/build_demo.py`, `docs/DEMO.md` | page tests; demo rebuilt from the script |

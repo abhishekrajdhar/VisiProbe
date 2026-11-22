@@ -8,6 +8,10 @@ What it contains, all produced by ordinary jobs (no hand-edited result):
   * an evaluation job on 40 test tasks of it, with and without the image: SIMULATED models only (mock provider). These
     are pipeline checks, labelled SIMULATED everywhere; they are not model results.
 The dashboard lists these jobs as "precomputed demo" and cannot re-run or change them.
+
+The demo also holds one live Claude Opus 5.5 evaluation (20 test tasks of the generated dataset, with and without the
+image, real API requests), run once through the Evaluate page's code path on 2026-11-22. This script does not make
+paid requests, so it refuses to rebuild while such a job exists (it would delete it); --discard-real-results overrides.
 """
 import os
 import shutil
@@ -18,8 +22,25 @@ ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo" / "workspace"
 
 
+def real_model_jobs() -> list:
+    """Evaluation jobs in the demo that sent requests to a real model (they cost money and cannot be re-created
+    identically, since a hosted model's replies vary)."""
+    import json
+    out = []
+    for f in sorted((DEMO / "jobs").glob("eval-*/job.json")):
+        job = json.loads(f.read_text())
+        if (job.get("config") or {}).get("real_models"):
+            out.append(f"{job['id']} ({', '.join(job['config']['real_models'])})")
+    return out
+
+
 def main() -> int:
     os.chdir(ROOT)                      # job records then hold repository-relative paths, never a home directory
+    real = real_model_jobs() if DEMO.exists() else []
+    if real and "--discard-real-results" not in sys.argv[1:]:
+        print("refusing to rebuild: the demo holds real-model evaluations, which depend on the current generated dataset "
+              "and would be deleted: " + "; ".join(real) + ". Pass --discard-real-results to rebuild anyway.")
+        return 2
     if DEMO.exists():
         shutil.rmtree(DEMO)
     DEMO.mkdir(parents=True)

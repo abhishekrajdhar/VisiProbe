@@ -1,0 +1,38 @@
+{
+ "task_id": "task_00032",
+ "run_id": "claude-opus-5-5",
+ "cache_key": "ce3d9273de08f9500952",
+ "provider": "anthropic",
+ "started_at": "2026-11-22T12:08:00",
+ "model": "claude-opus-5-5",
+ "simulated": false,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object T80 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0001_a_part.png",
+  "image_sha256": "a94da4a16a35d019601d210b6d43029e0c22aa9804570263f3ab969d64a7e3f1",
+  "params": {
+   "max_tokens": 16000,
+   "effort": "medium",
+   "refusal_fallback": false
+  }
+ },
+ "timestamp": "2026-11-22T12:08:05",
+ "status": "ok",
+ "response_text": "T80 is not on the floor: the yellow crate sits on top of the box D49.\n\n{\"answer\": \"no\", \"confidence\": 0.93, \"abstain\": false, \"reasoning_summary\": \"The yellow crate T80 is stacked on top of the cardboard box D49 rather than touching the floor.\"}",
+ "model_version": "claude-opus-5-5",
+ "usage": {
+  "input_tokens": 1340,
+  "output_tokens": 99
+ },
+ "finish_reason": "end_turn",
+ "provider_meta": {
+  "request_id": "req_011ChHWJHSSQckar9M1xEdRf",
+  "stop_reason": "end_turn",
+  "served_by_fallback": false
+ },
+ "latency_s": 2.185,
+ "attempts": 1,
+ "error": null
+}

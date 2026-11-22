@@ -58,11 +58,11 @@ security and reliability: [`docs/SECURITY_AND_RELIABILITY.md`](docs/SECURITY_AND
 | Progress, logs, stop, resume, one worker per job, job limit, interrupted-worker detection | fully implemented | factory tests |
 | Independent validation, revalidation from disk, fault injection, integrity checks per job | fully implemented | factory tests; every job's summary |
 | Rejection explorer with the reason drawn on the image | fully implemented | page renders on generated and demo data (browser and headless) |
-| Evaluation jobs with a frozen sample and protocol, resumable, failures logged apart | fully implemented for simulated models; Claude path implemented, **not run live in this work** (needs your go-ahead to spend API credit) | factory tests |
+| Evaluation jobs with a frozen sample and protocol, resumable, failures logged apart | fully implemented; Claude Opus 5.5 run live once through the job code (21 test tasks of the demo dataset, with and without the image: 42 requests, 0 failed, about $0.30) | factory tests; the live job in `demo/workspace` |
 | Open-weight models (Qwen2.5-VL-7B, Gemma 3 4B 4-bit and bfloat16) | **blocked on this machine** (no CUDA GPU); run on Kaggle with the notebooks; offered in the product only where a GPU is present | availability check |
 | Dashboard: home, factory, validation, evaluation, results, reliability, task explorer with model replies, export | fully implemented | all 15 pages render without error headless on v3, the sample and the demo dataset, and with every results folder (93 renders, `docs/logs/23_dashboard_pages.txt`); main flows checked in a browser |
 | Dataset and evaluation export with checksums | fully implemented | export test |
-| Precomputed demonstration | implemented (generated dataset and simulated evaluation); a real-model demo evaluation **not included** | `scripts/build_demo.py` |
+| Precomputed demonstration | fully implemented: a generated dataset, an evaluation with simulated models, and one live Claude Opus 5.5 evaluation, each labelled | `scripts/build_demo.py` (refuses to delete the paid Claude job) |
 | Phase 6 option-permutation experiment | prepared on Kaggle; **not run** | Answer Order & Integrity page |
 | Blinded human review | package built; **not run** (needs two people) | Independent Audit page |
 
