@@ -1,34 +1,45 @@
 # VisiProbe in five minutes: demonstration script
 
-Start the product:
+## Before you present (5 minutes, once)
 
 ```bash
-.venv/bin/visiprobe dashboard
+cd VisiProbe && .venv/bin/visiprobe dashboard
 ```
 
-(or `streamlit run src/visiprobe/dashboard/app.py`). Everything below works offline: no GPU, no API key, no network.
+(or `streamlit run src/visiprobe/dashboard/app.py`, **from the repository folder**). Then:
 
-**What is precomputed and what is live.** The demo workspace (`demo/workspace`, rebuilt by `python scripts/build_demo.py`)
-holds one generated dataset (4 scenes), one evaluation with **simulated** models, and one **live Claude Opus 5.5**
-evaluation of that dataset (21 test tasks, with and without the image; real API requests, 2026-11-22, about $0.30). The
-dashboard marks all three as "precomputed demo", and each run as SIMULATED or REAL. The frozen v3 benchmark and its real model results (Claude Opus 5.5, Qwen2.5-VL-7B, two Gemma 3 4B
-configurations, 300 held-out tasks) are precomputed research assets and are never re-run here. Everything you create
-during the demo is live and is labelled "generated" or "evaluation job".
+1. Open **Home** and check the frozen-benchmark tiles show numbers (they need `dataset_v3/`; without it the page says so
+   and the demo still works from the demo workspace).
+2. Optional, for the live model step: an Anthropic key in `.env` (`cp .env.example .env`). Home lists "Claude Opus 5.5:
+   available here: yes" when it is found. Without a key, use the precomputed Claude run (step 4b) instead.
+3. Run one 2-scene generation job in advance as a fallback, in case the live one is slow on the presentation machine.
 
-| Minute | Page | What to show | What to say |
-|---|---|---|---|
-| 0:00 | **Home** | The pipeline row and the frozen-benchmark tiles (150 scenes, 745 images, 28,771 candidates, 4,065 accepted, injected faults caught) | "Generators that ask a language model to write questions about a picture cannot know whether the answer is visible. VisiProbe writes questions from 3D scene state and keeps only those whose answer can be recovered from the rendered pixels." |
-| 0:40 | **Task Factory** | Set *Base scenes* to 3, keep the defaults, press **Create job and start**. Watch the progress bar move scene by scene | "Seed, scenes, complexity, cameras, task families and unobservable-evidence tasks are all configurable; the same seed rebuilds the same scenes. The job runs in its own process and resumes if stopped." |
-| 1:30 | Task Factory, job panel | When it finishes (about a minute): candidates, accepted, rejected, observability rejections, **injected faults caught**, the integrity checks (all ✓) | "Every stored verdict was re-derived from disk; deliberately broken data was caught; the first scene was rebuilt from its seed and matched." |
-| 2:00 | **Validation** (sidebar dataset: the new job, or *demo-warehouse*) | *Why was this candidate rejected?*: choose *ambiguous partial visibility* or *gap floor not visible* | "The simulator knows this answer exactly, but the deciding object is half hidden, so a model could not see it: the question is rejected instead of being given to a model with hidden information." |
-| 2:40 | **Task Explorer** | Open an accepted task: image, question, options, the reference behind *Reveal*, the validation checks, and the model responses below | "A model receives only the image and the question with its options; the ground truth, masks and depth maps never leave the simulator." |
-| 3:10 | **Evaluate** | Choose the new dataset, sample 20, model *Simulated oracle* and *Simulated A*, **Create job and start** (seconds). Point at the frozen protocol hash | "Every model in a job gets the same tasks under a protocol frozen before the first request. Claude runs here when an API key is configured, with a cost estimate first; the open-weight models need a GPU and run on Kaggle." |
-| 3:30 | **Leaderboard** (sidebar: *demo-warehouse*, results *Claude Opus 5.5: live API run*), then **Task Explorer** on `task_00003` | A real model on a dataset generated minutes before: all 16 answerable tasks right, abstained on 4 of 5 unobservable ones; 4 of 21 without the image. `task_00003`: the supporting box is completely hidden and only 24% of T30 is visible, yet the reply is "the floor" (T30's base is 0.53 m up) | "Twenty-one tasks show that the pipeline works on a real model, not how good the model is: every cell is marked as too small to interpret. The interesting part is the one miss: it answered when the evidence was not in the picture." |
-| 3:50 | **Leaderboard** and **Reliability** | Switch the sidebar to *VisiProbe v3* and the real results: recognition against reasoning, abstention on unobservable tasks, the first-option preference with the image withheld | "Ordinary accuracy hides this: one model abstains on 58 of 60 unobservable tasks, another on none; with the image withheld, wrong answers pile up on the first-listed option." |
-| 4:30 | **Export** | Build the dataset archive; checksums verified; download | "A benchmark you can hand to another team: tasks, rejected candidates, images, annotations, validation and fault-injection reports, SHA256SUMS." |
+Everything except step 4a works offline: no GPU, no API key, no network.
 
-If something cannot be run live (no time, a slow machine), select **demo-warehouse** in the sidebar: every page then
-shows the precomputed demo job, and its evaluation is visibly labelled SIMULATED.
+## Three kinds of result, always labelled
+
+| Kind | What it is | How the dashboard marks it |
+|---|---|---|
+| **Precomputed** | The frozen v3 benchmark (150 scenes, 4,065 tasks) and its real results for Claude Opus 5.5, Qwen2.5-VL-7B and two Gemma 3 4B configurations on 300 held-out tasks; the demo workspace (`demo/workspace`): a 4-scene dataset, a simulated pipeline check, and one live Claude run on 21 of its tasks (2026-11-22) | "frozen" / "precomputed demo" in the sidebar; read-only, never re-run |
+| **Simulated** | Mock models that read the answer key, used to check the pipeline | **SIMULATED** on every run, table and reply; "they are not model results" |
+| **Live** | Anything you create during the demo: a generation job, an evaluation job | "generated" / "evaluation job"; each model run **REAL** or **SIMULATED** |
+
+## The five minutes
+
+| Minute | Point | Page | What to do | What to say |
+|---|---|---|---|---|
+| 0:00 | 1. The problem | **Home** | The pipeline row; the frozen-benchmark tiles (150 scenes, 745 images, 28,771 candidates, 4,065 accepted, 646/646 injected faults caught) | "A generator that asks a language model to write questions about a picture cannot know whether the answer is visible. VisiProbe writes questions from 3D scene state and keeps only those whose answer can be recovered from the rendered pixels." |
+| 0:40 | 2. Generation | **Task Factory** | Name it, set *Base scenes* to **2**, keep the defaults, **Create job and start**. The progress bar moves scene by scene (about a minute) | "Seed, scenes, complexity, cameras, task families and unobservable-evidence tasks are configurable; the same seed rebuilds the same scenes. The job runs in its own process and resumes if stopped." |
+| 1:40 | 3. Validation | Task Factory job panel | All five stages ticked; candidates, accepted, rejected, observability rejections, **injected faults caught**, integrity checks. Press **Explore this dataset** (switches every page to it) | "Every stored verdict was re-derived from disk, deliberately broken data was caught, and the first scene was rebuilt from its seed and matched." |
+| 2:00 | 3. Validation | **Validation** | *Why was this candidate rejected?*: pick *gap floor not visible* or *ambiguous partial visibility* | "The simulator knows this answer exactly, but the floor between the two objects is out of view, so a model could not see it: the question is rejected rather than given to a model with hidden information." If asked about the language-prior warning: "a 2-scene dataset is too small for that audit; on the 150-scene benchmark an image-blind guesser scores 39.0% against 35.6% chance." |
+| 2:30 | 3. Validation | **Task Explorer** | An accepted task: image, question, options; *Reveal reference answer*; *Validation evidence* | "A model receives exactly the image and this question with its options. Ground truth, masks and depth maps never leave the simulator." |
+| 3:00 | 4a. Evaluation, live | **Evaluate** | Dataset: the new one; sample **4**; models *Simulated oracle* and *Claude Opus 5.5*; image-withheld control on; tick the cost confirmation (about $0.07); **Create job and start** (about 25 s). Then **Open these results in the analysis pages** and go back to Task Explorer: each task now shows Claude's reply (REAL) next to the oracle's (SIMULATED) | "The sample and a protocol are frozen before the first request, so every model answers the same tasks the same way. Real requests need a confirmation and show a cost estimate; open-weight models need a GPU and run on Kaggle." |
+| 3:00 | 4b. Evaluation, precomputed (no key or no network) | **Leaderboard**, sidebar *demo-warehouse* + *Claude Opus 5.5: live API run* | 20 of 21 with the image (all 16 answerable right, abstained on 4 of 5 unobservable); 4 of 21 without it. In Task Explorer, `task_00003`: the supporting box is completely hidden, yet Claude answered "the floor" | "Twenty-one tasks show the pipeline works with a real model, not how good the model is: every cell is marked as too small to interpret." |
+| 3:50 | 5. Results | **Leaderboard**, **Reliability** (sidebar: *VisiProbe v3* and its real results) | Recognition against reasoning; abstention on unobservable tasks; option-order sensitivity | "Ordinary accuracy hides this: on the same 300 held-out tasks Claude abstains on 58 of 60 unobservable tasks and 4-bit Gemma on none; with the image withheld, Claude's wrong answers pile up on the first-listed option." |
+| 4:30 | 5. Export | **Export** | Build the dataset archive: "checksums verified"; **Download** | "A benchmark you can hand to another team: tasks, rejected candidates, images, annotations, validation and fault-injection reports, and SHA256SUMS." |
+
+If anything live is slow, switch the sidebar to **demo-warehouse**: every page then shows the precomputed demo, and each
+of its runs is labelled SIMULATED or REAL.
 
 ## Commands behind the pages
 
@@ -41,5 +52,5 @@ shows the precomputed demo job, and its evaluation is visibly labelled SIMULATED
 ```
 
 ```bash
-.venv/bin/python -m pytest tests/test_factory.py
+.venv/bin/python scripts/check_dashboard_pages.py
 ```

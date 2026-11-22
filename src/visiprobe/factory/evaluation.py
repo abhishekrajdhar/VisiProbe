@@ -206,6 +206,22 @@ def _count_replies(results: Path, subset_ids: set) -> int:
     return sum(1 for d in raw.glob("*") for f in d.glob("*.json") if f.stem in subset_ids) if raw.exists() else 0
 
 
+def _failed_checks(results: Path) -> str:
+    """The provider-check step that stopped each model, with the provider's own error (never a credential)."""
+    f = results / "provider_checks.json"
+    try:
+        checks = json.loads(f.read_text())["checks"]
+    except (OSError, ValueError, KeyError):
+        return ""
+    out = []
+    for name, c in checks.items():
+        bad = next(((k, v) for k, v in (c.get("steps") or {}).items() if isinstance(v, dict) and v.get("ok") is False), None)
+        if bad:
+            detail = bad[1].get("error") or bad[1].get("detail") or ""
+            out.append(f"{name}: provider check failed at {bad[0]} ({str(detail)[:200]})")
+    return "; ".join(out)
+
+
 def run(job: Dict[str, Any], log) -> Dict[str, Any]:
     from .. import cli
     from ..evaluation import protocol as proto
@@ -284,7 +300,8 @@ def run(job: Dict[str, Any], log) -> Dict[str, Any]:
         stop.set()
         t.join(timeout=5)
     if code != 0:
-        raise RuntimeError(f"evaluation refused or failed (exit {code}); see the log")
+        why = _failed_checks(results)
+        raise RuntimeError(f"evaluation refused or failed (exit {code})" + (f": {why}" if why else "; see the log"))
     # 4. failure taxonomy (best effort, reported if it fails)
     try:
         cli.main(["failures", "--config", ds_config, "--root", str(root), "--eval-config", paths["eval_config"]])

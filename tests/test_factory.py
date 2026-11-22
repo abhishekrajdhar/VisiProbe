@@ -283,3 +283,69 @@ def test_the_number_of_simultaneous_jobs_is_limited(ws, monkeypatch):
     other = factory.create_generation_job({"name": "other", "scenes": 1})
     with pytest.raises(RuntimeError, match="limit is 1"):
         store.start(other["id"])
+
+
+def test_results_folders_are_labelled_by_their_full_path(monkeypatch):
+    """The open-weight results folder is named `results`, like the sample's simulated runs: it must still be labelled real."""
+    from streamlit.testing.v1 import AppTest
+    if not (ROOT / "experiments/phase4_open_weight/results/metrics/summary.json").exists():
+        pytest.skip("open-weight results not present")
+    monkeypatch.setenv("VISIPROBE_PAGE", "Home")
+    monkeypatch.chdir(ROOT)
+    at = AppTest.from_file(str(ROOT / "src/visiprobe/dashboard/app.py"), default_timeout=240)
+    at.run()
+    labels = at.sidebar.selectbox[1].options
+    assert any(l.startswith("Open-weight models · v3 held-out (frozen, real)") for l in labels), labels
+    assert sum(l.startswith("Sample dataset · simulated runs") for l in labels) == 1, labels
+
+
+def test_job_buttons_switch_the_sidebar_dataset_and_results(monkeypatch):
+    """`Explore this dataset` and `Open these results` leave a pending choice; the keyed sidebar widgets must follow it,
+    whether the job record holds an absolute or a repository-relative path."""
+    from streamlit.testing.v1 import AppTest
+    demo = sorted((ROOT / "demo/workspace/datasets").glob("gen-*"))
+    evals = sorted((ROOT / "demo/workspace/evaluations").glob("eval-*"))
+    if not demo or not evals:
+        pytest.skip("demo workspace not present")
+    monkeypatch.setenv("VISIPROBE_PAGE", "Overview")
+    monkeypatch.setenv("VISIPROBE_DEMO_WORKSPACE", str(ROOT / "demo" / "workspace"))   # the module fixture hides the demo
+    monkeypatch.chdir(ROOT)
+    at = AppTest.from_file(str(ROOT / "src/visiprobe/dashboard/app.py"), default_timeout=240)
+    at.run()
+    at.session_state["_select_dataset"] = str(demo[0].relative_to(ROOT))
+    at.session_state["_select_results"] = str(evals[-1])
+    at.run()
+    assert not at.exception
+    assert Path(at.session_state["dataset_choice"]).resolve() == demo[0].resolve()
+    assert Path(at.session_state["results_choice"]).resolve() == evals[-1].resolve()
+
+
+def test_replies_are_never_joined_to_another_datasets_tasks(built, monkeypatch):
+    """Task ids repeat across datasets: with results made on another dataset, the task-level pages must refuse to join
+    replies to this dataset's tasks instead of showing a reply to a different question with the same id."""
+    from streamlit.testing.v1 import AppTest
+    from visiprobe.factory import store
+    if not (ROOT / "results_real" / "predictions").exists():
+        pytest.skip("real results not present")
+    monkeypatch.setenv("VISIPROBE_DATASET", str(store.path(built, "dataset")))
+    monkeypatch.setenv("VISIPROBE_RESULTS", "results_real")
+    monkeypatch.chdir(ROOT)
+    for page in ("Task Explorer", "Reliability"):
+        monkeypatch.setenv("VISIPROBE_PAGE", page)
+        at = AppTest.from_file(str(ROOT / "src/visiprobe/dashboard/app.py"), default_timeout=240)
+        at.session_state["_select_results"] = "results_real"     # the dataset may have its own results by now
+        at.run()
+        assert not at.exception
+        assert Path(at.session_state["results_choice"]) == Path("results_real")
+        assert any("made on another dataset" in i.value for i in at.info), page
+
+
+def test_a_refused_evaluation_reports_the_providers_own_error(tmp_path):
+    """A failed provider check (for example a rejected key) must reach the job's error, not just 'see the log'."""
+    from visiprobe.factory.evaluation import _failed_checks
+    (tmp_path / "provider_checks.json").write_text(json.dumps({"checks": {"claude-opus-5-5": {"steps": {
+        "credentials": {"ok": True, "detail": "present"},
+        "model_identifier": {"ok": False, "detail": "AuthenticationError: Error code: 401 - invalid x-api-key"}}}}}))
+    why = _failed_checks(tmp_path)
+    assert "model_identifier" in why and "401" in why and "present" not in why
+    assert _failed_checks(tmp_path / "missing") == ""

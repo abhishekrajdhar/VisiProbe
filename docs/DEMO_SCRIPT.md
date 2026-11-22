@@ -94,7 +94,7 @@ that those numbers demonstrate the pipeline and are not findings.
 
 ## 3:40 – 4:00  Close
 
-> "Deterministic, CPU-only, reproducible from a seed, 200 tests, under an hour to build the full 150-scene
+> "Deterministic, CPU-only, reproducible from a seed, 204 tests, under an hour to build the full 150-scene
 > benchmark. The open question it answers is the one that matters for putting these models on robots: when they are
 > wrong about the physical world, do they know?"
 

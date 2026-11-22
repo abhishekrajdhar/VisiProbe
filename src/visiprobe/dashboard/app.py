@@ -43,7 +43,8 @@ def _folders(env: str, names: List[str]) -> List[str]:
 
 
 RESULT_KINDS = {"results_real": "Claude Opus 5.5 · v3 held-out (frozen, real)", "results": "Sample dataset · simulated runs",
-                "results_simulated_pilot": "v3 pilot · simulated dry run", "results": "Sample dataset · simulated runs"}
+                "results_simulated_pilot": "v3 pilot · simulated dry run", "results_real_dev": "Claude Opus 5.5 · v3 development split, debugging (real)"}
+OPEN_WEIGHT_RESULTS = "experiments/phase4_open_weight/results"
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -74,7 +75,8 @@ def _results_options(dataset: Path):
             cands[str(Path(env_path))] = f"{Path(env_path).name} (from VISIPROBE_RESULTS)"
     for d in ["results_real", "experiments/phase4_open_weight/results"] + sorted(str(d) for d in Path(".").glob("results*") if d.is_dir() and d.name != "results_real"):
         if Path(d).exists():
-            cands[d] = RESULT_KINDS.get(Path(d).name, "Open-weight models · v3 held-out (frozen, real)" if "phase4" in d else d)
+            # matched on the full path first: this folder's own name is "results", like the sample's simulated runs
+            cands[d] = "Open-weight models · v3 held-out (frozen, real)" if Path(d) == Path(OPEN_WEIGHT_RESULTS) else RESULT_KINDS.get(d, d)
     for j in _store.list_jobs("evaluation"):
         rp = _store.path(j, "results")
         if j["status"] in ("completed", "partial") and (rp / "metrics" / "summary.json").exists():
@@ -97,6 +99,19 @@ def _results_options(dataset: Path):
 st.sidebar.markdown("## 📦 VisiProbe")
 _ds = _dataset_options()
 _ds_keys = list(_ds)
+
+
+def _same_path(a, b) -> bool:
+    return Path(a).resolve() == Path(b).resolve()
+
+
+# "Explore this dataset" / "Open these results" buttons leave a pending choice; it must be written to the widgets' own
+# keys before they are drawn (a keyed selectbox ignores `index` once it has state)
+_pending_ds = st.session_state.pop("_select_dataset", None)
+if _pending_ds is not None:
+    _k = next((k for k in _ds_keys if _same_path(k, _pending_ds)), None)
+    if _k is not None:
+        st.session_state["dataset_select"] = _k
 _ds_default = st.session_state.get("dataset_choice")
 DATASET = Path(st.sidebar.selectbox("Dataset", _ds_keys, index=_ds_keys.index(_ds_default) if _ds_default in _ds_keys else 0,
                                     format_func=lambda k: _ds[k], key="dataset_select"))
@@ -108,10 +123,17 @@ if st.session_state.get("_results_for") != str(DATASET):       # a new dataset: 
     if st.session_state.get("results_choice") not in _match:
         st.session_state.pop("results_choice", None)
     st.session_state["_results_for"] = str(DATASET)
+_pending_rs = st.session_state.pop("_select_results", None)
+if _pending_rs is not None:
+    _k = next((k for k in _rs_keys if _same_path(k, _pending_rs)), None)
+    if _k is not None:
+        st.session_state[f"results_select::{DATASET}"] = _k
+        st.session_state["results_choice"] = _k
 _rs_default = st.session_state.get("results_choice")
 RESULTS = Path(st.sidebar.selectbox("Results", _rs_keys, index=_rs_keys.index(_rs_default) if _rs_default in _rs_keys else 0,
                                     format_func=lambda k: _rs[k], key=f"results_select::{DATASET}"))   # one widget per dataset
 st.session_state["results_choice"] = str(RESULTS)
+RESULTS_ON_DATASET = str(RESULTS) in _match      # pages that join replies to this dataset's tasks require it
 if not _match:
     st.sidebar.caption("No evaluation of this dataset yet: run one on the Evaluate page.")
 st.markdown(f"""
@@ -538,7 +560,11 @@ def page_explorer():
     st.subheader("Model responses to this task")
     st.caption(f"From the selected results (`{RESULTS}`). A model was sent only the image and the question with its options.")
     shown = 0
-    for f_ in sorted((RESULTS / "predictions").glob("*.jsonl")) if (RESULTS / "predictions").exists() else []:
+    if not RESULTS_ON_DATASET:
+        st.info("The selected results were made on another dataset. Task ids repeat across datasets, so replies are matched to tasks "
+                "only for results of this dataset: choose them in the sidebar, or evaluate this dataset on the Evaluate page.")
+        shown = -1
+    for f_ in sorted((RESULTS / "predictions").glob("*.jsonl")) if RESULTS_ON_DATASET and (RESULTS / "predictions").exists() else []:
         p_ = next((x for x in rows(f_) if x["task_id"] == t["task_id"]), None)
         if p_ is None:
             continue
@@ -718,7 +744,10 @@ def page_failures():
         idx = st.selectbox(f"{len(sel)} incorrect predictions", range(len(sel)),
                            format_func=lambda i: f"{sel[i]['task_id']} · {sel[i]['template']} · {S.OUTCOME_LABELS.get(sel[i]['outcome'], sel[i]['outcome'])}")
         p = sel[idx]
-        t = task_by_id.get(p["task_id"])
+        t = task_by_id.get(p["task_id"]) if RESULTS_ON_DATASET else None
+        if not RESULTS_ON_DATASET:
+            st.caption("Task image and details not shown: the selected results were made on another dataset, and task ids "
+                       "repeat across datasets. Choose results of this dataset in the sidebar to see them.")
         if t:
             left, right = st.columns([1.5, 1])
             img = highlighted(t)
@@ -758,7 +787,7 @@ def page_failures():
                 gl, gr = st.columns([1.5, 1])
                 if g.get("panel") and Path(g["panel"]).exists():
                     stretch(gl.image, g["panel"])
-                elif image_of(g["image_path"]) is not None:
+                elif RESULTS_ON_DATASET and image_of(g["image_path"]) is not None:   # never another dataset's image of the same name
                     stretch(gl.image, image_of(g["image_path"]))
                 gr.markdown(f"**{g['question']}**")
                 gr.caption("Options: " + " · ".join(g["options"]))
@@ -871,6 +900,12 @@ def page_validation():
     lp = vrep["language_prior_audit"]
     st.markdown(f"An image-blind guesser that learned answer priors on other scenes would score **{pct(lp['held_out_prior_accuracy_overall'])}** "
                 f"(uniform chance {pct(lp['chance_accuracy_overall'])}). Flagged templates: {lp['flagged_templates'] or 'none'}.")
+    _small = [k_ for k_, v in lp["templates"].items() if v["n"] < 30]
+    if _small:
+        st.warning(f"Underpowered here: {len(_small)} of {len(lp['templates'])} templates have fewer than 30 tasks, the minimum for flagging, "
+                   f"and the guesser learns from half of only {vrep['scenes']['base_scenes_generated']} base scenes. On a dataset this small an image-blind guesser "
+                   "can score far above chance by memorising a few scenes; answer balancing is meant to work across many scenes "
+                   "(compare the frozen v3 build). Do not read this number as a property of the generator.")
     stretch(st.dataframe, pd.DataFrame([{"template": k_, "n": v["n"], "held-out prior accuracy": pct(v["held_out_prior_accuracy"]),
                                          "chance": pct(v["chance_accuracy"]), "in-sample upper bound": pct(v["best_blind_accuracy"]),
                                          "flagged": "yes" if v["flagged"] else ""} for k_, v in lp["templates"].items()]), hide_index=True)
@@ -1417,7 +1452,7 @@ FUNCS = {name: (fn or PRODUCT[name]) for sec in SECTIONS.values() for name, _, f
 _PAGE_FN = {name: (fn if fn is not None else (lambda n=name: PRODUCT[n](CTX))) for sec in SECTIONS.values() for name, _, fn in sec}
 NAV_PAGES = {name: st.Page(_PAGE_FN[name], title=name, icon=icon, url_path=name.lower().replace(" & ", "-").replace(" ", "-"), default=(name == "Home"))
              for sec in SECTIONS.values() for name, icon, _ in sec}
-CTX = SimpleNamespace(dataset=DATASET, results=RESULTS, tasks=tasks, task_by_id=task_by_id, summary=summary, rows=rows, jload=jload,
+CTX = SimpleNamespace(dataset=DATASET, results=RESULTS, tasks=tasks, task_by_id=task_by_id, summary=summary, rows=rows, jload=jload, results_on_dataset=RESULTS_ON_DATASET,
                       tile=tile, stretch=stretch, pct=pct, simple_bars=simple_bars, series=S.SERIES, highlight_candidate=highlight_candidate,
                       pages=NAV_PAGES)
 

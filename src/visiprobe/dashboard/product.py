@@ -155,7 +155,9 @@ def _progress(job):
     p = job["progress"]
     done, total = p.get("done") or 0, p.get("total") or 0
     st.markdown(f"{badge(job['status'])} &nbsp; stage **{p.get('stage') or '-'}** &nbsp;·&nbsp; {p.get('message', '')}", unsafe_allow_html=True)
-    if total:
+    if job["status"] == "completed":           # every stage finished; the stored counter belongs to the last stage only
+        st.progress(1.0, text="all stages finished")
+    elif total:
         st.progress(min(1.0, done / total), text=f"{done} of {total}")
     order = STAGES[job["kind"]]
     if p.get("stage") in order:
@@ -270,7 +272,7 @@ def _factory_detail(ctx, job_id):
                    f"listed apart (not counted as rejected) · {r['questions_with_several_views']} questions asked from several views.")
         b = st.columns(3)
         if b[0].button("Explore this dataset", key=f"use-{job_id}", help="Selects it in the sidebar for every analysis page"):
-            st.session_state["dataset_choice"] = str(store.path(job, "dataset"))
+            st.session_state["_select_dataset"] = str(store.path(job, "dataset"))
             st.rerun(scope="app")
         if "Evaluate" in ctx.pages:
             b[1].page_link(ctx.pages["Evaluate"], label="Evaluate a model on it")
@@ -373,8 +375,8 @@ def _eval_detail(ctx, job_id):
         if r["problems"]:
             st.warning("Problems recorded: " + "; ".join(r["problems"]))
         if st.button("Open these results in the analysis pages", key=f"open-{job_id}"):
-            st.session_state["dataset_choice"] = r["dataset_root"]
-            st.session_state["results_choice"] = str(store.path(job, "results"))
+            st.session_state["_select_dataset"] = r["dataset_root"]
+            st.session_state["_select_results"] = str(store.path(job, "results"))
             st.rerun(scope="app")
     with st.expander("Log"):
         st.code(store.tail_log(job_id, 40) or "(no output yet)", language="text")
@@ -385,6 +387,10 @@ def page_reliability(ctx):
     st.title("Reliability")
     st.caption(f"Dataset `{ctx.dataset}` · results `{ctx.results}`. Computed from the stored predictions of the selected results, counted per "
                "question where a question was asked from several camera views.")
+    if not ctx.results_on_dataset:
+        st.info("The selected results were made on another dataset. Task ids repeat across datasets, so replies are matched to tasks "
+                "only for results of this dataset: choose them in the sidebar, or evaluate this dataset on the Evaluate page.")
+        return
     preds = {}
     for f in sorted((ctx.results / "predictions").glob("*.jsonl")) if (ctx.results / "predictions").exists() else []:
         rs = [x for x in ctx.rows(f) if x["task_id"] in ctx.task_by_id]
