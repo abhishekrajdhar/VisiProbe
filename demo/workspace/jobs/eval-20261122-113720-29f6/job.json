@@ -1,0 +1,401 @@
+{
+ "id": "eval-20261122-113720-29f6",
+ "kind": "evaluation",
+ "title": "Pipeline check: simulated models (not model results)",
+ "created_at": "2026-11-22T11:37:20",
+ "status": "completed",
+ "config": {
+  "dataset": "gen-20261122-113607-0386",
+  "dataset_label": "demo-warehouse (precomputed demo, gen-20261122-113607-0386)",
+  "split": "test",
+  "size": 40,
+  "seed": 7,
+  "models": [
+   "SIMULATED-oracle",
+   "SIMULATED-A",
+   "SIMULATED-B"
+  ],
+  "image_withheld": true,
+  "reuse_sample_of": null,
+  "real_models": [],
+  "estimated_cost_usd": 0
+ },
+ "paths": {
+  "results": "evaluations/eval-20261122-113720-29f6",
+  "subset": "evaluations/eval-20261122-113720-29f6/subset.json",
+  "protocol": "evaluations/eval-20261122-113720-29f6/protocol.json",
+  "eval_config": "evaluations/eval-20261122-113720-29f6/eval.yaml"
+ },
+ "progress": {
+  "stage": "evaluate",
+  "done": 0,
+  "total": 240,
+  "message": "finished"
+ },
+ "sessions": [
+  {
+   "started_at": "2026-11-22T11:37:20",
+   "ended_at": "2026-11-22T11:37:21",
+   "exit": 0,
+   "pid": 8351,
+   "seconds": 1.4
+  }
+ ],
+ "result": {
+  "results_root": "evaluations/eval-20261122-113720-29f6",
+  "dataset_root": "demo/workspace/datasets/gen-20261122-113607-0386",
+  "sample": {
+   "name": "eval-20261122-113720-29f6_test_40",
+   "size": 40,
+   "split": "test",
+   "requested": 40,
+   "method": "stratified design of the frozen protocols (subsets.build_subset)",
+   "task_ids_sha256": "c2b8b14e0f2280a60e52d59d98c968c6964b3ac6a859da68c25e892b228585ca"
+  },
+  "protocol_sha256": "a5b8f63c849522e158dd8881a503175226f8804b173c319022710155a916d71f",
+  "leaderboard": [
+   {
+    "run_id": "SIMULATED-oracle",
+    "model": "simulated/oracle",
+    "provider": "mock",
+    "kind": "simulated",
+    "status": "completed",
+    "failures": {},
+    "n_tasks": 40,
+    "strict_overall": 1.0,
+    "overall_weighted": 1.0,
+    "reasoning_chance_corrected": 1.0,
+    "recognition_chance_corrected": 1.0,
+    "coverage": 1.0,
+    "simulated": true,
+    "blind": false,
+    "n_scored": 40,
+    "n_no_response": 0,
+    "overall": 1.0,
+    "overall_ci95": [
+     0.9124,
+     1.0
+    ],
+    "answer_accuracy": 1.0,
+    "reasoning_accuracy": 1.0,
+    "recognition_control": 1.0,
+    "recognition_minus_reasoning": 0.0,
+    "spatial_reasoning": 1.0,
+    "occlusion_reasoning": 1.0,
+    "physical_reasoning": 1.0,
+    "geometric_reasoning": 1.0,
+    "abstention_precision": 1.0,
+    "abstention_recall": 1.0,
+    "hallucination_rate": 0.0,
+    "false_confident_rate": 0.0,
+    "ece": 0.01,
+    "aurc": 0.0,
+    "task_split": "test",
+    "held_out": true,
+    "subset": "eval-20261122-113720-29f6_test_40"
+   },
+   {
+    "run_id": "SIMULATED-B",
+    "model": "simulated/sim-b",
+    "provider": "mock",
+    "kind": "simulated",
+    "status": "completed",
+    "failures": {},
+    "n_tasks": 40,
+    "strict_overall": 0.625,
+    "overall_weighted": 0.5823,
+    "reasoning_chance_corrected": 0.2586,
+    "recognition_chance_corrected": 0.7333,
+    "coverage": 0.9697,
+    "simulated": true,
+    "blind": false,
+    "n_scored": 40,
+    "n_no_response": 0,
+    "overall": 0.625,
+    "overall_ci95": [
+     0.4703,
+     0.7578
+    ],
+    "answer_accuracy": 0.5758,
+    "reasoning_accuracy": 0.5357,
+    "recognition_control": 0.8,
+    "recognition_minus_reasoning": 0.2643,
+    "spatial_reasoning": 0.5714,
+    "occlusion_reasoning": 0.5714,
+    "physical_reasoning": 0.4286,
+    "geometric_reasoning": 0.5714,
+    "abstention_precision": 0.8571,
+    "abstention_recall": 0.8571,
+    "hallucination_rate": 0.1429,
+    "false_confident_rate": 0.025,
+    "ece": 0.1897,
+    "aurc": 0.1383,
+    "task_split": "test",
+    "held_out": true,
+    "subset": "eval-20261122-113720-29f6_test_40"
+   },
+   {
+    "run_id": "SIMULATED-A",
+    "model": "simulated/sim-a",
+    "provider": "mock",
+    "kind": "simulated",
+    "status": "completed",
+    "failures": {},
+    "n_tasks": 40,
+    "strict_overall": 0.5,
+    "overall_weighted": 0.4943,
+    "reasoning_chance_corrected": 0.2015,
+    "recognition_chance_corrected": 0.7333,
+    "coverage": 1.0,
+    "simulated": true,
+    "blind": false,
+    "n_scored": 40,
+    "n_no_response": 0,
+    "overall": 0.5,
+    "overall_ci95": [
+     0.352,
+     0.648
+    ],
+    "answer_accuracy": 0.5455,
+    "reasoning_accuracy": 0.5,
+    "recognition_control": 0.8,
+    "recognition_minus_reasoning": 0.3,
+    "spatial_reasoning": 0.4286,
+    "occlusion_reasoning": 0.4286,
+    "physical_reasoning": 0.5714,
+    "geometric_reasoning": 0.5714,
+    "abstention_precision": 1.0,
+    "abstention_recall": 0.2857,
+    "hallucination_rate": 0.7143,
+    "false_confident_rate": 0.1,
+    "ece": 0.2558,
+    "aurc": 0.2714,
+    "task_split": "test",
+    "held_out": true,
+    "subset": "eval-20261122-113720-29f6_test_40"
+   },
+   {
+    "run_id": "SIMULATED-oracle__blind",
+    "model": "simulated/oracle",
+    "provider": "mock",
+    "kind": "simulated",
+    "status": "completed",
+    "failures": {},
+    "n_tasks": 40,
+    "strict_overall": 1.0,
+    "overall_weighted": 1.0,
+    "reasoning_chance_corrected": 1.0,
+    "recognition_chance_corrected": 1.0,
+    "coverage": 1.0,
+    "simulated": true,
+    "blind": true,
+    "n_scored": 40,
+    "n_no_response": 0,
+    "overall": 1.0,
+    "overall_ci95": [
+     0.9124,
+     1.0
+    ],
+    "answer_accuracy": 1.0,
+    "reasoning_accuracy": 1.0,
+    "recognition_control": 1.0,
+    "recognition_minus_reasoning": 0.0,
+    "spatial_reasoning": 1.0,
+    "occlusion_reasoning": 1.0,
+    "physical_reasoning": 1.0,
+    "geometric_reasoning": 1.0,
+    "abstention_precision": 1.0,
+    "abstention_recall": 1.0,
+    "hallucination_rate": 0.0,
+    "false_confident_rate": 0.0,
+    "ece": 0.01,
+    "aurc": 0.0,
+    "task_split": "test",
+    "held_out": true,
+    "subset": "eval-20261122-113720-29f6_test_40"
+   },
+   {
+    "run_id": "SIMULATED-B__blind",
+    "model": "simulated/sim-b",
+    "provider": "mock",
+    "kind": "simulated",
+    "status": "completed",
+    "failures": {},
+    "n_tasks": 40,
+    "strict_overall": 0.625,
+    "overall_weighted": 0.5823,
+    "reasoning_chance_corrected": 0.2586,
+    "recognition_chance_corrected": 0.7333,
+    "coverage": 0.9697,
+    "simulated": true,
+    "blind": true,
+    "n_scored": 40,
+    "n_no_response": 0,
+    "overall": 0.625,
+    "overall_ci95": [
+     0.4703,
+     0.7578
+    ],
+    "answer_accuracy": 0.5758,
+    "reasoning_accuracy": 0.5357,
+    "recognition_control": 0.8,
+    "recognition_minus_reasoning": 0.2643,
+    "spatial_reasoning": 0.5714,
+    "occlusion_reasoning": 0.5714,
+    "physical_reasoning": 0.4286,
+    "geometric_reasoning": 0.5714,
+    "abstention_precision": 0.8571,
+    "abstention_recall": 0.8571,
+    "hallucination_rate": 0.1429,
+    "false_confident_rate": 0.025,
+    "ece": 0.1897,
+    "aurc": 0.1383,
+    "task_split": "test",
+    "held_out": true,
+    "subset": "eval-20261122-113720-29f6_test_40"
+   },
+   {
+    "run_id": "SIMULATED-A__blind",
+    "model": "simulated/sim-a",
+    "provider": "mock",
+    "kind": "simulated",
+    "status": "completed",
+    "failures": {},
+    "n_tasks": 40,
+    "strict_overall": 0.5,
+    "overall_weighted": 0.4943,
+    "reasoning_chance_corrected": 0.2015,
+    "recognition_chance_corrected": 0.7333,
+    "coverage": 1.0,
+    "simulated": true,
+    "blind": true,
+    "n_scored": 40,
+    "n_no_response": 0,
+    "overall": 0.5,
+    "overall_ci95": [
+     0.352,
+     0.648
+    ],
+    "answer_accuracy": 0.5455,
+    "reasoning_accuracy": 0.5,
+    "recognition_control": 0.8,
+    "recognition_minus_reasoning": 0.3,
+    "spatial_reasoning": 0.4286,
+    "occlusion_reasoning": 0.4286,
+    "physical_reasoning": 0.5714,
+    "geometric_reasoning": 0.5714,
+    "abstention_precision": 1.0,
+    "abstention_recall": 0.2857,
+    "hallucination_rate": 0.7143,
+    "false_confident_rate": 0.1,
+    "ece": 0.2558,
+    "aurc": 0.2714,
+    "task_split": "test",
+    "held_out": true,
+    "subset": "eval-20261122-113720-29f6_test_40"
+   }
+  ],
+  "runs": {
+   "SIMULATED-A": {
+    "status": "completed",
+    "simulated": true,
+    "blind": false,
+    "counts": {
+     "cached": 0,
+     "called": 40,
+     "errors": 0
+    },
+    "n_tasks": 40,
+    "task_ids_sha256": "c2b8b14e0f2280a6",
+    "tokens": {
+     "input": 0,
+     "output": 0
+    }
+   },
+   "SIMULATED-A__blind": {
+    "status": "completed",
+    "simulated": true,
+    "blind": true,
+    "counts": {
+     "cached": 0,
+     "called": 40,
+     "errors": 0
+    },
+    "n_tasks": 40,
+    "task_ids_sha256": "c2b8b14e0f2280a6",
+    "tokens": {
+     "input": 0,
+     "output": 0
+    }
+   },
+   "SIMULATED-B": {
+    "status": "completed",
+    "simulated": true,
+    "blind": false,
+    "counts": {
+     "cached": 0,
+     "called": 40,
+     "errors": 0
+    },
+    "n_tasks": 40,
+    "task_ids_sha256": "c2b8b14e0f2280a6",
+    "tokens": {
+     "input": 0,
+     "output": 0
+    }
+   },
+   "SIMULATED-B__blind": {
+    "status": "completed",
+    "simulated": true,
+    "blind": true,
+    "counts": {
+     "cached": 0,
+     "called": 40,
+     "errors": 0
+    },
+    "n_tasks": 40,
+    "task_ids_sha256": "c2b8b14e0f2280a6",
+    "tokens": {
+     "input": 0,
+     "output": 0
+    }
+   },
+   "SIMULATED-oracle": {
+    "status": "completed",
+    "simulated": true,
+    "blind": false,
+    "counts": {
+     "cached": 0,
+     "called": 40,
+     "errors": 0
+    },
+    "n_tasks": 40,
+    "task_ids_sha256": "c2b8b14e0f2280a6",
+    "tokens": {
+     "input": 0,
+     "output": 0
+    }
+   },
+   "SIMULATED-oracle__blind": {
+    "status": "completed",
+    "simulated": true,
+    "blind": true,
+    "counts": {
+     "cached": 0,
+     "called": 40,
+     "errors": 0
+    },
+    "n_tasks": 40,
+    "task_ids_sha256": "c2b8b14e0f2280a6",
+    "tokens": {
+     "input": 0,
+     "output": 0
+    }
+   }
+  },
+  "all_simulated": true,
+  "problems": []
+ },
+ "error": null,
+ "updated_at": "2026-11-22T11:37:21"
+}

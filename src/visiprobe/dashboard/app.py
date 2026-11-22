@@ -42,13 +42,78 @@ def _folders(env: str, names: List[str]) -> List[str]:
     return out or [names[-1]]
 
 
-RESULT_KINDS = {"results_real": "results_real  (real API runs)", "results": "results  (simulated, sample dataset)",
-                "results_simulated_pilot": "results_simulated_pilot  (simulated dry run of the pilot)"}
+RESULT_KINDS = {"results_real": "Claude Opus 5.5 · v3 held-out (frozen, real)", "results": "Sample dataset · simulated runs",
+                "results_simulated_pilot": "v3 pilot · simulated dry run", "results": "Sample dataset · simulated runs"}
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+def _dataset_options():
+    """Frozen benchmark, shipped sample, then every generated (or precomputed demo) dataset of the Task Factory."""
+    from visiprobe.factory import store as _store
+    opts = {}
+    for env_path in [os.environ.get("VISIPROBE_DATASET")]:
+        if env_path and Path(env_path).exists():
+            opts[str(Path(env_path))] = f"{Path(env_path).name} (from VISIPROBE_DATASET)"
+    if Path("dataset_v3").exists():
+        opts["dataset_v3"] = "VisiProbe v3 · frozen benchmark"
+    if Path("dataset").exists():
+        opts["dataset"] = "Sample dataset · ships with the repository"
+    for j in _store.list_jobs("generation"):
+        root = _store.path(j, "dataset")
+        if j["status"] in ("completed", "partial") and (root / "questions" / "tasks.jsonl").exists():
+            opts[str(root)] = f"{j['title']} · {'precomputed demo' if _store.is_precomputed(j) else 'generated'} · {j['id']}"
+    return opts or {"dataset": "dataset"}
+
+
+def _results_options(dataset: Path):
+    """Result folders whose runs were made on the selected dataset (others are listed after them, marked)."""
+    from visiprobe.factory import store as _store
+    cands = {}
+    for env_path in [os.environ.get("VISIPROBE_RESULTS")]:
+        if env_path and Path(env_path).exists():
+            cands[str(Path(env_path))] = f"{Path(env_path).name} (from VISIPROBE_RESULTS)"
+    for d in ["results_real", "experiments/phase4_open_weight/results"] + sorted(str(d) for d in Path(".").glob("results*") if d.is_dir() and d.name != "results_real"):
+        if Path(d).exists():
+            cands[d] = RESULT_KINDS.get(Path(d).name, "Open-weight models · v3 held-out (frozen, real)" if "phase4" in d else d)
+    for j in _store.list_jobs("evaluation"):
+        rp = _store.path(j, "results")
+        if j["status"] in ("completed", "partial") and (rp / "metrics" / "summary.json").exists():
+            cands[str(rp)] = f"{j['title']} · {'precomputed demo' if _store.is_precomputed(j) else 'evaluation job'} · {j['id']}"
+
+    def made_on(folder):
+        for f in sorted(Path(folder, "runs").glob("*.json"))[:3]:
+            try:
+                root = Path(json.loads(f.read_text())["dataset"]["root"])
+            except (KeyError, ValueError, OSError, TypeError):
+                continue
+            root = root if root.is_absolute() else (REPO_ROOT / root)
+            return root.resolve() == (dataset if dataset.is_absolute() else REPO_ROOT / dataset).resolve()
+        return False
+    match = {k: v for k, v in cands.items() if made_on(k)}
+    rest = {k: f"{v}  (other dataset)" for k, v in cands.items() if k not in match}
+    return match, rest
+
+
 st.sidebar.markdown("## 📦 VisiProbe")
-DATASET = Path(st.sidebar.selectbox("Dataset", _folders("VISIPROBE_DATASET", ["dataset_v3", "dataset"])))
-RESULTS = Path(st.sidebar.selectbox(
-    "Results", _folders("VISIPROBE_RESULTS", ["results_real"] + sorted(str(d) for d in Path(".").glob("results*") if d.is_dir() and d.name != "results_real")),
-    format_func=lambda p: RESULT_KINDS.get(Path(p).name, p)))
+_ds = _dataset_options()
+_ds_keys = list(_ds)
+_ds_default = st.session_state.get("dataset_choice")
+DATASET = Path(st.sidebar.selectbox("Dataset", _ds_keys, index=_ds_keys.index(_ds_default) if _ds_default in _ds_keys else 0,
+                                    format_func=lambda k: _ds[k], key="dataset_select"))
+st.session_state["dataset_choice"] = str(DATASET)
+_match, _rest = _results_options(DATASET)
+_rs = {**_match, **_rest} or {"results": "results"}
+_rs_keys = list(_rs)
+if st.session_state.get("_results_for") != str(DATASET):       # a new dataset: default to its own results
+    if st.session_state.get("results_choice") not in _match:
+        st.session_state.pop("results_choice", None)
+    st.session_state["_results_for"] = str(DATASET)
+_rs_default = st.session_state.get("results_choice")
+RESULTS = Path(st.sidebar.selectbox("Results", _rs_keys, index=_rs_keys.index(_rs_default) if _rs_default in _rs_keys else 0,
+                                    format_func=lambda k: _rs[k], key=f"results_select::{DATASET}"))   # one widget per dataset
+st.session_state["results_choice"] = str(RESULTS)
+if not _match:
+    st.sidebar.caption("No evaluation of this dataset yet: run one on the Evaluate page.")
 st.markdown(f"""
 <style>
   .block-container {{padding-top: 2.2rem; max-width: 1380px;}}
@@ -425,7 +490,7 @@ def page_generator():
 
 
 def page_explorer():
-    st.title("Question Explorer")
+    st.title("Task Explorer")
     if not tasks:
         st.error("No tasks found. Generate a dataset first.")
         return
@@ -470,6 +535,29 @@ def page_explorer():
             st.json({k_: v["visibility"] for k_, v in t["evidence"].get("objects", {}).items()})
         with st.expander("Full task record"):
             st.json({k_: v for k_, v in t.items() if k_ != "validation"}, expanded=False)
+    st.subheader("Model responses to this task")
+    st.caption(f"From the selected results (`{RESULTS}`). A model was sent only the image and the question with its options.")
+    shown = 0
+    for f_ in sorted((RESULTS / "predictions").glob("*.jsonl")) if (RESULTS / "predictions").exists() else []:
+        p_ = next((x for x in rows(f_) if x["task_id"] == t["task_id"]), None)
+        if p_ is None:
+            continue
+        shown += 1
+        raw_ = jload(RESULTS / "raw_responses" / f_.stem / f"{t['task_id']}.json") or {}
+        lb = next((r for r in summary["leaderboard"] if r["run_id"] == f_.stem), {})
+        ok_ = p_.get("correct")
+        verdict = ("abstained" if p_.get("abstain") else f"answered **{p_.get('answer')}**") + (f" (confidence {p_['confidence']:.2f})" if p_.get("confidence") is not None else "")
+        kind_ = "SIMULATED" if lb.get("simulated") or raw_.get("simulated") else "REAL"
+        with st.container(border=True):
+            st.markdown(f'<span class="vp-badge {"vp-ok" if ok_ else "vp-bad"}">{"correct" if ok_ else p_.get("outcome", "incorrect").replace("_", " ")}</span> '
+                        f'&nbsp; **{f_.stem}** <span class="vp-badge vp-sim">{kind_}</span> &nbsp; {verdict}', unsafe_allow_html=True)
+            if raw_.get("response_text"):
+                with st.expander("Raw reply"):
+                    st.code(str(raw_["response_text"])[:3000], language="json")
+            elif raw_.get("error"):
+                st.caption(f"Request failed: {raw_['error'][:200]} (stored, not scored as wrong)")
+    if not shown:
+        st.info("No run in the selected results answered this task.")
 
 
 def page_leaderboard():
@@ -511,7 +599,12 @@ def page_leaderboard():
                 "weighted 95% CI": fmt(v["design_weighted_sensitivity"]["difference_ci95"])} for k, v in primary.items()]),
                 hide_index=True)
     st.subheader("Recognition versus reasoning")
-    corrected = st.toggle("Correct for chance (capabilities offer 2 to 5 options, so raw accuracies are not on one scale)", value=True)
+    no_cc = [r for r in run_ids if "chance_corrected" not in metrics[r]]   # summaries written by an earlier metrics version
+    corrected = st.toggle("Correct for chance (capabilities offer 2 to 5 options, so raw accuracies are not on one scale)",
+                          value=not no_cc, disabled=bool(no_cc))
+    if no_cc:
+        st.caption("Chance-corrected accuracy is not stored for " + ", ".join(no_cc) + " (these metrics were written by an "
+                   "earlier version of the metrics module), so raw accuracy is shown.")
     labels = ["Recognition control", "Reasoning (4 capabilities)"] + [S.CATEGORY_LABELS[c_] for c_ in S.CATEGORY_ORDER[:4]]
     if corrected:
         def kcell(d):
@@ -530,8 +623,12 @@ def page_leaderboard():
              "chance-corrected difference": v["chance_corrected_difference"],
              "95% CI": str([round(x, 2) for x in v["chance_corrected_difference_ci95"]]) if v["chance_corrected_difference_ci95"] else "n/a",
              "n control / capability": f"{v['n_control']} / {v['n_capability']}", "fewer than 30": "⚠" if v["low_n"] else ""}
-            for r in run_ids for c_, v in metrics[r]["recognition_vs_capability"].items()]
-    table_view(pd.DataFrame(gaps), "Table view: recognition minus each capability, with scene-clustered intervals")
+            for r in run_ids for c_, v in metrics[r].get("recognition_vs_capability", {}).items()]
+    if gaps:
+        table_view(pd.DataFrame(gaps), "Table view: recognition minus each capability, with scene-clustered intervals")
+    missing = [r for r in run_ids if "recognition_vs_capability" not in metrics[r]]
+    if missing:
+        st.caption("Recognition minus each capability is not stored for " + ", ".join(missing) + " (earlier metrics version).")
 
     cats = [c_ for c_ in S.CATEGORY_ORDER if any(c_ in metrics[r]["by_category"] for r in run_ids)]
     stretch(st.plotly_chart, grouped_bars([S.CATEGORY_LABELS[c_] for c_ in cats], {r: [metrics[r]["by_category"].get(c_) for c_ in cats] for r in run_ids},
@@ -755,8 +852,9 @@ def page_validation():
     else:
         st.info("Run `visiprobe selftest` to inject deliberate faults and measure the validator's detection rate.")
 
-    st.subheader("Rejected tasks")
     rej = rows(DATASET / "questions" / "rejected.jsonl")
+    product.rejection_explainer(CTX, rej)
+    st.subheader("Rejected tasks")
     f = st.columns(3)
     all_reasons = sorted({r_ for x in rej for r_ in x["rejection_reasons"]})
     rr = f[0].selectbox("Rejection reason", ["all"] + all_reasons, format_func=lambda v: v.replace("_", " "))
@@ -1241,7 +1339,7 @@ def page_answer_order():
     c1, c2, c3, c4 = st.columns(4)
     tile(c1, f"{s['yes_no_tasks_with_yes_first']:,} / {s['yes_no_tasks']:,}", "yes/no tasks list yes first", "position and word confounded")
     tile(c2, f"{t.get('pass', 0)} pass · {t.get('finding', 0)} findings", "integrity checks", f"{t.get('note', 0)} notes")
-    tile(c3, "run" if pr else "not run", "balanced permutation", f"{ps['size']} dev tasks, {ps['composition']['requests_per_model']} requests per model" if ps else "")
+    tile(c3, "run" if pr else "not run", "balanced permutation", f"{ps['size']} dev tasks, {2 * ps['composition']['requests_per_model'] + 2 * ps['size']:,} requests per model" if ps else "")
     tile(c4, f"{hr['usable_reviewers']} reviewers" if hr else "not run", "blinded human review v2", "needs at least two people" if not hr else "scored against the sealed key")
     tabs = st.tabs(["Option order", "Permutation experiment", "Integrity", "Human review"])
     with tabs[0]:
@@ -1266,16 +1364,20 @@ def page_answer_order():
                      "See `experiments/phase6_order_and_review/permutation/DESIGN.md`.", icon="🚫")
         else:
             rows = []
-            for run, m in pr["models"].items():
-                for cls, g in m["by_class"].items():
-                    fr = g["first_option_rate"]
-                    rows.append({"model": run, "option list": cls, "tasks answered in every order": g["tasks_answered_in_every_order"],
-                                 "first-option rate": pct(fr["rate"], 0) if fr["n"] else "n/a", "expected": pct(fr["expected_if_position_blind"], 0) if fr["n"] else "n/a",
-                                 "excess (points)": round(fr["excess_points"], 1) if fr["n"] else None,
-                                 "95% CI": f"[{fr['excess_ci95_points'][0]:+.1f}, {fr['excess_ci95_points'][1]:+.1f}]" if fr["n"] and fr["excess_ci95_points"] else "",
-                                 "same option in every order": f"{g['same_option_in_every_order']['k']} of {g['same_option_in_every_order']['n']}"})
+            cells = [(run, cond, cls, g) for run, m in pr["models"].items() for cond in ("image", "image_withheld")
+                     for cls, g in (m.get(cond) or {}).get("by_class", {}).items()]
+            for run, cond, cls, g in cells:
+                fr = g["first_option_rate"]
+                rows.append({"model": run, "condition": cond, "option list": cls,
+                             "questions (tasks) answered in every order": f"{fr['questions']} ({fr['tasks']})" if fr["n"] else "0",
+                             "answer changed across orders": pct(g["answer_changed_across_orders"]["rate"], 0) if g["answer_changed_across_orders"]["n"] else "n/a",
+                             "first-option rate": pct(fr["rate"], 0) if fr["n"] else "n/a", "expected": pct(fr["expected_if_position_blind"], 0) if fr["n"] else "n/a",
+                             "excess (points)": round(fr["excess_points"], 1) if fr["n"] else None,
+                             "95% CI": f"[{fr['excess_ci95_points'][0]:+.1f}, {fr['excess_ci95_points'][1]:+.1f}]" if fr["n"] and fr["excess_ci95_points"] else "",
+                             "same option in every order": pct(g["same_option_in_every_order"]["rate"], 0) if g["same_option_in_every_order"]["n"] else "n/a"})
             stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
-            st.caption("Development tasks only; one run per model. A position effect is stated only where the interval excludes zero.")
+            st.caption("Development tasks only; one run per model. Rates are question-weighted (each question once, whatever its camera views); intervals resample scenes. "
+                       "A position effect is stated only where the interval excludes zero. Full tables, including raw request counts, the position profile, the instability split and the repeat control: `experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md`.")
     with tabs[2]:
         rows = [{"area": sec, "check": c["check"], "status": c["status"], "evidence": c["evidence"]} for sec, cs in ia["sections"].items() for c in cs]
         stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
@@ -1289,12 +1391,36 @@ def page_answer_order():
             st.json({k: hr[k] for k in ("usable_reviewers", "verdicts", "agreement") if k in hr})
 
 
-PAGES = {"Overview": page_overview, "Scene Generator": page_generator, "Question Explorer": page_explorer,
-         "Model Leaderboard": page_leaderboard, "Model Comparison": page_comparison, "Independent Audit": page_independent_audit,
-         "Answer Order & Integrity": page_answer_order,
-         "Failure Analysis": page_failures, "Validation Report": page_validation, "Reproducibility": page_reproducibility}
-choice = st.sidebar.radio("Page", list(PAGES), label_visibility="collapsed")
-st.sidebar.divider()
+# --------------------------------------------------------------------------
+# navigation: grouped by the workflow CONFIGURE -> GENERATE -> VALIDATE -> EVALUATE -> ANALYZE -> EXPORT
+# --------------------------------------------------------------------------
+from types import SimpleNamespace  # noqa: E402
+
+from visiprobe.dashboard import product  # noqa: E402
+
+
+def highlight_candidate(cand):
+    return highlighted(cand) if cand else None
+
+
+SECTIONS = {
+    "Start": [("Home", "🏠", None), ("Overview", "📊", page_overview)],
+    "Build": [("Task Factory", "🏭", None), ("Scene Lab", "🧪", page_generator), ("Validation", "✅", page_validation)],
+    "Evaluate": [("Evaluate", "▶️", None), ("Leaderboard", "🏆", page_leaderboard), ("Model Comparison", "⚖️", page_comparison)],
+    "Analyze": [("Task Explorer", "🔎", page_explorer), ("Reliability", "🛡️", None), ("Failure Analysis", "🧯", page_failures),
+                ("Answer Order & Integrity", "🔀", page_answer_order), ("Independent Audit", "📋", page_independent_audit)],
+    "Export & docs": [("Export", "📦", None), ("Reproducibility", "🧬", page_reproducibility)],
+}
+PRODUCT = {"Home": product.page_home, "Task Factory": product.page_factory, "Evaluate": product.page_evaluate,
+           "Reliability": product.page_reliability, "Export": product.page_export}
+FUNCS = {name: (fn or PRODUCT[name]) for sec in SECTIONS.values() for name, _, fn in sec}
+_PAGE_FN = {name: (fn if fn is not None else (lambda n=name: PRODUCT[n](CTX))) for sec in SECTIONS.values() for name, _, fn in sec}
+NAV_PAGES = {name: st.Page(_PAGE_FN[name], title=name, icon=icon, url_path=name.lower().replace(" & ", "-").replace(" ", "-"), default=(name == "Home"))
+             for sec in SECTIONS.values() for name, icon, _ in sec}
+CTX = SimpleNamespace(dataset=DATASET, results=RESULTS, tasks=tasks, task_by_id=task_by_id, summary=summary, rows=rows, jload=jload,
+                      tile=tile, stretch=stretch, pct=pct, simple_bars=simple_bars, series=S.SERIES, highlight_candidate=highlight_candidate,
+                      pages=NAV_PAGES)
+
 if card:
     st.sidebar.caption(f"Version {card['dataset_version']} · config `{card['config_hash']}`")
 if real_runs and all(r.get("task_split", "test") != "test" for r in real_runs):
@@ -1305,4 +1431,10 @@ elif board:
     st.sidebar.markdown('<span class="vp-badge vp-sim">SIMULATED results only</span>', unsafe_allow_html=True)
 else:
     st.sidebar.markdown('<span class="vp-badge vp-bad">no evaluation results</span>', unsafe_allow_html=True)
-PAGES[choice]()
+
+_forced = os.environ.get("VISIPROBE_PAGE")          # tests and scripted screenshots render one page directly
+if _forced:
+    fn = FUNCS[_forced]
+    fn(CTX) if _forced in PRODUCT else fn()
+else:
+    st.navigation({sec: [NAV_PAGES[name] for name, _, _ in items] for sec, items in SECTIONS.items()}).run()

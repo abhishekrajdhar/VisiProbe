@@ -1,0 +1,46 @@
+results_root: demo/workspace/evaluations/eval-20261122-113720-29f6
+split: test
+confident_threshold: 0.8
+bootstrap_samples: 1000
+retry:
+  max_attempts: 5
+  base_delay: 2.0
+  max_delay: 60.0
+models:
+- name: SIMULATED-oracle
+  provider: mock
+  model: simulated/oracle
+  params:
+    profile: oracle
+- name: SIMULATED-A
+  provider: mock
+  model: simulated/sim-a
+  params:
+    profile: sim
+    base_accuracy:
+      recognition_control: 0.97
+      spatial_reasoning: 0.8
+      occlusion_reasoning: 0.66
+      physical_reasoning: 0.62
+      geometric_reasoning: 0.55
+    occlusion_penalty: 0.45
+    complexity_penalty: 0.025
+    abstain_recall: 0.25
+    over_abstain_rate: 0.01
+    overconfidence: 0.18
+- name: SIMULATED-B
+  provider: mock
+  model: simulated/sim-b
+  params:
+    profile: sim
+    base_accuracy:
+      recognition_control: 0.95
+      spatial_reasoning: 0.84
+      occlusion_reasoning: 0.78
+      physical_reasoning: 0.74
+      geometric_reasoning: 0.66
+    occlusion_penalty: 0.25
+    complexity_penalty: 0.012
+    abstain_recall: 0.8
+    over_abstain_rate: 0.05
+    overconfidence: 0.02

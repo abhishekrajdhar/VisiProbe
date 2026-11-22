@@ -1,0 +1,46 @@
+{
+ "task_id": "task_00036",
+ "run_id": "SIMULATED-A",
+ "cache_key": "d07c67ca485ef849e7bc",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/sim-a",
+ "simulated": true,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: How much of object P58 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.\nOptions:\n1) none of it (fully visible)\n2) less than half of it\n3) more than half of it",
+  "image_path": "images/s0001_v0.png",
+  "image_sha256": "7dd151501ba597920311ee07b378c15c263f8def221e3a13804f1a94c7a3d61d",
+  "params": {
+   "profile": "sim",
+   "base_accuracy": {
+    "recognition_control": 0.97,
+    "spatial_reasoning": 0.8,
+    "occlusion_reasoning": 0.66,
+    "physical_reasoning": 0.62,
+    "geometric_reasoning": 0.55
+   },
+   "occlusion_penalty": 0.45,
+   "complexity_penalty": 0.025,
+   "abstain_recall": 0.25,
+   "over_abstain_rate": 0.01,
+   "overconfidence": 0.18
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "{\"answer\": \"1) none of it (fully visible)\", \"confidence\": 0.42, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+ "model_version": "simulated/sim",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

@@ -1,0 +1,34 @@
+{
+ "task_id": "task_00057",
+ "run_id": "SIMULATED-oracle",
+ "cache_key": "14aa372db75fcaf3ef85",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/oracle",
+ "simulated": true,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object R92?\nOptions:\n1) green\n2) purple\n3) blue\n4) yellow",
+  "image_path": "images/s0002_a_full.png",
+  "image_sha256": "678e101394e796e1d327b2aeb435a18bb037e6fc66f5a58116b039e626a1215d",
+  "params": {
+   "profile": "oracle"
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "{\"answer\": \"yellow\", \"confidence\": 0.99, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+ "model_version": "simulated/oracle",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

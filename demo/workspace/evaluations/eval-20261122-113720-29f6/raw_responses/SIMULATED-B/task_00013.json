@@ -1,0 +1,46 @@
+{
+ "task_id": "task_00013",
+ "run_id": "SIMULATED-B",
+ "cache_key": "eb344bc404a8d193f361",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/sim-b",
+ "simulated": true,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: T30 or P17?\nOptions:\n1) T30\n2) P17",
+  "image_path": "images/s0000_v1.png",
+  "image_sha256": "07499c90e203504492ec80ce8649038993331abbc76d251e3228f93f4ff71ce0",
+  "params": {
+   "profile": "sim",
+   "base_accuracy": {
+    "recognition_control": 0.95,
+    "spatial_reasoning": 0.84,
+    "occlusion_reasoning": 0.78,
+    "physical_reasoning": 0.74,
+    "geometric_reasoning": 0.66
+   },
+   "occlusion_penalty": 0.25,
+   "complexity_penalty": 0.012,
+   "abstain_recall": 0.8,
+   "over_abstain_rate": 0.05,
+   "overconfidence": 0.02
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "{\"answer\": \"P17\", \"confidence\": 0.82, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+ "model_version": "simulated/sim",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

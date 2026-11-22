@@ -5,6 +5,12 @@ subset_file: experiments/phase6_order_and_review/permutation/dev_permutation_sub
 seed: 23
 bootstrap_samples: 5000
 
+# Both conditions of the frozen protocols: with the image, and with it withheld (the frozen image-withheld system prompt:
+# best guess, no abstention). Then the dataset-order request once more, identical in every byte (repeat control).
+# Added before any request (amendment of 2026-11-22, DESIGN.md): 555 x 2 + 188 x 2 = 1,486 requests per model.
+conditions: [image, image_withheld]
+repeat_dataset_order: true
+
 # The development tasks used to develop the prompt are left out. Tasks of the Phase 5 ablation subset may be drawn;
 # the report gives every result also without them (sensitivity analysis) and compares their dataset-order replies.
 exclude_subsets: [protocol/subsets/dev_debug_60_seed7.json]

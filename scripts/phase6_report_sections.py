@@ -10,12 +10,14 @@ Inputs (each optional except the option-order audit and the integrity audit):
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 P6 = ROOT / "experiments" / "phase6_order_and_review"
 NAMES = {"claude-opus-5-5": "Claude Opus 5.5", "qwen2.5-vl-7b-instruct": "Qwen2.5-VL-7B (4-bit)", "gemma-3-4b-it": "Gemma 3 4B (4-bit)",
          "gemma-3-4b-it-unquantized": "Gemma 3 4B (bfloat16)"}
+COND = {"image": "with the image", "image_withheld": "image withheld"}
 CLASS = {"fixed_yes_no": "yes/no", "fixed_scale": "ordered scale", "shuffled": "shuffled options", "question_order": "two options named in the question"}
 
 
@@ -31,7 +33,9 @@ def load(p):
 
 def inputs():
     return {"oa": load(P6 / "option_order_audit/option_order_audit.json"), "ia": load(P6 / "integrity/integrity_audit.json"),
-            "pr": load(P6 / "permutation/results/permutation_results.json"), "ps": load(P6 / "permutation/dev_permutation_subset.json"),
+            # the environment variable exists only so this code can be exercised on stand-in results kept outside the repository
+            "pr": load(os.environ.get("VISIPROBE_PHASE6_PERM_RESULTS") or P6 / "permutation/results/permutation_results.json"),
+            "ps": load(P6 / "permutation/dev_permutation_subset.json"),
             "hr": load(P6 / "human_review_v2/results/human_review_scores.json"), "kit": load(P6 / "human_review_v2/key/answer_key.json")}
 
 
@@ -83,11 +87,14 @@ def summary_lines(d, abl, hires):
     if pr:
         lines = []
         for run, m in pr["models"].items():
-            for cls, g in m["by_class"].items():
-                fr = g["first_option_rate"]
-                if fr["n"] and fr.get("excess_ci95_points") and (fr["excess_ci95_points"][0] > 0 or fr["excess_ci95_points"][1] < 0):
-                    lines.append(f"{NAMES.get(run, run)}, {CLASS[cls]}: {100 * fr['rate']:.0f}% against {100 * fr['expected_if_position_blind']:.0f}%, {fr['excess_points']:+.1f} points {_ci({'ci95_points': fr['excess_ci95_points']})}")
-        out.append("**Balanced permutation of options (188 development tasks, every order of every task):** "
+            for cond in ("image", "image_withheld"):
+                for cls, g in (m.get(cond) or {}).get("by_class", {}).items():
+                    fr = g["first_option_rate"]
+                    ci = fr.get("excess_ci95_points")
+                    if fr["n"] and fr.get("estimable", True) and ci and (ci[0] > 1e-7 or ci[1] < -1e-7):
+                        lines.append(f"{NAMES.get(run, run)}, {COND[cond]}, {CLASS[cls]}: {100 * fr['rate']:.0f}% against {100 * fr['expected_if_position_blind']:.0f}%, "
+                                     f"{fr['excess_points']:+.1f} points {_ci({'ci95_points': ci})}")
+        out.append("**Balanced permutation of options (188 development tasks, every order of every task, with the image and without it):** "
                    + ("position changes the chosen option in " + "; ".join(lines) + "." if lines else "no first-option effect whose interval excludes zero in any model or kind of option list.")
                    + " Other cells: no detectable effect (section 10).")
     else:
@@ -157,21 +164,29 @@ def order_section(d, abl, hires):
     add("### Balanced permutation experiment\n")
     if not pr:
         add(f"**Status: designed before any request, implemented, tested with stand-in backends, prepared on Kaggle (CPU preflight passed); not run.** {ps['size']} development tasks "
-            f"(`{ps['name']}`), every task asked in every cyclic order of its options ({ps['composition']['requests_per_model']} requests per model), the three open-weight "
-            "configurations with settings read from their frozen protocols; Claude only if enabled. Primary measure, fixed in advance: the first-option rate against 1/k on tasks "
-            "answered in every order, which a position-blind model meets exactly. Design: `experiments/phase6_order_and_review/permutation/DESIGN.md`.\n")
+            f"(`{ps['name']}`), every task asked in every cyclic order of its options, with the image and with it withheld, plus one identical repeat of the dataset order in each "
+            f"condition ({2 * ps['composition']['requests_per_model'] + 2 * ps['size']:,} requests per model); the three open-weight configurations with settings read from their "
+            "frozen protocols; Claude only if enabled. Primary measure, fixed in advance: the first-option rate against 1/k on tasks answered in every order, which a model whose "
+            "choice ignores position meets in expectation whether its answers are stable or not. A position profile names any favoured position; the share of tasks whose answer "
+            "changes measures instability, and the profile of those tasks tells undirected changes from a position preference; the repeat measures variation with nothing changed. "
+            "Seven stand-in models of known behaviour were each reported as what they are. Design and amendment: `experiments/phase6_order_and_review/permutation/DESIGN.md`.\n")
         add("The development split has no `on_floor`, `in_contact` or `stack_count` task, so those three templates are outside the experiment.\n")
     else:
         add(f"{ps['size']} development tasks, every cyclic order of every task. Full tables: `experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md`.\n")
-        add("| System | Option list | Tasks answered in every order | First-option rate | Expected | Excess (points) [95% CI] | Same option in every order |\n|---|---|---:|---|---:|---|---|")
+        add("Rates are question-weighted: each question counts once, whatever its number of camera views; scenes are resampled. Raw counts in brackets.\n")
+        add("| System | Condition | Option list | Questions (tasks; requests) answered in every order | First-option rate | Expected | Excess (points) [95% CI] | Answer changed across orders | Repeat identical (raw requests) |\n|---|---|---|---|---:|---:|---|---:|---|")
         for run, m in pr["models"].items():
-            for cls, g in m["by_class"].items():
-                fr, so = g["first_option_rate"], g["same_option_in_every_order"]
-                if not fr["n"]:
-                    add(f"| {NAMES.get(run, run)} | {CLASS[cls]} | 0 | not estimable | | | |")
+            for cond in ("image", "image_withheld"):
+                if cond not in m:
                     continue
-                add(f"| {NAMES.get(run, run)} | {CLASS[cls]} | {so['n']} | {fr['k']} of {fr['n']} ({100 * fr['rate']:.0f}%) | {100 * fr['expected_if_position_blind']:.0f}% | "
-                    f"{fr['excess_points']:+.1f} {_ci({'ci95_points': fr['excess_ci95_points']})} | {so['k']} of {so['n']} |")
+                rep_ = m[cond]["overall"]["repeat_of_dataset_order"]
+                for cls, g in m[cond]["by_class"].items():
+                    fr, ch = g["first_option_rate"], g["answer_changed_across_orders"]
+                    if not fr["n"]:
+                        add(f"| {NAMES.get(run, run)} | {COND[cond]} | {CLASS[cls]} | 0 | not estimable | | | | |")
+                        continue
+                    add(f"| {NAMES.get(run, run)} | {COND[cond]} | {CLASS[cls]} | {fr['questions']} ({fr['tasks']}; {fr['n']}) | {100 * fr['rate']:.0f}% | {100 * fr['expected_if_position_blind']:.0f}% | "
+                        f"{fr['excess_points']:+.1f} {_ci({'ci95_points': fr['excess_ci95_points']})} | {100 * (ch['rate'] or 0):.0f}% | {rep_['identical_reply_text']} of {rep_['tasks']} |")
         add("\nA position effect is stated only where the interval excludes zero. Development tasks, one prompt, one run per model.\n")
     add("**What this does not change.** No v3 task, protocol or held-out score. It changes how yes/no and scale results can be read: as answers to a question asked in one fixed "
         "order. Randomised order and balanced references are proposed for version 4 (A1, C1).\n")
@@ -293,7 +308,7 @@ def future_work_lines(d):
     if not hr or not hr.get("usable_reviewers"):
         out.append("1. **Run the blinded human review (version 2)** with at least two independent reviewers; it decides which clearance items are visually defensible.")
     if not pr:
-        out.append(f"{len(out) + 1}. **Run the balanced permutation experiment** (prepared on Kaggle; about three hours on two T4s). Optionally add the reference model (about $6 of API credit).")
+        out.append(f"{len(out) + 1}. **Run the balanced permutation experiment** (prepared on Kaggle; about six hours on two T4s, an estimate). Optionally add the reference model (about $11 of API credit for both conditions, an estimate).")
     n = len(out)
     out += [
         f"{n + 1}. **Build version 4** from the proposals in `experiments/phase5_validation/PROPOSED_V4.md`: random option order per task (A1), balanced references (C1), stricter "

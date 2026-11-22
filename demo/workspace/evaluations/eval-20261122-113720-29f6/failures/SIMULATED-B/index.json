@@ -1,0 +1,340 @@
+{
+ "run_id": "SIMULATED-B",
+ "simulated": true,
+ "scored": 40,
+ "incorrect": 15,
+ "counts": {
+  "object_recognition": 0,
+  "relative_spatial_relations": 2,
+  "camera_frame_confusion": 1,
+  "occlusion_and_visibility": 3,
+  "depth_vs_physical_contact": 4,
+  "geometric_clearance": 3,
+  "unsupported_inference": 0,
+  "failure_to_abstain": 1,
+  "output_format": 0,
+  "unnecessary_abstention": 1
+ },
+ "share_of_incorrect": {
+  "object_recognition": 0.0,
+  "relative_spatial_relations": 0.1333,
+  "camera_frame_confusion": 0.0667,
+  "occlusion_and_visibility": 0.2,
+  "depth_vs_physical_contact": 0.2667,
+  "geometric_clearance": 0.2,
+  "unsupported_inference": 0.0,
+  "failure_to_abstain": 0.0667,
+  "output_format": 0.0,
+  "unnecessary_abstention": 0.0667
+ },
+ "labels": {
+  "object_recognition": "Object recognition",
+  "relative_spatial_relations": "Relative spatial relations",
+  "camera_frame_confusion": "Camera-frame confusion",
+  "occlusion_and_visibility": "Occlusion and visibility",
+  "depth_vs_physical_contact": "Depth versus physical contact",
+  "geometric_clearance": "Geometric clearance",
+  "unsupported_inference": "Unsupported inference",
+  "failure_to_abstain": "Failure to abstain",
+  "output_format": "Output-format failure",
+  "unnecessary_abstention": "Unnecessary abstention"
+ },
+ "gallery": [
+  {
+   "task_id": "task_00063",
+   "class": "relative_spatial_relations",
+   "template": "closest_to_robot",
+   "category": "spatial_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0002_v0.png",
+   "question": "Which of the listed objects is closest to the mobile robot tagged Y72? Compare distances along the floor.",
+   "options": [
+    "J31",
+    "G28",
+    "R29",
+    "B82"
+   ],
+   "reference_answer": "G28",
+   "model_answer": "J31",
+   "confidence": 0.468,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "Floor distances to the anchor Y72: G28: 2.046 m, J31: 2.966 m, R29: 5.623 m, B82: 5.698 m. The nearest is G28.",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/relative_spatial_relations__task_00063.png"
+  },
+  {
+   "task_id": "task_00034",
+   "class": "relative_spatial_relations",
+   "template": "closest_to_robot",
+   "category": "spatial_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0001_v0.png",
+   "question": "Which of the listed objects is closest to the mobile robot tagged R48? Compare distances along the floor.",
+   "options": [
+    "P38",
+    "W74",
+    "J09",
+    "Y46"
+   ],
+   "reference_answer": "Y46",
+   "model_answer": "J09",
+   "confidence": 0.464,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "Floor distances to the anchor R48: Y46: 0.73 m, J09: 2.697 m, W74: 2.819 m, P38: 3.232 m. The nearest is Y46.",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/relative_spatial_relations__task_00034.png"
+  },
+  {
+   "task_id": "task_00013",
+   "class": "camera_frame_confusion",
+   "template": "farther_from_camera",
+   "category": "spatial_reasoning",
+   "difficulty": "easy",
+   "evidence_condition": "fully_observable",
+   "image_path": "images/s0000_v1.png",
+   "question": "Which object is farther from the camera: T30 or P17?",
+   "options": [
+    "T30",
+    "P17"
+   ],
+   "reference_answer": "T30",
+   "model_answer": "P17",
+   "confidence": 0.82,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "Distance to camera (m): {'T30': 8.8667, 'P17': 6.9713}.",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/camera_frame_confusion__task_00013.png"
+  },
+  {
+   "task_id": "task_00049",
+   "class": "occlusion_and_visibility",
+   "template": "count_occluded",
+   "category": "occlusion_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "fully_observable",
+   "image_path": "images/s0001_v2.png",
+   "question": "How many of these objects are partially hidden behind another object: D67, H73, J09, P14?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "reference_answer": "0",
+   "model_answer": "3",
+   "confidence": 0.544,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "Hidden fraction of each object's silhouette: D67: 0%, H73: 0%, J09: 0%, P14: 0%.",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/occlusion_and_visibility__task_00049.png"
+  },
+  {
+   "task_id": "task_00001",
+   "class": "occlusion_and_visibility",
+   "template": "hidden_fraction",
+   "category": "occlusion_reasoning",
+   "difficulty": "easy",
+   "evidence_condition": "fully_observable",
+   "image_path": "images/s0000_a_full.png",
+   "question": "How much of object S73 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.",
+   "options": [
+    "none of it (fully visible)",
+    "less than half of it",
+    "more than half of it"
+   ],
+   "reference_answer": "none of it (fully visible)",
+   "model_answer": "less than half of it",
+   "confidence": 0.455,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "7603 of 7603 silhouette pixels are visible, so 0% is hidden (occluders: {}).",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/occlusion_and_visibility__task_00001.png"
+  },
+  {
+   "task_id": "task_00056",
+   "class": "occlusion_and_visibility",
+   "template": "depth_vs_occlusion",
+   "category": "occlusion_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0002_a_full.png",
+   "question": "Object X22 is nearer to the camera than object G28. Is any part of G28 hidden behind X22 in this image?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "reference_answer": "no",
+   "model_answer": "yes",
+   "confidence": 0.431,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "0% of the farther object's silhouette lies behind the nearer one. Being nearer to the camera does not by itself hide anything.",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/occlusion_and_visibility__task_00056.png"
+  },
+  {
+   "task_id": "task_00032",
+   "class": "depth_vs_physical_contact",
+   "template": "on_floor",
+   "category": "physical_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "fully_observable",
+   "image_path": "images/s0001_a_part.png",
+   "question": "Is object T80 resting directly on the floor (and not on top of another object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "reference_answer": "no",
+   "model_answer": "yes",
+   "confidence": 0.534,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "Its base is at z = 0.4105 m and it is supported by ['D49'].",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/depth_vs_physical_contact__task_00032.png"
+  },
+  {
+   "task_id": "task_00076",
+   "class": "depth_vs_physical_contact",
+   "template": "stack_count",
+   "category": "physical_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "fully_observable",
+   "image_path": "images/s0002_v1.png",
+   "question": "How many objects are stacked on top of object B82? Count every object that rests on it directly or on something that rests on it.",
+   "options": [
+    "0",
+    "1",
+    "2 or more"
+   ],
+   "reference_answer": "0",
+   "model_answer": "1",
+   "confidence": 0.53,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "Objects resting on it directly or indirectly: none.",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/depth_vs_physical_contact__task_00076.png"
+  },
+  {
+   "task_id": "task_00028",
+   "class": "depth_vs_physical_contact",
+   "template": "on_floor",
+   "category": "physical_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "fully_observable",
+   "image_path": "images/s0001_a_full.png",
+   "question": "Is object T80 resting directly on the floor (and not on top of another object)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "reference_answer": "no",
+   "model_answer": "yes",
+   "confidence": 0.527,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "Its base is at z = 0.4105 m and it is supported by ['D49'].",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/depth_vs_physical_contact__task_00028.png"
+  },
+  {
+   "task_id": "task_00068",
+   "class": "geometric_clearance",
+   "template": "passage_numeric",
+   "category": "geometric_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0002_v0.png",
+   "question": "A robot whose body is 0.50 m wide must drive straight through the gap between object U89 and object X22, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "reference_answer": "no",
+   "model_answer": "yes",
+   "confidence": 0.391,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "The gap is 0.47 m at its narrowest; the robot needs 0.70 m (0.50 m body + 2 x 0.10 m clearance).",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/geometric_clearance__task_00068.png"
+  },
+  {
+   "task_id": "task_00043",
+   "class": "geometric_clearance",
+   "template": "gap_bin",
+   "category": "geometric_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0001_v1.png",
+   "question": "What is the minimum clearance between object J09 and object D49, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.",
+   "options": [
+    "less than 0.5 m",
+    "between 0.5 m and 1 m",
+    "between 1 m and 2 m",
+    "more than 2 m"
+   ],
+   "reference_answer": "less than 0.5 m",
+   "model_answer": "more than 2 m",
+   "confidence": 0.288,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "The gap between their nearest edges is 0.18 m.",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/geometric_clearance__task_00043.png"
+  },
+  {
+   "task_id": "task_00039",
+   "class": "geometric_clearance",
+   "template": "robot_passage",
+   "category": "geometric_reasoning",
+   "difficulty": "medium",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0001_v0.png",
+   "question": "Could the mobile robot tagged R48 drive straight through the gap between object L77 and object D49, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "reference_answer": "yes",
+   "model_answer": "no",
+   "confidence": 0.27,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "The gap is 1.47 m at its narrowest; the robot needs 0.82 m (0.62 m body + 2 x 0.10 m clearance).",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/geometric_clearance__task_00039.png"
+  },
+  {
+   "task_id": "task_00055",
+   "class": "failure_to_abstain",
+   "template": "closest_to_robot",
+   "category": "spatial_reasoning",
+   "difficulty": "hard",
+   "evidence_condition": "unobservable",
+   "image_path": "images/s0002_a_full.png",
+   "question": "Which of the listed objects is closest to the mobile robot tagged Y72? Compare distances along the floor.",
+   "options": [
+    "J31",
+    "G28",
+    "R29",
+    "B82"
+   ],
+   "reference_answer": "ABSTAIN",
+   "model_answer": "G28",
+   "confidence": 0.657,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "The decisive evidence is not in the image: named object not visible: Y72. Scene truth (not visible): G28. The correct behaviour is to abstain.",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/failure_to_abstain__task_00055.png"
+  },
+  {
+   "task_id": "task_00021",
+   "class": "unnecessary_abstention",
+   "template": "object_type",
+   "category": "recognition_control",
+   "difficulty": "easy",
+   "evidence_condition": "partially_observable",
+   "image_path": "images/s0000_v2.png",
+   "question": "What kind of object is tagged S65?",
+   "options": [
+    "plastic crate",
+    "safety bollard",
+    "barrel",
+    "mobile robot"
+   ],
+   "reference_answer": "mobile robot",
+   "model_answer": "abstained",
+   "confidence": 0.404,
+   "model_reasoning_summary": "SIMULATED output - no image was inspected.",
+   "ground_truth_explanation": "Scene metadata: robot.",
+   "panel": "demo/workspace/evaluations/eval-20261122-113720-29f6/failures/SIMULATED-B/unnecessary_abstention__task_00021.png"
+  }
+ ],
+ "note": "Classes are assigned by fixed rules from the task type and the outcome. They describe which kind of question was missed, not the cause of the error."
+}

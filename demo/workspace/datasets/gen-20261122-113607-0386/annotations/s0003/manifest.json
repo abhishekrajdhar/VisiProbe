@@ -1,0 +1,87 @@
+{
+ "base_scene_id": "s0003",
+ "index": 3,
+ "seed": 20261125,
+ "difficulty": "easy",
+ "config_hash": "d9880cdd6d62",
+ "status": "ok",
+ "attempt": 0,
+ "rejected_attempts": [],
+ "scene_ids": [
+  "s0003_v0",
+  "s0003_v1",
+  "s0003_v2",
+  "s0003_a_full",
+  "s0003_a_part"
+ ],
+ "ablations": [
+  {
+   "scene_id": "s0003_a_full",
+   "target": "obj_000",
+   "target_label": "G38",
+   "level": "full",
+   "target_visibility": 0.0
+  },
+  {
+   "scene_id": "s0003_a_part",
+   "target": "obj_000",
+   "target_label": "G38",
+   "level": "partial",
+   "target_visibility": 0.755
+  }
+ ],
+ "split": "test",
+ "object_count": 8,
+ "physics_backend": "pybullet",
+ "render_backend": "numpy",
+ "render_backend_requested": "numpy",
+ "scene_reports": {
+  "s0003_v0": {
+   "passed": true,
+   "failed": []
+  },
+  "s0003_v1": {
+   "passed": true,
+   "failed": []
+  },
+  "s0003_v2": {
+   "passed": true,
+   "failed": []
+  },
+  "s0003_a_full": {
+   "passed": true,
+   "failed": []
+  },
+  "s0003_a_part": {
+   "passed": true,
+   "failed": []
+  }
+ },
+ "n_candidates": 174,
+ "n_passed": 165,
+ "n_selected": 29,
+ "seconds": 8.48,
+ "files": [
+  "images/s0003_v0.png",
+  "annotations/s0003/s0003_v0.json",
+  "annotations/s0003/s0003_v0_mask.png",
+  "annotations/s0003/s0003_v0_depth.png",
+  "images/s0003_v1.png",
+  "annotations/s0003/s0003_v1.json",
+  "annotations/s0003/s0003_v1_mask.png",
+  "annotations/s0003/s0003_v1_depth.png",
+  "images/s0003_v2.png",
+  "annotations/s0003/s0003_v2.json",
+  "annotations/s0003/s0003_v2_mask.png",
+  "annotations/s0003/s0003_v2_depth.png",
+  "images/s0003_a_full.png",
+  "annotations/s0003/s0003_a_full.json",
+  "annotations/s0003/s0003_a_full_mask.png",
+  "annotations/s0003/s0003_a_full_depth.png",
+  "images/s0003_a_part.png",
+  "annotations/s0003/s0003_a_part.json",
+  "annotations/s0003/s0003_a_part_mask.png",
+  "annotations/s0003/s0003_a_part_depth.png",
+  "questions/by_scene/s0003.jsonl"
+ ]
+}

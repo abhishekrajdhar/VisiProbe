@@ -1,0 +1,44 @@
+{
+ "run_id": "SIMULATED-oracle",
+ "simulated": true,
+ "scored": 40,
+ "incorrect": 0,
+ "counts": {
+  "object_recognition": 0,
+  "relative_spatial_relations": 0,
+  "camera_frame_confusion": 0,
+  "occlusion_and_visibility": 0,
+  "depth_vs_physical_contact": 0,
+  "geometric_clearance": 0,
+  "unsupported_inference": 0,
+  "failure_to_abstain": 0,
+  "output_format": 0,
+  "unnecessary_abstention": 0
+ },
+ "share_of_incorrect": {
+  "object_recognition": null,
+  "relative_spatial_relations": null,
+  "camera_frame_confusion": null,
+  "occlusion_and_visibility": null,
+  "depth_vs_physical_contact": null,
+  "geometric_clearance": null,
+  "unsupported_inference": null,
+  "failure_to_abstain": null,
+  "output_format": null,
+  "unnecessary_abstention": null
+ },
+ "labels": {
+  "object_recognition": "Object recognition",
+  "relative_spatial_relations": "Relative spatial relations",
+  "camera_frame_confusion": "Camera-frame confusion",
+  "occlusion_and_visibility": "Occlusion and visibility",
+  "depth_vs_physical_contact": "Depth versus physical contact",
+  "geometric_clearance": "Geometric clearance",
+  "unsupported_inference": "Unsupported inference",
+  "failure_to_abstain": "Failure to abstain",
+  "output_format": "Output-format failure",
+  "unnecessary_abstention": "Unnecessary abstention"
+ },
+ "gallery": [],
+ "note": "Classes are assigned by fixed rules from the task type and the outcome. They describe which kind of question was missed, not the cause of the error."
+}

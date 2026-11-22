@@ -250,3 +250,6 @@ experiments/phase5_validation/ablation/results_hires/image_cache/*__x*.png
 
 # Phase 6: copies of dataset images inside the human review package v2 (rebuild with scripts/build_human_review_kit_v2.py)
 experiments/phase6_order_and_review/human_review_v2/kit/images/
+
+# Task Factory: user jobs, generated datasets, evaluations and exports (the precomputed demo lives in demo/workspace)
+/workspace/

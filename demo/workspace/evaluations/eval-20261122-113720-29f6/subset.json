@@ -1,0 +1,252 @@
+{
+ "name": "eval-20261122-113720-29f6_test_40",
+ "split": "test",
+ "seed": 7,
+ "requested_size": 40,
+ "size": 40,
+ "design": {
+  "control_answerable": 5,
+  "per_capability_answerable": 7,
+  "unobservable": 7,
+  "paired_evidence_removal": 5,
+  "note": "unobservable tasks are over-sampled; use `weights` for any number pooled across strata",
+  "method": "stratified design of the frozen protocols (subsets.build_subset)"
+ },
+ "task_ids": [
+  "task_00001",
+  "task_00002",
+  "task_00003",
+  "task_00005",
+  "task_00006",
+  "task_00011",
+  "task_00013",
+  "task_00017",
+  "task_00021",
+  "task_00027",
+  "task_00028",
+  "task_00029",
+  "task_00032",
+  "task_00034",
+  "task_00035",
+  "task_00036",
+  "task_00039",
+  "task_00043",
+  "task_00049",
+  "task_00055",
+  "task_00056",
+  "task_00057",
+  "task_00059",
+  "task_00060",
+  "task_00061",
+  "task_00062",
+  "task_00063",
+  "task_00068",
+  "task_00069",
+  "task_00076",
+  "task_00081",
+  "task_00082",
+  "task_00084",
+  "task_00087",
+  "task_00091",
+  "task_00092",
+  "task_00093",
+  "task_00096",
+  "task_00098",
+  "task_00102"
+ ],
+ "roles": {
+  "task_00001": "answerable",
+  "task_00002": "answerable",
+  "task_00003": "paired_unobservable",
+  "task_00005": "answerable",
+  "task_00006": "paired_partial",
+  "task_00011": "paired_baseline",
+  "task_00013": "answerable",
+  "task_00017": "answerable",
+  "task_00021": "answerable",
+  "task_00027": "answerable",
+  "task_00028": "answerable",
+  "task_00029": "paired_unobservable",
+  "task_00032": "answerable",
+  "task_00034": "answerable",
+  "task_00035": "answerable",
+  "task_00036": "answerable",
+  "task_00039": "paired_baseline",
+  "task_00043": "answerable",
+  "task_00049": "answerable",
+  "task_00055": "paired_unobservable",
+  "task_00056": "answerable",
+  "task_00057": "answerable",
+  "task_00059": "paired_partial",
+  "task_00060": "answerable",
+  "task_00061": "answerable",
+  "task_00062": "answerable",
+  "task_00063": "paired_baseline",
+  "task_00068": "answerable",
+  "task_00069": "answerable",
+  "task_00076": "answerable",
+  "task_00081": "unobservable",
+  "task_00082": "answerable",
+  "task_00084": "paired_unobservable",
+  "task_00087": "paired_unobservable",
+  "task_00091": "unobservable",
+  "task_00092": "paired_baseline",
+  "task_00093": "answerable",
+  "task_00096": "answerable",
+  "task_00098": "paired_baseline",
+  "task_00102": "answerable"
+ },
+ "weights": {
+  "task_00001": 1.58163,
+  "task_00002": 0.71429,
+  "task_00003": 0.35714,
+  "task_00005": 0.71429,
+  "task_00006": 1.17347,
+  "task_00011": 1.17347,
+  "task_00013": 0.96939,
+  "task_00017": 0.91837,
+  "task_00021": 0.71429,
+  "task_00027": 1.58163,
+  "task_00028": 1.17347,
+  "task_00029": 0.44643,
+  "task_00032": 1.17347,
+  "task_00034": 0.96939,
+  "task_00035": 0.96939,
+  "task_00036": 1.58163,
+  "task_00039": 0.91837,
+  "task_00043": 0.91837,
+  "task_00049": 1.58163,
+  "task_00055": 0.89286,
+  "task_00056": 1.58163,
+  "task_00057": 0.71429,
+  "task_00059": 0.96939,
+  "task_00060": 1.58163,
+  "task_00061": 0.71429,
+  "task_00062": 0.91837,
+  "task_00063": 0.96939,
+  "task_00068": 0.91837,
+  "task_00069": 1.17347,
+  "task_00076": 1.17347,
+  "task_00081": 0.44643,
+  "task_00082": 1.17347,
+  "task_00084": 0.89286,
+  "task_00087": 0.44643,
+  "task_00091": 0.44643,
+  "task_00092": 0.96939,
+  "task_00093": 1.58163,
+  "task_00096": 0.91837,
+  "task_00098": 0.91837,
+  "task_00102": 0.96939
+ },
+ "composition": {
+  "base_scenes": 4,
+  "images": 19,
+  "by_category": {
+   "occlusion_reasoning": 7,
+   "recognition_control": 5,
+   "physical_reasoning": 8,
+   "spatial_reasoning": 9,
+   "geometric_reasoning": 11
+  },
+  "by_difficulty": {
+   "easy": 17,
+   "medium": 10,
+   "hard": 13
+  },
+  "by_evidence_condition": {
+   "fully_observable": 15,
+   "unobservable": 7,
+   "partially_observable": 18
+  },
+  "by_expected_behavior": {
+   "answer": 33,
+   "abstain": 7
+  },
+  "by_view": {
+   "a_full": 11,
+   "a_part": 8,
+   "v0": 12,
+   "v1": 5,
+   "v2": 4
+  },
+  "by_role": {
+   "answerable": 26,
+   "paired_unobservable": 5,
+   "paired_partial": 2,
+   "paired_baseline": 5,
+   "unobservable": 2
+  },
+  "answerable_by_category_and_difficulty": {
+   "spatial_reasoning": {
+    "easy": 3,
+    "medium": 2,
+    "hard": 2
+   },
+   "occlusion_reasoning": {
+    "easy": 2,
+    "medium": 3,
+    "hard": 2
+   },
+   "physical_reasoning": {
+    "easy": 2,
+    "medium": 2,
+    "hard": 3
+   },
+   "geometric_reasoning": {
+    "easy": 3,
+    "medium": 2,
+    "hard": 2
+   },
+   "recognition_control": {
+    "easy": 3,
+    "hard": 2
+   }
+  },
+  "smallest_cells": [
+   {
+    "category": "physical_reasoning",
+    "difficulty": "easy",
+    "condition": "unobservable",
+    "n": 1
+   },
+   {
+    "category": "recognition_control",
+    "difficulty": "easy",
+    "condition": "partially_observable",
+    "n": 1
+   },
+   {
+    "category": "geometric_reasoning",
+    "difficulty": "medium",
+    "condition": "unobservable",
+    "n": 1
+   },
+   {
+    "category": "occlusion_reasoning",
+    "difficulty": "medium",
+    "condition": "fully_observable",
+    "n": 1
+   },
+   {
+    "category": "spatial_reasoning",
+    "difficulty": "hard",
+    "condition": "unobservable",
+    "n": 1
+   },
+   {
+    "category": "geometric_reasoning",
+    "difficulty": "hard",
+    "condition": "unobservable",
+    "n": 1
+   }
+  ],
+  "paired_groups": 5
+ },
+ "task_ids_sha256": "c2b8b14e0f2280a60e52d59d98c968c6964b3ac6a859da68c25e892b228585ca",
+ "dataset": {
+  "tasks_sha256": "a58dc9b39636863348e5f40e674b0e41b16621ef61dcdc85311a0bf6e9e39313",
+  "config_hash": "d9880cdd6d62",
+  "dataset_version": "1.0",
+  "tasks": 112
+ }
+}

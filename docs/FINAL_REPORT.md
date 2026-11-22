@@ -368,7 +368,7 @@ The effect depends on the question type: the robot-passage reply follows the pos
 
 ### Balanced permutation experiment
 
-**Status: designed before any request, implemented, tested with stand-in backends, prepared on Kaggle (CPU preflight passed); not run.** 188 development tasks (`dev_permutation_188_seed23`), every task asked in every cyclic order of its options (555 requests per model), the three open-weight configurations with settings read from their frozen protocols; Claude only if enabled. Primary measure, fixed in advance: the first-option rate against 1/k on tasks answered in every order, which a position-blind model meets exactly. Design: `experiments/phase6_order_and_review/permutation/DESIGN.md`.
+**Status: designed before any request, implemented, tested with stand-in backends, prepared on Kaggle (CPU preflight passed); not run.** 188 development tasks (`dev_permutation_188_seed23`), every task asked in every cyclic order of its options, with the image and with it withheld, plus one identical repeat of the dataset order in each condition (1,486 requests per model); the three open-weight configurations with settings read from their frozen protocols; Claude only if enabled. Primary measure, fixed in advance: the first-option rate against 1/k on tasks answered in every order, which a model whose choice ignores position meets in expectation whether its answers are stable or not. A position profile names any favoured position; the share of tasks whose answer changes measures instability, and the profile of those tasks tells undirected changes from a position preference; the repeat measures variation with nothing changed. Seven stand-in models of known behaviour were each reported as what they are. Design and amendment: `experiments/phase6_order_and_review/permutation/DESIGN.md`.
 
 The development split has no `on_floor`, `in_contact` or `stack_count` task, so those three templates are outside the experiment.
 
@@ -420,7 +420,7 @@ An audit of the stored files (`experiments/phase6_order_and_review/integrity/INT
 | pre-specified design, post-hoc question | With yes/no options reversed, the robot-passage reply follows the listed position (both Gemma configurations: first; Qwen: second). |
 | pre-specified design, post-hoc question | Pan-and-scan may raise 4-bit Gemma's recognition (21 vs 15 of 30, interval excludes zero, exact test p = 0.070); higher resolution does not change geometric answers detectably. |
 | post hoc | In stored held-out replies with randomly ordered options, wrong answers favour the first-listed option for Claude and both Gemma configurations when the image is withheld (intervals above zero); for Qwen, and for every system with the image, the interval includes zero or there are too few wrong answers. |
-| pre-specified design, post-hoc question | Balanced permutation of options on 188 development tasks (pending: results only after the run). |
+| pre-specified design, post-hoc question | Balanced permutation of options on 188 development tasks, with the image and with it withheld, with a repeat control (pending: results only after the run). |
 
 ## 12. Research positioning
 
@@ -479,7 +479,7 @@ Four candidate contributions, judged separately. They are not parts of one causa
 ### Future work, in order
 
 1. **Run the blinded human review (version 2)** with at least two independent reviewers; it decides which clearance items are visually defensible.
-2. **Run the balanced permutation experiment** (prepared on Kaggle; about three hours on two T4s). Optionally add the reference model (about $6 of API credit).
+2. **Run the balanced permutation experiment** (prepared on Kaggle; about six hours on two T4s, an estimate). Optionally add the reference model (about $11 of API credit for both conditions, an estimate).
 3. **Build version 4** from the proposals in `experiments/phase5_validation/PROPOSED_V4.md`: random option order per task (A1), balanced references (C1), stricter observability and margin rules for clearance items (B1 to B5), a fixed image preprocessing setting (A6), and development scenes for every template.
 4. **Draw a fresh held-out subset** from the unused test tasks under a new protocol frozen in advance; the 300 tasks used so far have been examined item by item.
 5. **Add unobservable tasks whose decisive evidence is hidden** (not only a missing tag), and report abstention separately for the two kinds.

@@ -1,0 +1,46 @@
+{
+ "task_id": "task_00028",
+ "run_id": "SIMULATED-A",
+ "cache_key": "77f1a6bb49b419feb445",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/sim-a",
+ "simulated": true,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Is object T80 resting directly on the floor (and not on top of another object)?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0001_a_full.png",
+  "image_sha256": "d18fbcad1fecf40577444467b58da734ce9a05788b6ea12efbe773dabc9e1f7e",
+  "params": {
+   "profile": "sim",
+   "base_accuracy": {
+    "recognition_control": 0.97,
+    "spatial_reasoning": 0.8,
+    "occlusion_reasoning": 0.66,
+    "physical_reasoning": 0.62,
+    "geometric_reasoning": 0.55
+   },
+   "occlusion_penalty": 0.45,
+   "complexity_penalty": 0.025,
+   "abstain_recall": 0.25,
+   "over_abstain_rate": 0.01,
+   "overconfidence": 0.18
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.926, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+ "model_version": "simulated/sim",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

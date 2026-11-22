@@ -1,0 +1,60 @@
+{
+ "scenes": 2,
+ "physics_backend": "pybullet",
+ "faults": {
+  "wrong_reference": {
+   "injected": 294,
+   "detected": 294,
+   "detection_rate": 1.0,
+   "detected_by": {
+    "independent_answer_disagrees": 294
+   }
+  },
+  "floating_object": {
+   "injected": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detected_by": {
+    "analytic:unsupported": 12,
+    "pybullet:unstable": 12,
+    "pybullet:penetration": 3
+   }
+  },
+  "interpenetration": {
+   "injected": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detected_by": {
+    "analytic:penetration": 12,
+    "pybullet:unstable": 12,
+    "pybullet:penetration": 12
+   }
+  },
+  "tampered_mask": {
+   "injected": 111,
+   "detected": 111,
+   "detection_rate": 1.0,
+   "detected_by": {
+    "image_geometry_mismatch": 111,
+    "mask_annotation_mismatch": 111,
+    "contact_interface_not_visible": 32,
+    "not_verifiable_from_evidence": 5
+   }
+  },
+  "stale_image": {
+   "injected": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detected_by": {
+    "image_geometry_mismatch": 12,
+    "visibility_not_reproducible": 7,
+    "gap_floor_not_visible": 2
+   }
+  }
+ },
+ "control": {
+  "revalidated": 299,
+  "rejected": 0,
+  "false_rejection_rate": 0.0
+ }
+}

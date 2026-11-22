@@ -1,0 +1,46 @@
+{
+ "task_id": "task_00011",
+ "run_id": "SIMULATED-B__blind",
+ "cache_key": "6269e0bdba1f5c74a9e7",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/sim-b",
+ "simulated": true,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object T30, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) X82\n2) V54\n3) V66\n4) Z60\n5) the floor",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "profile": "sim",
+   "base_accuracy": {
+    "recognition_control": 0.95,
+    "spatial_reasoning": 0.84,
+    "occlusion_reasoning": 0.78,
+    "physical_reasoning": 0.74,
+    "geometric_reasoning": 0.66
+   },
+   "occlusion_penalty": 0.25,
+   "complexity_penalty": 0.012,
+   "abstain_recall": 0.8,
+   "over_abstain_rate": 0.05,
+   "overconfidence": 0.02
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "{\"answer\": \"X82\", \"confidence\": 0.911, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+ "model_version": "simulated/sim",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

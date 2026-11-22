@@ -11,8 +11,10 @@ INTRO = """# VisiProbe: option-permutation experiment
 
 **Development tasks only. Exploratory. Not a benchmark score and not a frozen protocol.**
 
-188 development tasks, each asked once in every cyclic order of its options (555 requests per model): the image, the
-question and the set of options stay the same, only the order in which the options are listed changes. The models are
+188 development tasks, each asked once in every cyclic order of its options, first with the image and then with it
+withheld (the frozen image-withheld prompt), and the dataset order once more in each condition as a repeat control:
+1,486 requests per model. The question and the set of options stay the same; only the order in which the options are
+listed changes, and, between the two conditions, the image. The models are
 the three open-weight configurations of the held-out runs, with settings read from their frozen protocol files:
 Gemma 3 4B 4-bit (v4) and Gemma 3 4B bfloat16 (v5) on the first GPU, one after the other; Qwen2.5-VL-7B 4-bit (v3) on
 the second GPU at the same time.
@@ -22,8 +24,9 @@ Before running:
 2. *Add-ons > Secrets*: `HF_TOKEN`, attached to this notebook, from an account that accepted the Gemma licence.
 3. Start it with **Save & Run All** in the editor. A run pushed through the Kaggle API cannot read the secret.
 
-Each model first answers a smoke set (two tasks of each kind of option list, every order). A model whose smoke step
-answers nothing is not run. A failed request is stored and counted, never dropped and never scored as wrong.
+Each model first answers a smoke set (two tasks of each kind of option list, every order, both conditions). A model whose
+smoke step answers nothing is not run. A failed request is stored and counted, never dropped and never scored as wrong.
+Estimated 5.5 to 6 hours with two T4s (not measured); no new request starts after 8 hours, and the repeats come last.
 """
 
 RUN = r'''
@@ -47,7 +50,9 @@ def tally(results_root, model):
     f = Path(results_root) / "predictions" / f"{model}.jsonl"
     rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
     lat = sorted(r["latency_s"] for r in rows if r.get("latency_s"))
-    return {"requests": len(rows), "ok": sum(r["status"] == "ok" for r in rows), "errors": sum(r["status"] == "error" for r in rows),
+    by_cond = {c: sum(1 for r in rows if r.get("condition") == c and r["status"] == "ok") for c in ("image", "image_withheld")}
+    return {"requests": len(rows), "ok": sum(r["status"] == "ok" for r in rows), "ok_by_condition": by_cond, "repeats_ok": sum(1 for r in rows if r.get("repeat") and r["status"] == "ok"),
+            "errors": sum(r["status"] == "error" for r in rows),
             "not_sent": sum(r["status"] == "not_sent" for r in rows), "abstained": sum(bool(r["abstain"]) for r in rows if r["status"] == "ok"),
             "first_error": next((r["error"] for r in rows if r["status"] == "error"), None), "median_seconds": lat[len(lat) // 2] if lat else None,
             "peak_vram_mb": max([r.get("peak_vram_mb") or 0 for r in rows] or [0]), "tasks": len({r["task_id"] for r in rows})}
@@ -97,10 +102,17 @@ if sub_path.exists() and (WORK / EXP6 / "permutation.yaml").exists():
                 "all_tasks_are_development_tasks": all(_split.get(i) == "dev" for i in _sub["task_ids"]),
                 "tasks_also_in_the_held_out_subset": len(_held & set(_sub["task_ids"])),
                 "tasks_also_in_the_prompt_development_subset": len(_debug & set(_sub["task_ids"])),
-                "requests_per_model": _sub["composition"]["requests_per_model"]})
+                "requests_per_model": 2 * _sub["composition"]["requests_per_model"] + 2 * _sub["size"], "conditions": ["image", "image_withheld"], "repeat_dataset_order": True})
 else:
     PRE["subset"] = None
+try:
+    import yaml as _yaml
+    _cfg = _yaml.safe_load((WORK / EXP6 / "permutation.yaml").read_text())
+    PRE["config_conditions"], PRE["config_repeat_dataset_order"] = _cfg.get("conditions"), _cfg.get("repeat_dataset_order")
+except Exception as _exc:
+    PRE["config_conditions"], PRE["config_repeat_dataset_order"] = f"unreadable: {_exc}", None
 PRE["ok"] = bool(PRE["source_version"] == EXPECTED_VERSION and PRE["permutation_code_present"] and PRE.get("subset") and PRE.get("subset_ids_hash_matches")
+                 and PRE["config_conditions"] == ["image", "image_withheld"] and PRE["config_repeat_dataset_order"] is True
                  and PRE.get("all_tasks_are_development_tasks") and PRE.get("tasks_also_in_the_held_out_subset") == 0
                  and PRE.get("tasks_also_in_the_prompt_development_subset") == 0)
 PERM["preflight"] = PRE

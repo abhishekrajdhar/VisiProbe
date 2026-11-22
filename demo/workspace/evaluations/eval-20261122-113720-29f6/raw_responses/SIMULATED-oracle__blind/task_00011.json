@@ -1,0 +1,34 @@
+{
+ "task_id": "task_00011",
+ "run_id": "SIMULATED-oracle__blind",
+ "cache_key": "a28cc88dec93bac265da",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/oracle",
+ "simulated": true,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object T30, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) X82\n2) V54\n3) V66\n4) Z60\n5) the floor",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "profile": "oracle"
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "{\"answer\": \"X82\", \"confidence\": 0.99, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+ "model_version": "simulated/oracle",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

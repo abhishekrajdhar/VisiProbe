@@ -154,6 +154,19 @@ def finalize_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
     candidates: List[Dict[str, Any]] = []
     for m in ok:
         candidates += read_jsonl(root / "questions" / "by_scene" / f"{m['base_scene_id']}.jsonl")
+    # Task Factory: keep only the task families a job asked for. Absent for every dataset built from a plain config
+    # (v3 included), in which case nothing changes. Candidates of other families are listed, not counted as rejected.
+    selection = cfg.get("factory") or {}
+    families, with_unobservable = selection.get("families"), selection.get("include_unobservable", True)
+    excluded: List[Dict[str, Any]] = []
+    if families is not None or not with_unobservable:
+        def wanted(t):
+            return (families is None or t["category"] in families) and (with_unobservable or t.get("expected_behavior") != "abstain")
+        excluded = [t for t in candidates if not wanted(t)]
+        candidates = [t for t in candidates if wanted(t)]
+        write_jsonl(root / "questions" / "excluded_by_configuration.jsonl",
+                    [{"source_id": t["task_id"], "scene_id": t["scene_id"], "template": t["template"], "category": t["category"],
+                      "expected_behavior": t.get("expected_behavior"), "validation_status": t["validation_status"]} for t in excluded])
     selected, seen_ids = [], set()
     for t in candidates:                 # a task id identifies (image, template, objects): never keep two copies
         if t.get("selected") and t["task_id"] not in seen_ids:
@@ -186,6 +199,9 @@ def finalize_dataset(cfg: Dict[str, Any]) -> Dict[str, Any]:
             "base_scene_ids": sorted({t["base_scene_id"] for t in rows}), "task_ids": [t["task_id"] for t in rows]})
 
     report = build_validation_report(cfg, manifests, candidates, public, dropped)
+    if selection:
+        report["factory_selection"] = {"families": families, "include_unobservable": with_unobservable,
+                                       "candidates_of_other_families_or_unobservable": len(excluded)}
     write_json(root / "validation_report.json", report)
     (root / "VALIDATION_REPORT.md").write_text(validation_report_markdown(report), encoding="utf-8")
     card = {"name": cfg["dataset"]["name"], "dataset_version": DATASET_VERSION, "visiprobe_version": __version__,

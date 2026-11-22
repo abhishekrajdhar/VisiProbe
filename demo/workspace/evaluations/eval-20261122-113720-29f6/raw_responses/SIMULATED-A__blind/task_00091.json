@@ -1,0 +1,46 @@
+{
+ "task_id": "task_00091",
+ "run_id": "SIMULATED-A__blind",
+ "cache_key": "8856f9355a7c8883145c",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/sim-a",
+ "simulated": true,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects G38 and M11, the other between objects D68 and W82. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between G38 and M11\n2) between D68 and W82",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "profile": "sim",
+   "base_accuracy": {
+    "recognition_control": 0.97,
+    "spatial_reasoning": 0.8,
+    "occlusion_reasoning": 0.66,
+    "physical_reasoning": 0.62,
+    "geometric_reasoning": 0.55
+   },
+   "occlusion_penalty": 0.45,
+   "complexity_penalty": 0.025,
+   "abstain_recall": 0.25,
+   "over_abstain_rate": 0.01,
+   "overconfidence": 0.18
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"between G38 and M11\",\n  \"confidence\": 0.809,\n  \"abstain\": false,\n  \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"\n}\n```",
+ "model_version": "simulated/sim",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

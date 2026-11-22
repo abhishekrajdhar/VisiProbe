@@ -1,0 +1,6 @@
+{
+ "split": "dev",
+ "rule": "scene-level: all views and ablation variants of a base scene share one split",
+ "base_scene_ids": [],
+ "task_ids": []
+}

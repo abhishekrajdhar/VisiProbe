@@ -1,0 +1,67 @@
+{
+ "run_id": "SIMULATED-B",
+ "status": "completed",
+ "failures": {},
+ "n_failed": 0,
+ "n_scored": 40,
+ "subset": {
+  "name": "eval-20261122-113720-29f6_test_40",
+  "split": "test",
+  "size": 40,
+  "seed": 7,
+  "task_ids_sha256": "c2b8b14e0f2280a60e52d59d98c968c6964b3ac6a859da68c25e892b228585ca",
+  "file": "demo/workspace/evaluations/eval-20261122-113720-29f6/subset.json"
+ },
+ "visiprobe_version": "1.4.3",
+ "python": "3.11.14",
+ "provider": "mock",
+ "model": "simulated/sim-b",
+ "model_versions_reported": [
+  "simulated/sim"
+ ],
+ "params": {
+  "profile": "sim",
+  "base_accuracy": {
+   "recognition_control": 0.95,
+   "spatial_reasoning": 0.84,
+   "occlusion_reasoning": 0.78,
+   "physical_reasoning": 0.74,
+   "geometric_reasoning": 0.66
+  },
+  "occlusion_penalty": 0.25,
+  "complexity_penalty": 0.012,
+  "abstain_recall": 0.8,
+  "over_abstain_rate": 0.05,
+  "overconfidence": 0.02
+ },
+ "simulated": true,
+ "blind": false,
+ "prompt_version": "v1",
+ "prompt_fingerprint": "4a048bd5b1a2",
+ "image_policy": "images are sent exactly as stored in the dataset (PNG, no resizing or re-encoding)",
+ "dataset": {
+  "root": "demo/workspace/datasets/gen-20261122-113607-0386",
+  "config_hash": "d9880cdd6d62",
+  "dataset_version": "1.0",
+  "protocol": "demo/workspace/evaluations/eval-20261122-113720-29f6/protocol.json"
+ },
+ "split": "test",
+ "task_splits": {
+  "test": 40
+ },
+ "n_tasks": 40,
+ "task_ids_sha256": "c2b8b14e0f2280a6",
+ "counts": {
+  "cached": 0,
+  "called": 40,
+  "errors": 0
+ },
+ "started": "2026-11-22T11:37:20",
+ "finished": "2026-11-22T11:37:20",
+ "tokens": {
+  "input": 0,
+  "output": 0
+ },
+ "rate_limit_rpm": 60,
+ "concurrency": 4
+}

@@ -1,0 +1,34 @@
+{
+ "task_id": "task_00021",
+ "run_id": "SIMULATED-oracle",
+ "cache_key": "fffee678de168f195f4f",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/oracle",
+ "simulated": true,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged S65?\nOptions:\n1) plastic crate\n2) safety bollard\n3) barrel\n4) mobile robot",
+  "image_path": "images/s0000_v2.png",
+  "image_sha256": "5d4130678016bed88d1bde6941aa96c5cba34026f146740b3273193105443a5c",
+  "params": {
+   "profile": "oracle"
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"mobile robot\",\n  \"confidence\": 0.99,\n  \"abstain\": false,\n  \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"\n}\n```",
+ "model_version": "simulated/oracle",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

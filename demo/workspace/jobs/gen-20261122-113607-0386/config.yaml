@@ -1,0 +1,202 @@
+# Written by the VisiProbe Task Factory. dataset.root is relative to the workspace. Rebuild with:
+#   visiprobe generate --config <workspace>/jobs/gen-20261122-113607-0386/config.yaml --root <workspace>/datasets/gen-20261122-113607-0386
+dataset:
+  name: demo-warehouse
+  version: '1.0'
+  root: datasets/gen-20261122-113607-0386
+  base_seed: 20261122
+  num_base_scenes: 4
+  difficulty_cycle:
+  - easy
+  - medium
+  - hard
+  camera_views: 3
+  ablation_levels:
+  - partial
+  - full
+  partial_visibility_targets:
+  - 0.75
+  - 0.5
+  - 0.3
+  dev_fraction: 0.2
+  max_scene_attempts: 6
+render:
+  backend: numpy
+  width: 960
+  height: 720
+  supersample: 2
+  shadow_res: 1536
+  sensor_noise: 0.0
+  label_font_size: 15
+  min_label_pixels: 90
+  blender_bin: null
+  blender_engine: eevee
+  save_unlabelled: false
+room:
+  x_min: -9.0
+  x_max: 9.0
+  y_min: -3.0
+  y_max: 16.0
+  wall_height: 6.5
+  arena_center:
+  - 0.0
+  - 6.5
+difficulty:
+  easy:
+    items:
+    - 4
+    - 6
+    arena_half:
+    - 2.6
+    - 2.3
+    yaw_jitter_deg: 8.0
+    cam_height:
+    - 2.9
+    - 4.0
+    cam_radius:
+    - 5.6
+    - 6.4
+    view_azimuth:
+    - - -10
+      - 10
+    - - 28
+      - 50
+    - - -50
+      - -28
+    occluders:
+    - 0
+    - 0
+    similar_prob: 0.0
+    rack_prob: 0.0
+    low_view: false
+  medium:
+    items:
+    - 7
+    - 10
+    arena_half:
+    - 3.1
+    - 2.7
+    yaw_jitter_deg: 180.0
+    cam_height:
+    - 2.3
+    - 3.4
+    cam_radius:
+    - 6.0
+    - 7.0
+    view_azimuth:
+    - - -20
+      - 20
+    - - 40
+      - 75
+    - - -110
+      - -60
+    occluders:
+    - 1
+    - 2
+    similar_prob: 0.25
+    rack_prob: 0.45
+    low_view: false
+  hard:
+    items:
+    - 11
+    - 15
+    arena_half:
+    - 3.5
+    - 3.0
+    yaw_jitter_deg: 180.0
+    cam_height:
+    - 1.9
+    - 3.0
+    cam_radius:
+    - 6.2
+    - 7.4
+    view_azimuth:
+    - - -25
+      - 25
+    - - 50
+      - 95
+    - - -150
+      - -75
+    occluders:
+    - 2
+    - 3
+    similar_prob: 0.6
+    rack_prob: 0.8
+    low_view: true
+ground_truth:
+  contact_tol: 0.004
+  support_min_overlap: 0.02
+  robot_clearance: 0.1
+  corridor_pad: 0.45
+questions:
+  max_per_view: 7
+  balance_version: 2
+  max_per_ablation_view: 4
+  option_count: 4
+  margins:
+    distance_ratio: 1.25
+    depth_ratio: 1.18
+    left_right_px: 45
+    gap_ratio: 1.3
+    passage_rel: 0.15
+    passage_abs: 0.12
+    gap_bin_rel: 0.12
+validation:
+  min_visible_pixels: 220
+  full_visibility: 0.9
+  partial_visibility: 0.25
+  hidden_visibility: 0.02
+  max_tag_cover: 0.55
+  occlusion_ray_samples: 500
+  occlusion_ray_tol: 0.08
+  gap_recompute_tol: 0.02
+  floor_gap_visible: 0.55
+  use_pybullet: auto
+  max_prior_gain: 0.1
+  prior_flag_gain: 0.12
+factory:
+  families: &id001
+  - recognition_control
+  - spatial_reasoning
+  - physical_reasoning
+  - occlusion_reasoning
+  - geometric_reasoning
+  include_unobservable: true
+  form:
+    name: demo-warehouse
+    seed: 20261122
+    scenes: 4
+    difficulties:
+    - easy
+    - medium
+    - hard
+    camera_views: 3
+    families: *id001
+    unobservable: true
+    dev_fraction: 0.2
+    workers: 1
+    fault_injection: true
+    items:
+      easy:
+      - 4
+      - 6
+      medium:
+      - 7
+      - 10
+      hard:
+      - 11
+      - 15
+    occluders:
+      easy:
+      - 0
+      - 0
+      medium:
+      - 1
+      - 2
+      hard:
+      - 2
+      - 3
+    rack_prob:
+      easy: 0.0
+      medium: 0.45
+      hard: 0.8

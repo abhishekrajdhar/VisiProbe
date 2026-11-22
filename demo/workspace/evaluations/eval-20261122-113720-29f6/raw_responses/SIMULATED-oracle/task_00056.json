@@ -1,0 +1,34 @@
+{
+ "task_id": "task_00056",
+ "run_id": "SIMULATED-oracle",
+ "cache_key": "2d4ffc62de91ec5ec7a5",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/oracle",
+ "simulated": true,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: Object X22 is nearer to the camera than object G28. Is any part of G28 hidden behind X22 in this image?\nOptions:\n1) yes\n2) no",
+  "image_path": "images/s0002_a_full.png",
+  "image_sha256": "678e101394e796e1d327b2aeb435a18bb037e6fc66f5a58116b039e626a1215d",
+  "params": {
+   "profile": "oracle"
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "{\"answer\": \"2) no\", \"confidence\": 0.99, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+ "model_version": "simulated/oracle",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

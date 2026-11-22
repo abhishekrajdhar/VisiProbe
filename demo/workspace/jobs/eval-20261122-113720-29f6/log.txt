@@ -1,0 +1,35 @@
+
+===== session 1 started 2026-11-22T11:37:20 =====
+pybullet build time: Nov 20 2026 00:59:22
+sample: 40 tasks from the test split (requested 40; stratified design of the frozen protocols (subsets.build_subset))
+protocol frozen: sha256 a5b8f63c849522e1
+Evaluating 3 model(s) on 40 tasks (subset 'eval-20261122-113720-29f6_test_40') [with image, then BLIND control]
+  [SIMULATED-oracle] 40/40 (cached 0, errors 0)
+  - SIMULATED-oracle [SIMULATED]: completed, 40 calls, 0 cached, 0 failed 
+  [SIMULATED-oracle__blind] 40/40 (cached 0, errors 0)
+  - SIMULATED-oracle (image withheld) [SIMULATED]: completed, 40 calls, 0 cached, 0 failed 
+  [SIMULATED-A] 40/40 (cached 0, errors 0)
+  - SIMULATED-A [SIMULATED]: completed, 40 calls, 0 cached, 0 failed 
+  [SIMULATED-A__blind] 40/40 (cached 0, errors 0)
+  - SIMULATED-A (image withheld) [SIMULATED]: completed, 40 calls, 0 cached, 0 failed 
+  [SIMULATED-B] 40/40 (cached 0, errors 0)
+  - SIMULATED-B [SIMULATED]: completed, 40 calls, 0 cached, 0 failed 
+  [SIMULATED-B__blind] 40/40 (cached 0, errors 0)
+  - SIMULATED-B (image withheld) [SIMULATED]: completed, 40 calls, 0 cached, 0 failed 
+SIMULATED-A [SIMULATED]: 20 incorrect of 40 scored
+   Object recognition               1
+   Relative spatial relations       3
+   Camera-frame confusion           1
+   Occlusion and visibility         4
+   Depth versus physical contact    3
+   Geometric clearance              3
+   Failure to abstain               5
+SIMULATED-B [SIMULATED]: 15 incorrect of 40 scored
+   Relative spatial relations       2
+   Camera-frame confusion           1
+   Occlusion and visibility         3
+   Depth versus physical contact    4
+   Geometric clearance              3
+   Failure to abstain               1
+   Unnecessary abstention           1
+SIMULATED-oracle [SIMULATED]: 0 incorrect of 40 scored

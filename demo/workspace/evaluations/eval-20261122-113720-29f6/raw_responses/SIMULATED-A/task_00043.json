@@ -1,0 +1,46 @@
+{
+ "task_id": "task_00043",
+ "run_id": "SIMULATED-A",
+ "cache_key": "dccc673c7dea1657f4c8",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/sim-a",
+ "simulated": true,
+ "blind": false,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object J09 and object D49, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) less than 0.5 m\n2) between 0.5 m and 1 m\n3) between 1 m and 2 m\n4) more than 2 m",
+  "image_path": "images/s0001_v1.png",
+  "image_sha256": "76d2e90f477bcab9b9f378bef8115d9e197f4d56301a404d34a0e7779a38a2a6",
+  "params": {
+   "profile": "sim",
+   "base_accuracy": {
+    "recognition_control": 0.97,
+    "spatial_reasoning": 0.8,
+    "occlusion_reasoning": 0.66,
+    "physical_reasoning": 0.62,
+    "geometric_reasoning": 0.55
+   },
+   "occlusion_penalty": 0.45,
+   "complexity_penalty": 0.025,
+   "abstain_recall": 0.25,
+   "over_abstain_rate": 0.01,
+   "overconfidence": 0.18
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "{\"answer\": \"less than 0.5 m\", \"confidence\": 0.826, \"abstain\": false, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+ "model_version": "simulated/sim",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

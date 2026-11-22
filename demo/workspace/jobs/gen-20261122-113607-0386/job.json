@@ -1,0 +1,241 @@
+{
+ "id": "gen-20261122-113607-0386",
+ "kind": "generation",
+ "title": "demo-warehouse",
+ "created_at": "2026-11-22T11:36:07",
+ "status": "completed",
+ "config": {
+  "name": "demo-warehouse",
+  "seed": 20261122,
+  "scenes": 4,
+  "difficulties": [
+   "easy",
+   "medium",
+   "hard"
+  ],
+  "camera_views": 3,
+  "families": [
+   "recognition_control",
+   "spatial_reasoning",
+   "physical_reasoning",
+   "occlusion_reasoning",
+   "geometric_reasoning"
+  ],
+  "unobservable": true,
+  "dev_fraction": 0.2,
+  "workers": 1,
+  "fault_injection": true,
+  "items": {
+   "easy": [
+    4,
+    6
+   ],
+   "medium": [
+    7,
+    10
+   ],
+   "hard": [
+    11,
+    15
+   ]
+  },
+  "occluders": {
+   "easy": [
+    0,
+    0
+   ],
+   "medium": [
+    1,
+    2
+   ],
+   "hard": [
+    2,
+    3
+   ]
+  },
+  "rack_prob": {
+   "easy": 0.0,
+   "medium": 0.45,
+   "hard": 0.8
+  }
+ },
+ "plan": {
+  "config_hash": "d9880cdd6d62",
+  "images_expected": 20,
+  "views_per_scene": 5,
+  "families": [
+   "recognition_control",
+   "spatial_reasoning",
+   "physical_reasoning",
+   "occlusion_reasoning",
+   "geometric_reasoning"
+  ],
+  "seed": 20261122,
+  "estimated_seconds": 67
+ },
+ "paths": {
+  "config": "jobs/gen-20261122-113607-0386/config.yaml",
+  "dataset": "datasets/gen-20261122-113607-0386"
+ },
+ "progress": {
+  "stage": "integrity",
+  "done": 0,
+  "total": 1,
+  "message": "finished"
+ },
+ "sessions": [
+  {
+   "started_at": "2026-11-22T11:36:07",
+   "ended_at": "2026-11-22T11:37:19",
+   "exit": 0,
+   "pid": 8316,
+   "seconds": 72.4
+  }
+ ],
+ "result": {
+  "dataset_root": "datasets/gen-20261122-113607-0386",
+  "config_hash": "d9880cdd6d62",
+  "seed": 20261122,
+  "scenes": {
+   "requested": 4,
+   "ok": 4,
+   "failed": 0,
+   "resumed": 0
+  },
+  "images": 20,
+  "candidates": 767,
+  "passed_validation": 673,
+  "rejected": 94,
+  "acceptance_rate": 0.8774,
+  "accepted_tasks": 112,
+  "rejections_by_stage": {
+   "validation": 31,
+   "observability": 61,
+   "generation": 2
+  },
+  "rejection_reasons": {
+   "ambiguous_partial_visibility": 53,
+   "gap_floor_not_visible": 30,
+   "contact_region_partly_hidden": 12,
+   "unnamed_evidence_hidden": 3,
+   "corridor_blocked": 2,
+   "not_verifiable_from_evidence": 1,
+   "tag_covers_object": 1,
+   "too_few_visible_pixels": 1
+  },
+  "observability_failure_rate": 0.07953063885267275,
+  "duplicate_candidates_removed": 0,
+  "selected_for_dataset": 112,
+  "removed_by_language_prior_rebalance": 0,
+  "excluded_by_configuration": 0,
+  "by_family": {
+   "occlusion_reasoning": 31,
+   "recognition_control": 10,
+   "physical_reasoning": 24,
+   "spatial_reasoning": 24,
+   "geometric_reasoning": 23
+  },
+  "by_difficulty": {
+   "easy": 54,
+   "medium": 29,
+   "hard": 29
+  },
+  "by_evidence": {
+   "fully_observable": 32,
+   "unobservable": 11,
+   "partially_observable": 69
+  },
+  "by_template": {
+   "hidden_fraction": 5,
+   "object_type": 5,
+   "supports_which": 5,
+   "left_of": 6,
+   "passage_numeric": 9,
+   "which_partially_hidden": 3,
+   "farther_from_camera": 4,
+   "occluder_identity": 7,
+   "robot_passage": 6,
+   "depth_vs_occlusion": 8,
+   "closest_to_robot": 14,
+   "on_floor": 5,
+   "stack_count": 6,
+   "gap_bin": 4,
+   "count_occluded": 7,
+   "object_color": 5,
+   "in_contact": 5,
+   "wider_gap": 4,
+   "what_rests_on": 3,
+   "which_is_behind": 1
+  },
+  "by_split": {
+   "test": 112
+  },
+  "questions_with_several_views": 20,
+  "revalidation": {
+   "rechecked": 112,
+   "reproduced": 112,
+   "not_reproduced": 0
+  },
+  "fault_injection": {
+   "wrong_reference": {
+    "injected": 294,
+    "detected": 294
+   },
+   "floating_object": {
+    "injected": 12,
+    "detected": 12
+   },
+   "interpenetration": {
+    "injected": 12,
+    "detected": 12
+   },
+   "tampered_mask": {
+    "injected": 111,
+    "detected": 111
+   },
+   "stale_image": {
+    "injected": 12,
+    "detected": 12
+   },
+   "clean_controls_rejected": 0
+  },
+  "integrity": {
+   "task_ids_unique": {
+    "ok": true,
+    "tasks": 112
+   },
+   "source_ids_unique": {
+    "ok": true
+   },
+   "images_present_and_matching_their_scene": {
+    "ok": true,
+    "missing_image": [],
+    "image_not_of_the_task_scene": [],
+    "missing_annotation": []
+   },
+   "references_among_options": {
+    "ok": true,
+    "problems": []
+   },
+   "no_duplicate_questions_on_one_image": {
+    "ok": true,
+    "duplicates": 0
+   },
+   "model_input_is_question_options_and_image_only": {
+    "ok": true,
+    "tasks_checked": 112,
+    "problems": []
+   },
+   "seed_reproduces_scene": {
+    "ok": true,
+    "scene": "s0000",
+    "views_compared": 5,
+    "views_identical": 5
+   }
+  },
+  "problems": [],
+  "tasks_sha256": "a58dc9b39636863348e5f40e674b0e41b16621ef61dcdc85311a0bf6e9e39313"
+ },
+ "error": null,
+ "updated_at": "2026-11-22T11:37:19"
+}

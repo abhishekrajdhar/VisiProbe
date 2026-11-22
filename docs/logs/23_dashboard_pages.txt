@@ -1,0 +1,98 @@
+# scripts/check_dashboard_pages.py, 2026-11-22: every page headless on each dataset, then every results folder (Streamlit bare-mode warnings removed)
+pybullet build time: Nov 20 2026 00:59:22
+dataset_v3                                         (default results)                             Home                       OK   1.7s
+dataset_v3                                         (default results)                             Overview                   OK   0.3s
+dataset_v3                                         (default results)                             Task Factory               OK   0.2s
+dataset_v3                                         (default results)                             Scene Lab                  OK   0.2s
+dataset_v3                                         (default results)                             Validation                 OK   0.3s
+dataset_v3                                         (default results)                             Evaluate                   OK   0.2s
+dataset_v3                                         (default results)                             Leaderboard                OK   0.3s
+dataset_v3                                         (default results)                             Model Comparison           OK   0.3s
+dataset_v3                                         (default results)                             Task Explorer              OK   0.3s
+dataset_v3                                         (default results)                             Reliability                OK   0.2s
+dataset_v3                                         (default results)                             Failure Analysis           OK   0.3s
+dataset_v3                                         (default results)                             Answer Order & Integrity   OK   0.2s
+dataset_v3                                         (default results)                             Independent Audit          OK   0.3s
+dataset_v3                                         (default results)                             Export                     OK   0.2s
+dataset_v3                                         (default results)                             Reproducibility            OK   0.2s
+dataset                                            (default results)                             Home                       OK   0.1s
+dataset                                            (default results)                             Overview                   OK   0.1s
+dataset                                            (default results)                             Task Factory               OK   0.2s
+dataset                                            (default results)                             Scene Lab                  OK   0.1s
+dataset                                            (default results)                             Validation                 OK   0.2s
+dataset                                            (default results)                             Evaluate                   OK   0.1s
+dataset                                            (default results)                             Leaderboard                OK   0.2s
+dataset                                            (default results)                             Model Comparison           OK   0.2s
+dataset                                            (default results)                             Task Explorer              OK   0.2s
+dataset                                            (default results)                             Reliability                OK   0.1s
+dataset                                            (default results)                             Failure Analysis           OK   0.1s
+dataset                                            (default results)                             Answer Order & Integrity   OK   0.1s
+dataset                                            (default results)                             Independent Audit          OK   0.1s
+dataset                                            (default results)                             Export                     OK   0.1s
+dataset                                            (default results)                             Reproducibility            OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Home                       OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Overview                   OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Task Factory               OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Scene Lab                  OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Validation                 OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Evaluate                   OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Leaderboard                OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Model Comparison           OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Task Explorer              OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Reliability                OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Failure Analysis           OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Answer Order & Integrity   OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Independent Audit          OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Export                     OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   (default results)                             Reproducibility            OK   0.1s
+dataset_v3                                         results_simulated_pilot                       Overview                   OK   0.3s
+dataset_v3                                         results_simulated_pilot                       Leaderboard                OK   0.2s
+dataset_v3                                         results_simulated_pilot                       Model Comparison           OK   0.3s
+dataset_v3                                         results_simulated_pilot                       Task Explorer              OK   0.3s
+dataset_v3                                         results_simulated_pilot                       Reliability                OK   0.2s
+dataset_v3                                         results_simulated_pilot                       Failure Analysis           OK   0.3s
+dataset_v3                                         results_simulated_pilot                       Export                     OK   0.2s
+dataset_v3                                         results_simulated_pilot                       Reproducibility            OK   0.2s
+dataset                                            results                                       Overview                   OK   0.2s
+dataset                                            results                                       Leaderboard                OK   0.1s
+dataset                                            results                                       Model Comparison           OK   0.2s
+dataset                                            results                                       Task Explorer              OK   0.1s
+dataset                                            results                                       Reliability                OK   0.2s
+dataset                                            results                                       Failure Analysis           OK   0.1s
+dataset                                            results                                       Export                     OK   0.1s
+dataset                                            results                                       Reproducibility            OK   0.1s
+dataset_v3                                         results_real_dev                              Overview                   OK   0.2s
+dataset_v3                                         results_real_dev                              Leaderboard                OK   0.3s
+dataset_v3                                         results_real_dev                              Model Comparison           OK   0.3s
+dataset_v3                                         results_real_dev                              Task Explorer              OK   0.3s
+dataset_v3                                         results_real_dev                              Reliability                OK   0.2s
+dataset_v3                                         results_real_dev                              Failure Analysis           OK   0.3s
+dataset_v3                                         results_real_dev                              Export                     OK   0.2s
+dataset_v3                                         results_real_dev                              Reproducibility            OK   0.2s
+dataset_v3                                         results_real                                  Overview                   OK   0.3s
+dataset_v3                                         results_real                                  Leaderboard                OK   0.3s
+dataset_v3                                         results_real                                  Model Comparison           OK   0.3s
+dataset_v3                                         results_real                                  Task Explorer              OK   0.3s
+dataset_v3                                         results_real                                  Reliability                OK   0.2s
+dataset_v3                                         results_real                                  Failure Analysis           OK   0.3s
+dataset_v3                                         results_real                                  Export                     OK   0.2s
+dataset_v3                                         results_real                                  Reproducibility            OK   0.2s
+dataset_v3                                         experiments/phase4_open_weight/results        Overview                   OK   0.3s
+dataset_v3                                         experiments/phase4_open_weight/results        Leaderboard                OK   0.3s
+dataset_v3                                         experiments/phase4_open_weight/results        Model Comparison           OK   0.3s
+dataset_v3                                         experiments/phase4_open_weight/results        Task Explorer              OK   0.3s
+dataset_v3                                         experiments/phase4_open_weight/results        Reliability                OK   0.2s
+dataset_v3                                         experiments/phase4_open_weight/results        Failure Analysis           OK   0.3s
+dataset_v3                                         experiments/phase4_open_weight/results        Export                     OK   0.2s
+dataset_v3                                         experiments/phase4_open_weight/results        Reproducibility            OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   demo/workspace/evaluations/eval-20261122-113720-29f6 Overview                   OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   demo/workspace/evaluations/eval-20261122-113720-29f6 Leaderboard                OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   demo/workspace/evaluations/eval-20261122-113720-29f6 Model Comparison           OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   demo/workspace/evaluations/eval-20261122-113720-29f6 Task Explorer              OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   demo/workspace/evaluations/eval-20261122-113720-29f6 Reliability                OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   demo/workspace/evaluations/eval-20261122-113720-29f6 Failure Analysis           OK   0.2s
+demo/workspace/datasets/gen-20261122-113607-0386   demo/workspace/evaluations/eval-20261122-113720-29f6 Export                     OK   0.1s
+demo/workspace/datasets/gen-20261122-113607-0386   demo/workspace/evaluations/eval-20261122-113720-29f6 Reproducibility            OK   0.1s
+
+93 renders, 0 with an exception
+exit 0

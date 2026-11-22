@@ -45,3 +45,59 @@ $ Kaggle notebook abhishekrajdhardubey/visiprobe-option-permutation, version 1, 
   "ok": true
  }
 }
+
+$ After the amendment (1.4.1): notebook version 2 (ran against the previous dataset version; preflight failed as designed, nothing sent)
+{
+ "go": false,
+ "preflight": {
+  "expected_version": "1.4.1",
+  "source_version": "1.4.0",
+  "permutation_code_present": true,
+  "subset": "dev_permutation_188_seed23",
+  "subset_tasks": 188,
+  "subset_ids_sha256": "9ea40eab03e5e44d",
+  "subset_ids_hash_matches": true,
+  "all_tasks_are_development_tasks": true,
+  "tasks_also_in_the_held_out_subset": 0,
+  "tasks_also_in_the_prompt_development_subset": 0,
+  "requests_per_model": 1486,
+  "conditions": [
+   "image",
+   "image_withheld"
+  ],
+  "repeat_dataset_order": true,
+  "config_conditions": null,
+  "config_repeat_dataset_order": null,
+  "ok": false
+ }
+}
+
+$ Notebook version 3 (source 1.4.1 attached)
+{
+ "go": false,
+ "stop_reason": "no GPU is attached to this session (accelerator off, or GPU quota exhausted); nothing was run",
+ "preflight": {
+  "expected_version": "1.4.1",
+  "source_version": "1.4.1",
+  "permutation_code_present": true,
+  "subset": "dev_permutation_188_seed23",
+  "subset_tasks": 188,
+  "subset_ids_sha256": "9ea40eab03e5e44d",
+  "subset_ids_hash_matches": true,
+  "all_tasks_are_development_tasks": true,
+  "tasks_also_in_the_held_out_subset": 0,
+  "tasks_also_in_the_prompt_development_subset": 0,
+  "requests_per_model": 1486,
+  "conditions": [
+   "image",
+   "image_withheld"
+  ],
+  "repeat_dataset_order": true,
+  "config_conditions": [
+   "image",
+   "image_withheld"
+  ],
+  "config_repeat_dataset_order": true,
+  "ok": true
+ }
+}

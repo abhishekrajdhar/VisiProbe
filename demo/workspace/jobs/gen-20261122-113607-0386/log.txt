@@ -1,0 +1,12 @@
+
+===== session 1 started 2026-11-22T11:36:07 =====
+pybullet build time: Nov 20 2026 00:59:22
+dataset demo/workspace/datasets/gen-20261122-113607-0386 | config d9880cdd6d62 | seed 20261122 | 4 scenes
+[1/4] s0000 ok       selected=25 passed=153/168  (8s)
+[2/4] s0001 ok       selected=29 passed=195/209  (17s)
+[3/4] s0002 ok       selected=29 passed=160/216  (25s)
+[4/4] s0003 ok       selected=29 passed=165/174  (34s)
+assembled: 112 tasks from 767 candidates
+revalidated: 112/112 verdicts reproduced
+fault injection: wrong_reference 294/294, floating_object 12/12, interpenetration 12/12, tampered_mask 111/111, stale_image 12/12
+integrity: task_ids_unique ok, source_ids_unique ok, images_present_and_matching_their_scene ok, references_among_options ok, no_duplicate_questions_on_one_image ok, model_input_is_question_options_and_image_only ok, seed_reproduces_scene ok

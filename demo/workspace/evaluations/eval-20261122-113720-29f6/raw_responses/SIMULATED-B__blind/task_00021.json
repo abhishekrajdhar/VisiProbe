@@ -1,0 +1,46 @@
+{
+ "task_id": "task_00021",
+ "run_id": "SIMULATED-B__blind",
+ "cache_key": "2f83e594e5073a25f2fa",
+ "provider": "mock",
+ "started_at": "2026-11-22T11:37:20",
+ "model": "simulated/sim-b",
+ "simulated": true,
+ "blind": true,
+ "prompt_version": "v1",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged S65?\nOptions:\n1) plastic crate\n2) safety bollard\n3) barrel\n4) mobile robot",
+  "image_path": null,
+  "image_sha256": null,
+  "params": {
+   "profile": "sim",
+   "base_accuracy": {
+    "recognition_control": 0.95,
+    "spatial_reasoning": 0.84,
+    "occlusion_reasoning": 0.78,
+    "physical_reasoning": 0.74,
+    "geometric_reasoning": 0.66
+   },
+   "occlusion_penalty": 0.25,
+   "complexity_penalty": 0.012,
+   "abstain_recall": 0.8,
+   "over_abstain_rate": 0.05,
+   "overconfidence": 0.02
+  }
+ },
+ "timestamp": "2026-11-22T11:37:20",
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.404, \"abstain\": true, \"reasoning_summary\": \"SIMULATED output - no image was inspected.\"}",
+ "model_version": "simulated/sim",
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "finish_reason": "stop",
+ "provider_meta": {
+  "simulated": true
+ },
+ "latency_s": 0.0,
+ "attempts": 1,
+ "error": null
+}

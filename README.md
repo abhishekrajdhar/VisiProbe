@@ -1,22 +1,72 @@
 # VisiProbe
 
-**A synthetic visual reasoning benchmark for evaluating frontier multimodal AI models, built around warehouse robotics.**
+**A synthetic visual task factory for evaluating multimodal AI reliability.**
 
-A warehouse robot has to know which object is nearer, what is hidden behind what, which box carries the weight of
-another, and whether a gap is wide enough to drive through. Recognising that "this is a box" answers none of those.
-VisiProbe tests one hypothesis:
+VisiProbe generates 3D warehouse scenes, renders them, writes visual reasoning questions from the scene's own geometry
+and physics, verifies every reference answer independently, checks that the answer can be recovered from the rendered
+image, and evaluates multimodal models on the result. Configure, generate, validate, evaluate, analyse and export, all
+from one application.
 
-> High object-recognition performance does not necessarily imply reliable spatial and physical reasoning in frontier
-> multimodal models.
-
-It does so with an automated pipeline: procedural 3D warehouse scenes → rendered images with pixel-exact annotations →
-rule-based questions whose answers are computed from geometry → independent re-derivation and observability checks that
-reject anything doubtful → identical evaluation of any vision-language model → metrics, a research report and an
-interactive dashboard.
+**What makes it different.** A generator that asks a language model to write questions about a picture cannot tell
+whether the answer is visible. VisiProbe knows every answer exactly from the simulator, derives it a second way to
+check it, and then rejects any question whose answer the camera cannot show (hidden objects, a floor gap out of view,
+a margin too small to see). Where the evidence is missing on purpose, the correct answer is to abstain. Simulator data
+never reaches the model: it gets the image and the question with its options.
 
 ![example scene](dataset/images/s0001_v0.png)
 
-## Status: what has been run, and what has not
+## Quick start: the product
+
+```bash
+uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt -e .
+.venv/bin/visiprobe dashboard          # opens the application; or: streamlit run src/visiprobe/dashboard/app.py
+```
+
+1. **Task Factory**: choose a seed, scenes, scene complexity, camera views, task families, unobservable-evidence tasks
+   and fault injection; start the job and watch it (about a minute for 3 scenes on a laptop CPU). Jobs run in their own
+   process, survive closing the page, and resume from the last finished scene.
+2. **Validation**: accepted and rejected candidates of any dataset, why each was rejected (drawn on the image), the
+   validation checks, and the fault-injection results.
+3. **Evaluate**: pick a dataset, a sample size and models; the sample and a protocol are frozen before the first
+   request, so every model answers the same tasks. Simulated models (pipeline checks, labelled SIMULATED) always run;
+   Claude Opus 5.5 runs when an Anthropic key is configured (cost shown first); the open-weight models need a CUDA GPU
+   and run on Kaggle.
+4. **Leaderboard, Reliability, Task Explorer, Failure Analysis**: accuracy by capability, recognition against reasoning,
+   abstention on unobservable tasks, consistency across camera views, option-order sensitivity, each task with every
+   model's reply.
+5. **Export**: the dataset or an evaluation as a zip with a README and SHA256SUMS, verified before download.
+
+A precomputed demonstration (`demo/workspace`, rebuilt by `python scripts/build_demo.py`) lets the whole tour run
+offline: [`docs/DEMO.md`](docs/DEMO.md) is a five-minute script. Product audit: [`docs/ENGINEERING_AUDIT.md`](docs/ENGINEERING_AUDIT.md);
+security and reliability: [`docs/SECURITY_AND_RELIABILITY.md`](docs/SECURITY_AND_RELIABILITY.md).
+
+## How VisiProbe meets the judging criteria
+
+| Criterion | What VisiProbe provides | Where to see it |
+|---|---|---|
+| Implementation quality (25%) | One application covers configure → generate → validate → evaluate → analyse → export; persistent jobs with ids, progress, logs, stop, resume, a lock per job and a limit on simultaneous jobs; honest final status (`completed`, `partial` with each problem, `failed` with the error); 200 automated tests | Task Factory, Evaluate, Export; `tests/test_factory.py` |
+| Task validity (25%) | Every task has a rendered image, a question, options, a reference answer, a second independent derivation, an answer format, an evidence condition with measured visibility, 18 kinds of validation check, and a reproducible id; ambiguous or unobservable candidates are rejected with the reason kept; every generation job re-derives its verdicts from disk, runs fault injection and rebuilds a scene from its seed | Validation (rejection explainer), Task Explorer, job panel |
+| Task variation (20%) | Procedural layouts, 4 to 15 objects, racks, robots and occluders, random positions and orientations, 1 to 3 camera views plus evidence-ablation renders, 21 templates in 5 families (recognition, spatial, physical, occlusion, geometric clearance), difficulty defined by scene properties (object count, occluders, look-alike objects, camera height) | Task Factory (advanced settings), Scene Lab |
+| Originality (15%) | Simulator-grounded answers checked against the pixels; evidence-grounded abstention; fault injection of the validator itself; option-order sensitivity measured with balanced permutations; protocols frozen with code hashes before any request | Validation, Reliability, Answer Order & Integrity |
+| Practical impact (15%) | Finds what accuracy hides: recognition that does not transfer to reasoning, confident answers when the evidence is absent, answers that follow the option's position, geometric misjudgement; for VLM developers, robotics teams and evaluation teams | Home, Leaderboard, Reliability; [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) |
+
+## Product status
+
+| Capability | Status | Verified by |
+|---|---|---|
+| Configurable generation jobs (seed, scenes, complexity, cameras, families, unobservable tasks, layout) | fully implemented | factory tests; a job created and completed in the browser |
+| Progress, logs, stop, resume, one worker per job, job limit, interrupted-worker detection | fully implemented | factory tests |
+| Independent validation, revalidation from disk, fault injection, integrity checks per job | fully implemented | factory tests; every job's summary |
+| Rejection explorer with the reason drawn on the image | fully implemented | page renders on generated and demo data (browser and headless) |
+| Evaluation jobs with a frozen sample and protocol, resumable, failures logged apart | fully implemented for simulated models; Claude path implemented, **not run live in this work** (needs your go-ahead to spend API credit) | factory tests |
+| Open-weight models (Qwen2.5-VL-7B, Gemma 3 4B 4-bit and bfloat16) | **blocked on this machine** (no CUDA GPU); run on Kaggle with the notebooks; offered in the product only where a GPU is present | availability check |
+| Dashboard: home, factory, validation, evaluation, results, reliability, task explorer with model replies, export | fully implemented | all 15 pages render without error headless on v3, the sample and the demo dataset, and with every results folder (93 renders, `docs/logs/23_dashboard_pages.txt`); main flows checked in a browser |
+| Dataset and evaluation export with checksums | fully implemented | export test |
+| Precomputed demonstration | implemented (generated dataset and simulated evaluation); a real-model demo evaluation **not included** | `scripts/build_demo.py` |
+| Phase 6 option-permutation experiment | prepared on Kaggle; **not run** | Answer Order & Integrity page |
+| Blinded human review | package built; **not run** (needs two people) | Independent Audit page |
+
+## Research status: what has been run, and what has not
 
 | Component | State |
 |---|---|
@@ -33,7 +83,7 @@ interactive dashboard.
 | Evaluation protocol (version 1.1.0) | Audited before any real run: [`docs/AUDIT_PHASE2.md`](docs/AUDIT_PHASE2.md). Frozen as `protocol/eval_protocol_v1.json` before any held-out request: dataset hash, prompt, model settings, scoring thresholds, the 300-task subset, the primary analysis, and a hash of every source file that builds requests, parses replies, scores them and computes metrics. `evaluate` refuses to run if any of them differs. |
 | Independent validation (Phase 5) | **Done.** An audit that shares no code with the pipeline reproduced 137 of 139 reported numbers from the stored replies, verified the Gemma robot-passage behaviour, re-derived all 71 geometric references, and revised the statistics. Three earlier statements were corrected (see [Independent audit](#independent-audit-phase-5-what-holds-and-what-was-corrected)). An image ablation was then **run on 90 development tasks** (Gemma and Qwen, one Kaggle T4): crop, full plus crop and an option-order control completed; the higher-resolution condition ran out of GPU memory on every request. A follow-up run evaluated that condition in configurations that fit (4-bit Gemma with pan-and-scan, Qwen upsampled 1.4x; 389 of 389 requests answered) and repeated the option-order control for 4-bit Gemma. **Not run:** the blinded human review (kit built, needs people). Report: [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md). |
 | Answer order and integrity (Phase 6) | **Audits done; experiment prepared; review built.** Every template's option order audited from stored files: yes/no is always `yes` first and scales are always in scale order, the other 11 templates are random and uniform. An integrity audit of 29 checks: 21 pass, 5 findings, 3 notes (see [Phase 6](#phase-6-answer-order-and-benchmark-integrity)). **Not run:** the balanced option-permutation experiment (188 development tasks, prepared on Kaggle, preflight passed) and the blinded human review version 2 (needs people). Report: [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md), sections 10 to 12. |
-| Tests | 163 passing locally (`docs/logs/20_phase6_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the tests added since have only been run locally. |
+| Tests | 200 passing locally (`docs/logs/22_product_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the tests added since have only been run locally. |
 
 Everything in `results/` (and in the Kaggle run's results) comes from simulated models that never look at an image. Those files exist to show that the
 evaluation software works; they are labelled `SIMULATED` in every table, chart and record and must not be read as findings.
@@ -271,7 +321,8 @@ The frozen parser reads yes/no answers by the word and nearly all replies give t
 in the replies, not the parser. In stored held-out replies with random order, wrong answers favour option 1 for Claude
 and both Gemma configurations **when the image is withheld** (for example Claude: 33 of 52 against 33% expected,
 +30.8 points [+16.5, +43.6]); with the image, and for Qwen, the interval includes zero or there are too few wrong
-answers. That is observational. The balanced test, every task asked in every rotation of its options
+answers. That is observational. The balanced test, every task asked in every rotation of its options, with the
+image and with it withheld, plus an identical repeat that measures variation with nothing changed
 ([`permutation/DESIGN.md`](experiments/phase6_order_and_review/permutation/DESIGN.md)), is prepared and **has not been
 run**.
 
@@ -291,9 +342,9 @@ the least established until people review the items.
 
 | Step | State | What it needs |
 |---|---|---|
-| Balanced option-permutation experiment (188 development tasks, 555 requests per model) | prepared on Kaggle (`visiprobe-option-permutation`, CPU preflight passed) | one Kaggle session with two T4s, about three hours, started from the editor |
+| Balanced option-permutation experiment (188 development tasks in every order, with the image and without it, plus a repeat control: 1,486 requests per model) | prepared on Kaggle (`visiprobe-option-permutation`, CPU preflight passed) | one Kaggle session with two T4s, about 5.5 to 6 hours (estimate), started from the editor |
 | Blinded human review, version 2 (71 geometric tasks: visibility, own answer, ambiguity, wording, then the reference) | built ([`human_review_v2/`](experiments/phase6_order_and_review/human_review_v2/README.md)); version 1 superseded, never used | at least two people who have not seen the results |
-| Permutation experiment for Claude | in the configuration, switched off | API credit (about $6, an estimate) |
+| Permutation experiment for Claude | in the configuration, switched off | API credit (about $11, an estimate) |
 | Image ablation for Claude; crop conditions for 4-bit Gemma; higher resolution for unquantized Gemma | not run | API credit (Claude arm is switched off in `ablation.yaml`); the last does not fit a 16 GB T4 |
 | Controlled precision experiment for Gemma | designed, not recommended | a clear reason to want a quantization claim |
 
@@ -304,7 +355,7 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requi
 # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -e .
 
 .venv/bin/visiprobe smoke                                      # 10 s self-check of the whole pipeline
-.venv/bin/python -m pytest                                     # 136 tests, about 45 s
+.venv/bin/python -m pytest                                     # 200 tests, about 4 minutes
 .venv/bin/visiprobe generate --config configs/sample.yaml --workers 4      # 12 scenes -> 60 images -> ~330 tasks, about 35 s
 .venv/bin/visiprobe selftest --config configs/sample.yaml      # fault injection: does the validator catch bad data?
 .venv/bin/visiprobe validate --config configs/sample.yaml      # re-run every check on the stored files
@@ -674,7 +725,7 @@ Measured on an Apple M4 (10 cores), sample configuration, 960×720 images:
 | 12 base scenes, 4 workers | 35 s wall clock |
 | Fault-injection self-test (3 scenes) | 44 s |
 | Re-validation of 339 tasks from disk | 17 s |
-| Test suite (136 tests) | 43 s |
+| Test suite (200 tests) | about 4 min |
 | Blender Eevee, per image | ≈ 1.5 s (Cycles fallback: about 75 s per image on this machine) |
 
 Measured on Kaggle (4 CPU cores, accelerator off) for the full 150-scene build (v3):
@@ -730,33 +781,34 @@ kaggle kernels push -p dist/eval_kernel                        # creates the pri
 
 ## Dashboard
 
-`visiprobe dashboard --config configs/sample.yaml` opens nine pages, including **Independent Audit** (Phase 5). The sidebar selects the dataset and the results
-folder and shows whether the selected results are real, simulated or absent; every page that shows scores carries
-the same label, along with models that were not run and provider checks that did not pass.
+`visiprobe dashboard` (or `streamlit run src/visiprobe/dashboard/app.py`, from the repository folder) opens 15 pages,
+grouped by workflow stage. The sidebar selects the dataset (frozen v3, the shipped sample, or any generated or
+precomputed-demo dataset) and the results made on it, and says whether those results are real, simulated or absent;
+every page that shows scores carries the same label.
 
-1. **Overview**: counts, composition, recognition versus reasoning.
-2. **Scene Generator**: pick a seed, difficulty and category; generates, physics-checks, renders and validates live;
-   shows the image, segmentation, depth, ground-truth metadata and the questions with their verdicts.
-3. **Question Explorer**: filter tasks, reveal the reference answer, verification method and validation evidence.
-4. **Model Leaderboard**: run kind and status, scored versus sent requests, failed calls, accuracy by capability and
-   difficulty, recognition versus reasoning (raw and chance-corrected), abstention, calibration, risk–coverage,
-   paired comparisons.
-5. **Failure Analysis**: failure taxonomy and gallery, incorrect predictions with the relevant objects outlined and
-   the ground-truth reason, plus the four controlled experiments.
-6. **Validation Report**: rejection reasons, per-check pass rates, fault-injection results, rejected tasks, prior audit.
-7. **Reproducibility**: run manifests, provider check results, frozen protocol and subset files.
-8. **Model Comparison**: models on the same task ids against a reference: results per model, how each was run, paired
-   statistics, the geometric clearance investigation and gallery; says so plainly when a model has no results.
+| Stage | Page | What it shows |
+|---|---|---|
+| Start | **Home** | what VisiProbe does, the pipeline, the frozen benchmark's numbers, recent jobs |
+| | **Overview** | counts, composition, recognition versus reasoning |
+| Build | **Task Factory** | configure and start generation jobs; progress, log, stop, resume; validation statistics, injected faults caught, integrity checks |
+| | **Scene Lab** | one scene from a seed, generated, physics-checked, rendered and validated live; image, segmentation, depth, ground truth, question verdicts |
+| | **Validation** | rejection reasons, per-check pass rates, fault-injection results, prior audit; *why was this candidate rejected?* with the objects drawn on the image |
+| Evaluate | **Evaluate** | choose a dataset, a sample and models; availability, cost estimate, confirmation for paid models; the frozen sample and protocol; progress and failures |
+| | **Leaderboard** | run kind and status, scored versus sent requests, failed calls, accuracy by capability and difficulty, recognition versus reasoning (raw and chance-corrected), abstention, calibration, risk-coverage, paired comparisons |
+| | **Model Comparison** | models on the same task ids against a reference, paired statistics, the geometric clearance investigation |
+| Analyze | **Task Explorer** | any task: image, question, options, reference behind *Reveal*, validation evidence, and every model's reply |
+| | **Reliability** | abstention on unobservable tasks, consistency across camera views (each question counted once), option-order sensitivity |
+| | **Failure Analysis** | failure taxonomy and gallery, incorrect predictions with the relevant objects outlined, the controlled experiments |
+| | **Answer Order & Integrity** | Phase 6: option-order audit, integrity audit, the permutation experiment (shown as not run until it is) |
+| | **Independent Audit** | Phase 5: reproduced numbers, corrections, ablations, human-review package |
+| Export & docs | **Export** | dataset or evaluation archives with a README and SHA256SUMS, verified before download |
+| | **Reproducibility** | run manifests, provider checks, frozen protocols and subsets |
+
+Opening a page never starts a model request or a build: jobs start only from the Task Factory and Evaluate buttons.
 
 ## How this maps to the judging criteria
 
-| Criterion | Evidence |
-|---|---|
-| Working implementation and repeatability (25%) | `visiprobe smoke`, 136 tests, bit-identical regeneration test, resumable batches, logs in `docs/logs/` |
-| Validity and validation evidence (25%) | two independent derivations per answer, explicit observability checks, fault-injection table, validation report, prior audit |
-| Meaningful variation (20%) | three difficulty levels, three cameras per scene, evidence-ablation variants, four controlled experiments |
-| Original approach and engineering judgement (15%) | reference rasteriser as the single source of pixels and truth; Blender accepted only when its silhouettes match; validator tested by injected faults; abstention expected only when missing evidence is detectable |
-| Practical impact and communication (15%) | warehouse failure modes per capability, auto-generated report, dashboard with failure analysis |
+See [How VisiProbe meets the judging criteria](#how-visiprobe-meets-the-judging-criteria) near the top of this README.
 
 ## Limitations
 
@@ -813,17 +865,21 @@ src/visiprobe/
   evaluation/       prompts, providers (hosted APIs and local open-weight inference), provider check, subsets,
                     protocol, runner, parsing, metrics, primary analysis, failure taxonomy, paired and multi-model
                     comparison, clearance analysis, figures, reports
-  dashboard/        Streamlit app
-tests/              136 tests
+  factory/          Task Factory: job store and locks, generation and evaluation jobs, worker, exports
+  dashboard/        Streamlit app (app.py: research pages and navigation; product.py: Home, Task Factory,
+                    Evaluate, Reliability, Export)
+tests/              200 tests
 protocol/           frozen evaluation subsets and frozen protocols (v1: claude-opus-5-5; v3: Qwen2.5-VL-7B; v4, v5: Gemma 3 4B)
 notebooks/          Kaggle notebooks: benchmark build, hosted-model evaluation, open-weight models on a T4
 scripts/            run_smoke.sh, run_full.sh, package_for_kaggle.sh, make_notebook.py
 docs/               architecture and plan, pre-evaluation audit, presentation outline, demo script, logs
 dataset/            sample dataset          results/   simulated evaluation outputs
+demo/workspace/     precomputed demonstration: one generated dataset, one evaluation with simulated models
+workspace/          your own Task Factory jobs (git-ignored; VISIPROBE_WORKSPACE moves it)
 results_real/       the real-model pilot: raw replies, predictions, metrics, failure gallery, figures, report
 experiments/        later experiments, each in its own folder (phase3_cross_model: Gemini, blocked;
                     phase4_open_weight: Qwen2.5-VL-7B and Gemma 3 4B on a Kaggle T4, cross-model report)
 ```
 
 More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/AUDIT_PHASE2.md`](docs/AUDIT_PHASE2.md), [`docs/PRESENTATION_OUTLINE.md`](docs/PRESENTATION_OUTLINE.md),
-[`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
+[`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) (research demo), [`docs/DEMO.md`](docs/DEMO.md) (product demo).
