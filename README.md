@@ -19,8 +19,16 @@ never reaches the model: it gets the image and the question with its options.
 
 ```bash
 uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt -e .
-.venv/bin/visiprobe dashboard          # opens the application; or: streamlit run src/visiprobe/dashboard/app.py
+.venv/bin/visiprobe web                # the 3D web application: http://127.0.0.1:8787
+.venv/bin/visiprobe dashboard          # the Streamlit dashboard (same data, no WebGL needed)
 ```
+
+**The web application** (`visiprobe web`) is a real-time 3D warehouse built with Three.js over a JSON API that wraps the
+same backend: the four pipeline stages as platforms in the warehouse, generated scenes rebuilt in 3D from their
+annotations and seen through the exact cameras that rendered them, a validation lab that shows why each question was kept
+or rejected, an evaluation control room, and analysis pages built from the stored results. The built frontend is committed
+(`web/dist`), so it needs no Node.js; to change it, see [`web/README.md`](web/README.md). 3D assets and their CC0 licences:
+[`web/ASSETS.md`](web/ASSETS.md). The Streamlit dashboard keeps working alongside it.
 
 1. **Task Factory**: choose a seed, scenes, scene complexity, camera views, task families, unobservable-evidence tasks
    and fault injection; start the job and watch it (about a minute for 3 scenes on a laptop CPU). Jobs run in their own

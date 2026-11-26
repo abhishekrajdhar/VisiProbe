@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* VisiProbe design tokens: a warehouse at night. Deep navy and charcoal, electric blue and cyan for data and
+   interaction, violet for models, a restrained safety orange for warnings and the robot's beacon. */
+@theme {
+  --color-ink-950: #04060b;
+  --color-ink-900: #070a12;
+  --color-ink-850: #0a0f1a;
+  --color-ink-800: #0e1422;
+  --color-ink-700: #151d2e;
+  --color-ink-600: #1e283c;
+  --color-line: rgb(148 163 184 / 0.14);
+  --color-line-strong: rgb(148 163 184 / 0.28);
+  --color-fg: #e8edf6;
+  --color-fg-muted: #9aa6bb;
+  --color-fg-dim: #6b778d;
+  --color-cyan: #38d6f5;
+  --color-blue: #4f8cff;
+  --color-violet: #8b7cff;
+  --color-amber: #f2a33a;
+  --color-ok: #3ddc97;
+  --color-bad: #ff6b6b;
+  --color-warn: #f5c451;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-panel: 14px;
+}
+
+:root {
+  color-scheme: dark;
+  background: var(--color-ink-950);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+body { background: radial-gradient(1200px 700px at 70% -10%, rgb(56 214 245 / 0.06), transparent 60%), var(--color-ink-950); }
+
+::selection { background: rgb(79 140 255 / 0.35); }
+
+/* glass panel: used for overlays on 3D scenes and for analytical cards */
+.glass {
+  background: linear-gradient(180deg, rgb(16 22 36 / 0.78), rgb(10 14 24 / 0.72));
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.8);
+}
+.panel {
+  background: rgb(12 17 28 / 0.86);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+}
+.hairline { border-color: var(--color-line); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fg-dim);
+}
+.display { font-family: var(--font-display); letter-spacing: -0.02em; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* focus ring for keyboard users */
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; border-radius: 6px; }
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / 0.25) transparent; }
+
+/* data table */
+.vp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.vp-table th { text-align: left; font-weight: 500; color: var(--color-fg-dim); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 10px 12px; border-bottom: 1px solid var(--color-line); position: sticky; top: 0;
+  background: rgb(10 14 24 / 0.96); }
+.vp-table td { padding: 9px 12px; border-bottom: 1px solid rgb(148 163 184 / 0.07); vertical-align: top; }
+.vp-table tr:hover td { background: rgb(79 140 255 / 0.04); }
+.vp-table td.num, .vp-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

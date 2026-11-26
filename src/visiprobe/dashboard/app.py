@@ -42,58 +42,19 @@ def _folders(env: str, names: List[str]) -> List[str]:
     return out or [names[-1]]
 
 
-RESULT_KINDS = {"results_real": "Claude Opus 5.5 · v3 held-out (frozen, real)", "results": "Sample dataset · simulated runs",
-                "results_simulated_pilot": "v3 pilot · simulated dry run", "results_real_dev": "Claude Opus 5.5 · v3 development split, debugging (real)"}
-OPEN_WEIGHT_RESULTS = "experiments/phase4_open_weight/results"
-REPO_ROOT = Path(__file__).resolve().parents[3]
+from visiprobe import catalog as _catalog          # dataset and results discovery, shared with the JSON API
+
+RESULT_KINDS, OPEN_WEIGHT_RESULTS, REPO_ROOT = _catalog.RESULT_KINDS, _catalog.OPEN_WEIGHT_RESULTS, _catalog.REPO
 
 
 def _dataset_options():
     """Frozen benchmark, shipped sample, then every generated (or precomputed demo) dataset of the Task Factory."""
-    from visiprobe.factory import store as _store
-    opts = {}
-    for env_path in [os.environ.get("VISIPROBE_DATASET")]:
-        if env_path and Path(env_path).exists():
-            opts[str(Path(env_path))] = f"{Path(env_path).name} (from VISIPROBE_DATASET)"
-    if Path("dataset_v3").exists():
-        opts["dataset_v3"] = "VisiProbe v3 · frozen benchmark"
-    if Path("dataset").exists():
-        opts["dataset"] = "Sample dataset · ships with the repository"
-    for j in _store.list_jobs("generation"):
-        root = _store.path(j, "dataset")
-        if j["status"] in ("completed", "partial") and (root / "questions" / "tasks.jsonl").exists():
-            opts[str(root)] = f"{j['title']} · {'precomputed demo' if _store.is_precomputed(j) else 'generated'} · {j['id']}"
-    return opts or {"dataset": "dataset"}
+    return _catalog.dataset_options()
 
 
 def _results_options(dataset: Path):
     """Result folders whose runs were made on the selected dataset (others are listed after them, marked)."""
-    from visiprobe.factory import store as _store
-    cands = {}
-    for env_path in [os.environ.get("VISIPROBE_RESULTS")]:
-        if env_path and Path(env_path).exists():
-            cands[str(Path(env_path))] = f"{Path(env_path).name} (from VISIPROBE_RESULTS)"
-    for d in ["results_real", "experiments/phase4_open_weight/results"] + sorted(str(d) for d in Path(".").glob("results*") if d.is_dir() and d.name != "results_real"):
-        if Path(d).exists():
-            # matched on the full path first: this folder's own name is "results", like the sample's simulated runs
-            cands[d] = "Open-weight models · v3 held-out (frozen, real)" if Path(d) == Path(OPEN_WEIGHT_RESULTS) else RESULT_KINDS.get(d, d)
-    for j in _store.list_jobs("evaluation"):
-        rp = _store.path(j, "results")
-        if j["status"] in ("completed", "partial") and (rp / "metrics" / "summary.json").exists():
-            cands[str(rp)] = f"{j['title']} · {'precomputed demo' if _store.is_precomputed(j) else 'evaluation job'} · {j['id']}"
-
-    def made_on(folder):
-        for f in sorted(Path(folder, "runs").glob("*.json"))[:3]:
-            try:
-                root = Path(json.loads(f.read_text())["dataset"]["root"])
-            except (KeyError, ValueError, OSError, TypeError):
-                continue
-            root = root if root.is_absolute() else (REPO_ROOT / root)
-            return root.resolve() == (dataset if dataset.is_absolute() else REPO_ROOT / dataset).resolve()
-        return False
-    match = {k: v for k, v in cands.items() if made_on(k)}
-    rest = {k: f"{v}  (other dataset)" for k, v in cands.items() if k not in match}
-    return match, rest
+    return _catalog.results_options(dataset)
 
 
 st.sidebar.markdown("## 📦 VisiProbe")

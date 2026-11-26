@@ -1,0 +1,66 @@
+[
+ {
+  "asset": "cardboard_box_01",
+  "type": "model",
+  "source": "https://polyhaven.com/a/cardboard_box_01",
+  "files_from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/cardboard_box_01/cardboard_box_01_1k.gltf",
+  "license": "CC0 1.0"
+ },
+ {
+  "asset": "hanging_industrial_lamp",
+  "type": "model",
+  "source": "https://polyhaven.com/a/hanging_industrial_lamp",
+  "files_from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hanging_industrial_lamp/hanging_industrial_lamp_1k.gltf",
+  "license": "CC0 1.0"
+ },
+ {
+  "asset": "plastic_crate_03",
+  "type": "model",
+  "source": "https://polyhaven.com/a/plastic_crate_03",
+  "files_from": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/plastic_crate_03/plastic_crate_03_1k.gltf",
+  "license": "CC0 1.0"
+ },
+ {
+  "asset": "concrete_floor_worn_001",
+  "type": "texture",
+  "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
+  "resolution": "1k",
+  "license": "CC0 1.0"
+ },
+ {
+  "asset": "corrugated_iron_02",
+  "type": "texture",
+  "source": "https://polyhaven.com/a/corrugated_iron_02",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
+  "resolution": "1k",
+  "license": "CC0 1.0"
+ },
+ {
+  "asset": "rough_wood",
+  "type": "texture",
+  "source": "https://polyhaven.com/a/rough_wood",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
+  "resolution": "1k",
+  "license": "CC0 1.0"
+ },
+ {
+  "asset": "empty_warehouse_01",
+  "type": "hdri",
+  "source": "https://polyhaven.com/a/empty_warehouse_01",
+  "resolution": "1k",
+  "license": "CC0 1.0"
+ }
+]

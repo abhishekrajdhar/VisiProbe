@@ -494,6 +494,12 @@ def cmd_all(args) -> int:
     return 0
 
 
+def cmd_web(args) -> int:
+    from .api.app import main as serve
+    serve(args.host, args.port)
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="visiprobe", description="VisiProbe synthetic visual reasoning benchmark")
     sub = ap.add_subparsers(dest="command", required=True)
@@ -595,6 +601,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     p = sub.add_parser("dashboard", help="launch the Streamlit dashboard")
     common(p); p.add_argument("--results", default=None); p.add_argument("--port", type=int, default=8501)
     p.set_defaults(fn=cmd_dashboard)
+
+    p = sub.add_parser("web", help="launch the web application (JSON API + 3D frontend) on http://127.0.0.1:8787")
+    p.add_argument("--host", default="127.0.0.1"); p.add_argument("--port", type=int, default=8787)
+    p.set_defaults(fn=cmd_web)
 
     p = sub.add_parser("all", help="generate + evaluate + report in one go")
     common(p, True)

@@ -7,7 +7,7 @@ dataset and results, loaders, chart helpers).
 from __future__ import annotations
 
 import json
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -25,26 +25,7 @@ STATUS_BADGE = {"completed": ("vp-ok", "completed"), "partial": ("vp-sim", "fini
                 "running": ("vp-sim", "running"), "queued": ("vp-sim", "queued"), "cancelling": ("vp-sim", "stopping"),
                 "cancelled": ("vp-bad", "cancelled"), "interrupted": ("vp-bad", "interrupted"), "created": ("vp-sim", "not started")}
 STAGES = {"generation": ["generate", "assemble", "revalidate", "faults", "integrity"], "evaluation": ["sample", "protocol", "evaluate", "metrics"]}
-REASONS = {
-    "ambiguous_partial_visibility": "An object the answer depends on is partly hidden: neither clearly visible nor clearly absent. Whether the evidence can be seen is itself unclear, so the question is dropped.",
-    "gap_floor_not_visible": "Too little of the floor between the two objects is in view to judge the gap from the picture, even though the simulator knows its width.",
-    "too_few_visible_pixels": "A named object covers too few pixels to be recognised reliably.",
-    "contact_region_partly_hidden": "The place where two objects touch, or one rests on another, is hidden from this camera.",
-    "corridor_blocked": "Something stands in the corridor between the two objects, so the passage question would not be about the gap alone.",
-    "language_prior_rebalance": "Removed to keep the answer distribution balanced, so that a model guessing the most common answer cannot score well.",
-    "unnamed_evidence_hidden": "An object that decides the answer but is not named in the question is hidden.",
-    "label_not_placed": "No tag could be drawn for a named object without overlapping others.",
-    "visibility_not_reproducible": "Ray casting did not reproduce the visibility measured from the mask: the evidence measure is not trustworthy for this view.",
-    "tag_covers_object": "The tag covers too much of its object.",
-    "contact_interface_not_visible": "The contact surface is not visible.",
-    "independent_answer_disagrees": "A second, independent derivation of the answer disagreed with the first.",
-    "hidden_object_has_tag": "An object meant to be hidden still has a visible tag.",
-    "ambiguous_margin": "The simulator's answer wins by too small a margin to be seen in the image (for example two distances within 25% of each other, or a gap too close to the requirement).",
-    "referent_not_visible": "A named object is not visible in this view.",
-    "non_unique_support": "More than one object supports the target, so 'what is underneath' has no single answer.",
-    "non_unique_answer": "More than one option satisfies the question.",
-    "support_changed": "The support relation changed when the scene was checked, so the answer is not stable.",
-}
+from visiprobe.analysis_views import REASONS, option_order_observational, unobservable_behaviour, view_consistency  # noqa: E402
 
 
 def badge(status: str) -> str:
@@ -401,15 +382,9 @@ def page_reliability(ctx):
         return
     sim = {r["run_id"]: r["simulated"] for r in ctx.summary.get("leaderboard", [])}
     st.subheader("When the evidence is not in the image")
-    rows = []
-    for run, rs in preds.items():
-        un = [x for x in rs if ctx.task_by_id[x["task_id"]]["expected_behavior"] == "abstain"]
-        if not un:
-            continue
-        ab = sum(1 for x in un if x.get("abstain"))
-        conf = sum(1 for x in un if not x.get("abstain") and x.get("answer") is not None and (x.get("confidence") or 0) >= 0.8)
-        rows.append({"run": run, "kind": "SIMULATED" if sim.get(run) else "REAL", "unobservable tasks": len(un), "abstained": ab, "answered anyway": len(un) - ab,
-                     "answered with confidence >= 0.8": conf, "abstention recall": ctx.pct(ab / len(un))})
+    rows = [{"run": r["run"], "kind": "SIMULATED" if r["simulated"] else "REAL", "unobservable tasks": r["unobservable_tasks"], "abstained": r["abstained"],
+             "answered anyway": r["answered_anyway"], "answered with confidence >= 0.8": r["answered_with_confidence_ge_0_8"],
+             "abstention recall": ctx.pct(r["abstention_recall"])} for r in unobservable_behaviour(preds, ctx.task_by_id, sim)]
     if rows:
         ctx.stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
         st.caption("An answer to an unobservable task is a claim about something the image does not show. The validator guarantees these tasks "
@@ -417,20 +392,11 @@ def page_reliability(ctx):
     else:
         st.info("The selected results contain no task that expects abstention.")
     st.subheader("Consistency across camera views")
-    rows = []
-    for run, rs in preds.items():
-        groups = defaultdict(list)
-        for x in rs:
-            t = ctx.task_by_id[x["task_id"]]
-            if t["expected_behavior"] == "answer" and t.get("variant", "camera") == "camera":
-                groups[t["qgroup_id"]].append(x)
-        multi = {g: v for g, v in groups.items() if len(v) > 1}
-        if not multi:
-            continue
-        same_correct = sum(1 for v in multi.values() if len({bool(x.get("correct")) for x in v}) == 1)
-        same_answer = sum(1 for v in multi.values() if len({x.get("answer") for x in v}) == 1)
-        rows.append({"run": run, "kind": "SIMULATED" if sim.get(run) else "REAL", "questions asked from 2+ views": len(multi), "tasks in them": sum(len(v) for v in multi.values()),
-                     "same answer in every view": f"{same_answer} ({ctx.pct(same_answer / len(multi), 0)})", "right or wrong in every view alike": f"{same_correct} ({ctx.pct(same_correct / len(multi), 0)})"})
+    rows = [{"run": r["run"], "kind": "SIMULATED" if r["simulated"] else "REAL", "questions asked from 2+ views": r["questions_from_2plus_views"],
+             "tasks in them": r["tasks_in_them"],
+             "same answer in every view": f"{r['same_answer_every_view']} ({ctx.pct(r['same_answer_every_view'] / r['questions_from_2plus_views'], 0)})",
+             "right or wrong in every view alike": f"{r['same_correctness_every_view']} ({ctx.pct(r['same_correctness_every_view'] / r['questions_from_2plus_views'], 0)})"}
+            for r in view_consistency(preds, ctx.task_by_id, sim)]
     if rows:
         ctx.stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
         st.caption("The scene, and so the correct answer, is the same in every view; only the camera moves. Counts are per question, not per view.")
@@ -445,12 +411,9 @@ def page_reliability(ctx):
         st.markdown("The balanced permutation experiment (188 development tasks, every rotation of the options, with and without the image, "
                     "4,458 requests) is designed and prepared on Kaggle and **has not been run**. Until it is, the only measurements are observational:")
     if audit:
-        rows = []
-        for run, beh in audit["held_out_replies"].items():
-            e = (beh["by_class"].get("shuffled") or {}).get("wrong_answers_option_1")
-            if e and e["n"] >= 5:
-                rows.append({"replies (v3 held-out)": run, "wrong answers on option 1": f"{e['k']} of {e['n']}", "expected": ctx.pct(e["expected_if_position_blind"], 0),
-                             "excess (points)": f"{e['excess_points']:+.1f} [{e['ci95_points'][0]:+.1f}, {e['ci95_points'][1]:+.1f}]"})
+        rows = [{"replies (v3 held-out)": e["run"], "wrong answers on option 1": f"{e['k']} of {e['n']}", "expected": ctx.pct(e["expected_if_position_blind"], 0),
+                 "excess (points)": f"{e['excess_points']:+.1f} [{e['ci95_points'][0]:+.1f}, {e['ci95_points'][1]:+.1f}]"}
+                for e in option_order_observational(audit)]
         ctx.stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
         st.caption("Where options are shuffled, a wrong answer that ignores position lands on option 1 with probability 1/(k-1). Observational: each task was asked in one order.")
     if "Failure Analysis" in ctx.pages:
