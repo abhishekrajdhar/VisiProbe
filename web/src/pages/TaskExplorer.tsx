@@ -40,7 +40,7 @@ export default function TaskExplorer() {
           <label className="col-span-2 flex flex-col gap-1">
             <span className="eyebrow">Search question or id</span>
             <input value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} placeholder="e.g. robot, gap, task_00003"
-              className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13px] text-fg outline-none focus:border-cyan/60" />
+              className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13.5px] text-fg outline-none focus:border-cyan/60" />
           </label>
         </div>
       </Panel>
@@ -54,8 +54,8 @@ export default function TaskExplorer() {
               <li key={t.task_id}>
                 <button onClick={() => setTaskId(t.task_id)} aria-pressed={taskId === t.task_id}
                   className={cx("mb-1 w-full rounded-lg px-2.5 py-2 text-left", taskId === t.task_id ? "bg-blue/15 ring-1 ring-inset ring-blue/35" : "hover:bg-white/[0.04]")}>
-                  <div className="line-clamp-2 text-[12.5px] text-fg">{t.question}</div>
-                  <div className="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px] text-fg-dim">
+                  <div className="line-clamp-2 text-[13.5px] text-fg">{t.question}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[11.5px] text-fg-dim">
                     {t.task_id} · {CATEGORY_LABELS[t.category] ?? t.category} · {t.difficulty}
                     {t.expected_behavior === "abstain" && <Badge tone="violet">abstain</Badge>}
                   </div>
@@ -64,7 +64,7 @@ export default function TaskExplorer() {
             ))}
           </ul>
           {list.data && list.data.total > 30 && (
-            <div className="mt-2 flex items-center justify-between border-t border-line pt-2 text-[12px] text-fg-muted">
+            <div className="mt-2 flex items-center justify-between border-t border-line pt-2 text-[13px] text-fg-muted">
               <button disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - 30))} className="disabled:opacity-40">‹ Prev</button>
               <span className="tabular">{offset + 1}–{Math.min(list.data.total, offset + 30)}</span>
               <button disabled={offset + 30 >= list.data.total} onClick={() => setOffset(offset + 30)} className="disabled:opacity-40">Next ›</button>
@@ -106,16 +106,16 @@ function TaskDetail({ ds, taskId, resultsId }: { ds: string; taskId: string; res
           <p className="mt-3 text-[15px] font-medium leading-snug text-fg">{t.question}</p>
           <ol className="mt-3 flex flex-col gap-1.5">
             {t.options.map((o, i) => (
-              <li key={o} className={cx("flex gap-2 rounded-md px-2.5 py-1.5 text-[13px] ring-1 ring-inset", reveal && String(t.reference_answer) === o ? "bg-ok/10 text-fg ring-ok/40" : "text-fg-muted ring-line")}>
+              <li key={o} className={cx("flex gap-2 rounded-md px-2.5 py-1.5 text-[13.5px] ring-1 ring-inset", reveal && String(t.reference_answer) === o ? "bg-ok/10 text-fg ring-ok/40" : "text-fg-muted ring-line")}>
                 <span className="font-mono text-fg-dim">{i + 1})</span>{o}
               </li>
             ))}
           </ol>
           <div className="mt-3 flex items-center gap-3">
             <Button variant="ghost" onClick={() => setReveal((r) => !r)}>{reveal ? "Hide reference" : "Reveal reference answer"}</Button>
-            {reveal && <span className="text-[13px]">Reference: <span className="font-mono text-ok">{t.expected_behavior === "abstain" ? "abstain (evidence not in the image)" : String(t.reference_answer)}</span></span>}
+            {reveal && <span className="text-[13.5px]">Reference: <span className="font-mono text-ok">{t.expected_behavior === "abstain" ? "abstain (evidence not in the image)" : String(t.reference_answer)}</span></span>}
           </div>
-          {reveal && t.verification_method && <p className="mt-2 text-[12px] text-fg-dim">Derived by {humanize(t.verification_method)}; {t.validation?.n_checks ?? (t.validation?.checks as unknown[] | undefined)?.length ?? "n/a"} validation checks passed.</p>}
+          {reveal && t.verification_method && <p className="mt-2 text-[13px] text-fg-dim">Derived by {humanize(t.verification_method)}; {t.validation?.n_checks ?? (t.validation?.checks as unknown[] | undefined)?.length ?? "n/a"} validation checks passed.</p>}
         </Panel>
       </div>
       <Panel eyebrow="Model responses to this task" title="Stored replies in the selected results">
@@ -128,19 +128,19 @@ function TaskDetail({ ds, taskId, resultsId }: { ds: string; taskId: string; res
             <div key={r.run} className="rounded-xl border border-line bg-black/20 p-3.5">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone={r.prediction.correct ? "ok" : "bad"}>{r.prediction.correct ? "correct" : OUTCOME_LABELS[r.prediction.outcome] ?? "incorrect"}</Badge>
-                <span className="text-[13px] font-medium text-fg">{runLabel(r.run)}</span>
+                <span className="text-[13.5px] font-medium text-fg">{runLabel(r.run)}</span>
                 <RunKind simulated={r.simulated} />
               </div>
-              <div className="mt-2 text-[13px] text-fg-muted">
+              <div className="mt-2 text-[13.5px] text-fg-muted">
                 {r.prediction.abstain ? "abstained" : <>answered <span className="font-mono text-fg">{String(r.prediction.answer)}</span></>}
                 {r.prediction.confidence != null && <span className="text-fg-dim"> · stated confidence {Number(r.prediction.confidence).toFixed(2)}</span>}
                 {r.latency_s != null && <span className="text-fg-dim"> · {r.latency_s.toFixed(1)} s</span>}
               </div>
-              {r.prediction.reasoning_summary && <p className="mt-1.5 text-[12.5px] leading-relaxed text-fg-dim">“{String(r.prediction.reasoning_summary)}”</p>}
-              {r.error && <p className="mt-1.5 text-[12px] text-bad">Request failed: {r.error.slice(0, 200)} (stored, not scored as wrong)</p>}
+              {r.prediction.reasoning_summary && <p className="mt-1.5 text-[13.5px] leading-relaxed text-fg-dim">“{String(r.prediction.reasoning_summary)}”</p>}
+              {r.error && <p className="mt-1.5 text-[13px] text-bad">Request failed: {r.error.slice(0, 200)} (stored, not scored as wrong)</p>}
               {r.response_text && (
-                <details className="mt-2"><summary className="cursor-pointer text-[12px] text-fg-dim hover:text-fg">Raw reply</summary>
-                  <pre className="mt-1.5 max-h-48 overflow-auto rounded-lg bg-black/40 p-2.5 font-mono text-[11px] text-fg-muted">{r.response_text.slice(0, 3000)}</pre>
+                <details className="mt-2"><summary className="cursor-pointer text-[13px] text-fg-dim hover:text-fg">Raw reply</summary>
+                  <pre className="mt-1.5 max-h-48 overflow-auto rounded-lg bg-black/40 p-2.5 font-mono text-[12px] text-fg-muted">{r.response_text.slice(0, 3000)}</pre>
                 </details>
               )}
             </div>

@@ -132,12 +132,12 @@ function Gallery({ fidx, failures, datasetPath }: { fidx: M | null; failures: { 
           <option value="all">All classes ({gallery.length})</option>
           {classes.map((c) => <option key={c} value={c}>{labels[c] ?? FAILURE_LABELS[c] ?? c} ({gallery.filter((g) => g.class === c).length})</option>)}
         </Select>
-        <p className="pb-2 text-[12px] text-fg-dim">The gallery holds stored examples per class, not every failure; the full list is under Incorrect predictions.</p>
+        <p className="pb-2 text-[13px] text-fg-dim">The gallery holds stored examples per class, not every failure; the full list is under Incorrect predictions.</p>
       </div>
       {items.slice(0, shown).map((g) => (
         <article key={`${g.class}:${g.task_id}`} className="panel grid grid-cols-1 gap-4 p-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <PanelImage path={g.panel ?? (datasetPath && g.image_path ? `${datasetPath}/${g.image_path}` : null)} alt={`Task ${g.task_id}: ${g.question}`} />
-          <div className="flex min-w-0 flex-col gap-2 text-[13px]">
+          <div className="flex min-w-0 flex-col gap-2 text-[13.5px]">
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge tone="bad">{labels[g.class] ?? FAILURE_LABELS[g.class] ?? g.class}</Badge>
               <Badge>{CATEGORY_LABELS[g.category] ?? g.category}</Badge>
@@ -166,7 +166,7 @@ function Options({ options, reference, answer }: { options?: string[]; reference
   return (
     <ol className="flex flex-wrap gap-1.5" aria-label="Options">
       {options.map((o, i) => (
-        <li key={o} className={`rounded-md px-2 py-0.5 text-[12px] ring-1 ring-inset ${o === reference ? "text-ok ring-ok/40" : o === answer ? "text-bad ring-bad/40" : "text-fg-muted ring-line"}`}>
+        <li key={o} className={`rounded-md px-2 py-0.5 text-[13px] ring-1 ring-inset ${o === reference ? "text-ok ring-ok/40" : o === answer ? "text-bad ring-bad/40" : "text-fg-muted ring-line"}`}>
           {i + 1}. {o}{o === reference ? " (reference)" : o === answer ? " (model)" : ""}
         </li>
       ))}
@@ -205,7 +205,7 @@ function Incorrect({ resultsId, run, datasetId }: { resultsId: string; run: stri
           <option value="all">All</option>
           {DIFFICULTY_ORDER.map((x) => <option key={x} value={x}>{x}</option>)}
         </Select>
-        <p className="pb-2 text-[12px] text-fg-muted tabular">{sel.length} of {wrong.length} incorrect predictions match{noReply.length ? `; ${noReply.length} failed calls without a scored reply are not counted as wrong` : ""}.</p>
+        <p className="pb-2 text-[13px] text-fg-muted tabular">{sel.length} of {wrong.length} incorrect predictions match{noReply.length ? `; ${noReply.length} failed calls without a scored reply are not counted as wrong` : ""}.</p>
       </div>
       {preds.data.total > all.length && <Note tone="warn">The API returned the first {all.length} of {preds.data.total} incorrect predictions; filters apply to those.</Note>}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -232,19 +232,19 @@ function PredictionDetail({ p, datasetId }: { p: M; datasetId: string }) {
   return (
     <Panel eyebrow={`${p.task_id} · ${p.template}`} title={OUTCOME_LABELS[p.outcome] ?? p.outcome}>
       {t.error ? <Unavailable error={t.error} what="This task" /> : !t.data ? <Loading label="Loading the task" /> : (
-        <div className="flex flex-col gap-3 text-[13px]">
+        <div className="flex flex-col gap-3 text-[13.5px]">
           <PanelImage path={t.data.image} alt={`Task image for ${p.task_id}`} />
           <p className="display text-[15px] font-medium leading-snug text-fg">{t.data.task.question}</p>
           <Options options={t.data.task.options} reference={t.data.task.reference_answer} answer={p.abstain ? null : p.answer} />
         </div>
       )}
-      <div className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13px]">
+      <div className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[13.5px]">
         <span className="text-fg-dim">Model</span><span className="text-bad">{p.abstain ? "abstained" : String(p.answer ?? `unparsed (${p.answer_raw ?? "no reply"})`)} <span className="text-fg-dim">(stated confidence {isNum(p.confidence) ? p.confidence : "n/a"})</span></span>
         <span className="text-fg-dim">Reference</span><span className="text-ok">{String(p.reference_answer ?? "n/a")}</span>
         <span className="text-fg-dim">Evidence</span><span>{EVIDENCE_LABELS[p.evidence_condition] ?? p.evidence_condition ?? "n/a"} · least-visible evidence object {fpct(p.min_visibility, 0)} visible · {fint(p.scene_object_count)} objects in scene</span>
         <span className="text-fg-dim">Parse</span><span>{p.parse_status ?? "n/a"}{p.error ? ` · error: ${p.error}` : ""}</span>
       </div>
-      <div className="mt-3"><div className="eyebrow mb-0.5">Model's stated evidence</div><p className="text-[13px] text-fg-muted">{p.reasoning_summary || <span className="text-fg-dim">none given</span>}</p></div>
+      <div className="mt-3"><div className="eyebrow mb-0.5">Model's stated evidence</div><p className="text-[13.5px] text-fg-muted">{p.reasoning_summary || <span className="text-fg-dim">none given</span>}</p></div>
     </Panel>
   );
 }
@@ -280,7 +280,7 @@ function Variation({ d, board }: { d: ResultsSummary; board: LeaderboardRow[] })
               caption="Accuracy by the visible fraction of the least-visible evidence object (answerable tasks)." />}
             table={<Table rows={scored} rowKey={(r) => r.run_id} cols={[runCol,
               ...visKeys.map((k) => ({ key: k, label: `visible ${k}`, num: true, render: (r: LeaderboardRow) => <CellView c={VIS(mm(r.run_id))[k]} /> })),
-              { key: "slope", label: "Slope per unit visibility", num: true, render: (r: LeaderboardRow) => <>{fsigned(mm(r.run_id).occlusion_sensitivity?.accuracy_slope_per_unit_visibility, 3)} <span className="text-[11px] text-fg-dim">{fciNum(mm(r.run_id).occlusion_sensitivity?.slope_ci95_cluster_bootstrap)}</span></> },
+              { key: "slope", label: "Slope per unit visibility", num: true, render: (r: LeaderboardRow) => <>{fsigned(mm(r.run_id).occlusion_sensitivity?.accuracy_slope_per_unit_visibility, 3)} <span className="text-[12px] text-fg-dim">{fciNum(mm(r.run_id).occlusion_sensitivity?.slope_ci95_cluster_bootstrap)}</span></> },
             ]} />} />
         </Panel>
         <Panel eyebrow="Experiment 2" title="Scene complexity">
@@ -299,7 +299,7 @@ function Variation({ d, board }: { d: ResultsSummary; board: LeaderboardRow[] })
               ...cam.map((c) => ({ key: c.key, label: c.label, num: true, render: (r: LeaderboardRow) => <CellView c={mm(r.run_id).camera_variation?.[c.key]} /> })),
               ...viewKeys.map((v) => ({ key: `v:${v}`, label: `camera ${v}`, num: true, render: (r: LeaderboardRow) => <CellView c={mm(r.run_id).camera_variation?.accuracy_by_view?.[v]} /> })),
             ]} />} />
-          {scored.every((r) => !mm(r.run_id).camera_variation?.question_groups_with_2plus_views) && <p className="mt-2 text-[12px] text-fg-dim">No question in these results was asked from two or more camera views, so the three shares are n/a.</p>}
+          {scored.every((r) => !mm(r.run_id).camera_variation?.question_groups_with_2plus_views) && <p className="mt-2 text-[13px] text-fg-dim">No question in these results was asked from two or more camera views, so the three shares are n/a.</p>}
         </Panel>
         <Panel eyebrow="Experiment 4" title="A screen hides the decisive object">
           <ChartTable label="Evidence removal"

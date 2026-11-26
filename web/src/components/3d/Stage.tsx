@@ -22,7 +22,7 @@ function LoadingOverlay() {
       <div className="glass flex min-w-[240px] flex-col gap-2 px-4 py-3">
         <div className="eyebrow">Loading 3D assets</div>
         <div className="h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-cyan transition-[width]" style={{ width: `${progress}%` }} /></div>
-        <div className="truncate font-mono text-[10.5px] text-fg-dim">{item?.split("/").pop() ?? ""}</div>
+        <div className="truncate font-mono text-[11.5px] text-fg-dim">{item?.split("/").pop() ?? ""}</div>
       </div>
     </div>
   );

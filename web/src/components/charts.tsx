@@ -18,7 +18,7 @@ export function ChartFrame({ children, height = 280, caption }: { children: Reac
   return (
     <figure className="m-0">
       <div style={{ height }} className="w-full">{children}</div>
-      {caption && <figcaption className="mt-2 text-[11.5px] leading-relaxed text-fg-dim">{caption}</figcaption>}
+      {caption && <figcaption className="mt-2 text-[12.5px] leading-relaxed text-fg-dim">{caption}</figcaption>}
     </figure>
   );
 }
@@ -26,7 +26,7 @@ export function ChartFrame({ children, height = 280, caption }: { children: Reac
 function TooltipBox({ active, payload, label, percent }: { active?: boolean; payload?: any[]; label?: string; percent?: boolean }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="glass px-3 py-2 text-[12px]">
+    <div className="glass px-3 py-2 text-[13px]">
       <div className="mb-1 font-medium text-fg">{label}</div>
       {payload.map((p) => {
         const n = p.payload?.[`${p.dataKey}__n`];

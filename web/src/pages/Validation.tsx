@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { HBars } from "../components/charts";
 import { ImageInspector, ObjectList } from "../components/inspection/ImageInspector";
 import { SceneViewer } from "../components/inspection/SceneViewer";
-import { Badge, cx, Empty, Loading, Note, PageHeader, Panel, Segmented, Select, Stat, Unavailable } from "../components/ui";
+import { Badge, cx, Empty, Loading, Note, PageHeader, Panel, ReportLink, Segmented, Select, Stat, Unavailable } from "../components/ui";
 import { useApi } from "../hooks/useApi";
 import { useSelection } from "../hooks/useSelection";
 import { CATEGORY_LABELS, EVIDENCE_LABELS, humanize, num, pct } from "../lib/labels";
@@ -38,7 +38,8 @@ export default function Validation() {
 
   return (
     <div>
-      <PageHeader eyebrow="02 · Validate · visual inspection lab" title="Why each question was kept or rejected">
+      <PageHeader eyebrow="02 · Validate · visual inspection lab" title="Why each question was kept or rejected"
+        actions={ds ? <ReportLink id={`dataset--${ds}`}>Validation report of this dataset</ReportLink> : undefined}>
         The simulator knows every answer exactly. A question is kept only if that answer can also be recovered from the picture
         a model is shown; otherwise it is rejected, with the reason kept. Every reference answer is derived a second, independent way.
       </PageHeader>
@@ -56,7 +57,7 @@ export default function Validation() {
             </div>
             <div className="mt-5 rounded-xl border border-amber/25 bg-amber/[0.06] p-4">
               <div className="display text-[15px] font-semibold text-[#ffd59a]">The simulator may know something that the image does not reveal.</div>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-fg-muted">
                 A gap measured to the millimetre is useless if its floor is out of view; a support relation is unknowable if the supporting box is hidden.
                 VisiProbe compares what the simulator knows with what the rendered pixels show, and drops the question, or expects an abstention, when they differ.
               </p>
@@ -153,7 +154,7 @@ function ItemList({ ds, kind, setKind, pick, setPick, flagged, reasons, template
         </ul>
       </div>
       {kind !== "inspect" && total > 40 && (
-        <div className="mt-2 flex items-center justify-between border-t border-line pt-2 text-[12px] text-fg-muted">
+        <div className="mt-2 flex items-center justify-between border-t border-line pt-2 text-[13px] text-fg-muted">
           <button disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - 40))} className="disabled:opacity-40 hover:text-fg">‹ Prev</button>
           <span className="tabular">{offset + 1}–{Math.min(total, offset + 40)} of {num(total)}</span>
           <button disabled={offset + 40 >= total} onClick={() => setOffset(offset + 40)} className="disabled:opacity-40 hover:text-fg">Next ›</button>
@@ -168,8 +169,8 @@ function Row({ active, onClick, title, sub, badge }: { active: boolean; onClick:
     <li>
       <button onClick={onClick} aria-pressed={active}
         className={cx("w-full rounded-lg px-2.5 py-2 text-left transition-colors", active ? "bg-blue/15 ring-1 ring-inset ring-blue/35" : "hover:bg-white/[0.04]")}>
-        <div className="truncate text-[13px] text-fg">{title}</div>
-        <div className="mt-1 flex items-center justify-between gap-2"><span className="truncate font-mono text-[10.5px] text-fg-dim">{sub}</span>{badge}</div>
+        <div className="truncate text-[13.5px] text-fg">{title}</div>
+        <div className="mt-1 flex items-center justify-between gap-2"><span className="truncate font-mono text-[11.5px] text-fg-dim">{sub}</span>{badge}</div>
       </button>
     </li>
   );
@@ -219,9 +220,9 @@ function Report({ det, view, reasonTexts, inspect }: {
     const failed = (Array.isArray(c.failed_checks) ? c.failed_checks : []) as { name: string; detail?: string; reason?: string }[];
     return (
       <Panel glass className="min-w-0">
-        <div className="flex items-center gap-2"><Badge tone="bad">Rejected</Badge><span className="font-mono text-[11px] text-fg-dim">at {c.rejection_stage} · {humanize(c.template)}</span></div>
+        <div className="flex items-center gap-2"><Badge tone="bad">Rejected</Badge><span className="font-mono text-[12px] text-fg-dim">at {c.rejection_stage} · {humanize(c.template)}</span></div>
         {c.question && <p className="mt-3 text-[14px] font-medium leading-snug text-fg">{c.question}</p>}
-        <div className="mt-3 rounded-lg border border-line bg-black/20 p-3 text-[12.5px]">
+        <div className="mt-3 rounded-lg border border-line bg-black/20 p-3 text-[13.5px]">
           <div className="eyebrow mb-1">Simulator answer · never shown to a model</div>
           <div className="font-mono text-fg">{String(c.reference_answer)}</div>
         </div>
@@ -229,16 +230,16 @@ function Report({ det, view, reasonTexts, inspect }: {
         <ul className="mt-2 flex flex-col gap-2">
           {c.rejection_reasons.map((r) => (
             <li key={r} className="rounded-lg border border-bad/25 bg-bad/[0.06] p-3">
-              <div className="text-[13px] font-medium text-[#ffb4b4]">{humanize(r)}</div>
-              <div className="mt-1 text-[12.5px] leading-relaxed text-fg-muted">{c.reason_texts[r] ?? reasonTexts[r] ?? ""}</div>
+              <div className="text-[13.5px] font-medium text-[#ffb4b4]">{humanize(r)}</div>
+              <div className="mt-1 text-[13.5px] leading-relaxed text-fg-muted">{c.reason_texts[r] ?? reasonTexts[r] ?? ""}</div>
             </li>
           ))}
         </ul>
-        {c.rejection_detail && <p className="mt-2 text-[12px] text-fg-dim">{c.rejection_detail}</p>}
+        {c.rejection_detail && <p className="mt-2 text-[13px] text-fg-dim">{c.rejection_detail}</p>}
         {failed.length > 0 && (
           <>
             <div className="mt-4 eyebrow">Checks that failed</div>
-            <ul className="mt-2 flex flex-col gap-1 font-mono text-[11.5px]">{failed.map((f, i) => <li key={i} className="text-fg-muted"><span className="text-bad">✕</span> {f.name}{f.detail ? ` · ${f.detail}` : ""}</li>)}</ul>
+            <ul className="mt-2 flex flex-col gap-1 font-mono text-[12.5px]">{failed.map((f, i) => <li key={i} className="text-fg-muted"><span className="text-bad">✕</span> {f.name}{f.detail ? ` · ${f.detail}` : ""}</li>)}</ul>
           </>
         )}
         <KnowsVsShows uids={det.concerned_uids} label={label} />
@@ -256,23 +257,23 @@ function Report({ det, view, reasonTexts, inspect }: {
       <div className="flex flex-wrap items-center gap-2">
         {inspect ? <Badge tone="warn">Needs inspection</Badge> : <Badge tone="ok">Accepted</Badge>}
         <Badge tone={t.expected_behavior === "abstain" ? "violet" : "info"}>{t.expected_behavior === "abstain" ? "expects abstention" : "answerable"}</Badge>
-        <span className="font-mono text-[11px] text-fg-dim">{t.task_id} · {humanize(t.template)}</span>
+        <span className="font-mono text-[12px] text-fg-dim">{t.task_id} · {humanize(t.template)}</span>
       </div>
       {inspect && (
-        <div className="mt-3 rounded-lg border border-warn/30 bg-warn/[0.06] p-3 text-[12.5px] leading-relaxed text-[#f4dfa8]">
+        <div className="mt-3 rounded-lg border border-warn/30 bg-warn/[0.06] p-3 text-[13.5px] leading-relaxed text-[#f4dfa8]">
           <div className="font-medium">Audit verdict: {VERDICT[inspect.verdict]}</div>
           <div className="mt-1 text-fg-muted">{inspect.note}</div>
           <div className="mt-1 text-fg-dim">Unblinded model inspection (Phase 5); the blinded human review has not been run.</div>
         </div>
       )}
       <p className="mt-3 text-[14px] font-medium leading-snug text-fg">{t.question}</p>
-      <div className="mt-2 flex flex-wrap gap-1.5">{t.options.map((o) => <span key={o} className="rounded-md bg-white/[0.05] px-2 py-1 text-[12px] text-fg-muted ring-1 ring-inset ring-line">{o}</span>)}</div>
-      <div className="mt-3 grid grid-cols-2 gap-2 text-[12.5px]">
+      <div className="mt-2 flex flex-wrap gap-1.5">{t.options.map((o) => <span key={o} className="rounded-md bg-white/[0.05] px-2 py-1 text-[13px] text-fg-muted ring-1 ring-inset ring-line">{o}</span>)}</div>
+      <div className="mt-3 grid grid-cols-2 gap-2 text-[13.5px]">
         <div className="rounded-lg border border-line bg-black/20 p-3"><div className="eyebrow mb-1">Reference · not shown to models</div><div className="font-mono text-fg">{String(t.reference_answer)}</div></div>
         <div className="rounded-lg border border-line bg-black/20 p-3"><div className="eyebrow mb-1">Evidence</div><div className="text-fg">{EVIDENCE_LABELS[t.evidence_condition] ?? t.evidence_condition}</div></div>
       </div>
       {ic && (
-        <div className="mt-3 rounded-lg border border-ok/25 bg-ok/[0.05] p-3 text-[12.5px]">
+        <div className="mt-3 rounded-lg border border-ok/25 bg-ok/[0.05] p-3 text-[13.5px]">
           <div className="eyebrow mb-1 text-ok/80">Second, independent derivation</div>
           <div className="text-fg">{humanize(ic.method)} → <span className="font-mono">{String(ic.answer)}</span> {String(ic.answer) === String(t.reference_answer) ? <span className="text-ok">(agrees)</span> : <span className="text-fg-dim">(see checks)</span>}</div>
           {t.verification_method && <div className="mt-0.5 text-fg-dim">primary: {humanize(t.verification_method)}</div>}
@@ -283,7 +284,7 @@ function Report({ det, view, reasonTexts, inspect }: {
           <div className="mt-4 eyebrow">Named objects and what the camera sees</div>
           <ul className="mt-2 flex flex-col gap-1.5">
             {named.map(([tag, o]) => (
-              <li key={tag} className="flex items-center gap-3 text-[12.5px]">
+              <li key={tag} className="flex items-center gap-3 text-[13.5px]">
                 <span className="w-10 font-mono text-cyan">{tag}</span>
                 <span className="w-24 truncate text-fg-muted">{o.class}</span>
                 <div className="flex-1"><div className="h-1.5 rounded-full bg-white/[0.06]"><div className={cx("h-full rounded-full", o.visibility < 0.02 ? "bg-bad" : o.visibility < 0.5 ? "bg-warn" : "bg-ok")} style={{ width: `${Math.max(2, o.visibility * 100)}%` }} /></div></div>
@@ -297,8 +298,8 @@ function Report({ det, view, reasonTexts, inspect }: {
       <div className="mt-2 max-h-[260px] overflow-y-auto pr-1">
         {groups.map((g) => (
           <div key={g} className="mb-2">
-            <div className="font-mono text-[10.5px] uppercase tracking-wider text-fg-dim">{g}</div>
-            <ul className="mt-1 flex flex-col gap-0.5 font-mono text-[11.5px]">
+            <div className="font-mono text-[11.5px] uppercase tracking-wider text-fg-dim">{g}</div>
+            <ul className="mt-1 flex flex-col gap-0.5 font-mono text-[12.5px]">
               {checks.filter((c) => c.group === g).map((c) => (
                 <li key={c.name} className="flex gap-1.5 text-fg-muted"><span className={c.passed ? "text-ok" : "text-bad"}>{c.passed ? "✓" : "✕"}</span><span className="truncate" title={c.detail}>{c.name.replace(`${g}.`, "")}</span></li>
               ))}
@@ -314,7 +315,7 @@ function Report({ det, view, reasonTexts, inspect }: {
 function KnowsVsShows({ uids, label }: { uids: string[]; label: (uid: string) => ViewPayload["objects"][number] | undefined }) {
   if (!uids.length) return null;
   return (
-    <div className="mt-4 grid grid-cols-2 gap-2 text-[12px]">
+    <div className="mt-4 grid grid-cols-2 gap-2 text-[13px]">
       <div className="rounded-lg border border-line bg-black/20 p-3">
         <div className="eyebrow mb-1.5">The simulator knows</div>
         {uids.map((u) => { const o = label(u); return o && <div key={u} className="text-fg-muted"><span className="font-mono text-cyan">{o.label}</span> {o.cls}, {o.size.map((v) => v.toFixed(2)).join("×")} m</div>; })}

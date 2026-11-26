@@ -33,13 +33,23 @@ export function HazardZone({ center, size }: { center: [number, number]; size: [
  * The room of a VisiProbe scene: concrete floor, corrugated walls on three sides (the camera side is open),
  * a ceiling with trusses. Sizes come from the annotation's room (scene coordinates).
  */
-export function SceneRoom({ room, ceiling = true }: { room: Room; ceiling?: boolean }) {
+export function SceneRoom({ room, ceiling = true, inspection = false }: { room: Room; ceiling?: boolean; inspection?: boolean }) {
   const w = room.x_max - room.x_min, d = room.y_max - room.y_min, h = room.wall_height;
   const cx = (room.x_min + room.x_max) / 2, cyScene = (room.y_min + room.y_max) / 2;
   const [fx, , fz] = toThree([cx, cyScene, 0]);
-  const floor = useConcrete([w / 4, d / 4]);
-  const wallBack = useCorrugated([w / 2.5, h / 2.5]);
-  const wallSide = useCorrugated([d / 2.5, h / 2.5]);
+  // inspection mode follows the reference renderer: a light floor with grid lines at every whole metre, lighter walls
+  const floor = useConcrete([w / 4, d / 4], inspection ? "#d9dce1" : undefined);
+  const wallBack = useCorrugated([w / 2.5, h / 2.5], inspection ? "#a8b0bd" : undefined, inspection ? 0.08 : undefined);
+  const wallSide = useCorrugated([d / 2.5, h / 2.5], inspection ? "#a8b0bd" : undefined, inspection ? 0.08 : undefined);
+  const grid = useMemo(() => {
+    if (!inspection) return null;
+    const pts: number[] = [];
+    for (let x = Math.ceil(room.x_min); x <= Math.floor(room.x_max); x++) pts.push(x, 0.004, -room.y_min, x, 0.004, -room.y_max);
+    for (let y = Math.ceil(room.y_min); y <= Math.floor(room.y_max); y++) pts.push(room.x_min, 0.004, -y, room.x_max, 0.004, -y);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    return g;
+  }, [inspection, room.x_min, room.x_max, room.y_min, room.y_max]);
   return (
     <group>
       <mesh position={[fx, 0, fz]} rotation={[-Math.PI / 2, 0, 0]} material={floor} receiveShadow><planeGeometry args={[w, d]} /></mesh>
@@ -54,6 +64,7 @@ export function SceneRoom({ room, ceiling = true }: { room: Room; ceiling?: bool
           ))}
         </>
       )}
+      {grid && <lineSegments geometry={grid}><lineBasicMaterial color="#5d6573" transparent opacity={0.8} /></lineSegments>}
       {/* painted safety line along the back wall */}
       <FloorLine a={[room.x_min + 0.3, -(room.y_max - 0.45)]} b={[room.x_max - 0.3, -(room.y_max - 0.45)]} w={0.08} />
     </group>

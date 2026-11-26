@@ -25,9 +25,9 @@ export function ImageInspector({ view, image, highlighted = [], selected, onSele
       <div className="flex flex-wrap items-center gap-2">
         <Segmented label="Image layer" value={layer} onChange={setLayer}
           options={[{ value: "image", label: "Model's view" }, { value: "mask", label: "Segmentation" }, { value: "depth", label: "Depth" }]} />
-        <label className="flex items-center gap-1.5 text-[12px] text-fg-muted"><input type="checkbox" checked={boxes} onChange={(e) => setBoxes(e.target.checked)} className="accent-cyan" />Boxes and tags</label>
-        <label className="flex items-center gap-1.5 text-[12px] text-fg-muted"><input type="checkbox" checked={amodal} onChange={(e) => setAmodal(e.target.checked)} className="accent-cyan" />Hidden extent</label>
-        <span className="ml-auto font-mono text-[10.5px] text-fg-dim">{view.scene_id} · {view.width}×{view.height}</span>
+        <label className="flex items-center gap-1.5 text-[13px] text-fg-muted"><input type="checkbox" checked={boxes} onChange={(e) => setBoxes(e.target.checked)} className="accent-cyan" />Boxes and tags</label>
+        <label className="flex items-center gap-1.5 text-[13px] text-fg-muted"><input type="checkbox" checked={amodal} onChange={(e) => setAmodal(e.target.checked)} className="accent-cyan" />Hidden extent</label>
+        <span className="ml-auto font-mono text-[11.5px] text-fg-dim">{view.scene_id} · {view.width}×{view.height}</span>
       </div>
       <div className="relative overflow-hidden rounded-xl border border-line bg-black" style={{ aspectRatio: `${view.width} / ${view.height}` }}>
         <img src={src} alt={layer === "image" ? `Rendered view ${view.scene_id} as shown to models` : `${layer} of ${view.scene_id}`} className="absolute inset-0 h-full w-full object-contain" />
@@ -57,13 +57,13 @@ export function ImageInspector({ view, image, highlighted = [], selected, onSele
           })}
         </svg>
         {layer !== "image" && (
-          <div className="absolute bottom-2 left-2 rounded-md bg-black/70 px-2 py-1 font-mono text-[10.5px] text-fg-muted">
+          <div className="absolute bottom-2 left-2 rounded-md bg-black/70 px-2 py-1 font-mono text-[11.5px] text-fg-muted">
             {layer === "mask" ? "one colour per object instance; floor and walls grey" : "camera-space depth: near warm, far cool"} · never sent to models
           </div>
         )}
       </div>
-      {caption && <div className="text-[11.5px] text-fg-dim">{caption}</div>}
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-fg-dim">
+      {caption && <div className="text-[12.5px] text-fg-dim">{caption}</div>}
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-fg-dim">
         <span><Swatch c="#9fb4d8" /> visible extent</span><span><Swatch c="#9fb4d8" dashed /> full extent (simulator)</span>
         <span><Swatch c="#ff6b6b" dashed /> fully hidden from this camera</span><span><Swatch c="#f2a33a" /> named in the question</span>
       </div>
@@ -80,7 +80,7 @@ export function ObjectList({ view, highlighted = [], selected, onSelect }: { vie
   const hl = new Set(highlighted);
   const rows = [...view.objects].sort((a, b) => Number(hl.has(b.uid)) - Number(hl.has(a.uid)) || (b.visibility ?? 0) - (a.visibility ?? 0));
   return (
-    <div className="max-h-[260px] overflow-y-auto rounded-lg border border-line">
+    <div className="vp-scroll max-h-[280px]">
       <table className="vp-table">
         <thead><tr><th>Tag</th><th>Object</th><th className="num">Visible</th><th className="num">Pixels</th><th>Hidden by</th></tr></thead>
         <tbody>

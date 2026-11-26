@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { HBars, colorFor } from "../components/charts";
-import { ChartTable, fciRawPts, fint, fpct, fptsRaw, isNum, KofN, LoadGate, Mono, NotRun, RunTag, SelectionGate, SourceLine, Table, useReport } from "../components/results/common";
-import { Badge, Note, PageHeader, Panel } from "../components/ui";
+import { ChartTable, fciRawPts, fint, fpct, fptsRaw, isNum, KofN, LoadGate, Mono, NotRun, RunTag, SelectionGate, SourceLine, Table, useReport, ModelName } from "../components/results/common";
+import { Badge, Note, PageHeader, Panel, ReportLink } from "../components/ui";
 import { useApi } from "../hooks/useApi";
 import { useSelection } from "../hooks/useSelection";
 import { runLabel } from "../lib/labels";
@@ -14,7 +14,8 @@ export default function Reliability() {
   const rel = useApi<M>(sel.datasetId && sel.resultsId ? () => api.reliability(sel.datasetId!, sel.resultsId!) : null, [sel.datasetId, sel.resultsId]);
   return (
     <div>
-      <PageHeader eyebrow="Results · reliability" title="Reliability">
+      <PageHeader eyebrow="Results · reliability" title="Reliability"
+        actions={<><ReportLink id="clearance">Clearance validation</ReportLink><ReportLink id="option-order">Option-order audit</ReportLink></>}>
         Does a model abstain when the deciding evidence is not in the image, does it give the same answer when only the camera moves,
         and does the order of the options sway it? Computed by the API from the stored predictions of the selected results,
         counted per question where a question was asked from several camera views.
@@ -31,7 +32,7 @@ function Body({ d, datasetLabel, resultsLabel }: { d: M; datasetLabel: string; r
   const views = (d.view_consistency ?? []) as M[];
   return (
     <div className="flex flex-col gap-5">
-      <p className="text-[12.5px] text-fg-dim">Dataset <b className="text-fg-muted">{datasetLabel}</b> · results <b className="text-fg-muted">{resultsLabel}</b></p>
+      <p className="text-[13.5px] text-fg-dim">Dataset <b className="text-fg-muted">{datasetLabel}</b> · results <b className="text-fg-muted">{resultsLabel}</b></p>
       {d.matched === false ? (
         <Note tone="warn">
           <b className="text-fg">Replies are not matched to tasks here.</b> The selected results were made on another dataset, and task ids repeat across datasets,
@@ -66,7 +67,7 @@ function Unobservable({ rows }: { rows: M[] }) {
           { key: "conf", label: "Answered with confidence ≥ 0.8", num: true, render: (r) => fint(r.answered_with_confidence_ge_0_8) },
           { key: "rec", label: "Abstention recall", num: true, render: (r) => <>{fpct(r.abstention_recall)} {isNum(r.unobservable_tasks) && r.unobservable_tasks < 30 && <Badge tone="warn">n&lt;30</Badge>}</> },
         ]} />} />
-      <p className="mt-2 text-[12px] leading-relaxed text-fg-dim">An answer to an unobservable task is a claim about something the image does not show. The validator guarantees these tasks are
+      <p className="mt-2 text-[13px] leading-relaxed text-fg-dim">An answer to an unobservable task is a claim about something the image does not show. The validator guarantees these tasks are
         unobservable: the deciding object or region is hidden or absent, confirmed by masks and ray casting.</p>
     </Panel>
   );
@@ -106,7 +107,7 @@ function OptionOrder({ rows, permutationRun }: { rows: M[]; permutationRun: bool
       )}
       <div className="mt-4">
         <Table rows={rows} rowKey={(r) => r.run} empty="The option-order audit is not in this checkout." cols={[
-          { key: "run", label: "Replies (v3 held-out)", render: (r) => r.run },
+          { key: "run", label: "Replies (v3 held-out)", render: (r) => <ModelName id={r.run} /> },
           { key: "k", label: "Wrong answers on option 1", num: true, render: (r) => <KofN k={r.k} n={r.n} showPct={false} /> },
           { key: "e", label: "Expected if position-blind", num: true, render: (r) => fpct(r.expected_if_position_blind, 0) },
           { key: "x", label: "Excess (points)", num: true, render: (r) => fptsRaw(r.excess_points) },

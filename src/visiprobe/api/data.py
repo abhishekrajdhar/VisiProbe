@@ -384,6 +384,61 @@ def protocols() -> Dict[str, Any]:
     return {"protocols": out, "subsets": subsets}
 
 
+# ------------------------------------------------------------------------------------------------ written reports
+# The Markdown reports the pipeline and the audits wrote. Only the files named here (and each dataset's and results
+# folder's own generated report) can be read through the API; a missing file is listed as absent.
+DOCUMENTS: List[Tuple[str, str, str, str, str]] = [
+    ("final", "Start here", "Final report", "docs/FINAL_REPORT.md", "The whole study: design, results for every model, the independent audit, limits and corrections."),
+    ("readiness", "Start here", "Readiness audit", "docs/READINESS_AUDIT.md", "What was verified before submission, and the defects found and fixed."),
+    ("architecture", "Start here", "Architecture and decisions", "docs/ARCHITECTURE.md", "How the system is built, milestone by milestone, and why."),
+    ("claude-pilot", "Model results", "Claude Opus 5.5 on 300 held-out tasks", "results_real/report/VISIPROBE_REPORT.md", "Generated report of the frozen-protocol pilot, with figures."),
+    ("open-weight", "Model results", "Open-weight models on the same 300 tasks", "experiments/phase4_open_weight/results/report/VISIPROBE_REPORT.md", "Generated report for Qwen2.5-VL-7B and Gemma 3 4B on a Kaggle T4."),
+    ("cross-model", "Model results", "Cross-model comparison", "experiments/phase4_open_weight/comparison/CROSS_MODEL_REPORT.md", "Paired statistics against the reference model and the geometric clearance investigation."),
+    ("gemma-configurations", "Model results", "Gemma 3 4B: two inference configurations", "experiments/phase4_open_weight/gemma_quantization/COMPARISON_REPORT.md", "4-bit against bfloat16 on identical tasks."),
+    ("precision", "Model results", "What the Gemma comparison can and cannot show", "experiments/phase5_validation/PRECISION.md", "Why it is an inference-configuration comparison, not a quantization effect."),
+    ("open-weight-audit", "Model results", "Open-weight run audit", "experiments/phase4_open_weight/AUDIT.md", "How the local-inference runs were set up, checked and corrected."),
+    ("metric-audit", "Independent audit (Phase 5)", "Metric audit", "experiments/phase5_validation/metric_audit/AUDIT_METRICS.md", "Reported numbers reproduced from stored replies by code that shares nothing with the pipeline."),
+    ("raw-responses", "Independent audit (Phase 5)", "Raw-response verification", "experiments/phase5_validation/raw_response_verification/RAW_RESPONSE_VERIFICATION.md", "Yes/no behaviour and passage answers checked reply by reply."),
+    ("statistics", "Independent audit (Phase 5)", "Statistical report", "experiments/phase5_validation/statistics/STATISTICAL_REPORT.md", "Paired tests, intervals, effect sizes and multiplicity."),
+    ("clearance", "Independent audit (Phase 5)", "Geometric clearance validation", "experiments/phase5_validation/clearance/CLEARANCE_VALIDATION.md", "Every geometric reference re-derived; which items are borderline or ambiguous."),
+    ("ablation", "Independent audit (Phase 5)", "Image ablation results", "experiments/phase5_validation/ablation/results/ABLATION_RESULTS.md", "Crop, full plus crop and option-order control on development tasks."),
+    ("ablation-hires", "Independent audit (Phase 5)", "Image ablation: higher-resolution follow-up", "experiments/phase5_validation/ablation/results_hires/ABLATION_RESULTS.md", "The condition that ran out of memory, in configurations that fit."),
+    ("proposed-v4", "Independent audit (Phase 5)", "Proposed changes for a v4 benchmark", "experiments/phase5_validation/PROPOSED_V4.md", "A proposal only: v3 is unchanged."),
+    ("option-order", "Answer order and integrity (Phase 6)", "Option-order audit", "experiments/phase6_order_and_review/option_order_audit/OPTION_ORDER_AUDIT.md", "How every template orders its options, and what the stored replies show."),
+    ("integrity", "Answer order and integrity (Phase 6)", "Integrity report", "experiments/phase6_order_and_review/integrity/INTEGRITY_REPORT.md", "Hashes, task ids, leakage and denominators: checks, findings and notes."),
+    ("permutation-design", "Answer order and integrity (Phase 6)", "Permutation experiment: design", "experiments/phase6_order_and_review/permutation/DESIGN.md", "The balanced experiment that is prepared and has not been run."),
+    ("permutation-manifest", "Answer order and integrity (Phase 6)", "Permutation experiment: request accounting", "experiments/phase6_order_and_review/permutation/manifest/MANIFEST_AUDIT.md", "Every planned request counted before launch."),
+    ("phase2-audit", "Engineering", "Pre-evaluation audit", "docs/AUDIT_PHASE2.md", "The evaluation stack audited before any real request."),
+    ("engineering-audit", "Engineering", "Engineering audit", "docs/ENGINEERING_AUDIT.md", "What existed before the product work, and what was built."),
+    ("security", "Engineering", "Security and reliability", "docs/SECURITY_AND_RELIABILITY.md", "Each safeguard, how it was checked and the test that keeps it."),
+    ("gemini", "Engineering", "Gemini: why it was not evaluated", "experiments/phase3_cross_model/AUDIT.md", "Blocked at the smoke test by a zero free-tier quota; nothing was substituted."),
+]
+
+
+def document_list() -> List[Dict[str, Any]]:
+    out = []
+    for doc_id, group, title, path, blurb in DOCUMENTS:
+        f = REPO / path
+        out.append({"id": doc_id, "group": group, "title": title, "path": path, "about": blurb, "present": f.is_file(),
+                    "bytes": f.stat().st_size if f.is_file() else None})
+    for d in catalog.datasets():                       # each dataset's own generated validation report
+        f = catalog._abs(d["key"]) / "VALIDATION_REPORT.md"
+        if f.is_file():
+            out.append({"id": f"dataset--{d['id']}", "group": "Dataset validation", "title": f"Validation report: {d['label']}", "path": rel(f),
+                        "about": "Generated when the dataset was assembled: checks, rejections, fault injection.", "present": True, "bytes": f.stat().st_size})
+    return out
+
+
+def document(doc_id: str) -> Dict[str, Any]:
+    entry = next((d for d in document_list() if d["id"] == doc_id), None)
+    if entry is None:
+        raise NotFound(doc_id)
+    f = REPO / entry["path"] if not Path(entry["path"]).is_absolute() else Path(entry["path"])
+    if not entry["present"]:
+        return {**entry, "markdown": None}
+    return {**entry, "markdown": f.read_text(encoding="utf-8"), "dir": rel(f.parent)}
+
+
 def environment() -> Dict[str, Any]:
     from .. import __version__
     from ..factory import store

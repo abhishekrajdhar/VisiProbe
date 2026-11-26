@@ -80,7 +80,7 @@ function RunsTable({ board, m }: { board: LeaderboardRow[]; m: (r: string) => M 
     {
       key: "failed", label: "Failed calls", render: (r) => {
         const f = (r.failures as Record<string, number> | undefined) ?? m(r.run_id).failures;
-        if (f && Object.keys(f).length) return <span className="text-[12px] text-bad">{Object.entries(f).map(([k, v]) => `${k}: ${v}`).join(", ")}</span>;
+        if (f && Object.keys(f).length) return <span className="text-[13px] text-bad">{Object.entries(f).map(([k, v]) => `${k}: ${v}`).join(", ")}</span>;
         const nr = (r.n_no_response as number | undefined) ?? m(r.run_id).n_no_response;
         return isNum(nr) && nr > 0 ? <span className="text-bad">{nr} without reply</span> : f ? <span className="text-fg-dim">none</span> : <span className="text-fg-dim">{isNum(nr) ? "none" : "n/a"}</span>;
       },
@@ -119,12 +119,12 @@ function Primary({ d, board }: { d: ResultsSummary; board: LeaderboardRow[] }) {
   const info = (run: string) => board.find((r) => r.run_id === run);
   const cols: Col<[string, M]>[] = [
     { key: "run", label: "Run", render: ([k]) => <RunTag run={k} simulated={!!info(k)?.simulated} blind={info(k)?.blind} split={info(k)?.task_split as string | undefined} compact /> },
-    { key: "rec", label: "Recognition (corrected)", num: true, render: ([, v]) => <>{fnum(v.recognition?.chance_corrected, 3)} <span className="text-[11px] text-fg-dim">n={fint(v.n_recognition)}</span></> },
-    { key: "rea", label: "Reasoning (corrected)", num: true, render: ([, v]) => <>{fnum(v.reasoning?.chance_corrected, 3)} <span className="text-[11px] text-fg-dim">n={fint(v.n_reasoning)}</span></> },
+    { key: "rec", label: "Recognition (corrected)", num: true, render: ([, v]) => <>{fnum(v.recognition?.chance_corrected, 3)} <span className="text-[12px] text-fg-dim">n={fint(v.n_recognition)}</span></> },
+    { key: "rea", label: "Reasoning (corrected)", num: true, render: ([, v]) => <>{fnum(v.reasoning?.chance_corrected, 3)} <span className="text-[12px] text-fg-dim">n={fint(v.n_reasoning)}</span></> },
     { key: "diff", label: "Difference", num: true, render: ([, v]) => <b className="text-fg">{fsigned(v.difference, 3)}</b> },
     { key: "ci", label: "95% CI (scenes resampled)", num: true, render: ([, v]) => fciNum(v.difference_ci95) },
     { key: "above", label: "Interval above zero", render: ([, v]) => <YesNo v={v.interval_above_zero} /> },
-    { key: "w", label: "Design-weighted difference", num: true, render: ([, v]) => <>{fsigned(v.design_weighted_sensitivity?.difference, 3)} <span className="text-[11px] text-fg-dim">{fciNum(v.design_weighted_sensitivity?.difference_ci95)}</span></> },
+    { key: "w", label: "Design-weighted difference", num: true, render: ([, v]) => <>{fsigned(v.design_weighted_sensitivity?.difference, 3)} <span className="text-[12px] text-fg-dim">{fciNum(v.design_weighted_sensitivity?.difference_ci95)}</span></> },
     { key: "n", label: "Scenes · failed calls excluded", num: true, render: ([, v]) => <>{fint(v.n_base_scenes)} · {fint(v.n_failed_calls_excluded)} {v.low_n && <Badge tone="warn">low n</Badge>}</> },
   ];
   return (
@@ -174,7 +174,7 @@ function RecognitionVsReasoning({ scored, series, m }: { scored: LeaderboardRow[
           { key: "cat", label: "Capability", render: (c) => c.label },
           ...series.map((s) => ({ key: s.key, label: s.name, num: true, render: (c: { key: string }) => {
             const v = get(s.run, c.key);
-            return cc ? (v ? <>{fsigned(v.value, 3)} <span className="text-[11px] text-fg-dim">n={fint(v.n)}</span></> : "n/a") : <CellView c={v} />;
+            return cc ? (v ? <>{fsigned(v.value, 3)} <span className="text-[12px] text-fg-dim">n={fint(v.n)}</span></> : "n/a") : <CellView c={v} />;
           } })),
         ]} />} />
       <H sub="Recognition control minus each capability, same runs; intervals resample whole scenes.">Recognition minus each capability</H>
@@ -189,7 +189,7 @@ function RecognitionVsReasoning({ scored, series, m }: { scored: LeaderboardRow[
           { key: "n", label: "n control / capability", num: true, render: (g) => <>{fint(g.v.n_control)} / {fint(g.v.n_capability)} {g.v.low_n && <Badge tone="warn">n&lt;30</Badge>}</> },
         ]} />
       ) : <Note>Not stored for any run in this folder.</Note>}
-      {missing.length > 0 && gaps.length > 0 && <p className="mt-2 text-[11.5px] text-fg-dim">Not stored for {missing.join(", ")} (earlier metrics version).</p>}
+      {missing.length > 0 && gaps.length > 0 && <p className="mt-2 text-[12.5px] text-fg-dim">Not stored for {missing.join(", ")} (earlier metrics version).</p>}
     </Panel>
   );
 }
@@ -254,7 +254,7 @@ function Calibration({ scored, series, m }: { scored: LeaderboardRow[]; series: 
   const rc = series.map((s) => ({ name: s.name, color: s.color, points: ((m(s.run).risk_coverage?.curve ?? []) as M[]).filter((c) => isNum(c.coverage) && isNum(c.risk)).map((c) => ({ x: c.coverage, y: c.risk })) }));
   return (
     <Panel eyebrow="Calibration" title="Calibration and selective prediction">
-      <p className="mb-3 text-[12.5px] text-fg-muted">Stated confidence is whatever the model wrote in its JSON reply; it is measured here, not assumed to be a probability.</p>
+      <p className="mb-3 text-[13.5px] text-fg-muted">Stated confidence is whatever the model wrote in its JSON reply; it is measured here, not assumed to be a probability.</p>
       <Table rows={scored} rowKey={(r) => r.run_id} cols={[
         { key: "run", label: "Run", render: (r) => <RunTag run={r.run_id} simulated={r.simulated} blind={r.blind} compact /> },
         { key: "ans", label: "Answers with confidence", num: true, render: (r) => fint(m(r.run_id).calibration?.answered ?? m(r.run_id).calibration?.n) },
@@ -341,7 +341,7 @@ function RunConfig({ d }: { d: ResultsSummary }) {
   if (!runs.length) return null;
   return (
     <Panel eyebrow="Frozen" title="Run configuration">
-        <div className="mb-3 flex flex-wrap items-center gap-2">{<Link to="/reproducibility" className="text-[12.5px] text-cyan hover:underline">Full manifests on Reproducibility</Link>}</div>
+        <div className="mb-3 flex flex-wrap items-center gap-2">{<Link to="/reproducibility" className="text-[13.5px] text-cyan hover:underline">Full manifests on Reproducibility</Link>}</div>
       <Table dense rows={runs} rowKey={([k]) => k} cols={[
         { key: "run", label: "Run", render: ([k, v]) => <RunTag run={k} simulated={!!v.simulated} blind={v.blind} split={v.split} compact /> },
         { key: "prov", label: "Provider · model id", render: ([, v]) => <><div>{v.provider ?? "n/a"}</div><Mono>{v.model ?? "n/a"}</Mono></> },

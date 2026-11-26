@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { colorFor, GroupedBars, HBars } from "../components/charts";
-import { Badge, cx, Empty, Loading, Note, PageHeader, Panel, RunKind, Segmented, Unavailable } from "../components/ui";
+import { Badge, cx, Empty, Loading, Note, PageHeader, Panel, RunKind, Segmented, Unavailable, ReportLink } from "../components/ui";
 import { useSelection } from "../hooks/useSelection";
 import { CATEGORY_LABELS, CATEGORY_ORDER, DIFFICULTY_ORDER, FAILURE_LABELS, OUTCOME_LABELS, pct, runLabel, type Cell } from "../lib/labels";
 import { api, type ResultsSummary } from "../services/api";
@@ -48,7 +48,8 @@ export default function Analysis() {
 
   return (
     <div>
-      <PageHeader eyebrow="04 · Analyze · visual AI intelligence center" title="What the results show">
+      <PageHeader eyebrow="04 · Analyze · visual AI intelligence center" title="What the results show"
+        actions={<><ReportLink id="final">Final report</ReportLink><ReportLink id="cross-model">Cross-model report</ReportLink></>}>
         Every chart is drawn from the stored metrics of the selected dataset's evaluations. Choose the runs to compare and a task family
         to focus on; intervals are 95% where the evaluation code stored them, and cells with fewer than 30 tasks are flagged.
       </PageHeader>
@@ -64,10 +65,10 @@ export default function Analysis() {
                 const on = picked.includes(r.key);
                 return (
                   <button key={r.key} onClick={() => setPicked(on ? picked.filter((x) => x !== r.key) : [...picked, r.key])} aria-pressed={on}
-                    className={cx("flex items-center gap-2 rounded-full py-1 pl-1.5 pr-3 text-[12px] ring-1 ring-inset", on ? "bg-white/[0.07] text-fg ring-line-strong" : "text-fg-dim ring-line hover:text-fg")}>
+                    className={cx("flex items-center gap-2 rounded-full py-1 pl-1.5 pr-3 text-[13px] ring-1 ring-inset", on ? "bg-white/[0.07] text-fg ring-line-strong" : "text-fg-dim ring-line hover:text-fg")}>
                     <span className="h-3 w-3 rounded-full" style={{ background: on ? colorFor(r.run_id, i) : "transparent", border: `1px solid ${colorFor(r.run_id, i)}` }} />
                     {runLabel(r.run_id)}
-                    {r.simulated && <Badge tone="warn">sim</Badge>}{r.split && <span className="font-mono text-[10px] text-fg-dim">{r.split}</span>}
+                    {r.simulated && <Badge tone="warn">sim</Badge>}{r.split && <span className="font-mono text-[11.5px] text-fg-dim">{r.split}</span>}
                   </button>
                 );
               })}
@@ -140,12 +141,12 @@ function FamilyFocus({ shown, family, setFamily }: { shown: Run[]; family: strin
   return (
     <Panel className="mt-4" eyebrow="Task family focus" title={`${CATEGORY_LABELS[family]}: by scene complexity, and against the recognition control`}
       actions={<div className="flex flex-wrap gap-1">{CATEGORY_ORDER.map((c) => (
-        <button key={c} onClick={() => setFamily(c)} aria-pressed={family === c} className={cx("rounded-full px-2.5 py-1 text-[12px] ring-1 ring-inset", family === c ? "bg-cyan/15 text-fg ring-cyan/40" : "text-fg-dim ring-line hover:text-fg")}>{CATEGORY_LABELS[c]}</button>
+        <button key={c} onClick={() => setFamily(c)} aria-pressed={family === c} className={cx("rounded-full px-2.5 py-1 text-[13px] ring-1 ring-inset", family === c ? "bg-cyan/15 text-fg ring-cyan/40" : "text-fg-dim ring-line hover:text-fg")}>{CATEGORY_LABELS[c]}</button>
       ))}</div>}>
       <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <GroupedBars data={data} series={shown.map((r, i) => ({ key: r.key, name: runLabel(r.run_id), color: colorFor(r.run_id, i) }))} errorBars height={260}
           caption="Small cells are wide: see n in the tooltip. Difficulty is defined by scene properties (object count, occluders, look-alike objects, camera height)." />
-        <table className="vp-table self-start">
+        <div className="vp-scroll self-start"><table className="vp-table">
           <thead><tr><th>Run</th><th className="num">{CATEGORY_LABELS[family]}</th><th className="num">Recognition − it</th><th className="num">95% CI</th></tr></thead>
           <tbody>
             {shown.map((r) => {
@@ -161,7 +162,7 @@ function FamilyFocus({ shown, family, setFamily }: { shown: Run[]; family: strin
               );
             })}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </Panel>
   );
@@ -187,7 +188,7 @@ function ImageWithheld({ runs, shown }: { runs: Run[]; shown: Run[] }) {
 function Uncertainty({ shown }: { shown: Run[] }) {
   return (
     <Panel eyebrow="Reliability" title="Abstaining when the evidence is missing, and confident mistakes">
-      <table className="vp-table">
+      <div className="vp-scroll"><table className="vp-table">
         <thead><tr><th>Run</th><th className="num">Correct abstention</th><th className="num">Answered when it should abstain</th><th className="num">Confident and wrong</th></tr></thead>
         <tbody>
           {shown.map((r) => {
@@ -198,13 +199,13 @@ function Uncertainty({ shown }: { shown: Run[] }) {
                 <td className="text-fg">{runLabel(r.run_id)} {r.simulated && <RunKind simulated />}</td>
                 <td className="num">{rec ? `${pct(rec.value, 0)} (${rec.k}/${rec.n})` : "n/a"}</td>
                 <td className="num">{rec ? pct(hall, 0) : "n/a"}</td>
-                <td className="num">{fc ? `${pct(fc.value, 1)} (${fc.k}/${fc.n})` : "n/a"}{fu ? <span className="block text-[11px] text-fg-dim">{fu.k}/{fu.n} on unobservable</span> : null}</td>
+                <td className="num">{fc ? `${pct(fc.value, 1)} (${fc.k}/${fc.n})` : "n/a"}{fu ? <span className="block text-[12px] text-fg-dim">{fu.k}/{fu.n} on unobservable</span> : null}</td>
               </tr>
             );
           })}
         </tbody>
-      </table>
-      <p className="mt-2 text-[11.5px] text-fg-dim">Confident and wrong: answers given with stated confidence ≥ 0.8 that are wrong (any answer to an unobservable task is wrong).</p>
+      </table></div>
+      <p className="mt-2 text-[12.5px] text-fg-dim">Confident and wrong: answers given with stated confidence ≥ 0.8 that are wrong (any answer to an unobservable task is wrong).</p>
     </Panel>
   );
 }
@@ -217,16 +218,16 @@ function Outcomes({ shown }: { shown: Run[] }) {
         {shown.map((r) => {
           const o = (r.m.outcomes ?? {}) as Record<string, number>;
           const total = Object.values(o).reduce((a, b) => a + b, 0);
-          if (!total) return <div key={r.key} className="text-[12px] text-fg-dim">{runLabel(r.run_id)}: outcomes not stored.</div>;
+          if (!total) return <div key={r.key} className="text-[13px] text-fg-dim">{runLabel(r.run_id)}: outcomes not stored.</div>;
           return (
             <div key={r.key}>
-              <div className="mb-1 flex justify-between text-[12px]"><span className="text-fg">{runLabel(r.run_id)}</span><span className="tabular text-fg-dim">{total} replies</span></div>
+              <div className="mb-1 flex justify-between text-[13px]"><span className="text-fg">{runLabel(r.run_id)}</span><span className="tabular text-fg-dim">{total} replies</span></div>
               <div className="flex h-3 overflow-hidden rounded-full bg-white/[0.05]" role="img" aria-label={`Outcomes for ${runLabel(r.run_id)}`}>
                 {keys.filter((k) => o[k]).map((k) => (
                   <div key={k} title={`${OUTCOME_LABELS[k]}: ${o[k]}`} style={{ width: `${(o[k] / total) * 100}%`, background: OUTCOME_COLORS[k] }} />
                 ))}
               </div>
-              <div className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-fg-dim">{keys.filter((k) => o[k]).map((k) => <span key={k}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: OUTCOME_COLORS[k] }} />{OUTCOME_LABELS[k]} {o[k]}</span>)}</div>
+              <div className="mt-1 flex flex-wrap gap-x-3 text-[12px] text-fg-dim">{keys.filter((k) => o[k]).map((k) => <span key={k}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: OUTCOME_COLORS[k] }} />{OUTCOME_LABELS[k]} {o[k]}</span>)}</div>
             </div>
           );
         })}
@@ -249,7 +250,7 @@ function Failures({ shown, folders }: { shown: Run[]; folders: Record<string, Re
   void folders;
   return (
     <Panel eyebrow="Failure distribution" title="What went wrong, by failure class"
-      actions={<select aria-label="Run" value={r?.key} onChange={(e) => setRun(e.target.value)} className="rounded-lg border border-line-strong bg-ink-800 px-2 py-1 text-[12px]">{shown.map((x) => <option key={x.key} value={x.key}>{runLabel(x.run_id)}</option>)}</select>}>
+      actions={<select aria-label="Run" value={r?.key} onChange={(e) => setRun(e.target.value)} className="rounded-lg border border-line-strong bg-ink-800 px-2 py-1 text-[13px]">{shown.map((x) => <option key={x.key} value={x.key}>{runLabel(x.run_id)}</option>)}</select>}>
       {err && <Unavailable error={err} what="Failure classes" />}
       {!fail && !err && <Empty>No failure classification is stored for this run.</Empty>}
       {fail && (
@@ -263,7 +264,7 @@ function Failures({ shown, folders }: { shown: Run[]; folders: Record<string, Re
 function Calibration({ shown }: { shown: Run[] }) {
   return (
     <Panel className="mt-4" eyebrow="Calibration" title="Is stated confidence a probability?">
-      <table className="vp-table">
+      <div className="vp-scroll"><table className="vp-table">
         <thead><tr><th>Run</th><th className="num">Answered</th><th className="num">Mean confidence</th><th className="num">Accuracy when answering</th><th className="num">Expected calibration error</th><th className="num">Brier</th></tr></thead>
         <tbody>
           {shown.map((r) => {
@@ -280,8 +281,8 @@ function Calibration({ shown }: { shown: Run[] }) {
             );
           })}
         </tbody>
-      </table>
-      <p className="mt-2 text-[11.5px] text-fg-dim">Stated confidence is whatever the model wrote in its JSON reply; it is measured here, not assumed to be a probability.</p>
+      </table></div>
+      <p className="mt-2 text-[12.5px] text-fg-dim">Stated confidence is whatever the model wrote in its JSON reply; it is measured here, not assumed to be a probability.</p>
     </Panel>
   );
 }
@@ -318,7 +319,7 @@ function Insights({ runs, shown }: { runs: Run[]; shown: Run[] }) {
           <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-cyan to-[#8b7cff]" />
           <div className="eyebrow mb-1.5">Finding · from stored results</div>
           <h3 className="display text-[15px] font-semibold leading-snug text-fg">{it.title}</h3>
-          <p className="mt-2 text-[12.5px] leading-relaxed text-fg-muted">{it.body}</p>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">{it.body}</p>
         </article>
       ))}
       <div className="lg:col-span-3">

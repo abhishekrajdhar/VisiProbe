@@ -134,6 +134,8 @@ export interface FactoryOptions {
 
 export interface Report<T = any> { name: string; path: string; present: boolean; data: T | null }
 
+export interface DocumentBrief { id: string; group: string; title: string; path: string; about: string; present: boolean; bytes: number | null }
+
 // ------------------------------------------------------------------------------------------------ calls
 export const api = {
   health: () => get<{ ok: boolean; version: string; workspace: string; demo_workspace: string; max_jobs: number }>("/health"),
@@ -156,6 +158,8 @@ export const api = {
   reliability: (datasetId: string, resultsId: string) => get<Record<string, any>>(`/reliability?dataset=${datasetId}&results=${resultsId}`),
   report: <T = any>(name: string) => get<Report<T>>(`/reports/${name}`),
   protocols: () => get<{ protocols: Record<string, any>[]; subsets: Record<string, any>[] }>("/protocols"),
+  documents: () => get<DocumentBrief[]>("/documents"),
+  document: (id: string) => get<DocumentBrief & { markdown: string | null; dir?: string }>(`/documents/${encodeURIComponent(id)}`),
   models: (tasks = 20, imageWithheld = false) => get<ModelInfo[]>(`/models?tasks=${tasks}&image_withheld=${imageWithheld}`),
   factoryOptions: () => get<FactoryOptions>("/factory/options"),
   factoryPlan: (form: Record<string, unknown>) => post<{ ok: boolean; problems?: string[]; plan?: Record<string, any>; form?: Record<string, any> }>("/factory/plan", form),

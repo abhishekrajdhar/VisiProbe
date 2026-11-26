@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { GroupedBars, SERIES } from "../charts";
 import { Badge, Empty, Note, Select } from "../ui";
-import { CellView, ChartTable, fciPts, fint, fnum, fpts, H, isNum, Mono, PanelImage, pval, Table } from "./common";
+import { CellView, ChartTable, fciPts, fint, fnum, fpts, H, isNum, Mono, PanelImage, pval, Table, ModelName } from "./common";
 import { cellRows, type RunSeries } from "./charts";
 
 type M = Record<string, any>;
@@ -25,7 +25,7 @@ export function ClearanceView({ clr, gallery, colors }: { clr: M; gallery?: M[] 
   return (
     <div className="flex flex-col gap-4">
       {clr.note && <Note tone="warn">{String(clr.note)}</Note>}
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-[12.5px] text-fg-muted tabular">
+      <div className="flex flex-wrap gap-x-6 gap-y-1 text-[13.5px] text-fg-muted tabular">
         <span>Clearance tasks: <b className="text-fg">{fint(clr.n_clearance_tasks)}</b></span>
         <span>Answerable: <b className="text-fg">{fint(clr.n_answerable)}</b></span>
         <span>Passability, answerable: <b className="text-fg">{fint(clr.n_passage_answerable)}</b></span>
@@ -33,7 +33,7 @@ export function ClearanceView({ clr, gallery, colors }: { clr: M; gallery?: M[] 
         <span>Potentially ambiguous: <b className="text-fg">{fint(clr.n_potentially_ambiguous)}</b></span>
       </div>
       <Table rows={models} rowKey={(m) => m} cols={[
-        { key: "m", label: "Model", render: (m) => m },
+        { key: "m", label: "Model", render: (m) => <ModelName id={m} /> },
         { key: "all", label: "All clearance, answerable", num: true, render: (m) => <CellView c={pm(m).all_clearance_answerable} /> },
         { key: "acc", label: "Passability correct", num: true, render: (m) => <CellView c={pm(m).passability?.accuracy} /> },
         { key: "ff", label: "False fail (wide enough, said no)", num: true, render: (m) => <CellView c={pm(m).passability?.false_fail} /> },
@@ -67,7 +67,7 @@ export function ClearanceView({ clr, gallery, colors }: { clr: M; gallery?: M[] 
             Model errors versus potentially ambiguous items
           </H>
           <Table rows={models} rowKey={(m) => m} cols={[
-            { key: "m", label: "Model", render: (m) => m },
+            { key: "m", label: "Model", render: (m) => <ModelName id={m} /> },
             { key: "c", label: "Error rate, unflagged items", num: true, render: (m) => <CellView c={pm(m).clear_versus_potentially_ambiguous?.clear_items?.error_rate} /> },
             { key: "p", label: "Error rate, flagged items", num: true, render: (m) => <CellView c={pm(m).clear_versus_potentially_ambiguous?.potentially_ambiguous_items?.error_rate} /> },
             ...flags.map((f) => ({ key: f, label: `${f.replace(/_/g, " ")} (flagged)`, num: true, render: (m: string) => <CellView c={pm(m).by_flag?.[f]?.flagged} /> })),
@@ -100,7 +100,7 @@ function Paired({ p }: { p: M }) {
         { key: "x", label: "Excludes zero", render: (k) => (p[k].ci_excludes_zero ? <Badge tone="ok">yes</Badge> : <Badge>no</Badge>) },
         { key: "p", label: "Permutation p", num: true, render: (k) => pval(p[k].cluster_permutation_p) },
       ]} />
-      <p className="mt-2 text-[12.5px] text-fg-muted">
+      <p className="mt-2 text-[13.5px] text-fg-muted">
         Missed by both: <b className="text-fg">{fint(len(ea.missed_by_both))}</b> ({fint(len(ea.missed_by_both_and_flagged))} flagged). Missed only by {p.a}: <b className="text-fg">{fint(len(ea.missed_only_by_a))}</b>.
         Missed only by {p.b}: <b className="text-fg">{fint(len(ea.missed_only_by_b))}</b>. {ea.reading ? `${String(ea.reading)}.` : ""}
       </p>
@@ -113,9 +113,9 @@ function VersusReference({ vr }: { vr: M }) {
   return (
     <div>
       <H>Against {vr.reference}, passability items scored by every model ({fint(vr.n_items_scored_by_all)})</H>
-      <p className="mb-2 text-[12.5px] text-fg-muted">Missed by every model: <b className="text-fg">{fint((vr.missed_by_every_model ?? []).length)}</b> ({fint((vr.missed_by_every_model_and_flagged ?? []).length)} flagged). {vr.reading ? `${String(vr.reading)}.` : ""}</p>
+      <p className="mb-2 text-[13.5px] text-fg-muted">Missed by every model: <b className="text-fg">{fint((vr.missed_by_every_model ?? []).length)}</b> ({fint((vr.missed_by_every_model_and_flagged ?? []).length)} flagged). {vr.reading ? `${String(vr.reading)}.` : ""}</p>
       <Table dense rows={rows} rowKey={([m]) => m} cols={[
-        { key: "m", label: "Model", render: ([m]) => m },
+        { key: "m", label: "Model", render: ([m]) => <ModelName id={m} /> },
         { key: "n", label: "Items", num: true, render: ([, r]) => fint(r.passability?.n) },
         { key: "a", label: String(vr.reference), num: true, render: ([, r]) => <CellView c={r.passability?.a} /> },
         { key: "b", label: "Model", num: true, render: ([, r]) => <CellView c={r.passability?.b} /> },
@@ -143,7 +143,7 @@ function GeometricGallery({ gallery }: { gallery: M[] }) {
       </Select>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <PanelImage path={g.panel} alt={`Clearance item ${g.task_id}`} />
-        <div className="text-[13px]">
+        <div className="text-[13.5px]">
           <div className="mb-2 flex flex-wrap gap-1.5"><Mono>{g.task_id}</Mono><Badge>{g.template}</Badge>{(g.flags ?? []).map((f: string) => <Badge key={f} tone="warn">{f.replace(/_/g, " ")}</Badge>)}</div>
           <div className="mb-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 tabular">
             <span className="text-fg-dim">Reference</span><span className="text-ok">{String(g.reference_answer)}</span>
@@ -151,7 +151,7 @@ function GeometricGallery({ gallery }: { gallery: M[] }) {
             <span className="text-fg-dim">Gap / requirement</span><span>{isNum(g.ratio) ? fnum(g.ratio, 2) : "n/a"}</span>
           </div>
           <Table dense rows={models} rowKey={(m) => m} cols={[
-            { key: "m", label: "Model", render: (m) => m },
+            { key: "m", label: "Model", render: (m) => <ModelName id={m} /> },
             { key: "a", label: "Answer", render: (m) => String(g.answers[m]) },
             { key: "c", label: "Correct", render: (m) => (g.correct?.[m] ? <Badge tone="ok">yes</Badge> : <Badge tone="bad">no</Badge>) },
           ]} />

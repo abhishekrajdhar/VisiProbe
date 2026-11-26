@@ -67,20 +67,30 @@ export function CellView({ c, digits = 1, showN = true, showK = false }: { c: an
   if (v === null) return <span className="text-fg-dim">n/a</span>;
   const ci = ciOf(c);
   return (
-    <span className="inline-flex flex-wrap items-baseline justify-end gap-x-1.5 gap-y-0.5 tabular">
-      <span className="text-fg">{fpct(v, digits)}</span>
-      {ci && <span className="text-[11px] text-fg-dim">{fciPct(ci)}</span>}
-      {showK && isNum(c?.k) && isNum(c?.n) && <span className="text-[11px] text-fg-dim">{c.k}/{c.n}</span>}
-      {showN && !showK && isNum(c?.n) && <span className="text-[11px] text-fg-dim">n={c.n}</span>}
-      {isLowN(c) && <LowN n={c?.n} />}
+    <span className="inline-flex flex-col items-end gap-0.5 whitespace-nowrap tabular">
+      <span className="inline-flex items-center gap-1.5 font-medium text-fg">{isLowN(c) && <LowN n={c?.n} />}{fpct(v, digits)}</span>
+      {(ci || isNum(c?.n)) && (
+        <span className="text-[12px] text-fg-dim">
+          {ci && fciPct(ci)}{ci && (showK || showN) && isNum(c?.n) ? " · " : ""}
+          {showK && isNum(c?.k) && isNum(c?.n) ? `${c.k}/${c.n}` : showN && isNum(c?.n) ? `n=${c.n}` : ""}
+        </span>
+      )}
     </span>
   );
+}
+
+/** The same metric cell written inline, for use inside a sentence. */
+export function CellInline({ c, digits = 1 }: { c: any; digits?: number }) {
+  const v = cellVal(c);
+  if (v === null) return <span className="text-fg-dim">n/a</span>;
+  const ci = ciOf(c);
+  return <span className="whitespace-nowrap tabular"><b className="font-medium text-fg">{fpct(v, digits)}</b>{ci && <span className="text-fg-dim"> {fciPct(ci)}</span>}{isNum(c?.n) && <span className="text-fg-dim"> n={c.n}</span>}</span>;
 }
 
 /** "k of n" with an optional percentage. */
 export function KofN({ k, n, showPct = true }: { k: unknown; n: unknown; showPct?: boolean }) {
   if (!isNum(k) || !isNum(n)) return <span className="text-fg-dim">n/a</span>;
-  return <span className="tabular">{k} of {n}{showPct && n > 0 && <span className="ml-1 text-[11px] text-fg-dim">({fpct(k / n, 0)})</span>}</span>;
+  return <span className="tabular">{k} of {n}{showPct && n > 0 && <span className="ml-1 text-[12px] text-fg-dim">({fpct(k / n, 0)})</span>}</span>;
 }
 
 export function YesNo({ v, good = true }: { v: unknown; good?: boolean }) {
@@ -102,7 +112,7 @@ export function Table<T>({ cols, rows, caption, empty = "Nothing to show.", maxH
   if (!rows.length) return <Empty>{empty}</Empty>;
   return (
     <div>
-      <div className="overflow-auto rounded-lg border border-line" style={maxHeight ? { maxHeight } : undefined}>
+      <div className="vp-scroll" style={maxHeight ? { maxHeight } : undefined}>
         <table className={cx("vp-table", dense && "[&_td]:py-1.5 [&_th]:py-2")}>
           <thead>
             <tr>{cols.map((c) => <th key={c.key} title={c.title} className={cx(c.num && "num", c.className)}>{c.label}</th>)}</tr>
@@ -123,7 +133,7 @@ export function Table<T>({ cols, rows, caption, empty = "Nothing to show.", maxH
           </tbody>
         </table>
       </div>
-      {caption && <p className="mt-2 text-[11.5px] leading-relaxed text-fg-dim">{caption}</p>}
+      {caption && <p className="mt-2.5 max-w-[110ch] text-[13px] leading-relaxed text-fg-dim">{caption}</p>}
     </div>
   );
 }
@@ -142,12 +152,12 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: {
     document.getElementById(`${base}-${next.id}`)?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className="mb-4 flex flex-wrap gap-1 border-b border-line">
+    <div role="tablist" aria-label={label} className="sticky top-0 z-20 -mx-1 mb-5 flex flex-wrap gap-1.5 rounded-xl border border-line bg-ink-900/90 p-1.5 backdrop-blur">
       {tabs.map((t, i) => (
         <button key={t.id} id={`${base}-${t.id}`} role="tab" aria-selected={value === t.id} tabIndex={value === t.id ? 0 : -1}
           onClick={() => onChange(t.id)} onKeyDown={(e) => onKey(e, i)}
-          className={cx("-mb-px flex items-center gap-2 border-b-2 px-3 py-2 text-[13px] font-medium transition-colors",
-            value === t.id ? "border-cyan text-fg" : "border-transparent text-fg-muted hover:text-fg")}>
+          className={cx("flex items-center gap-2 rounded-lg px-3.5 py-2 text-[13.5px] font-medium transition-colors",
+            value === t.id ? "bg-blue/20 text-fg ring-1 ring-inset ring-blue/40" : "text-fg-muted hover:bg-white/[0.05] hover:text-fg")}>
           {t.label}{t.badge}
         </button>
       ))}
@@ -171,7 +181,7 @@ export function ChartTable({ chart, table, label, initial = "chart" }: { chart: 
 export function Details({ summary, children, open }: { summary: ReactNode; children: ReactNode; open?: boolean }) {
   return (
     <details open={open} className="group rounded-lg border border-line bg-white/[0.02]">
-      <summary className="cursor-pointer select-none px-3 py-2 text-[12.5px] font-medium text-fg-muted hover:text-fg">{summary}</summary>
+      <summary className="cursor-pointer select-none px-3 py-2 text-[13.5px] font-medium text-fg-muted hover:text-fg">{summary}</summary>
       <div className="border-t border-line p-3">{children}</div>
     </details>
   );
@@ -179,21 +189,67 @@ export function Details({ summary, children, open }: { summary: ReactNode; child
 
 export function Json({ value, maxHeight = 320 }: { value: unknown; maxHeight?: number }) {
   return (
-    <pre className="overflow-auto rounded-lg bg-black/30 p-3 font-mono text-[11.5px] leading-relaxed text-fg-muted" style={{ maxHeight }}>
+    <pre className="overflow-auto rounded-lg bg-black/30 p-3 font-mono text-[12.5px] leading-relaxed text-fg-muted" style={{ maxHeight }}>
       {JSON.stringify(value, null, 2)}
     </pre>
   );
 }
 
 export const Mono = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <code className={cx("break-all font-mono text-[11.5px] text-fg-muted", className)}>{children}</code>
+  <code className={cx("font-mono text-[12.5px] text-fg-muted", className)}>{children}</code>
 );
+
+/** A long hash shown by its first characters on one line; the full value is in the tooltip and is what gets copied. */
+export function Hash({ value, keep = 16 }: { value: unknown; keep?: number }) {
+  if (value == null || value === "") return <span className="text-fg-dim">n/a</span>;
+  const v = String(value);
+  return (
+    <span title={v} className="inline-flex items-baseline whitespace-nowrap font-mono text-[12.5px] text-fg-muted">
+      <span aria-hidden>{v.length > keep ? `${v.slice(0, keep)}…` : v}</span>
+      <span className="sr-only">{v}</span>
+    </span>
+  );
+}
+
+/** A stored record shown as labelled facts instead of a raw JSON string (nested one level; long values shortened, full text on hover). */
+export function Facts({ value }: { value: unknown }) {
+  if (value == null || value === "") return null;
+  if (typeof value !== "object") return <span className="text-[13.5px] text-fg-muted">{String(value)}</span>;
+  const flat: [string, string][] = [];
+  const walk = (v: unknown, prefix: string, depth: number) => {
+    if (v !== null && typeof v === "object" && !Array.isArray(v) && depth < 2) {
+      for (const [k, x] of Object.entries(v as Record<string, unknown>)) walk(x, prefix ? `${prefix} · ${human(k)}` : human(k), depth + 1);
+    } else if (v !== undefined) {
+      flat.push([prefix, v === null ? "none" : typeof v === "object" ? JSON.stringify(v) : String(v)]);
+    }
+  };
+  walk(value, "", 0);
+  if (!flat.length) return null;
+  return (
+    <dl className="flex flex-wrap gap-x-5 gap-y-1.5">
+      {flat.map(([k, v]) => (
+        <div key={k} className="flex min-w-0 items-baseline gap-1.5 text-[13px]">
+          {k && <dt className="shrink-0 text-fg-dim">{k}</dt>}
+          <dd className="min-w-0 font-mono text-[12.5px] text-fg-muted" title={v.length > 120 ? v : undefined}>{v.length > 120 ? `${v.slice(0, 117)}…` : v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** A model or run shown by its readable name; the stored id stays available as a tooltip. */
+export function ModelName({ id }: { id: unknown }) {
+  const raw = String(id ?? "");
+  const name = runLabel(raw);
+  return <span title={name === raw ? undefined : `id: ${raw}`} className="font-medium text-fg">{name}</span>;
+}
+export const mn = (id: unknown) => runLabel(String(id ?? ""));
 
 export function H({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
   return (
-    <div className="mb-2 mt-5 first:mt-0">
-      <h4 className="display text-[14px] font-semibold text-fg">{children}</h4>
-      {sub && <p className="mt-0.5 text-[12px] leading-relaxed text-fg-dim">{sub}</p>}
+    <div className="mb-3 mt-7 first:mt-0">
+      <h4 className="display text-[15.5px] font-semibold text-fg">{children}</h4>
+      {sub && <p className="mt-1 max-w-[100ch] text-[13.5px] leading-relaxed text-fg-muted">{sub}</p>}
     </div>
   );
 }
@@ -201,7 +257,7 @@ export function H({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
 /** Banner for a stored experiment that has not been run: never shown as a zero. */
 export function NotRun({ title = "Not run", children }: { title?: string; children: ReactNode }) {
   return (
-    <div role="status" className="rounded-xl border border-bad/30 bg-bad/5 p-4 text-[13px] leading-relaxed">
+    <div role="status" className="rounded-xl border border-bad/30 bg-bad/5 p-4 text-[13.5px] leading-relaxed">
       <div className="mb-1 flex items-center gap-2"><Badge tone="bad">not run</Badge><span className="font-medium text-fg">{title}</span></div>
       <div className="text-fg-muted">{children}</div>
     </div>
@@ -237,7 +293,7 @@ export function RunTag({ run, simulated, blind, split, compact }: { run: string;
         <RunKind simulated={simulated} />
         {b && <Badge tone="muted" title="The image was withheld: this run measures what the model answers from the question text alone">image withheld · language-prior control</Badge>}
         {split && split !== "test" && <Badge tone="amber" title="Development split: debugging, not a held-out benchmark result">{split} split · not held-out</Badge>}
-        {!compact && <Mono className="text-[10.5px] text-fg-dim">{run}</Mono>}
+        {!compact && <Mono className="text-[11.5px] text-fg-dim">{run}</Mono>}
       </span>
     </span>
   );
@@ -318,13 +374,13 @@ export const dirOf = (p: string) => p.slice(0, Math.max(0, p.lastIndexOf("/")));
 export function SourceLine({ paths }: { paths: (string | null | undefined)[] }) {
   const ps = paths.filter(Boolean) as string[];
   if (!ps.length) return null;
-  return <p className="mt-3 text-[11px] leading-relaxed text-fg-dim">Source: {ps.map((p, i) => <span key={p}>{i > 0 && ", "}<Mono className="text-[11px] text-fg-dim">{p}</Mono></span>)}</p>;
+  return <p className="mt-3 text-[12px] leading-relaxed text-fg-dim">Source: {ps.map((p, i) => <span key={p}>{i > 0 && ", "}<Mono className="text-[12px] text-fg-dim">{p}</Mono></span>)}</p>;
 }
 
 /** Key-value row that wraps long hashes and paths instead of widening the page. */
 export function KVRow({ k, v }: { k: ReactNode; v: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.05] py-1.5 text-[13px]">
+    <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.05] py-1.5 text-[13.5px]">
       <span className="min-w-0 text-fg-muted">{k}</span>
       <span className="min-w-0 text-right font-medium text-fg tabular [overflow-wrap:anywhere]">{v}</span>
     </div>

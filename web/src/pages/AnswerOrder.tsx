@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CellView, Details, dirOf, KVRow, fciRawPts, fint, fpct, fptsRaw, fsigned, isNum, Json, KofN, Mono, NotRun, ReportGate, SourceLine, StatusPill, Table, Tabs,
-  useReport, YesNo } from "../components/results/common";
-import { Badge, Note, PageHeader, Panel, Stat, Unavailable } from "../components/ui";
+  useReport, YesNo, ModelName } from "../components/results/common";
+import { Badge, Note, PageHeader, Panel, Stat, Unavailable, ReportLink } from "../components/ui";
 
 type M = Record<string, any>;
 type Tab = "order" | "permutation" | "integrity" | "human";
@@ -22,7 +22,8 @@ export default function AnswerOrder() {
   const hrRun = !!hr.data?.present;
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader eyebrow="Integrity · phase 6" title="Answer Order & Integrity">
+      <PageHeader eyebrow="Integrity · phase 6" title="Answer Order & Integrity"
+        actions={<><ReportLink id="option-order">Option-order audit</ReportLink><ReportLink id="integrity">Integrity report</ReportLink><ReportLink id="permutation-design">Experiment design</ReportLink></>}>
         Is the benchmark free of answer-order shortcuts, and do the stored results hold up to a check of hashes, task ids, leakage and denominators?
         Every number is read from the option-order audit, the integrity audit, the permutation experiment's files and the human-review scorer; nothing is computed in the browser.
       </PageHeader>
@@ -79,7 +80,7 @@ function OptionOrder({ d, path }: { d: M; path: string }) {
   return (
     <div className="flex flex-col gap-5">
       <Panel eyebrow="Rules" title="How each template orders its options">
-        <div className="mb-4 grid grid-cols-1 gap-x-8 gap-y-1 text-[13px] md:grid-cols-2">
+        <div className="mb-4 grid grid-cols-1 gap-x-8 gap-y-1 text-[13.5px] md:grid-cols-2">
           <KVRow k="Yes/no tasks listing yes first" v={<KofN k={s.yes_no_tasks_with_yes_first} n={s.yes_no_tasks} />} />
           <KVRow k="Answerable tasks with the reference at position 1" v={<KofN k={s.answerable_reference_at_position_1} n={s.answerable_tasks} />} />
           <KVRow k="Chance of position 1 (answerable)" v={fpct(s.answerable_chance_of_position_1)} />
@@ -89,10 +90,10 @@ function OptionOrder({ d, path }: { d: M; path: string }) {
           <KVRow k="Templates in the data without a rule" v={(s.templates_in_data_without_a_rule ?? []).join(", ") || "none"} />
         </div>
         <Table dense rows={rules} rowKey={([n]) => n} cols={[
-          { key: "t", label: "Template", render: ([n]) => <Mono>{n}</Mono> },
+          { key: "t", label: "Template", render: ([n]) => <span className="whitespace-nowrap font-medium">{String(n).replace(/_/g, " ")}</span> },
           { key: "c", label: "Order rule", render: ([, r]) => <Badge tone={r.class === "shuffled" ? "ok" : "amber"}>{String(r.class).replace(/_/g, " ")}</Badge> },
-          { key: "w", label: "Where", render: ([, r]) => <Mono>{r.where}</Mono> },
-          { key: "h", label: "How", render: ([, r]) => <Mono>{r.how}</Mono> },
+          { key: "w", label: "Set in", render: ([, r]) => { const [file, fn] = String(r.where ?? "").split(/,\s*/); return <span className="whitespace-nowrap"><Mono className="text-fg">{fn ?? file}</Mono>{fn && <span className="block text-[12px] text-fg-dim">{file.split("/").pop()}</span>}</span>; } },
+          { key: "h", label: "How the order is chosen", render: ([, r]) => <span className="text-[13px] text-fg-muted">{r.how}</span> },
           { key: "dl", label: "Distinct option lists", num: true, render: ([n]) => fint(tpl(n).distinct_option_lists) },
           { key: "p1", label: "Reference at position 1", num: true, render: ([n]) => <CellView c={tpl(n).reference_at_position_1 ? { value: tpl(n).reference_at_position_1.rate, n: tpl(n).reference_at_position_1.n, wilson95: tpl(n).reference_at_position_1.wilson95 } : null} /> },
           { key: "ch", label: "Chance", num: true, render: ([n]) => fpct(tpl(n).chance) },
@@ -115,7 +116,7 @@ function OptionOrder({ d, path }: { d: M; path: string }) {
               { key: "m", label: "Answers matched", num: true, render: (r) => fint(r.g.answers_matched) },
               { key: "f", label: "First-option rate", num: true, render: (r) => <CellView c={r.g.first_option_rate ? { value: r.g.first_option_rate.rate, n: r.g.first_option_rate.n, wilson95: r.g.first_option_rate.wilson95 } : null} /> },
               { key: "e", label: "Expected if position-blind", num: true, render: (r) => fpct(r.g.expected_if_position_blind) },
-              { key: "n", label: "Note", render: (r) => <span className="text-[12px] text-fg-dim">{r.g.note ?? ""}</span> },
+              { key: "n", label: "Note", render: (r) => <span className="text-[13px] text-fg-dim">{r.g.note ?? ""}</span> },
             ]} />
           </Details>
         </div>
@@ -124,7 +125,7 @@ function OptionOrder({ d, path }: { d: M; path: string }) {
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Panel eyebrow="Dataset" title="What an image-blind rule could score, per template">
           <Table dense maxHeight={420} rows={Object.entries((d.dataset_language_prior_audit ?? {}) as Record<string, M>)} rowKey={([k]) => k} cols={[
-            { key: "t", label: "Template", render: ([k]) => <Mono>{k}</Mono> },
+            { key: "t", label: "Template", render: ([k]) => <span className="whitespace-nowrap font-medium">{String(k).replace(/_/g, " ")}</span> },
             { key: "a", label: "Held-out prior accuracy", num: true, render: ([, v]) => fpct(v.held_out_prior_accuracy) },
             { key: "s", label: "Best strategy", render: ([, v]) => v.best_strategy ?? "n/a" },
             { key: "c", label: "Chance", num: true, render: ([, v]) => fpct(v.chance_accuracy) },
@@ -134,7 +135,7 @@ function OptionOrder({ d, path }: { d: M; path: string }) {
         </Panel>
         <Panel eyebrow="Dataset" title="Position learned on development, tested on test">
           <Table dense maxHeight={420} rows={Object.entries((d.cross_split_position_prior ?? {}) as Record<string, M>)} rowKey={([k]) => k} cols={[
-            { key: "t", label: "Template", render: ([k]) => <Mono>{k}</Mono> },
+            { key: "t", label: "Template", render: ([k]) => <span className="whitespace-nowrap font-medium">{String(k).replace(/_/g, " ")}</span> },
             { key: "p", label: "Position learned", num: true, render: ([, v]) => fint(v.position_learned_on_dev) },
             { key: "a", label: "Test accuracy", num: true, render: ([, v]) => <CellView c={v.test_accuracy ? { value: v.test_accuracy.rate, n: v.test_accuracy.n, wilson95: v.test_accuracy.wilson95 } : null} /> },
             { key: "c", label: "Chance", num: true, render: ([, v]) => fpct(v.chance) },
@@ -143,7 +144,7 @@ function OptionOrder({ d, path }: { d: M; path: string }) {
         </Panel>
       </div>
       <Panel eyebrow="Prompt and parser" title="How options reach the model and how replies are read">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-1 text-[13px] md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-1 text-[13.5px] md:grid-cols-2">
           {Object.entries((d.prompt_and_parser ?? {}) as Record<string, unknown>).map(([k, v]) => <KVRow key={k} k={k.replace(/_/g, " ")} v={typeof v === "boolean" ? <YesNo v={v} good={false} /> : String(v)} />)}
           {Object.entries((d.overlaps ?? {}) as Record<string, unknown>).map(([k, v]) => <KVRow key={k} k={`overlap: ${k.replace(/_/g, " ")}`} v={fint(v)} />)}
         </div>
@@ -173,7 +174,7 @@ function Permutation({ pr, ps, pm }: { pr: R; ps: R; pm: R }) {
       <Panel eyebrow="Design" title="Development subset for the permutation experiment">
         {ps.error ? <Unavailable error={ps.error} what="The permutation subset" /> : !sub ? <Note>{ps.data ? `Not in this checkout: ${ps.data.path}` : "Loading…"}</Note> : (
           <>
-            <div className="mb-4 grid grid-cols-1 gap-x-8 gap-y-1 text-[13px] md:grid-cols-2">
+            <div className="mb-4 grid grid-cols-1 gap-x-8 gap-y-1 text-[13.5px] md:grid-cols-2">
               <KVRow k="Subset" v={<Mono>{sub.name}</Mono>} />
               <KVRow k="Split · seed" v={`${sub.split} · ${fint(sub.seed)}`} />
               <KVRow k="Tasks" v={fint(sub.size)} />
@@ -188,7 +189,7 @@ function Permutation({ pr, ps, pm }: { pr: R; ps: R; pm: R }) {
             </div>
             <Table dense rows={Object.entries((sub.design ?? {}) as Record<string, M>)} rowKey={([k]) => k} cols={[
               { key: "c", label: "Cell", render: ([k]) => k.replace(/_/g, " ") },
-              { key: "t", label: "Templates", render: ([, v]) => <span className="text-[12px]">{(v.templates ?? []).join(", ")}</span> },
+              { key: "t", label: "Templates", render: ([, v]) => <span className="text-[13px]">{(v.templates ?? []).join(", ")}</span> },
               { key: "n", label: "Tasks drawn", num: true, render: ([, v]) => (isNum(v.per_template) ? `${v.per_template} per template` : isNum(v.per_reference) ? `${v.per_reference} per reference answer` : "n/a") },
               { key: "o", label: "Tasks in subset", num: true, render: ([k]) => fint(sub.composition?.by_order_class?.[k === "yes_no" ? "fixed_yes_no" : k === "scale" ? "fixed_scale" : k]) },
             ]} />
@@ -201,10 +202,10 @@ function Permutation({ pr, ps, pm }: { pr: R; ps: R; pm: R }) {
         {pm.error ? <Unavailable error={pm.error} what="The manifest audit" /> : !audit ? <Note>{pm.data ? `Not in this checkout: ${pm.data.path}` : "Loading…"}</Note> : (
           <>
             {audit.derivation && (
-              <div className="mb-4 grid grid-cols-1 gap-x-8 gap-y-1 text-[13px] md:grid-cols-2">
+              <div className="mb-4 grid grid-cols-1 gap-x-8 gap-y-1 text-[13.5px] md:grid-cols-2">
                 <KVRow k="Models" v={(audit.derivation.models ?? []).join(", ")} />
                 <KVRow k="Conditions" v={(audit.derivation.conditions ?? []).join(", ")} />
-                <KVRow k="Originals per condition" v={<>{fint(audit.derivation.originals_per_condition)} <span className="text-[11px] text-fg-dim">({audit.derivation.originals_formula})</span></>} />
+                <KVRow k="Originals per condition" v={<>{fint(audit.derivation.originals_per_condition)} <span className="text-[12px] text-fg-dim">({audit.derivation.originals_formula})</span></>} />
                 <KVRow k="Repeats per condition" v={fint(audit.derivation.repeats_per_condition)} />
                 <KVRow k="Requests per model" v={fint(audit.derivation.requests_per_model)} />
                 <KVRow k="Requests, all models" v={fint(audit.derivation.requests_all_models)} />
@@ -239,7 +240,7 @@ function PermutationResults({ d, path }: { d: M; path: string }) {
   return (
     <Panel eyebrow="Results" title="Balanced permutation experiment">
       <Table dense rows={rows} rowKey={(r) => `${r.run}:${r.cond}:${r.cls}`} cols={[
-        { key: "m", label: "Model", render: (r) => r.run },
+        { key: "m", label: "Model", render: (r) => <ModelName id={r.run} /> },
         { key: "c", label: "Condition", render: (r) => r.cond.replace(/_/g, " ") },
         { key: "l", label: "Option list", render: (r) => r.cls.replace(/_/g, " ") },
         { key: "q", label: "Questions (tasks) in every order", num: true, render: (r) => (r.g.first_option_rate?.n ? `${fint(r.g.first_option_rate.questions)} (${fint(r.g.first_option_rate.tasks)})` : "0") },
@@ -259,7 +260,7 @@ function Integrity({ d, path }: { d: M; path: string }) {
   const t = d.tally ?? {};
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-2 text-[13px]">
+      <div className="flex flex-wrap items-center gap-2 text-[13.5px]">
         <StatusPill status="pass" /> <span className="tabular text-fg">{fint(t.pass ?? 0)}</span>
         <StatusPill status="finding" /> <span className="tabular text-fg">{fint(t.finding ?? 0)}</span>
         <StatusPill status="note" /> <span className="tabular text-fg">{fint(t.note ?? 0)}</span>
@@ -270,7 +271,7 @@ function Integrity({ d, path }: { d: M; path: string }) {
           <Table dense rows={checks} rowKey={(c, i) => `${i}:${c.check}`} cols={[
             { key: "c", label: "Check", render: (c) => c.check },
             { key: "s", label: "Status", render: (c) => <StatusPill status={c.status} /> },
-            { key: "e", label: "Evidence", render: (c) => <span className="text-[12.5px]">{c.evidence}</span> },
+            { key: "e", label: "Evidence", render: (c) => <span className="text-[13.5px]">{c.evidence}</span> },
             { key: "d", label: "Detail", render: (c) => (c.detail ? <Details summary="stored detail"><Json value={c.detail} maxHeight={280} /></Details> : <span className="text-fg-dim">none</span>) },
           ]} />
         </Panel>
@@ -279,9 +280,9 @@ function Integrity({ d, path }: { d: M; path: string }) {
         <Table rows={(d.findings_by_origin ?? []) as M[]} rowKey={(_f, i) => `${i}`} cols={[
           { key: "o", label: "Origin", render: (f) => <Badge tone={f.origin === "pre-specified" ? "ok" : f.origin === "post hoc" ? "warn" : "info"}>{f.origin}</Badge> },
           { key: "f", label: "Finding", render: (f) => f.finding },
-          { key: "b", label: "Basis", render: (f) => <span className="text-[12.5px] text-fg-muted">{f.basis}</span> },
+          { key: "b", label: "Basis", render: (f) => <span className="text-[13.5px] text-fg-muted">{f.basis}</span> },
         ]} />
-        <p className="mt-2 text-[11.5px] text-fg-dim">Post-hoc findings were found while inspecting replies or during the audits; they are reported as such, not as confirmed by a pre-specified test.</p>
+        <p className="mt-2 text-[12.5px] text-fg-dim">Post-hoc findings were found while inspecting replies or during the audits; they are reported as such, not as confirmed by a pre-specified test.</p>
         <SourceLine paths={[path]} />
       </Panel>
     </div>

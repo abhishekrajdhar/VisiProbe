@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { GroupedBars, MODEL_COLOR, SERIES } from "../components/charts";
 import { ClearanceView } from "../components/results/Clearance";
-import { CellView, ChartTable, Details, fciNum, fciPts, fint, fnum, fpct, fpts, fsigned, H, isNum, Json, Mono, pval, ReportGate, SourceLine, Table, useReport, YesNo, type Col } from "../components/results/common";
+import { CellInline, CellView, ChartTable, Details, fciNum, fciPts, fint, fnum, fpct, fpts, fsigned, H, isNum, Json, Mono, pval, ReportGate, SourceLine, Table, useReport, YesNo, type Col, ModelName, mn } from "../components/results/common";
 import { cellRows, type RunSeries } from "../components/results/charts";
-import { Badge, Note, PageHeader, Panel, RunKind, Select, Stat, Unavailable } from "../components/ui";
+import { Badge, Note, PageHeader, Panel, RunKind, Select, Stat, Unavailable, ReportLink } from "../components/ui";
 import { CATEGORY_LABELS } from "../lib/labels";
 
 type M = Record<string, any>;
@@ -17,7 +17,8 @@ export default function ModelComparison() {
   const q = useReport("quantization_clearance");
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader eyebrow="Results · comparison" title="Model Comparison">
+      <PageHeader eyebrow="Results · comparison" title="Model Comparison"
+        actions={<><ReportLink id="cross-model">Cross-model report</ReportLink><ReportLink id="gemma-configurations">Gemma configurations</ReportLink></>}>
         Models on the same task ids against a reference: paired statistics with intervals that resample whole scenes, then the geometric
         clearance investigation. Read from the stored cross-model report; it does not depend on the results selected in the top bar, and nothing here is computed in the browser.
       </PageHeader>
@@ -28,7 +29,7 @@ export default function ModelComparison() {
             <>
               <ClearanceView clr={c} gallery={gal.data?.present ? gal.data.data : null} colors={Object.fromEntries((c.models ?? []).map((m: string, i: number) => [m, color(m, i)]))} />
               {gal.error && <div className="mt-3"><Unavailable error={gal.error} what="The geometric gallery" /></div>}
-              {gal.data && !gal.data.present && <p className="mt-3 text-[12px] text-fg-dim">No geometric gallery stored (<Mono>{gal.data.path}</Mono>).</p>}
+              {gal.data && !gal.data.present && <p className="mt-3 text-[13px] text-fg-dim">No geometric gallery stored (<Mono>{gal.data.path}</Mono>).</p>}
               <SourceLine paths={[rep.path, gal.data?.present ? gal.data.path : null]} />
             </>
           )}
@@ -66,19 +67,19 @@ function CrossModel({ d, path }: { d: M; path: string }) {
   const missing = rows.filter((r) => !r.n_tasks);
   const incomplete = rows.filter((r) => r.n_tasks && !r.complete);
   const ran = rows.filter((r) => r.n_tasks);
-  const series: RunSeries[] = ran.map((r, i) => ({ key: `s${i}`, run: r.label, name: r.label, color: color(r.label, i) }));
+  const series: RunSeries[] = ran.map((r, i) => ({ key: `s${i}`, run: r.label, name: mn(r.label), color: color(r.label, i) }));
   const pairs = Object.keys(d.pairs ?? {});
   const [pick, setPick] = useState<string>(pairs[0] ?? "");
   const notCompared = Object.entries((d.not_compared ?? {}) as Record<string, unknown>);
   const cols: Col<M>[] = [
-    { key: "m", label: "Model", render: (r) => <span className="flex flex-col gap-1"><span className="font-medium text-fg">{r.label}</span><span className="flex gap-1"><RunKind simulated={sim(r.label)} />{r.label === d.reference && <Badge tone="info">reference</Badge>}</span></span> },
+    { key: "m", label: "Model", render: (r) => <span className="flex flex-col gap-1"><ModelName id={r.label} /><span className="flex gap-1"><RunKind simulated={sim(r.label)} />{r.label === d.reference && <Badge tone="info">reference</Badge>}</span></span> },
     { key: "s", label: "Scored / sent", num: true, render: (r) => (r.n_tasks ? `${fint(r.n_scored)} / ${fint(r.n_tasks)}` : <Badge tone="bad">not run</Badge>) },
     ...SUMMARY_COLS.map(([name, key]) => ({ key, label: name, num: true, render: (r: M) => (r.n_tasks ? <CellView c={r[key]} /> : "") })),
   ];
   return (
     <>
-      {missing.length > 0 && <Note tone="warn"><b className="text-fg">Not evaluated:</b> {missing.map((r) => `${r.label}: ${String(d.context?.not_run?.[r.label] ?? "no results")}`).join("; ")}. Nothing was substituted.</Note>}
-      {incomplete.length > 0 && <Note tone="warn"><b className="text-fg">Incomplete runs:</b> {incomplete.map((r) => `${r.label}: ${r.n_scored} of ${r.n_tasks} tasks scored`).join("; ")}. Rates are over the scored tasks of each model.</Note>}
+      {missing.length > 0 && <Note tone="warn"><b className="text-fg">Not evaluated:</b> {missing.map((r) => `${mn(r.label)}: ${String(d.context?.not_run?.[r.label] ?? "no results")}`).join("; ")}. Nothing was substituted.</Note>}
+      {incomplete.length > 0 && <Note tone="warn"><b className="text-fg">Incomplete runs:</b> {incomplete.map((r) => `${mn(r.label)}: ${r.n_scored} of ${r.n_tasks} tasks scored`).join("; ")}. Rates are over the scored tasks of each model.</Note>}
       {notCompared.length > 0 && <Note tone="warn"><b className="text-fg">Not compared:</b> {notCompared.map(([k, v]) => `${k}: ${typeof v === "string" ? v : JSON.stringify(v)}`).join("; ")}.</Note>}
       {d.no_causal_claim && <Note><b className="text-fg">No causal claim.</b> {String(d.no_causal_claim)}</Note>}
 
@@ -88,16 +89,16 @@ function CrossModel({ d, path }: { d: M; path: string }) {
           <div className="mt-5">
             <ChartTable label="Accuracy by capability and correct abstention" initial="chart"
               chart={<GroupedBars data={cellRows(CAP_CATS, series, (m, k) => ran.find((r) => r.label === m)?.[k])} series={series} errorBars caption="Accuracy by capability and correct abstention; bars: Wilson 95% interval. The table view repeats the table above for these columns." />}
-              table={<Table dense rows={ran} rowKey={(r) => r.label} cols={[{ key: "m", label: "Model", render: (r) => r.label }, ...CAP_CATS.map((c) => ({ key: c.key, label: c.label, num: true, render: (r: M) => <CellView c={r[c.key]} /> }))]} />} />
+              table={<Table dense rows={ran} rowKey={(r) => r.label} cols={[{ key: "m", label: "Model", render: (r) => <ModelName id={r.label} /> }, ...CAP_CATS.map((c) => ({ key: c.key, label: c.label, num: true, render: (r: M) => <CellView c={r[c.key]} /> }))]} />} />
           </div>
         )}
         <div className="mt-4">
           <Details summary="How each model was run: checkpoint, revision, quantization, hardware, versions">
             <Table dense rows={models} rowKey={(m) => m.label} cols={[
-              { key: "m", label: "Model", render: (m) => <><div className="font-medium text-fg">{m.label}</div><Mono>{m.provider} · {m.model}</Mono></> },
+              { key: "m", label: "Model", render: (m) => <><div><ModelName id={m.label} /></div><Mono>{m.provider} · {m.model}</Mono></> },
               { key: "v", label: "Version reported", render: (m) => <Mono>{(m.model_versions_reported ?? []).join(", ") || "n/a"}</Mono> },
               { key: "st", label: "Status", render: (m) => `${m.status ?? "n/a"} · ${fint(m.n_scored)}/${fint(m.n_tasks)} · ${fint(m.n_failed)} failed` },
-              { key: "p", label: "Protocol", render: (m) => <><Mono>{m.protocol_file ?? "n/a"}</Mono><div><Mono className="text-[10.5px] text-fg-dim">{m.protocol_sha256 ?? ""}</Mono></div></> },
+              { key: "p", label: "Protocol", render: (m) => <><Mono>{m.protocol_file ?? "n/a"}</Mono><div><Mono className="text-[11.5px] text-fg-dim">{m.protocol_sha256 ?? ""}</Mono></div></> },
               { key: "h", label: "Prompt · task ids", render: (m) => <Mono>{m.prompt_fingerprint ?? "n/a"} · {m.task_ids_sha256 ?? "n/a"}</Mono> },
               { key: "pc", label: "Provider check", render: (m) => (m.provider_check ? <YesNo v={m.provider_check.passed} /> : <span className="text-fg-dim">n/a</span>) },
               { key: "j", label: "Details", render: (m) => <Details summary="params, model details, inference"><Json value={{ params: m.params, model_details: m.model_details, local_inference: m.local_inference, provider_check: m.provider_check, failures: m.failures }} /></Details> },
@@ -107,8 +108,8 @@ function CrossModel({ d, path }: { d: M; path: string }) {
       </Panel>
 
       {pairs.length > 0 && (
-        <Panel eyebrow="Paired statistics" title={`Paired comparison with ${d.reference}`}>
-        <div className="mb-3 flex flex-wrap items-center gap-2">{<Select aria-label="Model compared with the reference" value={pick} onChange={(e) => setPick(e.target.value)}>{pairs.map((p) => <option key={p} value={p}>{p}</option>)}</Select>}</div>
+        <Panel eyebrow="Paired statistics" title={`Paired comparison with ${mn(d.reference)}`}>
+        <div className="mb-3 flex flex-wrap items-center gap-2">{<Select aria-label="Model compared with the reference" value={pick} onChange={(e) => setPick(e.target.value)}>{pairs.map((p) => <option key={p} value={p}>{mn(p)}</option>)}</Select>}</div>
           {d.pairs[pick] && <Pair comp={d.pairs[pick]} reference={d.reference} other={pick} />}
         </Panel>
       )}
@@ -118,13 +119,14 @@ function CrossModel({ d, path }: { d: M; path: string }) {
 }
 
 function Pair({ comp, reference, other }: { comp: M; reference: string; other: string }) {
-  const a = comp.a?.label ?? reference, b = comp.b?.label ?? other;
+  const aId = comp.a?.label ?? reference, bId = comp.b?.label ?? other;
+  const a = mn(aId), b = mn(bId);
   const o = comp.overall ?? {};
   const v = comp.verdict ?? {};
   const fc = comp.false_confident ?? {};
   const hp = comp.secondary_family_holm_adjusted_p ?? {};
   const cats = Object.keys(comp.by_capability ?? {});
-  const series: RunSeries[] = [{ key: "a", run: a, name: a, color: color(a, 0) }, { key: "b", run: b, name: b, color: color(b, 1) }];
+  const series: RunSeries[] = [{ key: "a", run: aId, name: a, color: color(aId, 0) }, { key: "b", run: bId, name: b, color: color(bId, 1) }];
   const capData = cats.map((k) => {
     const c = comp.by_capability[k];
     return { label: CATEGORY_LABELS[k] ?? k, a: c?.a?.value ?? null, a__n: c?.a?.n, a__ci: c?.a?.ci95, b: c?.b?.value ?? null, b__n: c?.b?.n, b__ci: c?.b?.ci95 };
@@ -151,7 +153,7 @@ function Pair({ comp, reference, other }: { comp: M; reference: string; other: s
       </div>
       <Note><b className="text-fg">Primary result: {String(v.statement ?? "n/a")}.</b> Rule fixed in advance: {String(v.rule ?? "n/a")}.</Note>
       {isNum(fc.n) && fc.n > 0 && (
-        <p className="text-[12.5px] text-fg-muted">False confident answers (lower is better): {a} <CellView c={fc.a} />, {b} <CellView c={fc.b} />; difference {fpts(fc.difference_a_minus_b)},
+        <p className="text-[13.5px] text-fg-muted">False confident answers (lower is better): {a} <CellInline c={fc.a} />, {b} <CellInline c={fc.b} />; difference {fpts(fc.difference_a_minus_b)},
           95% CI {fciPts(fc.difference_ci95_cluster_bootstrap)}, permutation p {pval(fc.cluster_permutation_p)}.</p>
       )}
       <ChartTable label="Accuracy by capability, paired"
@@ -182,7 +184,7 @@ function Pair({ comp, reference, other }: { comp: M; reference: string; other: s
             { key: "ci", label: "95% CI", num: true, render: (k) => fciNum(rv[k].difference_ci95) },
             { key: "z", label: "Above zero", render: (k) => <YesNo v={rv[k].interval_above_zero} /> },
           ]} />
-          {rv.difference_of_gaps_a_minus_b && <p className="mt-2 text-[12px] text-fg-dim">Difference between the two gaps (A minus B): {fsigned(rv.difference_of_gaps_a_minus_b.value, 3)}, 95% CI {fciNum(rv.difference_of_gaps_a_minus_b.ci95_cluster_bootstrap)}. {String(rv.difference_of_gaps_a_minus_b.definition ?? "")}</p>}
+          {rv.difference_of_gaps_a_minus_b && <p className="mt-2 text-[13px] text-fg-dim">Difference between the two gaps (A minus B): {fsigned(rv.difference_of_gaps_a_minus_b.value, 3)}, 95% CI {fciNum(rv.difference_of_gaps_a_minus_b.ci95_cluster_bootstrap)}. {String(rv.difference_of_gaps_a_minus_b.definition ?? "")}</p>}
         </div>
         <div>
           <H>Image present versus withheld</H>
@@ -194,7 +196,7 @@ function Pair({ comp, reference, other }: { comp: M; reference: string; other: s
             { key: "d", label: "Difference", num: true, render: (k) => fpts(ivb[k].difference_a_minus_b) },
             { key: "ci", label: "95% CI", num: true, render: (k) => fciPts(ivb[k].difference_ci95_cluster_bootstrap) },
           ]} />
-          {ivb.difference_of_image_benefits_a_minus_b && <p className="mt-2 text-[12px] text-fg-dim">Difference of image benefits (A minus B): {fpts(ivb.difference_of_image_benefits_a_minus_b.value)}, 95% CI {fciPts(ivb.difference_of_image_benefits_a_minus_b.ci95_cluster_bootstrap)}. {String(ivb.difference_of_image_benefits_a_minus_b.definition ?? "")}</p>}
+          {ivb.difference_of_image_benefits_a_minus_b && <p className="mt-2 text-[13px] text-fg-dim">Difference of image benefits (A minus B): {fpts(ivb.difference_of_image_benefits_a_minus_b.value)}, 95% CI {fciPts(ivb.difference_of_image_benefits_a_minus_b.ci95_cluster_bootstrap)}. {String(ivb.difference_of_image_benefits_a_minus_b.definition ?? "")}</p>}
         </div>
       </div>
 
@@ -205,7 +207,7 @@ function Pair({ comp, reference, other }: { comp: M; reference: string; other: s
             { key: "r", label: "", render: (r) => r[0] }, { key: "c", label: `${b} correct`, num: true, render: (r) => fint(r[1]) }, { key: "w", label: `${b} wrong`, num: true, render: (r) => fint(r[2]) },
           ]} />
         </div>
-        <p className="mt-2 text-[12px] text-fg-dim">Same correctness on {fpct(ag.same_correctness)} of tasks (Cohen's kappa {fsigned(ag.cohens_kappa_of_correctness, 2)}); same answer on {fpct(ag.same_answer)};
+        <p className="mt-2 text-[13px] text-fg-dim">Same correctness on {fpct(ag.same_correctness)} of tasks (Cohen's kappa {fsigned(ag.cohens_kappa_of_correctness, 2)}); same answer on {fpct(ag.same_answer)};
           {" "}{fint(ag.errors_shared)} errors shared out of {fint(ag.errors_a)} ({a}) and {fint(ag.errors_b)} ({b}).</p>
       </div>
       <Details summary={`Discordant tasks (${disc.length})`}>
@@ -226,7 +228,7 @@ function Pair({ comp, reference, other }: { comp: M; reference: string; other: s
       )}
       {comp.plan && (
         <Details summary="Analysis plan (fixed before the comparison)">
-          <div className="flex flex-col gap-2 text-[12.5px] text-fg-muted">
+          <div className="flex flex-col gap-2 text-[13.5px] text-fg-muted">
             <p><b className="text-fg">Primary:</b> {String(comp.plan.primary)}</p>
             <p><b className="text-fg">Decision rule:</b> {String(comp.plan.decision_rule)}</p>
             {Array.isArray(comp.plan.secondary) && <div><b className="text-fg">Secondary:</b><ul className="ml-5 list-disc">{comp.plan.secondary.map((s: string) => <li key={s}>{s}</li>)}</ul></div>}

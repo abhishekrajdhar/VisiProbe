@@ -26,7 +26,8 @@ uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requi
 **The web application** (`visiprobe web`) is a real-time 3D warehouse built with Three.js over a JSON API that wraps the
 same backend: the four pipeline stages as platforms in the warehouse, generated scenes rebuilt in 3D from their
 annotations and seen through the exact cameras that rendered them, a validation lab that shows why each question was kept
-or rejected, an evaluation control room, and analysis pages built from the stored results. The built frontend is committed
+or rejected, an evaluation control room, and analysis pages built from the stored results. A Reports page shows
+every written report (the final report, per-model reports with figures, the audits) in a reading layout. The built frontend is committed
 (`web/dist`), so it needs no Node.js; to change it, see [`web/README.md`](web/README.md). 3D assets and their CC0 licences:
 [`web/ASSETS.md`](web/ASSETS.md). The Streamlit dashboard keeps working alongside it.
 

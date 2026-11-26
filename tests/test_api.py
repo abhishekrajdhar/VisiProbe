@@ -151,3 +151,14 @@ def test_reports_with_infinite_values_are_sent_as_labelled_strings(api):
     assert _finite({"ci": [1.5, float("inf")], "x": float("nan"), "y": [-float("inf")]}) == {"ci": [1.5, "Infinity"], "x": "NaN", "y": ["-Infinity"]}
     code, d = get(api, "/reports/statistics")
     assert code == 200 and ("data" in d)
+
+
+def test_written_reports_are_listed_and_only_registered_files_are_served(api):
+    code, docs = get(api, "/documents")
+    assert code == 200 and any(d["id"] == "final" for d in docs)
+    for d in docs:
+        assert d["path"].endswith(".md") and not d["path"].startswith("/")
+    present = next(d for d in docs if d["present"])
+    code, doc = get(api, f"/documents/{present['id']}")
+    assert code == 200 and doc["markdown"] == (ROOT / present["path"]).read_text(encoding="utf-8")
+    assert get(api, "/documents/..%2F.env")[0] == 404 and get(api, "/documents/README")[0] == 404

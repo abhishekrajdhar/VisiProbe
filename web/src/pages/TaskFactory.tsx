@@ -67,7 +67,7 @@ function DatasetViewport({ datasets, dsId, setDs }: { datasets: DatasetBrief[]; 
           <Button variant="ghost" aria-label="Previous scene" disabled={idx <= 0} onClick={() => scenes.data && setScene(scenes.data[idx - 1].base_scene_id)}>‹</Button>
           <Button variant="ghost" aria-label="Next scene" disabled={!scenes.data || idx >= scenes.data.length - 1} onClick={() => scenes.data && setScene(scenes.data[idx + 1].base_scene_id)}>›</Button>
         </div>
-        {scenes.data && <span className="ml-auto font-mono text-[11px] text-fg-dim">{num(scenes.data.length)} base scenes</span>}
+        {scenes.data && <span className="ml-auto font-mono text-[12px] text-fg-dim">{num(scenes.data.length)} base scenes</span>}
       </div>
       {scenes.error && <Unavailable error={scenes.error} what="The scene list" />}
       {detail.error && <Unavailable error={detail.error} what="This scene" />}
@@ -92,13 +92,13 @@ function LabViewport() {
     <Panel glass>
       <div className="mb-3 flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1"><span className="eyebrow">Random seed</span>
-          <input type="number" min={0} max={1e9} value={seed} onChange={(e) => setSeed(Number(e.target.value))} className="w-32 rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13px]" />
+          <input type="number" min={0} max={1e9} value={seed} onChange={(e) => setSeed(Number(e.target.value))} className="w-32 rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13.5px]" />
         </label>
         <Select label="Complexity" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
           <option value="easy">easy</option><option value="medium">medium</option><option value="hard">hard</option>
         </Select>
         <Button onClick={run} disabled={busy}>{busy ? <><span className="h-3 w-3 animate-spin rounded-full border-2 border-white/30 border-t-white" /> Generating…</> : <><Icon.cube /> Generate scene</>}</Button>
-        <span className="text-[12px] text-fg-dim">Built live in memory (about 8 s): generator, physics check, render, ground truth, validation. Nothing is written to any dataset.</span>
+        <span className="text-[13px] text-fg-dim">Built live in memory (about 8 s): generator, physics check, render, ground truth, validation. Nothing is written to any dataset.</span>
       </div>
       {err && <Unavailable error={err} what="The live scene" />}
       {res && !res.ok && <Note tone="warn">The generator could not produce a valid scene for this seed ({String(res.status)}). Try another seed.</Note>}
@@ -127,10 +127,10 @@ function SceneWorkspace({ views, meta, source }: { views: ViewPayload[]; meta: R
         <div className="flex flex-col gap-2">
           <div className="eyebrow">Rendered view {view.scene_id}</div>
           <img src={imgSrc(view)} alt={`Rendered image ${view.scene_id}`} className="w-full rounded-lg border border-line" />
-          <div className="text-[11.5px] text-fg-dim">The image this camera produced. "Camera view" in 3D lines up with it.</div>
+          <div className="text-[12.5px] text-fg-dim">The image this camera produced. "Camera view" in 3D lines up with it.</div>
           {obj ? (
             <div className="rounded-lg border border-cyan/30 bg-cyan/[0.05] p-3">
-              <div className="flex items-center justify-between"><span className="font-mono text-[13px] text-cyan">{obj.label}</span><Badge tone="info">{CLASS_LABELS[obj.cls] ?? obj.cls}</Badge></div>
+              <div className="flex items-center justify-between"><span className="font-mono text-[13.5px] text-cyan">{obj.label}</span><Badge tone="info">{CLASS_LABELS[obj.cls] ?? obj.cls}</Badge></div>
               <div className="mt-2">
                 <KV k="Position (m)" v={obj.center.map((v) => v.toFixed(2)).join(", ")} />
                 <KV k="Size (m)" v={obj.size.map((v) => v.toFixed(2)).join(" × ")} />
@@ -140,7 +140,7 @@ function SceneWorkspace({ views, meta, source }: { views: ViewPayload[]; meta: R
                 {obj.distance_to_camera !== undefined && <KV k="Distance to camera" v={`${obj.distance_to_camera.toFixed(2)} m`} />}
               </div>
             </div>
-          ) : <div className="rounded-lg border border-dashed border-line-strong p-3 text-[12px] text-fg-dim">Click an object in the 3D view to inspect its stored position, size and visibility.</div>}
+          ) : <div className="rounded-lg border border-dashed border-line-strong p-3 text-[13px] text-fg-dim">Click an object in the 3D view to inspect its stored position, size and visibility.</div>}
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -150,20 +150,20 @@ function SceneWorkspace({ views, meta, source }: { views: ViewPayload[]; meta: R
             className={cx("group flex items-center gap-2 rounded-lg p-1 pr-2.5 ring-1 ring-inset transition-colors", vi === i ? "bg-cyan/10 ring-cyan/40" : "ring-line hover:bg-white/[0.04]")}>
             <img src={imgSrc(v)} alt="" className="h-9 w-12 rounded object-cover" loading="lazy" />
             <span className="text-left leading-tight">
-              <span className="block font-mono text-[11px] text-fg">{v.view}</span>
-              <span className="block text-[10.5px] text-fg-dim">{v.variant === "camera" ? "camera" : "evidence ablation"}{v.tasks !== undefined && typeof v.tasks === "number" ? ` · ${v.tasks} tasks` : ""}</span>
+              <span className="block font-mono text-[12px] text-fg">{v.view}</span>
+              <span className="block text-[11.5px] text-fg-dim">{v.variant === "camera" ? "camera" : "evidence ablation"}{v.tasks !== undefined && typeof v.tasks === "number" ? ` · ${v.tasks} tasks` : ""}</span>
             </span>
           </button>
         ))}
-        {meta && <span className="ml-auto font-mono text-[11px] text-fg-dim">{Object.entries(meta).filter(([k]) => ["seed", "difficulty", "object_count", "physics_backend", "split"].includes(k)).map(([k, v]) => `${humanize(k)} ${v}`).join(" · ")}</span>}
+        {meta && <span className="ml-auto font-mono text-[12px] text-fg-dim">{Object.entries(meta).filter(([k]) => ["seed", "difficulty", "object_count", "physics_backend", "split"].includes(k)).map(([k, v]) => `${humanize(k)} ${v}`).join(" · ")}</span>}
       </div>
       {source === "lab" && (
         <div>
           <div className="eyebrow mb-2">Questions generated for this view ({tasks.length}) · validated live</div>
           <div className="grid max-h-[320px] gap-2 overflow-y-auto pr-1 md:grid-cols-2">
             {tasks.map((t, i) => (
-              <div key={i} className={cx("rounded-lg border p-3 text-[12.5px]", t.validation_status === "passed" ? "border-ok/25 bg-ok/[0.04]" : "border-bad/25 bg-bad/[0.04]")}>
-                <div className="flex items-center gap-2"><Badge tone={t.validation_status === "passed" ? "ok" : "bad"}>{t.validation_status === "passed" ? "accepted" : "rejected"}</Badge><span className="font-mono text-[10.5px] text-fg-dim">{humanize(t.template)} · {CATEGORY_LABELS[t.category] ?? t.category}</span></div>
+              <div key={i} className={cx("rounded-lg border p-3 text-[13.5px]", t.validation_status === "passed" ? "border-ok/25 bg-ok/[0.04]" : "border-bad/25 bg-bad/[0.04]")}>
+                <div className="flex items-center gap-2"><Badge tone={t.validation_status === "passed" ? "ok" : "bad"}>{t.validation_status === "passed" ? "accepted" : "rejected"}</Badge><span className="font-mono text-[11.5px] text-fg-dim">{humanize(t.template)} · {CATEGORY_LABELS[t.category] ?? t.category}</span></div>
                 {t.question && <p className="mt-1.5 text-fg">{t.question}</p>}
                 {t.validation_status === "passed"
                   ? <p className="mt-1 text-fg-dim">Reference (not shown to models): <span className="font-mono text-fg-muted">{String(t.reference_answer)}</span> · {humanize(t.evidence_condition ?? "")}</p>
@@ -209,15 +209,15 @@ function ConfigPanel({ onCreated }: { onCreated: () => void }) {
   const num_ = (k: string, label: string, hint?: string) => (
     <label className="flex flex-col gap-1"><span className="eyebrow">{label}</span>
       <input type="number" value={form[k]} onChange={(e) => set(k, e.target.value === "" ? "" : Number(e.target.value))}
-        min={L[k]?.[0]} max={L[k]?.[1]} className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13px] tabular" />
-      {hint && <span className="text-[10.5px] text-fg-dim">{hint}</span>}
+        min={L[k]?.[0]} max={L[k]?.[1]} className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13.5px] tabular" />
+      {hint && <span className="text-[11.5px] text-fg-dim">{hint}</span>}
     </label>
   );
   return (
     <Panel glass eyebrow="Configure" title="New generation job" className="h-fit">
       <div className="grid grid-cols-2 gap-3">
         <label className="col-span-2 flex flex-col gap-1"><span className="eyebrow">Dataset name</span>
-          <input value={form.name} onChange={(e) => set("name", e.target.value)} className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13px]" />
+          <input value={form.name} onChange={(e) => set("name", e.target.value)} className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13.5px]" />
         </label>
         {num_("seed", "Random seed", "same seed, same scenes")}
         {num_("scenes", "Base scenes", L.scenes ? `${L.scenes[0]} to ${L.scenes[1]}` : undefined)}
@@ -232,32 +232,32 @@ function ConfigPanel({ onCreated }: { onCreated: () => void }) {
         <div className="eyebrow mb-1.5">Task families</div>
         <div className="flex flex-wrap gap-1.5">{Object.entries(o.families).map(([k, v]) => <Chip key={k} on={(form.families as string[]).includes(k)} onClick={() => toggle("families", k)}>{v}</Chip>)}</div>
       </div>
-      <div className="mt-4 flex flex-col gap-2 text-[13px]">
+      <div className="mt-4 flex flex-col gap-2 text-[13.5px]">
         <label className="flex items-start gap-2"><input type="checkbox" className="mt-0.5 accent-cyan" checked={!!form.unobservable} onChange={(e) => set("unobservable", e.target.checked)} />
-          <span><span className="text-fg">Unobservable-evidence tasks</span><span className="block text-[11.5px] text-fg-dim">Extra renders with the deciding object hidden; the correct response is to abstain.</span></span></label>
+          <span><span className="text-fg">Unobservable-evidence tasks</span><span className="block text-[12.5px] text-fg-dim">Extra renders with the deciding object hidden; the correct response is to abstain.</span></span></label>
         <label className="flex items-start gap-2"><input type="checkbox" className="mt-0.5 accent-cyan" checked={!!form.fault_injection} onChange={(e) => set("fault_injection", e.target.checked)} />
-          <span><span className="text-fg">Fault-injection test</span><span className="block text-[11.5px] text-fg-dim">Deliberately corrupt copies of the data to prove the validator catches them.</span></span></label>
+          <span><span className="text-fg">Fault-injection test</span><span className="block text-[12.5px] text-fg-dim">Deliberately corrupt copies of the data to prove the validator catches them.</span></span></label>
       </div>
-      <div className="mt-4 rounded-lg border border-line bg-black/25 p-3 text-[12.5px]">
+      <div className="mt-4 rounded-lg border border-line bg-black/25 p-3 text-[13.5px]">
         {!plan && <span className="text-fg-dim">Checking the configuration…</span>}
         {plan && !plan.ok && <ul className="flex flex-col gap-1 text-[#ffb4b4]">{plan.problems?.map((p) => <li key={p}>{p}</li>)}</ul>}
         {plan?.ok && plan.plan && (
           <div className="grid grid-cols-3 gap-3">
             <Stat value={num(plan.plan.images_expected)} label="images" sub={`${plan.plan.views_per_scene} views per scene`} />
             <Stat value={`~${Math.round(plan.plan.estimated_seconds)} s`} label="estimate" sub="on this machine" tone="violet" />
-            <Stat value={String(plan.plan.config_hash).slice(0, 8)} label="config hash" sub={`seed ${plan.plan.seed}`} tone="amber" />
+            <div className="min-w-0"><div className="truncate font-mono text-[15px] font-medium leading-[30px] text-amber">{String(plan.plan.config_hash).slice(0, 8)}</div><div className="mt-2 text-[13.5px] font-medium text-fg">config hash</div><div className="mt-0.5 text-[12.5px] text-fg-dim">seed {plan.plan.seed}</div></div>
           </div>
         )}
       </div>
       <Button className="mt-4 w-full" onClick={create} disabled={busy || !plan?.ok}>{busy ? "Creating…" : <><Icon.play /> Create job and start</>}</Button>
-      {msg && <div className={cx("mt-2 text-[12.5px]", msg.tone === "ok" ? "text-ok" : "text-bad")}>{msg.text}</div>}
+      {msg && <div className={cx("mt-2 text-[13.5px]", msg.tone === "ok" ? "text-ok" : "text-bad")}>{msg.text}</div>}
     </Panel>
   );
 }
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <button onClick={onClick} aria-pressed={on} className={cx("rounded-full px-2.5 py-1 text-[12px] ring-1 ring-inset transition-colors", on ? "bg-blue/20 text-fg ring-blue/45" : "text-fg-dim ring-line hover:text-fg")}>
+    <button onClick={onClick} aria-pressed={on} className={cx("rounded-full px-2.5 py-1 text-[13px] ring-1 ring-inset transition-colors", on ? "bg-blue/20 text-fg ring-blue/45" : "text-fg-dim ring-line hover:text-fg")}>
       {children}
     </button>
   );
@@ -284,8 +284,8 @@ function JobsSection({ jobs, error, reload, onInspect }: { jobs: JobBrief[] | nu
               {groups[g].map((j) => (
                 <li key={j.id}>
                   <button onClick={() => setOpen(j.id)} aria-pressed={open === j.id} className={cx("w-full rounded-lg px-2.5 py-2 text-left", open === j.id ? "bg-blue/15 ring-1 ring-inset ring-blue/35" : "hover:bg-white/[0.04]")}>
-                    <div className="flex items-center justify-between gap-2"><span className="truncate text-[13px] text-fg">{j.title}</span><StatusBadge status={j.status} /></div>
-                    <div className="mt-0.5 font-mono text-[10.5px] text-fg-dim">{j.id}</div>
+                    <div className="flex items-center justify-between gap-2"><span className="truncate text-[13.5px] text-fg">{j.title}</span><StatusBadge status={j.status} /></div>
+                    <div className="mt-0.5 font-mono text-[11.5px] text-fg-dim">{j.id}</div>
                   </button>
                 </li>
               ))}
@@ -315,7 +315,7 @@ function JobDetail({ id, reloadList, onInspect }: { id: string; reloadList: () =
   return (
     <Panel glass eyebrow={j.precomputed ? "Precomputed demonstration · read-only" : "Generation job"} title={j.title}
       actions={<div className="flex items-center gap-2"><StatusBadge status={j.status} />{j.precomputed && <Badge tone="amber">precomputed</Badge>}</div>}>
-      <div className="font-mono text-[11px] text-fg-dim">{j.id} · created {j.created_at}</div>
+      <div className="font-mono text-[12px] text-fg-dim">{j.id} · created {j.created_at}</div>
       <div className="mt-3">
         <div className="flex items-center gap-1.5">
           {STAGES.map((s, i) => {
@@ -324,17 +324,17 @@ function JobDetail({ id, reloadList, onInspect }: { id: string; reloadList: () =
             return (
               <div key={s} className="flex flex-1 flex-col gap-1">
                 <div className={cx("h-1.5 rounded-full", done ? "bg-ok" : cur ? "animate-pulse bg-cyan" : "bg-white/[0.08]")} />
-                <span className={cx("font-mono text-[10.5px]", done ? "text-ok" : cur ? "text-cyan" : "text-fg-dim")}>{s}</span>
+                <span className={cx("font-mono text-[11.5px]", done ? "text-ok" : cur ? "text-cyan" : "text-fg-dim")}>{s}</span>
               </div>
             );
           })}
         </div>
-        <div className="mt-2 text-[12.5px] text-fg-muted">{j.status === "completed" ? "All stages finished." : j.progress?.message}{running && j.progress?.total ? ` (${j.progress.done} of ${j.progress.total})` : ""}</div>
+        <div className="mt-2 text-[13.5px] text-fg-muted">{j.status === "completed" ? "All stages finished." : j.progress?.message}{running && j.progress?.total ? ` (${j.progress.done} of ${j.progress.total})` : ""}</div>
       </div>
       {j.error && <div className="mt-3"><Unavailable error={j.error} what="The job" /></div>}
       {r && (
         <>
-          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
             <Stat value={num(r.images)} label="images" sub={`${r.scenes?.ok} of ${r.scenes?.requested} scenes`} />
             <Stat value={num(r.candidates)} label="candidates" />
             <Stat value={num(r.accepted_tasks)} label="accepted tasks" tone="ok" />
@@ -366,8 +366,8 @@ function JobDetail({ id, reloadList, onInspect }: { id: string; reloadList: () =
       </div>
       {j.log && (
         <details className="mt-4" open={running}>
-          <summary className="cursor-pointer text-[12px] text-fg-dim hover:text-fg">Log</summary>
-          <pre className="mt-2 max-h-64 overflow-auto rounded-lg bg-black/40 p-3 font-mono text-[11px] leading-relaxed text-fg-muted">{j.log}</pre>
+          <summary className="cursor-pointer text-[13px] text-fg-dim hover:text-fg">Log</summary>
+          <pre className="mt-2 max-h-64 overflow-auto rounded-lg bg-black/40 p-3 font-mono text-[12px] leading-relaxed text-fg-muted">{j.log}</pre>
         </details>
       )}
     </Panel>

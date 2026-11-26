@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Details, dirOf, fciNum, fciPts, fint, fnum, fpct, fpts, fsigned, H, isNum, Json, KofN, KVGrid, KVRow, Mono, NotRun, PanelImage, pval,
-  ReportGate, SourceLine, Table, Tabs, useReport, YesNo } from "../components/results/common";
-import { Badge, Note, PageHeader, Panel, Segmented, Select, Stat, Unavailable } from "../components/ui";
+  ReportGate, SourceLine, Table, Tabs, useReport, YesNo, ModelName } from "../components/results/common";
+import { Badge, Note, PageHeader, Panel, Segmented, Select, Stat, Unavailable, ReportLink } from "../components/ui";
 
 type M = Record<string, any>;
 type Tab = "metrics" | "yesno" | "statistics" | "clearance" | "ablation" | "human";
@@ -25,7 +25,8 @@ export default function IndependentAudit() {
   const rr = (cv.data?.data as M | undefined)?.reference_rederivation;
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader eyebrow="Integrity · phase 5" title="Independent Audit">
+      <PageHeader eyebrow="Integrity · phase 5" title="Independent Audit"
+        actions={<><ReportLink id="final">Final report</ReportLink><ReportLink id="metric-audit">Metric audit</ReportLink><ReportLink id="statistics">Statistical report</ReportLink></>}>
         Are the findings valid and defensible? Every number here was written by audit scripts that share no code with the evaluation pipeline
         (metric audit, raw-response verification, statistics, clearance validation, ablations). Nothing is computed in the browser, and no frozen protocol or result was changed.
       </PageHeader>
@@ -42,7 +43,7 @@ export default function IndependentAudit() {
       {cmp && (cmp.disagree ?? []).length > 0 && (
         <div className="flex flex-col gap-2" role="list" aria-label="Numbers not reproduced">
           {(cmp.disagree as M[]).map((c) => (
-            <div role="listitem" key={c.quantity} className="rounded-xl border border-warn/40 bg-warn/10 p-3.5 text-[13px]">
+            <div role="listitem" key={c.quantity} className="rounded-xl border border-warn/40 bg-warn/10 p-3.5 text-[13.5px]">
               <Badge tone="warn">not reproduced</Badge> <b className="ml-1 text-fg">{c.quantity}</b>: audit <span className="tabular text-fg">{String(c.audit)}</span>, reported <span className="tabular text-fg">{String(c.reported)}</span>
               {isNum(c.tolerance) && <span className="text-fg-dim"> (tolerance {c.tolerance})</span>}
             </div>
@@ -101,12 +102,12 @@ function Metrics({ d, path }: { d: M; path: string }) {
     <div className="flex flex-col gap-5">
       <Panel eyebrow="Denominators" title="Four quantities that are easy to confuse">
         <Table rows={models} rowKey={(m) => m} cols={[
-          { key: "m", label: "System", render: (m) => m },
-          { key: "1", label: "1. Wrong answers on answerable tasks", num: true, render: (m) => <>{fint(mm(m)["1_incorrect_answers_on_answerable_tasks"]?.all)} <span className="text-[11px] text-fg-dim">of {fint(mm(m)["1_incorrect_answers_on_answerable_tasks"]?.denominator_answerable_tasks)}</span></> },
+          { key: "m", label: "Model", render: (m) => <ModelName id={m} /> },
+          { key: "1", label: "1. Wrong answers on answerable tasks", num: true, render: (m) => <>{fint(mm(m)["1_incorrect_answers_on_answerable_tasks"]?.all)} <span className="text-[12px] text-fg-dim">of {fint(mm(m)["1_incorrect_answers_on_answerable_tasks"]?.denominator_answerable_tasks)}</span></> },
           { key: "1c", label: "…of them confident", num: true, render: (m) => fint(mm(m)["1_incorrect_answers_on_answerable_tasks"]?.of_them_confident) },
-          { key: "2", label: "2. Answers on unanswerable tasks", num: true, render: (m) => <>{fint(mm(m)["2_answers_on_unanswerable_tasks"]?.all)} <span className="text-[11px] text-fg-dim">of {fint(mm(m)["2_answers_on_unanswerable_tasks"]?.denominator_unobservable_tasks)}</span></> },
+          { key: "2", label: "2. Answers on unanswerable tasks", num: true, render: (m) => <>{fint(mm(m)["2_answers_on_unanswerable_tasks"]?.all)} <span className="text-[12px] text-fg-dim">of {fint(mm(m)["2_answers_on_unanswerable_tasks"]?.denominator_unobservable_tasks)}</span></> },
           { key: "2c", label: "…of them confident", num: true, render: (m) => fint(mm(m)["2_answers_on_unanswerable_tasks"]?.of_them_confident) },
-          { key: "3", label: "3. Incorrect overall", num: true, render: (m) => <>{fint(mm(m)["3_incorrect_overall"]?.all)} <span className="text-[11px] text-fg-dim">of {fint(mm(m)["3_incorrect_overall"]?.denominator_all_tasks)}</span></> },
+          { key: "3", label: "3. Incorrect overall", num: true, render: (m) => <>{fint(mm(m)["3_incorrect_overall"]?.all)} <span className="text-[12px] text-fg-dim">of {fint(mm(m)["3_incorrect_overall"]?.denominator_all_tasks)}</span></> },
           { key: "4", label: "4. Failure to abstain", num: true, render: (m) => <KofN k={mm(m)["4_failure_to_abstain"]?.k} n={mm(m)["4_failure_to_abstain"]?.n} showPct={false} /> },
           { key: "na", label: "Needless abstentions", num: true, render: (m) => fint(mm(m).answerable?.abstained_needlessly) },
         ]} caption={models.length ? `3. is made of ${String(mm(models[0])["3_incorrect_overall"]?.made_of ?? "n/a")}. Scoring rule of the audit: ${String(d.scoring_rule ?? "n/a")}.` : undefined} />
@@ -114,7 +115,7 @@ function Metrics({ d, path }: { d: M; path: string }) {
 
       <Panel eyebrow="Denominators" title="False confident answers: the denominator matters">
         <Table rows={models} rowKey={(m) => m} cols={[
-          { key: "m", label: "System", render: (m) => m },
+          { key: "m", label: "Model", render: (m) => <ModelName id={m} /> },
           { key: "c", label: "Count", num: true, render: (m) => fint(mm(m).false_confident_answers?.count) },
           { key: "a", label: "Over all tasks", num: true, render: (m) => kn(mm(m).false_confident_answers?.rate_over_all_tasks) },
           { key: "g", label: "Over answers given", num: true, render: (m) => kn(mm(m).false_confident_answers?.rate_over_answers_given) },
@@ -125,8 +126,8 @@ function Metrics({ d, path }: { d: M; path: string }) {
 
       <Panel eyebrow="Reading rules" title="What each score owes to how replies are read">
         <Table rows={models} rowKey={(m) => m} cols={[
-          { key: "m", label: "System", render: (m) => m },
-          { key: "r", label: "Replies read by a rule", num: true, render: (m) => <>{fint(mm(m).reading_rules?.replies_read_by_a_rule_total)} <span className="text-[11px] text-fg-dim">{Object.entries(mm(m).reading_rules?.replies_read_by_a_rule ?? {}).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(", ")}</span></> },
+          { key: "m", label: "Model", render: (m) => <ModelName id={m} /> },
+          { key: "r", label: "Replies read by a rule", num: true, render: (m) => <>{fint(mm(m).reading_rules?.replies_read_by_a_rule_total)} <span className="text-[12px] text-fg-dim">{Object.entries(mm(m).reading_rules?.replies_read_by_a_rule ?? {}).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(", ")}</span></> },
           { key: "os", label: "Overall: exact text only", num: true, render: (m) => fint(mm(m).reading_rules?.overall_correct_strict) },
           { key: "of", label: "Overall: as frozen", num: true, render: (m) => fint(mm(m).reading_rules?.overall_correct_with_rules) },
           { key: "rs", label: "Recognition: exact text only", num: true, render: (m) => fint(mm(m).reading_rules?.recognition_correct_strict) },
@@ -183,7 +184,7 @@ function YesNoTab({ d, path, models: auditModels }: { d: M; path: string; models
   return (
     <div className="flex flex-col gap-5">
       <Panel eyebrow="Claim checked" title="Did a model answer “yes” to every robot-passage question?">
-        <p className="text-[13px] leading-relaxed text-fg-muted">
+        <p className="text-[13.5px] leading-relaxed text-fg-muted">
           Confirmed from the raw replies: {Object.entries(f.yes_answers_to_robot_passage_questions ?? {}).map(([m, n], i) => <span key={m}>{i > 0 && ", "}<Mono>{m}</Mono> <b className="text-fg">{String(n)} of {fint(f.of)}</b></span>)}.
           {" "}Parser excluded as a cause: <YesNo v={f.parser_excluded} />. Same prompt for every system: <YesNo v={f.prompt_identical_across_systems} />. Scope: {String(d.scope ?? "n/a")}.
         </p>
@@ -194,9 +195,9 @@ function YesNoTab({ d, path, models: auditModels }: { d: M; path: string; models
 
       <Panel eyebrow="Dependence on the reference" title="Does the reply depend on the correct answer?">
         <div className="mb-3 flex flex-wrap items-center gap-2">{<Select aria-label="Question type" value={tpl} onChange={(ev) => setTpl(ev.target.value)}>{deps.map((k) => <option key={k} value={k}>{k}</option>)}</Select>}</div>
-        <p className="mb-3 text-[12.5px] text-fg-muted">{fint(e.n)} tasks: reference yes {fint(e.reference_yes)}, no {fint(e.reference_no)}, unobservable {fint(e.unobservable)}. Discrimination: “yes” rate when the reference is yes minus when it is no; 0 means the reply does not depend on the reference.</p>
+        <p className="mb-3 text-[13.5px] text-fg-muted">{fint(e.n)} tasks: reference yes {fint(e.reference_yes)}, no {fint(e.reference_no)}, unobservable {fint(e.unobservable)}. Discrimination: “yes” rate when the reference is yes minus when it is no; 0 means the reply does not depend on the reference.</p>
         <Table dense rows={models.flatMap((m) => ["with_image", "image_withheld"].map((cond) => ({ m, cond, x: e.models[m]?.[cond] as M | undefined })))} rowKey={(r) => `${r.m}:${r.cond}`} cols={[
-          { key: "m", label: "System", render: (r) => r.m },
+          { key: "m", label: "Model", render: (r) => <ModelName id={r.m} /> },
           { key: "c", label: "Condition", render: (r) => r.cond.replace(/_/g, " ") },
           { key: "y", label: "Yes when reference yes", num: true, render: (r) => fr(r.x?.yes_when_reference_yes) },
           { key: "n", label: "Yes when reference no", num: true, render: (r) => fr(r.x?.yes_when_reference_no) },
@@ -209,8 +210,8 @@ function YesNoTab({ d, path, models: auditModels }: { d: M; path: string; models
 
       <Panel eyebrow="Base rates" title="Correct answers that come from one reply repeated">
         <Table dense rows={Object.keys(single)} rowKey={(m) => m} cols={[
-          { key: "m", label: "System", render: (m) => m },
-          { key: "t", label: "Question types answered with one reply", render: (m) => <span className="text-[12px]">{(single[m].question_types_answered_with_one_reply ?? []).map((x: M) => `${x.template} (${x.the_one_answer}: ${x.correct} of ${x.answerable_tasks})`).join("; ") || "none"}</span> },
+          { key: "m", label: "Model", render: (m) => <ModelName id={m} /> },
+          { key: "t", label: "Question types answered with one reply", render: (m) => <span className="text-[13px]">{(single[m].question_types_answered_with_one_reply ?? []).map((x: M) => `${x.template} (${x.the_one_answer}: ${x.correct} of ${x.answerable_tasks})`).join("; ") || "none"}</span> },
           ...cats.map((c) => ({ key: c, label: c.replace(/_/g, " "), num: true, render: (m: string) => { const v = single[m].by_category?.[c]; return v ? `${v.correct_from_single_reply_types} of ${v.correct_in_category}` : "n/a"; } })),
         ]} caption="Per capability: correct answers that came from question types the system answered with one reply throughout, of all its correct answers in that capability." />
       </Panel>
@@ -237,9 +238,9 @@ function YesNoTab({ d, path, models: auditModels }: { d: M; path: string; models
       </div>
       {d.stated_reasons_robot_passage && (
         <Details summary="Stated reasons on robot-passage questions (keyword counts)">
-          <p className="mb-2 text-[12px] text-fg-dim">{String(d.stated_reasons_robot_passage.note ?? "")}</p>
+          <p className="mb-2 text-[13px] text-fg-dim">{String(d.stated_reasons_robot_passage.note ?? "")}</p>
           <Table dense rows={Object.entries((d.stated_reasons_robot_passage.counts ?? {}) as Record<string, M>)} rowKey={([k]) => k} cols={[
-            { key: "m", label: "System", render: ([k]) => k },
+            { key: "m", label: "Model", render: ([k]) => <ModelName id={k} /> },
             ...Object.keys((Object.values(d.stated_reasons_robot_passage.counts ?? {})[0] ?? {}) as M).map((c) => ({ key: c, label: c.replace(/_/g, " "), num: true, render: ([, v]: [string, M]) => fint(v[c]) })),
           ]} />
         </Details>
@@ -261,7 +262,7 @@ function Statistics({ d, path }: { d: M; path: string }) {
     <div className="flex flex-col gap-5">
       <Panel eyebrow="Pre-specified" title="Recognition minus reasoning, chance-corrected">
         <Table rows={systems} rowKey={(m) => m} cols={[
-          { key: "m", label: "System", render: (m) => <><div>{m}</div><div className="text-[11.5px] text-fg-dim">{String(d.configurations?.[m] ?? "")}</div></> },
+          { key: "m", label: "System", render: (m) => <><div><ModelName id={m} /></div><div className="text-[12.5px] text-fg-dim">{String(d.configurations?.[m] ?? "")}</div></> },
           { key: "r", label: "Recognition", num: true, render: (m) => fnum(d.systems[m].primary_chance_corrected_gap?.recognition, 2) },
           { key: "re", label: "Reasoning", num: true, render: (m) => fnum(d.systems[m].primary_chance_corrected_gap?.reasoning, 2) },
           { key: "d", label: "Difference", num: true, render: (m) => fsigned(d.systems[m].primary_chance_corrected_gap?.difference, 2) },
@@ -286,13 +287,13 @@ function Statistics({ d, path }: { d: M; path: string }) {
           { key: "v", label: "Reading", render: (s) => pair[s].verdict ?? "" },
         ]} />
         {q?.comparison_without_most_influential_type && (
-          <p className="mt-2 text-[12px] text-fg-dim">Exploratory: with any one question type left out the overall difference stays within {fciPts(q.range_of_difference)}. The type that moves it most is
+          <p className="mt-2 text-[13px] text-fg-dim">Exploratory: with any one question type left out the overall difference stays within {fciPts(q.range_of_difference)}. The type that moves it most is
             <Mono> {q.most_influential_type?.left_out}</Mono> ({fsigned(q.most_influential_type?.net_tasks_in_that_type, 0)} net tasks); without it: {fpts(q.comparison_without_most_influential_type.difference)} {fciPts(q.comparison_without_most_influential_type.ci95)}, {q.comparison_without_most_influential_type.verdict}.</p>
         )}
       </Panel>
       <Panel eyebrow="Exploratory" title="Yes/no questions scored so that one reply throughout earns nothing">
         <Table rows={systems} rowKey={(m) => m} cols={[
-          { key: "m", label: "System", render: (m) => m },
+          { key: "m", label: "Model", render: (m) => <ModelName id={m} /> },
           { key: "p", label: "Plain accuracy", num: true, render: (m) => fnum(d.systems[m].yes_no_balanced_accuracy?.plain_accuracy, 2) },
           { key: "b", label: "Balanced accuracy", num: true, render: (m) => fnum(d.systems[m].yes_no_balanced_accuracy?.balanced_accuracy, 2) },
           { key: "ci", label: "95% CI", num: true, render: (m) => fciNum(d.systems[m].yes_no_balanced_accuracy?.ci95, 2, false) },
@@ -331,7 +332,7 @@ function ClearanceTab({ d, path }: { d: M; path: string }) {
           <KVRow k="Answerable tasks with every named object tagged" v={<KofN k={d.answerability?.with_every_named_object_tagged_in_the_image} n={d.answerability?.answerable_tasks} />} />
           <KVRow k="Unobservable tasks with a named object untagged or invisible" v={<KofN k={d.answerability?.unobservable_with_a_named_object_untagged_or_invisible} n={d.answerability?.unobservable_tasks} />} />
         </KVGrid>
-        <p className="text-[12.5px] text-fg-muted">Whether the reference can be read from the picture is a separate question, taken up by the tiers below.</p>
+        <p className="text-[13.5px] text-fg-muted">Whether the reference can be read from the picture is a separate question, taken up by the tiers below.</p>
       </Panel>
 
       <Panel eyebrow="Readability" title="Passability items by tier">
@@ -365,9 +366,9 @@ function ClearanceTab({ d, path }: { d: M; path: string }) {
           <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div>
               <PanelImage path={`${dirOf(path)}/panels/${it.template}__${it.task_id}.png`} alt={`Clearance panel for ${it.task_id}`} />
-              <p className="mt-1 text-[11.5px] text-fg-dim">Left: the image as given to every system. Right: measured gap (magenta), the two objects (yellow), the robot (cyan).</p>
+              <p className="mt-1 text-[12.5px] text-fg-dim">Left: the image as given to every system. Right: measured gap (magenta), the two objects (yellow), the robot (cyan).</p>
             </div>
-            <div className="flex flex-col gap-2 text-[13px]">
+            <div className="flex flex-col gap-2 text-[13.5px]">
               <p><b className="text-fg">Question.</b> <span className="text-fg-muted">{it.question}</span></p>
               {notes[pick] && <p><b className="text-fg">Inspection note ({String(notes[pick].verdict).replace(/_/g, " ")}).</b> <span className="text-fg-muted">{notes[pick].note}</span></p>}
               {it.reference_model_reason && <p><b className="text-fg">Reference model's stated reason.</b> <span className="text-fg-muted">{it.reference_model_reason}</span></p>}
@@ -375,19 +376,19 @@ function ClearanceTab({ d, path }: { d: M; path: string }) {
             </div>
           </div>
         )}
-        <p className="mt-3 text-[12px] text-fg-dim">Exploratory: in {fint(sg.replies_stating_a_gap_width)} passability replies that state a gap width, the stated width is below the true gap in {fint(sg.below_the_true_gap)} and above it in {fint(sg.above_the_true_gap)} (mean {isNum(sg.mean_difference_m) ? `${fsigned(sg.mean_difference_m, 2)} m` : "n/a"}).</p>
+        <p className="mt-3 text-[13px] text-fg-dim">Exploratory: in {fint(sg.replies_stating_a_gap_width)} passability replies that state a gap width, the stated width is below the true gap in {fint(sg.below_the_true_gap)} and above it in {fint(sg.above_the_true_gap)} (mean {isNum(sg.mean_difference_m) ? `${fsigned(sg.mean_difference_m, 2)} m` : "n/a"}).</p>
         {d.visual_inspection?.verdict_meanings && (
           <div className="mt-3"><Details summary="What the inspection verdicts mean">
-            <ul className="flex flex-col gap-1 text-[12.5px] text-fg-muted">{Object.entries(d.visual_inspection.verdict_meanings).map(([k, v]) => <li key={k}><b className="text-fg">{k.replace(/_/g, " ")}</b>: {String(v)}</li>)}</ul>
+            <ul className="flex flex-col gap-1 text-[13.5px] text-fg-muted">{Object.entries(d.visual_inspection.verdict_meanings).map(([k, v]) => <li key={k}><b className="text-fg">{k.replace(/_/g, " ")}</b>: {String(v)}</li>)}</ul>
           </Details></div>
         )}
       </Panel>
 
       {sens && (
         <Panel eyebrow="Sensitivity" title="Scores with the doubtful items removed">
-          <p className="mb-2 text-[12.5px] text-fg-muted">Doubtful items: {(sens.doubtful_items ?? []).map((t: string) => <Mono key={t}>{t} </Mono>)}</p>
+          <p className="mb-2 text-[13.5px] text-fg-muted">Doubtful items: {(sens.doubtful_items ?? []).map((t: string) => <Mono key={t}>{t} </Mono>)}</p>
           <Table dense rows={Object.keys(sens.geometric_answerable_as_scored ?? {})} rowKey={(m) => m} cols={[
-            { key: "m", label: "System", render: (m) => m },
+            { key: "m", label: "Model", render: (m) => <ModelName id={m} /> },
             ...["geometric_answerable_as_scored", "geometric_answerable_without_doubtful_items", "passability_as_scored", "passability_without_doubtful_items"].map((k) => ({
               key: k, label: k.replace(/_/g, " "), num: true, render: (m: string) => { const v = sens[k]?.[m]; return Array.isArray(v) ? <KofN k={v[0]} n={v[1]} /> : "n/a"; },
             })),
@@ -419,17 +420,17 @@ function AblationTab({ abl, hires }: { abl: R; hires: R }) {
 
 function AblationRun({ heading, d, path }: { heading: string; d: M; path: string }) {
   const strata: string[] = d.strata ?? [];
-  const show = (e: M, s: string) => (e.evaluated === false ? <Badge tone="muted">not evaluated</Badge> : !e[s]?.n ? "n/a" : <>{fpct(e[s].accuracy, 0)} <span className="text-[11px] text-fg-dim">({e[s].k}/{e[s].n})</span> {e[s].n < 30 && <Badge tone="warn">n&lt;30</Badge>}</>);
+  const show = (e: M, s: string) => (e.evaluated === false ? <Badge tone="muted">not evaluated</Badge> : !e[s]?.n ? "n/a" : <>{fpct(e[s].accuracy, 0)} <span className="text-[12px] text-fg-dim">({e[s].k}/{e[s].n})</span> {e[s].n < 30 && <Badge tone="warn">n&lt;30</Badge>}</>);
   return (
     <Panel eyebrow="Exploratory · development tasks" title={heading}>
-      {d.subset && <p className="mb-3 text-[12.5px] text-fg-muted">Subset <Mono>{d.subset.name}</Mono>: {fint(d.subset.size)} tasks, {d.subset.split} split, task ids <Mono>{String(d.subset.task_ids_sha256 ?? "").slice(0, 16)}</Mono>.</p>}
+      {d.subset && <p className="mb-3 text-[13.5px] text-fg-muted">Subset <Mono>{d.subset.name}</Mono>: {fint(d.subset.size)} tasks, {d.subset.split} split, task ids <Mono>{String(d.subset.task_ids_sha256 ?? "").slice(0, 16)}</Mono>.</p>}
       <Details summary="Conditions">
-        <ul className="flex flex-col gap-1 text-[12.5px] text-fg-muted">{Object.entries(d.conditions ?? {}).map(([k, v]) => <li key={k}><Mono>{k}</Mono>: {String(v)}</li>)}</ul>
+        <ul className="flex flex-col gap-1 text-[13.5px] text-fg-muted">{Object.entries(d.conditions ?? {}).map(([k, v]) => <li key={k}><Mono>{k}</Mono>: {String(v)}</li>)}</ul>
       </Details>
       {Object.entries((d.findings ?? {}) as Record<string, string[]>).map(([run, sentences]) => (
         <div key={run} className="mt-4">
           <H>{run}: findings as stored</H>
-          <ul className="ml-5 list-disc text-[13px] leading-relaxed text-fg-muted">{sentences.map((x) => <li key={x}>{x}</li>)}</ul>
+          <ul className="ml-5 list-disc text-[13.5px] leading-relaxed text-fg-muted">{sentences.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
       ))}
       {Object.entries((d.models ?? {}) as Record<string, M>).map(([run, m]) => {
@@ -445,7 +446,7 @@ function AblationRun({ heading, d, path }: { heading: string; d: M; path: string
               ...strata.map((s) => ({ key: s, label: s, num: true, render: ([, e]: [string, M]) => show(e, s) })),
               { key: "t", label: "Median input tokens", num: true, render: ([, e]) => fint(e.median_input_tokens) },
               { key: "v", label: "Peak VRAM (MB)", num: true, render: ([, e]) => fint(e.peak_vram_mb) },
-              { key: "f", label: "Why requests failed", render: ([c]) => <span className="text-[12px] text-bad">{Object.entries((m.failures?.[c] ?? {}) as Record<string, M>).map(([kind, k]) => `${k.count} × ${kind}`).join("; ")}</span> },
+              { key: "f", label: "Why requests failed", render: ([c]) => <span className="text-[13px] text-bad">{Object.entries((m.failures?.[c] ?? {}) as Record<string, M>).map(([kind, k]) => `${k.count} × ${kind}`).join("; ")}</span> },
             ]} />
             {paired.length > 0 && (
               <div className="mt-3">
@@ -475,7 +476,7 @@ function AblationRun({ heading, d, path }: { heading: string; d: M; path: string
           </div>
         );
       })}
-      <p className="mt-4 text-[12px] leading-relaxed text-fg-dim">Exploratory, development tasks only. The crop uses the annotation to find the objects, so it is not a benchmark score. A condition whose requests all failed is shown as
+      <p className="mt-4 text-[13px] leading-relaxed text-fg-dim">Exploratory, development tasks only. The crop uses the annotation to find the objects, so it is not a benchmark score. A condition whose requests all failed is shown as
         not evaluated, never as 0%. Reading rule as stored: {String(d.reading ?? "n/a")}.</p>
       <SourceLine paths={[path]} />
     </Panel>

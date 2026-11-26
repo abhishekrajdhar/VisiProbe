@@ -21,8 +21,10 @@
     "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-markdown": "10.1.0",
     "react-router-dom": "^7.18.7",
     "recharts": "^3.11.1",
+    "remark-gfm": "4.0.1",
     "three": "^0.187.0",
     "zustand": "^5.1.0"
   },

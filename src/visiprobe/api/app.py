@@ -222,6 +222,16 @@ async def report(request: Request):
 
 
 @guarded
+async def documents(request: Request):
+    return ok(await run_in_threadpool(D.document_list))
+
+
+@guarded
+async def document(request: Request):
+    return ok(await run_in_threadpool(D.document, request.path_params["doc_id"]))
+
+
+@guarded
 async def protocols(request: Request):
     return ok(await run_in_threadpool(D.protocols))
 
@@ -412,6 +422,7 @@ API = [
     Route("/api/results/{results_id}/predictions/{run}", predictions), Route("/api/results/{results_id}/replies/{task_id}", replies),
     Route("/api/results/{results_id}/failures", failures), Route("/api/reliability", reliability),
     Route("/api/reports/{name}", report), Route("/api/protocols", protocols),
+    Route("/api/documents", documents), Route("/api/documents/{doc_id}", document),
     Route("/api/models", models), Route("/api/factory/options", factory_options), Route("/api/factory/plan", factory_plan, methods=["POST"]),
     Route("/api/eval-datasets", eval_datasets),
     Route("/api/jobs/generation", create_generation, methods=["POST"]), Route("/api/jobs/evaluation", create_evaluation, methods=["POST"]),
@@ -430,7 +441,10 @@ class SPAStatic(StaticFiles):
         except Exception:
             resp = None
         if resp is None or resp.status_code == 404:
-            return await super().get_response("index.html", scope)
+            resp = await super().get_response("index.html", scope)
+            path = "index.html"
+        if path in ("", ".", "index.html") or path.endswith("/index.html"):
+            resp.headers["Cache-Control"] = "no-cache"      # the page names hashed assets: always fetch it fresh after a rebuild
         return resp
 
 

@@ -18,6 +18,7 @@ const AnswerOrder = lazy(() => import("./pages/AnswerOrder"));
 const IndependentAudit = lazy(() => import("./pages/IndependentAudit"));
 const Reproducibility = lazy(() => import("./pages/Reproducibility"));
 const ExportPage = lazy(() => import("./pages/Export"));
+const Reports = lazy(() => import("./pages/Reports"));
 
 export default function App() {
   return (
@@ -38,6 +39,8 @@ export default function App() {
           <Route path="/audit" element={<IndependentAudit />} />
           <Route path="/reproducibility" element={<Reproducibility />} />
           <Route path="/export" element={<ExportPage />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/reports/:id" element={<Reports />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

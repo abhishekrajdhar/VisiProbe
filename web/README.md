@@ -31,11 +31,12 @@ Node 22 or newer. The Streamlit dashboard (`visiprobe dashboard`) keeps working 
 
 | Path | Contents |
 |---|---|
-| `src/pages/` | one module per page: Home, Task Factory, Validation, Evaluation, Analysis, Leaderboard, Model Comparison, Task Explorer, Reliability, Failure Analysis, Answer Order & Integrity, Independent Audit, Reproducibility, Export |
+| `src/pages/` | one module per page: Home, Reports (the written reports in a reading layout), Task Factory, Validation, Evaluation, Analysis, Leaderboard, Model Comparison, Task Explorer, Reliability, Failure Analysis, Answer Order & Integrity, Independent Audit, Reproducibility, Export |
 | `src/scenes/warehouse/` | the 3D equipment library (robot, racking, pallets, drums, bollards, dock doors, shell), the Home environment, and the component that rebuilds a dataset scene from its annotation |
 | `src/components/3d/` | the canvas (`Stage`: lighting, quality levels, adaptive resolution, WebGL fallback) and camera controls |
 | `src/components/inspection/` | image inspector (model's view, segmentation, depth, boxes, hidden extents) and 3D scene viewer with the exact cameras |
-| `src/components/` | layout shell, UI primitives, chart kit |
+| `src/components/` | layout shell, UI primitives, chart kit; `results/common.tsx` holds the shared report pieces (tables in a scroll frame with a pinned first column, metric cells with interval and sample size, readable model names, compact hashes) |
+| `src/styles/index.css` | design tokens (colours chosen for contrast), table and prose styles |
 | `src/services/api.ts` | the typed API client: the only way to the backend |
 | `public/assets/` | 3D models, textures and HDRI (CC0, Poly Haven); sources and licences in `ASSETS.md` |
 

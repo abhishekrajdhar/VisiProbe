@@ -49,15 +49,15 @@ export function SceneViewer({ view, views, highlighted = [], selected, onSelect,
       <div className="flex flex-wrap items-center gap-2">
         <Segmented label="3D camera" value={mode} onChange={setMode}
           options={[{ value: "camera", label: "Camera view" }, { value: "orbit", label: "Orbit" }, { value: "top", label: "Top" }]} />
-        <span className="text-[11.5px] text-fg-dim">Drag to orbit · scroll to zoom · right-drag to pan · click an object</span>
+        <span className="text-[12.5px] text-fg-dim">Drag to orbit · scroll to zoom · right-drag to pan · click an object · floor grid: 1 m</span>
       </div>
       {/* same aspect as the rendered image, so "Camera view" frames exactly what the image shows */}
       <div className="overflow-hidden rounded-xl border border-line" style={height ? { aspectRatio: `${view.width} / ${view.height}`, maxHeight: height } : { aspectRatio: `${view.width} / ${view.height}` }}>
-        <Stage camera={{ position: shotFromCamera(view.camera).position, fov: view.camera.fov_y_deg, near: 0.05, far: 80 }} effects={false}>
-          <ambientLight intensity={0.25} />
-          <directionalLight position={[4, 9, 3]} intensity={1.4} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={10} shadow-camera-bottom={-10} />
-          <pointLight position={toThree([(view.room.x_min + view.room.x_max) / 2, (view.room.y_min + view.room.y_max) / 2, view.room.wall_height - 0.6])} intensity={18} distance={22} color="#ffe6c4" />
-          <SceneRoom room={view.room} ceiling={mode !== "top"} />
+        <Stage camera={{ position: shotFromCamera(view.camera).position, fov: view.camera.fov_y_deg, near: 0.05, far: 80 }} effects={false} background="#0d1320">
+          <hemisphereLight args={["#dfe9ff", "#3a4254", 1.25]} />
+          <directionalLight position={[4, 9, 3]} intensity={2.4} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={10} shadow-camera-bottom={-10} />
+          <pointLight position={toThree([(view.room.x_min + view.room.x_max) / 2, (view.room.y_min + view.room.y_max) / 2, view.room.wall_height - 0.6])} intensity={40} distance={26} decay={1.4} color="#fff1dc" />
+          <SceneRoom room={view.room} ceiling={mode !== "top"} inspection />
           <SceneObjects objects={view.objects} selected={selected} highlighted={highlighted} onSelect={onSelect} dimHidden />
           {mode !== "camera" && (views ?? [view]).map((v) => <CameraFrustum key={v.scene_id} view={v} color={v.scene_id === view.scene_id ? "#38d6f5" : "#6b778d"} />)}
           <CameraRig shot={shot} minDistance={0.5} maxDistance={30} />

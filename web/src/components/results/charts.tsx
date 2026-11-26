@@ -40,7 +40,7 @@ export interface CurveSeries { name: string; color: string; points: { x: number;
 function CurveTip({ active, payload, xLabel, yLabel, xPct, yPct }: { active?: boolean; payload?: any[]; xLabel: string; yLabel: string; xPct?: boolean; yPct?: boolean }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="glass px-3 py-2 text-[12px]">
+    <div className="glass px-3 py-2 text-[13px]">
       {payload.map((p, i) => (
         <div key={i} className="flex items-center gap-2 text-fg-muted">
           <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
@@ -88,7 +88,7 @@ export function HeatTable({ rows, cols, get, rowHead, caption }: {
   const max = Math.max(1, ...all);
   return (
     <div>
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="vp-scroll">
         <table className="vp-table">
           <thead><tr><th>{rowHead}</th>{cols.map((c) => <th key={c.key} className="num">{c.label}</th>)}</tr></thead>
           <tbody>
@@ -108,7 +108,7 @@ export function HeatTable({ rows, cols, get, rowHead, caption }: {
           </tbody>
         </table>
       </div>
-      {caption && <p className="mt-2 text-[11.5px] leading-relaxed text-fg-dim">{caption}</p>}
+      {caption && <p className="mt-2 text-[12.5px] leading-relaxed text-fg-dim">{caption}</p>}
     </div>
   );
 }

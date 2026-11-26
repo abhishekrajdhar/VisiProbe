@@ -48,13 +48,13 @@ export default function ExportPage() {
               <Button onClick={() => build("dataset", ds, setDsState)} disabled={!ds || dsState.busy}>{dsState.busy ? "Building…" : "Build archive"}</Button>
             </div>
             {dataset && (
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-[12.5px] text-fg-muted">
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-[13.5px] text-fg-muted">
                 <DatasetKind kind={dataset.kind} />
                 <span className="tabular">{fint(dataset.tasks)} tasks · {fint(dataset.images)} images · {fint(dataset.base_scenes)} scenes</span>
                 {dataset.kind === "demo" && <span>Built in advance for the demonstration; read-only.</span>}
               </div>
             )}
-            <p className="mt-3 text-[12px] text-fg-dim">The frozen v3 benchmark is versioned by its own hash; if the API refuses to export it, its message is shown here as returned.</p>
+            <p className="mt-3 text-[13px] text-fg-dim">The frozen v3 benchmark is versioned by its own hash; if the API refuses to export it, its message is shown here as returned.</p>
             <Outcome state={dsState} kind="dataset" />
           </Panel>
 
@@ -66,7 +66,7 @@ export default function ExportPage() {
               <Button onClick={() => build("results", rs, setRsState)} disabled={!rs || rsState.busy}>{rsState.busy ? "Building…" : "Build archive"}</Button>
             </div>
             {results && (
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-[12.5px] text-fg-muted">
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-[13.5px] text-fg-muted">
                 {results.has_real && <RunKind simulated={false} />}
                 {results.has_simulated && <RunKind simulated />}
                 <Badge>{results.source === "demo" ? "precomputed demo" : results.source}</Badge>
@@ -103,14 +103,14 @@ function Outcome({ state, kind }: { state: State; kind: string }) {
       {v && <KVRow k="Files re-read by the verifier" v={fint(v.files)} />}
       {v && kind === "dataset" && <KVRow k="Tasks that parse, each with its image" v={fint(v.tasks)} />}
       {v && Array.isArray(v.problems) && v.problems.length > 0 && (
-        <ul className="mt-2 list-disc pl-5 text-[12.5px] text-bad">{v.problems.map((p: string) => <li key={p}>{p}</li>)}</ul>
+        <ul className="mt-2 list-disc pl-5 text-[13.5px] text-bad">{v.problems.map((p: string) => <li key={p}>{p}</li>)}</ul>
       )}
       {ok ? (
         <a href={downloadUrl(r.file)} download={r.file}
-          className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-[#5b9bff] to-[#3f78f0] px-3.5 py-2 text-[13px] font-medium text-white hover:from-[#6aa6ff] hover:to-[#4a84ff]">
+          className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-[#5b9bff] to-[#3f78f0] px-3.5 py-2 text-[13.5px] font-medium text-white hover:from-[#6aa6ff] hover:to-[#4a84ff]">
           Download {kind} (.zip)
         </a>
-      ) : <p className="mt-2 text-[12.5px] text-fg-muted">The archive is not offered for download because its verification failed.</p>}
+      ) : <p className="mt-2 text-[13.5px] text-fg-muted">The archive is not offered for download because its verification failed.</p>}
     </div>
   );
 }

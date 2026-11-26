@@ -15,7 +15,7 @@ function prep(tex: THREE.Texture | THREE.Texture[], repeat: [number, number], sr
 }
 
 /** Worn concrete (Poly Haven CC0), tiled; tinted toward the night palette. */
-export function useConcrete(repeat: [number, number]) {
+export function useConcrete(repeat: [number, number], tint = "#8f98a8") {
   const [map, normalMap, roughnessMap] = useTexture([
     `${T}/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.jpg`,
     `${T}/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_1k.jpg`,
@@ -24,8 +24,8 @@ export function useConcrete(repeat: [number, number]) {
   return useMemo(() => {
     const m = map.clone(), n = normalMap.clone(), r = roughnessMap.clone();
     prep(m, repeat, true); prep([n, r], repeat, false);
-    return new THREE.MeshStandardMaterial({ map: m, normalMap: n, roughnessMap: r, color: new THREE.Color("#8f98a8"), roughness: 0.85, metalness: 0.05, normalScale: new THREE.Vector2(0.6, 0.6) });
-  }, [map, normalMap, roughnessMap, repeat[0], repeat[1]]);
+    return new THREE.MeshStandardMaterial({ map: m, normalMap: n, roughnessMap: r, color: new THREE.Color(tint), roughness: 0.85, metalness: 0.05, normalScale: new THREE.Vector2(0.6, 0.6) });
+  }, [map, normalMap, roughnessMap, repeat[0], repeat[1], tint]);
 }
 
 /** Rough wood (Poly Haven CC0) for pallets and crates. */
@@ -40,7 +40,7 @@ export function useWood() {
 }
 
 /** Corrugated iron (Poly Haven CC0) for the warehouse walls, darkened for night. */
-export function useCorrugated(repeat: [number, number]) {
+export function useCorrugated(repeat: [number, number], tint = "#3a4458", metalness = 0.55) {
   const [map, normalMap, roughnessMap] = useTexture([
     `${T}/corrugated_iron_02/corrugated_iron_02_diff_1k.jpg`, `${T}/corrugated_iron_02/corrugated_iron_02_nor_gl_1k.jpg`,
     `${T}/corrugated_iron_02/corrugated_iron_02_rough_1k.jpg`,
@@ -48,8 +48,8 @@ export function useCorrugated(repeat: [number, number]) {
   return useMemo(() => {
     const m = map.clone(), n = normalMap.clone(), r = roughnessMap.clone();
     prep(m, repeat, true); prep([n, r], repeat, false);
-    return new THREE.MeshStandardMaterial({ map: m, normalMap: n, roughnessMap: r, color: new THREE.Color("#3a4458"), metalness: 0.55, roughness: 0.7 });
-  }, [map, normalMap, roughnessMap, repeat[0], repeat[1]]);
+    return new THREE.MeshStandardMaterial({ map: m, normalMap: n, roughnessMap: r, color: new THREE.Color(tint), metalness, roughness: 0.7 });
+  }, [map, normalMap, roughnessMap, repeat[0], repeat[1], tint, metalness]);
 }
 
 // shared untextured materials (created once)

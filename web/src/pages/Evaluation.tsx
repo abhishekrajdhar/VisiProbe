@@ -80,12 +80,12 @@ function NewEvaluation({ onCreated }: { onCreated: (id: string) => void }) {
           {chosen?.splits.map((s) => <option key={s} value={s}>{s === "test" ? "test (held out)" : "development"}</option>)}
         </Select>
         <label className="flex flex-col gap-1"><span className="eyebrow">Sample size</span>
-          <input type="number" min={1} max={2000} value={size} onChange={(e) => setSize(Number(e.target.value))} className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13px] tabular" />
+          <input type="number" min={1} max={2000} value={size} onChange={(e) => setSize(Number(e.target.value))} className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13.5px] tabular" />
         </label>
         <label className="flex flex-col gap-1"><span className="eyebrow">Sample seed</span>
-          <input type="number" value={seed} onChange={(e) => setSeed(Number(e.target.value))} className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13px] tabular" />
+          <input type="number" value={seed} onChange={(e) => setSeed(Number(e.target.value))} className="rounded-lg border border-line-strong bg-ink-800 px-2.5 py-2 text-[13.5px] tabular" />
         </label>
-        <label className="flex items-center gap-2 self-end pb-2 text-[12.5px] text-fg-muted"><input type="checkbox" className="accent-cyan" checked={withheld} onChange={(e) => setWithheld(e.target.checked)} />Also ask with the image withheld</label>
+        <label className="flex items-center gap-2 self-end pb-2 text-[13.5px] text-fg-muted"><input type="checkbox" className="accent-cyan" checked={withheld} onChange={(e) => setWithheld(e.target.checked)} />Also ask with the image withheld</label>
       </div>
       <div className="mt-4 eyebrow mb-2">Models</div>
       {reg.error && <Unavailable error={reg.error} what="The model registry" />}
@@ -98,26 +98,26 @@ function NewEvaluation({ onCreated }: { onCreated: (id: string) => void }) {
                 <input type="checkbox" disabled={!m.available} checked={on} className="mt-0.5 accent-cyan"
                   onChange={() => setModels(on ? models.filter((x) => x !== m.name) : [...models, m.name])} />
                 <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-center gap-2"><span className="text-[13px] text-fg">{m.label}</span><RunKind simulated={m.simulated} /></span>
-                  <span className="mt-0.5 block text-[11.5px] text-fg-dim">
+                  <span className="flex flex-wrap items-center gap-2"><span className="text-[13.5px] text-fg">{m.label}</span><RunKind simulated={m.simulated} /></span>
+                  <span className="mt-0.5 block text-[12.5px] text-fg-dim">
                     {!m.available ? `Not available here: ${m.why_not}` : m.simulated ? "Reads the answer key: tests the pipeline, not a model." : `${m.provider} · ${m.note ?? ""}`}
                   </span>
                 </span>
-                {m.available && !m.simulated && m.estimated_cost_usd != null && <span className="font-mono text-[11.5px] text-amber">~${m.estimated_cost_usd.toFixed(2)}</span>}
+                {m.available && !m.simulated && m.estimated_cost_usd != null && <span className="font-mono text-[12.5px] text-amber">~${m.estimated_cost_usd.toFixed(2)}</span>}
               </label>
             </li>
           );
         })}
       </ul>
       {real.length > 0 && (
-        <label className="mt-3 flex items-start gap-2 rounded-lg border border-amber/30 bg-amber/[0.06] p-3 text-[12.5px]">
+        <label className="mt-3 flex items-start gap-2 rounded-lg border border-amber/30 bg-amber/[0.06] p-3 text-[13.5px]">
           <input type="checkbox" className="mt-0.5 accent-amber" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />
           <span className="text-[#ffe0b0]">Real requests will be sent to {real.map((m) => m.label).join(", ")}: about <b>${cost.toFixed(2)}</b> estimated
             (from token counts measured in the held-out run; an estimate), plus one check request per model. I confirm.</span>
         </label>
       )}
       <Button className="mt-4 w-full" disabled={busy || !ds || !models.length} onClick={create}>{busy ? "Starting…" : <><Icon.play /> Create job and start</>}</Button>
-      {msg && <div className={cx("mt-2 text-[12.5px]", msg.ok ? "text-ok" : "text-bad")}>{msg.text}</div>}
+      {msg && <div className={cx("mt-2 text-[13.5px]", msg.ok ? "text-ok" : "text-bad")}>{msg.text}</div>}
     </Panel>
   );
 }
@@ -134,8 +134,8 @@ function JobList({ jobs, error, open, setOpen }: { jobs: JobBrief[] | null; erro
           <button key={j.id} onClick={() => setOpen(j.id)} aria-pressed={open === j.id}
             className={cx("min-w-[240px] max-w-[300px] shrink-0 rounded-lg p-2.5 text-left ring-1 ring-inset", open === j.id ? "bg-blue/12 ring-blue/40" : "ring-line hover:bg-white/[0.03]")}>
             <div className="flex items-center justify-between gap-2"><StatusBadge status={j.status} />{j.precomputed ? <Badge tone="amber">precomputed</Badge> : <Badge tone="ok">your job</Badge>}</div>
-            <div className="mt-1.5 line-clamp-2 text-[12.5px] text-fg">{j.title}</div>
-            <div className="mt-1 font-mono text-[10.5px] text-fg-dim">{j.id}</div>
+            <div className="mt-1.5 line-clamp-2 text-[13.5px] text-fg">{j.title}</div>
+            <div className="mt-1 font-mono text-[11.5px] text-fg-dim">{j.id}</div>
           </button>
         ))}
       </div>
@@ -160,27 +160,27 @@ function JobDetail({ id }: { id: string }) {
   return (
     <Panel glass eyebrow={j.precomputed ? "Precomputed demonstration · read-only" : "Live evaluation job"} title={j.title}
       actions={<div className="flex gap-2"><StatusBadge status={j.status} /></div>}>
-      <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+      <div className="flex flex-col gap-5">
         <div>
           <div className="flex items-center gap-1.5">
             {STAGES.map((s, i) => {
               const done = j.status === "completed" || stageIdx > i, cur = stageIdx === i && running;
-              return <div key={s} className="flex flex-1 flex-col gap-1"><div className={cx("h-1.5 rounded-full", done ? "bg-ok" : cur ? "animate-pulse bg-cyan" : "bg-white/[0.08]")} /><span className={cx("font-mono text-[10.5px]", done ? "text-ok" : cur ? "text-cyan" : "text-fg-dim")}>{s}</span></div>;
+              return <div key={s} className="flex flex-1 flex-col gap-1"><div className={cx("h-1.5 rounded-full", done ? "bg-ok" : cur ? "animate-pulse bg-cyan" : "bg-white/[0.08]")} /><span className={cx("font-mono text-[11.5px]", done ? "text-ok" : cur ? "text-cyan" : "text-fg-dim")}>{s}</span></div>;
             })}
           </div>
-          {running && j.progress?.total ? <div className="mt-3"><Bar value={j.progress.done} max={j.progress.total} /><div className="mt-1 text-[12px] text-fg-muted tabular">{j.progress.done} of {j.progress.total} requests answered or recorded as failed</div></div> : null}
+          {running && j.progress?.total ? <div className="mt-3"><Bar value={j.progress.done} max={j.progress.total} /><div className="mt-1 text-[13px] text-fg-muted tabular">{j.progress.done} of {j.progress.total} requests answered or recorded as failed</div></div> : null}
           {j.error && <div className="mt-3"><Unavailable error={j.error} what="The evaluation" /></div>}
-          <div className="mt-3 grid grid-cols-2 gap-x-4 text-[12.5px]">
+          <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-1.5 text-[13.5px] md:grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
             <div className="text-fg-dim">Dataset</div><div className="truncate text-fg">{String(cfg.dataset_label ?? cfg.dataset ?? "")}</div>
             <div className="text-fg-dim">Split · sample</div><div className="text-fg">{String(cfg.split)} · {r?.sample ? `${r.sample.size} tasks (requested ${r.sample.requested})` : `${cfg.size} requested`}</div>
             <div className="text-fg-dim">Image withheld control</div><div className="text-fg">{cfg.image_withheld ? "yes" : "no"}</div>
-            {r?.sample && <><div className="text-fg-dim">Sample ids sha256</div><div className="truncate font-mono text-[11px] text-fg-muted">{String(r.sample.task_ids_sha256).slice(0, 20)}…</div></>}
-            {r?.protocol_sha256 && <><div className="text-fg-dim">Frozen protocol</div><div className="truncate font-mono text-[11px] text-fg-muted">{String(r.protocol_sha256).slice(0, 20)}…</div></>}
+            {r?.sample && <><div className="text-fg-dim">Sample ids sha256</div><div className="truncate font-mono text-[12px] text-fg-muted">{String(r.sample.task_ids_sha256).slice(0, 20)}…</div></>}
+            {r?.protocol_sha256 && <><div className="text-fg-dim">Frozen protocol</div><div className="truncate font-mono text-[12px] text-fg-muted">{String(r.protocol_sha256).slice(0, 20)}…</div></>}
           </div>
         </div>
         <div>
           {r?.runs ? (
-            <table className="vp-table">
+            <div className="vp-scroll"><table className="vp-table">
               <thead><tr><th>Run</th><th>Kind</th><th className="num">Sent</th><th className="num">Failed</th><th className="num">Overall</th></tr></thead>
               <tbody>
                 {Object.entries(r.runs as Record<string, any>).map(([run, v]) => {
@@ -195,7 +195,7 @@ function JobDetail({ id }: { id: string }) {
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
           ) : <Empty>{running ? "Results appear when the requests are done." : "No results recorded."}</Empty>}
           {r?.problems?.length > 0 && <div className="mt-2"><Note tone="warn">{(r!.problems as string[]).join("; ")}</Note></div>}
           {r?.all_simulated && <div className="mt-2"><Note tone="warn">Every run in this job is SIMULATED (mock provider). These numbers test the pipeline; they are not model results.</Note></div>}
@@ -212,7 +212,7 @@ function JobDetail({ id }: { id: string }) {
         )}
       </div>
       {r?.runs && <ResponseViewer resultsId={j.id} runs={Object.keys(r.runs)} />}
-      {j.log && <details className="mt-4"><summary className="cursor-pointer text-[12px] text-fg-dim hover:text-fg">Log</summary><pre className="mt-2 max-h-64 overflow-auto rounded-lg bg-black/40 p-3 font-mono text-[11px] text-fg-muted">{j.log}</pre></details>}
+      {j.log && <details className="mt-4"><summary className="cursor-pointer text-[13px] text-fg-dim hover:text-fg">Log</summary><pre className="mt-2 max-h-64 overflow-auto rounded-lg bg-black/40 p-3 font-mono text-[12px] text-fg-muted">{j.log}</pre></details>}
     </Panel>
   );
 }
@@ -228,18 +228,18 @@ function ResponseViewer({ resultsId, runs }: { resultsId: string; runs: string[]
         <div className="eyebrow">Response viewer</div>
         <Select value={run} onChange={(e) => setRun(e.target.value)} aria-label="Run">{runs.map((r) => <option key={r} value={r}>{runLabel(r)}</option>)}</Select>
         <Select value={only} onChange={(e) => setOnly(e.target.value as "" | "false")} aria-label="Filter"><option value="">All replies</option><option value="false">Incorrect only</option></Select>
-        {preds.data && <span className="text-[12px] text-fg-dim">{num(preds.data.total)} replies</span>}
+        {preds.data && <span className="text-[13px] text-fg-dim">{num(preds.data.total)} replies</span>}
       </div>
       {preds.error && <Unavailable error={preds.error} what="Predictions" />}
-      <div className="max-h-[360px] overflow-auto rounded-lg border border-line">
+      <div className="vp-scroll max-h-[380px]">
         <table className="vp-table">
           <thead><tr><th>Task</th><th>Capability</th><th>Parsed answer</th><th>Expected</th><th>Result</th><th className="num">Conf.</th></tr></thead>
           <tbody>
             {preds.data?.items.map((p) => (
               <tr key={p.task_id}>
-                <td className="font-mono text-[11.5px]">{p.task_id}</td>
+                <td className="whitespace-nowrap font-mono text-[12.5px]">{p.task_id}</td>
                 <td className="text-fg-muted">{CATEGORY_LABELS[p.category] ?? p.category}</td>
-                <td className="text-fg">{p.abstain ? <span className="text-[#a99dff]">abstained</span> : String(p.answer ?? "none")}{p.error && <span className="block text-[11px] text-bad">{String(p.error).slice(0, 80)}</span>}</td>
+                <td className="text-fg">{p.abstain ? <span className="text-[#a99dff]">abstained</span> : String(p.answer ?? "none")}{p.error && <span className="block text-[12px] text-bad">{String(p.error).slice(0, 80)}</span>}</td>
                 <td className="text-fg-muted">{p.expected_behavior === "abstain" ? "abstain" : String(p.reference_answer)}</td>
                 <td><Badge tone={p.correct ? "ok" : "bad"}>{p.correct ? "correct" : OUTCOME_LABELS[p.outcome] ?? "incorrect"}</Badge></td>
                 <td className="num">{p.confidence != null ? Number(p.confidence).toFixed(2) : "n/a"}</td>
@@ -267,7 +267,7 @@ function History() {
           <Panel key={r.id}>
             <div className="flex flex-wrap items-center gap-1.5">{r.has_real && <RunKind simulated={false} />}{r.has_simulated && <RunKind simulated />}</div>
             <div className="mt-2 text-[13.5px] font-medium text-fg">{r.label}</div>
-            <div className="mt-1 font-mono text-[11px] text-fg-dim">{r.path} · made on {r.dataset_id ?? "a dataset not in this checkout"}</div>
+            <div className="mt-1 font-mono text-[12px] text-fg-dim">{r.path} · made on {r.dataset_id ?? "a dataset not in this checkout"}</div>
             <HistoryStats id={r.id} />
             {r.dataset_id && <Button variant="subtle" className="mt-2 -ml-2" onClick={() => { setDataset(r.dataset_id!); setTimeout(() => setResults(r.id), 0); nav("/leaderboard"); }}>Open in Leaderboard <Icon.chevron width={14} height={14} /></Button>}
           </Panel>
@@ -279,7 +279,7 @@ function History() {
 
 function HistoryStats({ id }: { id: string }) {
   const s = useApi(() => api.resultsOne(id), [id]);
-  if (!s.data) return s.error ? <div className="mt-2 text-[12px] text-bad">{s.error}</div> : null;
+  if (!s.data) return s.error ? <div className="mt-2 text-[13px] text-bad">{s.error}</div> : null;
   const rows = s.data.summary.leaderboard.filter((r) => !r.blind);
   return (
     <div className="mt-3 grid grid-cols-2 gap-3">
