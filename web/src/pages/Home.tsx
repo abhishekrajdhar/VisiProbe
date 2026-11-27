@@ -4,7 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { CameraRig, type Shot } from "../components/3d/CameraRig";
 import { Stage } from "../components/3d/Stage";
 import { Icon } from "../components/layout/icons";
-import { Bar, Badge, Button, cx, Pulse, RunKind } from "../components/ui";
+import { MODEL_COLOR } from "../components/charts";
+import { Badge, Button, cx, Pulse, RunKind } from "../components/ui";
 import { useApi } from "../hooks/useApi";
 import { MODEL_LABELS, num, pct } from "../lib/labels";
 import { HomeWarehouse, STAGES } from "../scenes/warehouse/HomeWarehouse";
@@ -34,9 +35,6 @@ const STAGE_INFO: Record<string, { text: string; detail: string; to: string; act
   },
 };
 
-const MODEL_COLORS: Record<string, string> = {
-  "claude-opus-5-5": "#8b7cff", "qwen2.5-vl-7b-instruct": "#38d6f5", "gemma-3-4b-it": "#f2a33a", "gemma-3-4b-it-unquantized": "#3ddc97",
-};
 
 const INTRO: Shot = { position: [0.6, 7.2, 13.5], target: [0, 1.1, -12] };
 const shotFor = (id: string): Shot => {
@@ -52,7 +50,7 @@ export default function Home() {
   const nav = useNavigate();
 
   const real: LeaderboardRow[] = useMemo(() => (ov.data?.real_results ?? []).filter((r) => !r.blind && !r.simulated), [ov.data]);
-  const bars = useMemo(() => real.filter((r) => r.overall !== null).map((r) => ({ label: r.run_id, value: r.overall as number, color: MODEL_COLORS[r.run_id] ?? "#9aa6bb" })), [real]);
+  const bars = useMemo(() => real.filter((r) => r.overall !== null).map((r) => ({ label: r.run_id, value: r.overall as number, color: MODEL_COLOR[r.run_id] ?? "#9aa6bb" })), [real]);
   const shot = active ? shotFor(active) : INTRO;
   const focus = active ?? hovered;
   const b = ov.data?.benchmark;
@@ -93,6 +91,10 @@ export default function Home() {
               <Button onClick={() => nav("/evaluation")}><Icon.play /> Start New Evaluation</Button>
               <Button variant="ghost" onClick={() => nav("/factory")}><Icon.factory /> Explore Task Factory</Button>
             </div>
+            <p className="pointer-events-auto mt-5 max-w-[470px] text-[13.5px] leading-relaxed text-fg-muted">
+              Built around one application: a warehouse robot that has to judge what is where, what hides what and whether it fits, before it moves.{" "}
+              <Link to="/reports/application" className="inline-flex items-center gap-1 font-medium text-cyan hover:text-white">Why these tasks, and why errors matter <Icon.chevron width={13} height={13} /></Link>
+            </p>
           </motion.section>
         )}
       </AnimatePresence>
@@ -151,12 +153,14 @@ export default function Home() {
         <div className="glass p-4">
           <div className="eyebrow mb-3 flex items-center justify-between">Overall accuracy · 300 held-out tasks <RunKind simulated={false} /></div>
           {real.length ? (
-            <ul className="flex flex-col gap-2">
+            <ul className={cx("flex flex-col", real.length > 5 ? "gap-1.5" : "gap-2.5")}>
               {real.map((r) => (
-                <li key={r.run_id} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 text-[13px]">
+                <li key={r.run_id} className="grid grid-cols-[minmax(0,10.5rem)_1fr_3.2rem] items-center gap-x-3 text-[13px]">
                   <span className="truncate text-fg">{MODEL_LABELS[r.run_id] ?? r.run_id}</span>
-                  <span className="tabular text-fg">{pct(r.overall, 1)}</span>
-                  <div className="col-span-2"><Bar value={r.overall} tone={r.run_id.startsWith("claude") ? "violet" : r.run_id.startsWith("qwen") ? "cyan" : r.run_id.endsWith("unquantized") ? "ok" : "amber"} /></div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]" aria-hidden>
+                    <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(1, r.overall ?? 0)) * 100}%`, background: MODEL_COLOR[r.run_id] ?? "#9aa6bb" }} />
+                  </div>
+                  <span className="tabular text-right text-fg">{pct(r.overall, 1)}</span>
                 </li>
               ))}
             </ul>

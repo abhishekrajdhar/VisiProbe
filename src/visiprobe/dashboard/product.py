@@ -25,7 +25,7 @@ STATUS_BADGE = {"completed": ("vp-ok", "completed"), "partial": ("vp-sim", "fini
                 "running": ("vp-sim", "running"), "queued": ("vp-sim", "queued"), "cancelling": ("vp-sim", "stopping"),
                 "cancelled": ("vp-bad", "cancelled"), "interrupted": ("vp-bad", "interrupted"), "created": ("vp-sim", "not started")}
 STAGES = {"generation": ["generate", "assemble", "revalidate", "faults", "integrity"], "evaluation": ["sample", "protocol", "evaluate", "metrics"]}
-from visiprobe.analysis_views import REASONS, option_order_observational, unobservable_behaviour, view_consistency  # noqa: E402
+from visiprobe.analysis_views import REASONS, option_order_observational, passage_error_direction, unobservable_behaviour, view_consistency  # noqa: E402
 
 
 def badge(status: str) -> str:
@@ -391,6 +391,17 @@ def page_reliability(ctx):
                    "are unobservable: the deciding object or region is hidden or absent, confirmed by masks and ray casting.")
     else:
         st.info("The selected results contain no task that expects abstention.")
+    st.subheader("Which way the errors fall: can the robot pass?")
+    rows = [{"run": r["run"], "kind": "SIMULATED" if r["simulated"] else "REAL",
+             "too narrow: called passable (unsafe)": f"{r['too_narrow_called_passable']} of {r['too_narrow']}",
+             "too narrow: no answer": r["too_narrow_no_answer"],
+             "passable: called too narrow (detour)": f"{r['passable_called_too_narrow']} of {r['passable']}",
+             "passable: no answer": r["passable_no_answer"]} for r in passage_error_direction(preds, ctx.task_by_id, sim)]
+    if rows:
+        ctx.stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
+        st.caption("Calling a gap that is too narrow passable is the error that ends in a collision; calling a passable gap too narrow costs a detour. Accuracy adds the two together. Exploratory and small: read the counts, not percentages.")
+    else:
+        st.info("The selected results contain no robot-passage question.")
     st.subheader("Consistency across camera views")
     rows = [{"run": r["run"], "kind": "SIMULATED" if r["simulated"] else "REAL", "questions asked from 2+ views": r["questions_from_2plus_views"],
              "tasks in them": r["tasks_in_them"],

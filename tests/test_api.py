@@ -162,3 +162,50 @@ def test_written_reports_are_listed_and_only_registered_files_are_served(api):
     code, doc = get(api, f"/documents/{present['id']}")
     assert code == 200 and doc["markdown"] == (ROOT / present["path"]).read_text(encoding="utf-8")
     assert get(api, "/documents/..%2F.env")[0] == 404 and get(api, "/documents/README")[0] == 404
+
+
+def test_passage_errors_are_split_by_direction_from_stored_replies(api):
+    """The Reliability view keeps the unsafe error (too narrow, called passable) apart from the costly one."""
+    from visiprobe.analysis_views import passage_error_direction
+    tasks = {"a": {"template": "robot_passage", "expected_behavior": "answer", "reference_answer": "no"},
+             "b": {"template": "passage_numeric", "expected_behavior": "answer", "reference_answer": "yes"},
+             "c": {"template": "robot_passage", "expected_behavior": "abstain", "reference_answer": "cannot be determined"},
+             "d": {"template": "left_of", "expected_behavior": "answer", "reference_answer": "yes"},
+             "e": {"template": "robot_passage", "expected_behavior": "answer", "reference_answer": "no"}}
+    preds = {"m": [{"task_id": "a", "answer": "yes", "abstain": False}, {"task_id": "b", "answer": "no", "abstain": False},
+                   {"task_id": "c", "answer": "yes", "abstain": False}, {"task_id": "d", "answer": "no", "abstain": False},
+                   {"task_id": "e", "answer": None, "abstain": True}]}
+    (row,) = passage_error_direction(preds, tasks, {})
+    assert (row["too_narrow"], row["too_narrow_called_passable"], row["too_narrow_no_answer"]) == (2, 1, 1)
+    assert (row["passable"], row["passable_called_too_narrow"], row["passable_called_passable"]) == (1, 1, 0)
+    assert passage_error_direction({"m": [{"task_id": "d", "answer": "no"}]}, tasks, {}) == []
+    if not ((ROOT / "results_real" / "predictions").exists() and (ROOT / "dataset_v3").exists()):
+        pytest.skip("v3 or its real results not present")
+    code, rel = get(api, "/reliability?dataset=v3&results=results_real")
+    assert code == 200 and rel["matched"] is True
+    claude = next(r for r in rel["passage_error_direction"] if r["run"] == "claude-opus-5-5")
+    # recounted here from the stored predictions, independently of the view
+    tk = {json.loads(line)["task_id"]: json.loads(line) for line in (ROOT / "dataset_v3/questions/tasks.jsonl").read_text().splitlines()}
+    rows = [json.loads(line) for line in (ROOT / "results_real/predictions/claude-opus-5-5.jsonl").read_text().splitlines()]
+    narrow = [x for x in rows if tk[x["task_id"]]["template"] in ("robot_passage", "passage_numeric")
+              and tk[x["task_id"]]["expected_behavior"] == "answer" and tk[x["task_id"]]["reference_answer"] == "no"]
+    assert claude["too_narrow"] == len(narrow) and claude["too_narrow_called_passable"] == sum(x["answer"] == "yes" for x in narrow)
+
+
+def test_the_application_page_is_listed_and_unrun_experiments_list_no_result_report(api):
+    code, docs = get(api, "/documents")
+    ids = {d["id"]: d for d in docs}
+    assert ids["application"]["present"] and ids["frontier-design"]["present"]
+    for rid in ("frontier-report", "frontier-cross-model"):          # listed only once the Phase 7 run has produced them
+        assert (rid in ids) == (ROOT / next(p for i, _, _, p, _ in __import__("visiprobe.api.data", fromlist=["DOCUMENTS"]).DOCUMENTS if i == rid)).is_file()
+
+
+def test_the_newest_cross_model_comparison_is_the_one_shown(tmp_path, monkeypatch):
+    from visiprobe.api import data as D
+    assert D.report_path("statistics") == D.REPORTS["statistics"]
+    monkeypatch.setattr(D, "REPO", tmp_path)
+    assert D.report_path("cross_model") == D.REPORTS["cross_model"]                       # Phase 7 not run: the Phase 4 comparison
+    (tmp_path / D.PHASE7_COMPARISON).mkdir(parents=True)
+    (tmp_path / D.PHASE7_COMPARISON / "cross_model.json").write_text("{}")
+    assert [D.report_path(k).startswith(D.PHASE7_COMPARISON) for k in D.COMPARISON_REPORTS] == [True, True, True]
+    assert D.report_path("quantization_clearance") == D.REPORTS["quantization_clearance"]

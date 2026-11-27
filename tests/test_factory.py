@@ -349,3 +349,17 @@ def test_a_refused_evaluation_reports_the_providers_own_error(tmp_path):
     why = _failed_checks(tmp_path)
     assert "model_identifier" in why and "401" in why and "present" not in why
     assert _failed_checks(tmp_path / "missing") == ""
+
+
+def test_the_claude_family_is_offered_with_its_own_price_and_never_a_guessed_one():
+    """Each hosted model's estimate uses its own list price; a model without a known price gets no estimate."""
+    from visiprobe.factory import evaluation as E
+    reg = {m["name"]: m for m in E.registry()}
+    assert len(reg) == len(E.registry())                                           # no model listed twice
+    for name in ("claude-opus-5-5", "claude-fable-5-2", "claude-sonnet-5-5", "claude-haiku-5-5"):
+        assert reg[name]["provider"] == "anthropic" and reg[name]["simulated"] is False
+        assert reg[name]["params"]["refusal_fallback"] is False and reg[name]["params"]["effort"] == "medium"
+    opus, fable = E.cost_estimate(reg["claude-opus-5-5"], 300, True), E.cost_estimate(reg["claude-fable-5-2"], 300, True)
+    assert fable == pytest.approx(2 * opus, rel=0.01)
+    assert 0 < E.cost_estimate(reg["claude-haiku-5-5"], 300, True) < 1
+    assert E.cost_estimate({"provider": "anthropic", "name": "some-unpriced-model"}, 300, True) is None

@@ -1,0 +1,50 @@
+# Phase 7: the frontier Claude family on the identical 300 held-out tasks.
+#
+# Claude Opus 5.5 was evaluated in the pilot (protocol v1, results_real/). This config adds the other three current
+# Claude models, with the SAME request settings as protocol v1 (medium reasoning effort set explicitly, 16,000 output
+# tokens, no sampling parameters, refusal fallback off so no other model answers on a model's behalf), the same prompt,
+# parser and scoring (the pinned evaluation code), and the same task ids (protocol/subsets/test_pilot_300_seed7.json).
+#
+# Model identifiers. None is invented: all three were returned by the account's model registry on 2026-11-27
+# (GET /v1/models/{id}: "Claude Fable 5.2", "Claude Sonnet 5.5", "Claude Haiku 5.5").
+#
+# Frozen before any held-out request in protocol/eval_protocol_v6_frontier_family.json (written by run.sh).
+results_root: experiments/phase7_frontier_family/results
+split: test
+max_tasks: null
+sample_seed: 7
+confident_threshold: 0.8
+bootstrap_samples: 2000
+retry: {max_attempts: 5, base_delay: 2.0, max_delay: 60.0}
+
+models:
+  - name: claude-fable-5-2
+    provider: anthropic
+    model: claude-fable-5-2
+    rpm: 40
+    concurrency: 4
+    params:
+      max_tokens: 16000
+      effort: medium            # same explicit setting for every model of the family (their defaults differ)
+      refusal_fallback: false
+      timeout: 600              # single requests on this model can run for minutes
+
+  - name: claude-sonnet-5-5
+    provider: anthropic
+    model: claude-sonnet-5-5
+    rpm: 40
+    concurrency: 4
+    params:
+      max_tokens: 16000
+      effort: medium
+      refusal_fallback: false
+
+  - name: claude-haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    rpm: 40
+    concurrency: 4
+    params:
+      max_tokens: 16000
+      effort: medium
+      refusal_fallback: false

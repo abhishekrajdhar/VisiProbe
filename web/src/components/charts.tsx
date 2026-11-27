@@ -8,7 +8,8 @@ import { useApp } from "../store/app";
 
 export const SERIES = ["#8b7cff", "#38d6f5", "#f2a33a", "#3ddc97", "#4f8cff", "#ff6b9e", "#c3ccda", "#ffd166"];
 export const MODEL_COLOR: Record<string, string> = {
-  "claude-opus-5-5": "#8b7cff", "qwen2.5-vl-7b-instruct": "#38d6f5", "gemma-3-4b-it": "#f2a33a", "gemma-3-4b-it-unquantized": "#3ddc97",
+  "claude-fable-5-2": "#ff6b9e", "claude-opus-5-5": "#8b7cff", "claude-sonnet-5-5": "#4f8cff", "claude-haiku-5-5": "#ffd166",
+  "qwen2.5-vl-7b-instruct": "#38d6f5", "gemma-3-4b-it": "#f2a33a", "gemma-3-4b-it-unquantized": "#3ddc97",
 };
 export const colorFor = (run: string, i: number) => MODEL_COLOR[run.replace(/__blind$/, "")] ?? SERIES[i % SERIES.length];
 

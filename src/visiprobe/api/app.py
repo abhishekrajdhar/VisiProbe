@@ -113,7 +113,7 @@ async def overview(request: Request):
                          "blind_prior": vr.get("language_prior_audit", {}).get("held_out_prior_accuracy_overall"),
                          "chance": vr.get("language_prior_audit", {}).get("chance_accuracy_overall")}
         real = []
-        for rid in ("results_real", "open_weight"):
+        for rid in ("results_real", "frontier_family", "open_weight"):
             r = catalog.results_folder(rid)
             if not r:
                 continue

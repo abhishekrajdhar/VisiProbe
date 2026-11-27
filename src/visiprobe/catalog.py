@@ -18,6 +18,8 @@ RESULT_KINDS = {"results_real": "Claude Opus 5.5 · v3 held-out (frozen, real)",
                 "results_real_dev": "Claude Opus 5.5 · v3 development split, debugging (real)"}
 OPEN_WEIGHT_RESULTS = "experiments/phase4_open_weight/results"
 OPEN_WEIGHT_LABEL = "Open-weight models · v3 held-out (frozen, real)"
+FRONTIER_RESULTS = "experiments/phase7_frontier_family/results"
+FRONTIER_LABEL = "Claude Fable 5.2, Sonnet 5.5, Haiku 5.5 · v3 held-out (frozen, real)"
 
 
 def _abs(p) -> Path:
@@ -83,6 +85,8 @@ def dataset_root(dataset_id: str) -> Optional[Path]:
 def _result_id(key: str) -> str:
     if Path(key) == Path(OPEN_WEIGHT_RESULTS):
         return "open_weight"
+    if Path(key) == Path(FRONTIER_RESULTS):
+        return "frontier_family"
     return re.sub(r"[^A-Za-z0-9_-]+", "_", Path(key).name if not Path(key).is_absolute() else Path(key).name)
 
 
@@ -93,12 +97,13 @@ def results_folders() -> List[Dict[str, Any]]:
     env_path = os.environ.get("VISIPROBE_RESULTS")
     if env_path and Path(env_path).exists():
         out.append({"id": "env", "key": str(Path(env_path)), "label": f"{Path(env_path).name} (from VISIPROBE_RESULTS)", "source": "external"})
-    names = ["results_real", OPEN_WEIGHT_RESULTS] + sorted(str(d.relative_to(REPO)) for d in REPO.glob("results*")
+    names = ["results_real", FRONTIER_RESULTS, OPEN_WEIGHT_RESULTS] + sorted(str(d.relative_to(REPO)) for d in REPO.glob("results*")
                                                            if d.is_dir() and d.name != "results_real")
     for d in names:
         if (REPO / d).exists():
             # matched on the full path first: the open-weight folder's own name is "results", like the sample's simulated runs
-            label = OPEN_WEIGHT_LABEL if Path(d) == Path(OPEN_WEIGHT_RESULTS) else RESULT_KINDS.get(d, d)
+            label = (OPEN_WEIGHT_LABEL if Path(d) == Path(OPEN_WEIGHT_RESULTS) else FRONTIER_LABEL if Path(d) == Path(FRONTIER_RESULTS)
+                     else RESULT_KINDS.get(d, d))
             out.append({"id": _result_id(d), "key": d, "label": label, "source": "stored"})
     for j in store.list_jobs("evaluation"):
         rp = store.path(j, "results")

@@ -29,9 +29,16 @@ import yaml
 from . import store
 
 ROOT = Path(__file__).resolve().parents[3]
-# measured in the held-out Claude run (README, "Resources and cost"): tokens per request; list prices $4 / $20 per million
+# tokens per request measured in the held-out Claude Opus 5.5 run (README, "Resources and cost"); other models may use
+# more or fewer output tokens (reasoning is billed as output), so every figure derived from these is an estimate
 CLAUDE_TOKENS = {"image": (1370, 250), "image_withheld": (490, 140)}
-PRICE_PER_M = (4.0, 20.0)
+# list prices in dollars per million input / output tokens (Anthropic model table, cached 2026-11-03)
+PRICES_PER_M = {"claude-fable-5-2": (8.0, 40.0), "claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0),
+                "claude-haiku-5-5": (0.10, 0.50)}
+PRICE_PER_M = PRICES_PER_M["claude-opus-5-5"]
+FRONTIER_CONFIG = ROOT / "experiments" / "phase7_frontier_family" / "eval_frontier.yaml"
+CLAUDE_LABELS = {"claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5",
+                 "claude-haiku-5-5": "Claude Haiku 5.5"}
 
 
 def _mock_models() -> List[Dict[str, Any]]:
@@ -48,6 +55,11 @@ def registry() -> List[Dict[str, Any]]:
         out.append({**m, "label": m["name"].replace("SIMULATED-", "Simulated ") + " (pipeline check)", "simulated": True, "cost_per_request": 0.0,
                     "note": "not a model: answers from the answer key (oracle) or at a set accuracy; tests the pipeline and is labelled SIMULATED"})
     out.append({**claude, "label": "Claude Opus 5.5 (Anthropic API)", "simulated": False, "note": "hosted; settings as in frozen protocol v1"})
+    if FRONTIER_CONFIG.exists():                       # the other current Claude models, with the same request settings
+        for m in yaml.safe_load(FRONTIER_CONFIG.read_text())["models"]:
+            if m.get("provider") == "anthropic" and m["name"] != claude["name"]:
+                out.append({**m, "label": f"{CLAUDE_LABELS.get(m['name'], m['name'])} (Anthropic API)", "simulated": False,
+                            "note": "hosted; same settings as protocol v1 (medium effort)"})
     for proto, label in (("eval_protocol_v3_open_weight.json", "Qwen2.5-VL-7B, 4-bit"), ("eval_protocol_v4_gemma-3-4b-it.json", "Gemma 3 4B, 4-bit"),
                          ("eval_protocol_v5_gemma-3-4b-it-unquantized.json", "Gemma 3 4B, bfloat16")):
         p = json.loads((ROOT / "protocol" / proto).read_text())
@@ -120,9 +132,13 @@ def availability(entry: Dict[str, Any]) -> Optional[str]:
 def cost_estimate(entry: Dict[str, Any], n_tasks: int, image_withheld: bool) -> Optional[float]:
     if entry["provider"] != "anthropic":
         return 0.0 if entry.get("simulated") else None
+    price = PRICES_PER_M.get(entry.get("model") or entry.get("name"))
+    if price is None:
+        return None                                  # no list price known for this model: say so instead of guessing
+
     def one(cond):
         i, o = CLAUDE_TOKENS[cond]
-        return (i * PRICE_PER_M[0] + o * PRICE_PER_M[1]) / 1e6
+        return (i * price[0] + o * price[1]) / 1e6
     return round(n_tasks * (one("image") + (one("image_withheld") if image_withheld else 0.0)) + one("image"), 2)   # + the one-request check
 
 

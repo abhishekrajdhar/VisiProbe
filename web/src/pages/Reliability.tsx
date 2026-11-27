@@ -30,6 +30,7 @@ export default function Reliability() {
 function Body({ d, datasetLabel, resultsLabel }: { d: M; datasetLabel: string; resultsLabel: string }) {
   const unobs = (d.unobservable ?? []) as M[];
   const views = (d.view_consistency ?? []) as M[];
+  const passage = (d.passage_error_direction ?? []) as M[];
   return (
     <div className="flex flex-col gap-5">
       <p className="text-[13.5px] text-fg-dim">Dataset <b className="text-fg-muted">{datasetLabel}</b> · results <b className="text-fg-muted">{resultsLabel}</b></p>
@@ -42,6 +43,7 @@ function Body({ d, datasetLabel, resultsLabel }: { d: M; datasetLabel: string; r
       ) : (
         <>
           <Unobservable rows={unobs} />
+          <Passage rows={passage} />
           <Views rows={views} />
         </>
       )}
@@ -69,6 +71,27 @@ function Unobservable({ rows }: { rows: M[] }) {
         ]} />} />
       <p className="mt-2 text-[13px] leading-relaxed text-fg-dim">An answer to an unobservable task is a claim about something the image does not show. The validator guarantees these tasks are
         unobservable: the deciding object or region is hidden or absent, confirmed by masks and ray casting.</p>
+    </Panel>
+  );
+}
+
+/** The two kinds of passage error kept apart: the one that ends in a collision and the one that costs a detour. */
+function Passage({ rows }: { rows: M[] }) {
+  if (!rows.length)
+    return <Panel eyebrow="Error direction" title="Which way the errors fall: can the robot pass?"><Note>The selected results contain no robot-passage question.</Note></Panel>;
+  const small = rows.some((r) => isNum(r.too_narrow) && r.too_narrow < 30);
+  return (
+    <Panel eyebrow="Error direction" title="Which way the errors fall: can the robot pass?">
+      <Table rows={rows} rowKey={(r) => r.run} cols={[
+        { key: "run", label: "Run", render: (r) => <RunTag run={r.run} simulated={!!r.simulated} /> },
+        { key: "unsafe", label: "Gap too narrow, called passable (collision)", num: true, render: (r) => <span className={r.too_narrow_called_passable ? "text-bad" : "text-ok"}><KofN k={r.too_narrow_called_passable} n={r.too_narrow} showPct={false} /></span> },
+        { key: "na1", label: "Gap too narrow, no answer", num: true, render: (r) => fint(r.too_narrow_no_answer) },
+        { key: "detour", label: "Gap passable, called too narrow (detour)", num: true, render: (r) => <span className={r.passable_called_too_narrow ? "text-warn" : ""}><KofN k={r.passable_called_too_narrow} n={r.passable} showPct={false} /></span> },
+        { key: "na2", label: "Gap passable, no answer", num: true, render: (r) => fint(r.passable_no_answer) },
+      ]} caption="Yes/no questions asking whether a robot of a stated width fits through a gap with the required margin (templates robot_passage and passage_numeric). Counts from the stored replies; no answer means the run abstained or its reply could not be read." />
+      <p className="mt-2 text-[13px] leading-relaxed text-fg-dim">The two errors do not cost the same. A robot told that a gap too narrow for it is passable drives into the obstacle;
+        a robot told that a passable gap is too narrow takes a longer route. Accuracy adds the two together, so two models with the same score can differ in the one that matters.
+        This view is exploratory (it was not specified before the runs){small ? <> and the number of too-narrow gaps is small <Badge tone="warn">n&lt;30</Badge>: read the counts, not percentages</> : null}.</p>
     </Panel>
   );
 }

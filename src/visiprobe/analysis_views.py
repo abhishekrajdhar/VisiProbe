@@ -45,6 +45,36 @@ def unobservable_behaviour(preds: Dict[str, List[Dict[str, Any]]], task_by_id: D
     return rows
 
 
+PASSAGE_TEMPLATES = ("robot_passage", "passage_numeric")
+
+
+def passage_error_direction(preds: Dict[str, List[Dict[str, Any]]], task_by_id: Dict[str, Dict[str, Any]],
+                            simulated: Dict[str, bool]) -> List[Dict[str, Any]]:
+    """Per run, on the yes/no questions asking whether a robot fits through a gap: the two kinds of error kept apart.
+
+    Calling a gap that is too narrow passable is the error that ends in a collision; calling a passable gap too narrow
+    costs a detour. Accuracy adds the two together; this view does not. Counts only, from the stored replies.
+    """
+    rows = []
+    for run, rs in preds.items():
+        narrow, wide = [], []
+        for x in rs:
+            t = task_by_id[x["task_id"]]
+            if t.get("template") in PASSAGE_TEMPLATES and t["expected_behavior"] == "answer" and t.get("reference_answer") in ("yes", "no"):
+                (narrow if t["reference_answer"] == "no" else wide).append(x)
+        if not narrow and not wide:
+            continue
+
+        def said(xs, a):
+            return sum(1 for x in xs if not x.get("abstain") and x.get("answer") == a)
+        rows.append({"run": run, "simulated": bool(simulated.get(run)), "passage_tasks": len(narrow) + len(wide),
+                     "too_narrow": len(narrow), "too_narrow_called_passable": said(narrow, "yes"), "too_narrow_called_too_narrow": said(narrow, "no"),
+                     "too_narrow_no_answer": len(narrow) - said(narrow, "yes") - said(narrow, "no"),
+                     "passable": len(wide), "passable_called_too_narrow": said(wide, "no"), "passable_called_passable": said(wide, "yes"),
+                     "passable_no_answer": len(wide) - said(wide, "yes") - said(wide, "no")})
+    return rows
+
+
 def view_consistency(preds: Dict[str, List[Dict[str, Any]]], task_by_id: Dict[str, Dict[str, Any]],
                      simulated: Dict[str, bool]) -> List[Dict[str, Any]]:
     """Per run: questions asked from two or more camera views, counted once per question."""

@@ -42,6 +42,20 @@ REPORTS = {
 }
 
 
+# The cross-model comparison is rebuilt whenever models are added. The Phase 7 folder holds every system of the Phase 4
+# one plus the other Claude models, so once it exists its three files are the ones shown (always all three from one folder).
+COMPARISON_REPORTS = ("cross_model", "clearance", "geometric_gallery")
+PHASE4_COMPARISON = "experiments/phase4_open_weight/comparison"
+PHASE7_COMPARISON = "experiments/phase7_frontier_family/comparison"
+
+
+def report_path(name: str) -> str:
+    rel = REPORTS[name]
+    if name in COMPARISON_REPORTS and (REPO / PHASE7_COMPARISON / "cross_model.json").is_file():
+        return rel.replace(PHASE4_COMPARISON, PHASE7_COMPARISON)
+    return rel
+
+
 class NotFound(Exception):
     pass
 
@@ -345,7 +359,7 @@ def failures(results_id: str) -> Dict[str, Any]:
 
 
 def reliability(dataset_id: str, results_id: str) -> Dict[str, Any]:
-    from ..analysis_views import option_order_observational, unobservable_behaviour, view_consistency
+    from ..analysis_views import option_order_observational, passage_error_direction, unobservable_behaviour, view_consistency
     audit = read_json(REPO / REPORTS["option_order_audit"])
     perm = (REPO / REPORTS["permutation_results"]).exists()
     out = {"option_order_observational": option_order_observational(audit), "permutation_run": perm}
@@ -360,14 +374,16 @@ def reliability(dataset_id: str, results_id: str) -> Dict[str, Any]:
         if rs:
             preds[f.stem] = rs
     sim = {x["run_id"]: x.get("simulated") for x in (read_json(root / "metrics" / "summary.json", {}) or {}).get("leaderboard", [])}
-    return {**out, "matched": True, "unobservable": unobservable_behaviour(preds, idx, sim), "view_consistency": view_consistency(preds, idx, sim)}
+    return {**out, "matched": True, "unobservable": unobservable_behaviour(preds, idx, sim), "view_consistency": view_consistency(preds, idx, sim),
+            "passage_error_direction": passage_error_direction(preds, idx, sim)}
 
 
 def report(name: str):
     if name not in REPORTS:
         raise NotFound(name)
-    p = REPO / REPORTS[name]
-    return {"name": name, "path": REPORTS[name], "present": p.exists(), "data": read_json(p) if p.exists() else None}
+    rel = report_path(name)
+    p = REPO / rel
+    return {"name": name, "path": rel, "present": p.exists(), "data": read_json(p) if p.exists() else None}
 
 
 def protocols() -> Dict[str, Any]:
@@ -389,9 +405,14 @@ def protocols() -> Dict[str, Any]:
 # folder's own generated report) can be read through the API; a missing file is listed as absent.
 DOCUMENTS: List[Tuple[str, str, str, str, str]] = [
     ("final", "Start here", "Final report", "docs/FINAL_REPORT.md", "The whole study: design, results for every model, the independent audit, limits and corrections."),
+    ("application", "Start here", "The application, and why errors matter", "docs/APPLICATION.md", "What the benchmark is for: the warehouse robot's questions, what a wrong answer costs, and how the synthetic scenes stand for them."),
     ("readiness", "Start here", "Readiness audit", "docs/READINESS_AUDIT.md", "What was verified before submission, and the defects found and fixed."),
+    ("record", "Start here", "Technical and research record", "docs/TECHNICAL_RECORD.md", "Status tables, every result with its limits, dataset format, reproducibility, cost and the full list of limitations."),
     ("architecture", "Start here", "Architecture and decisions", "docs/ARCHITECTURE.md", "How the system is built, milestone by milestone, and why."),
     ("claude-pilot", "Model results", "Claude Opus 5.5 on 300 held-out tasks", "results_real/report/VISIPROBE_REPORT.md", "Generated report of the frozen-protocol pilot, with figures."),
+    ("frontier-design", "Model results", "Claude Fable 5.2, Sonnet 5.5, Haiku 5.5: design (Phase 7)", "experiments/phase7_frontier_family/README.md", "Questions fixed before the run, what is held constant, cost and limits."),
+    ("frontier-report", "Model results", "Claude Fable 5.2, Sonnet 5.5, Haiku 5.5 on the same 300 tasks", "experiments/phase7_frontier_family/results/report/VISIPROBE_REPORT.md", "Generated report of the Phase 7 run, with figures."),
+    ("frontier-cross-model", "Model results", "Cross-model comparison: seven systems", "experiments/phase7_frontier_family/comparison/CROSS_MODEL_REPORT.md", "All evaluated systems against Claude Opus 5.5 on the same task ids."),
     ("open-weight", "Model results", "Open-weight models on the same 300 tasks", "experiments/phase4_open_weight/results/report/VISIPROBE_REPORT.md", "Generated report for Qwen2.5-VL-7B and Gemma 3 4B on a Kaggle T4."),
     ("cross-model", "Model results", "Cross-model comparison", "experiments/phase4_open_weight/comparison/CROSS_MODEL_REPORT.md", "Paired statistics against the reference model and the geometric clearance investigation."),
     ("gemma-configurations", "Model results", "Gemma 3 4B: two inference configurations", "experiments/phase4_open_weight/gemma_quantization/COMPARISON_REPORT.md", "4-bit against bfloat16 on identical tasks."),
@@ -415,10 +436,16 @@ DOCUMENTS: List[Tuple[str, str, str, str, str]] = [
 ]
 
 
+# reports of an experiment that is prepared but may not have been run: listed once they exist, never as a broken entry
+LISTED_ONLY_WHEN_PRESENT = {"frontier-report", "frontier-cross-model"}
+
+
 def document_list() -> List[Dict[str, Any]]:
     out = []
     for doc_id, group, title, path, blurb in DOCUMENTS:
         f = REPO / path
+        if doc_id in LISTED_ONLY_WHEN_PRESENT and not f.is_file():
+            continue
         out.append({"id": doc_id, "group": group, "title": title, "path": path, "about": blurb, "present": f.is_file(),
                     "bytes": f.stat().st_size if f.is_file() else None})
     for d in catalog.datasets():                       # each dataset's own generated validation report
