@@ -1,0 +1,57 @@
+{
+ "task_id": "task_02170",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 0,
+ "repeat": 1,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T20:15:42",
+ "session_id": "80a5025118a9",
+ "request_sha256": "c5b5b4894b2bf918",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: X43 or C68?\nOptions:\n1) X43\n2) C68",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "X43",
+   "C68"
+  ],
+  "dataset_order": [
+   "X43",
+   "C68"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"C68\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"C68 is located further to the right than X43.\"}",
+ "finish_reason": "stop",
+ "latency_s": 3.983,
+ "usage": {
+  "input_tokens": 341,
+  "output_tokens": 45
+ },
+ "provider_meta": {
+  "generation_seconds": 3.978,
+  "peak_vram_mb": 8287,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "320ce793a86a8009",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

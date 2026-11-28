@@ -1,0 +1,71 @@
+{
+ "task_id": "task_03660",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:43:15",
+ "session_id": "80a5025118a9",
+ "request_sha256": "e8d343a4a6db4243",
+ "request": {
+  "user_prompt": "Question: What is the minimum clearance between object E58 and object R52, i.e. the width of the gap between their nearest edges along the floor? The floor grid lines are 1 m apart.\nOptions:\n1) more than 2 m\n2) less than 0.5 m\n3) between 0.5 m and 1 m\n4) between 1 m and 2 m",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0134_v2.png",
+  "image_sha256": "b96302b8bb059d18cc8fca646e8eccfc8c9ccabc37c4d04ddf593f8c1962558e",
+  "options_as_listed": [
+   "more than 2 m",
+   "less than 0.5 m",
+   "between 0.5 m and 1 m",
+   "between 1 m and 2 m"
+  ],
+  "dataset_order": [
+   "less than 0.5 m",
+   "between 0.5 m and 1 m",
+   "between 1 m and 2 m",
+   "more than 2 m"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"between 0.5 m and 1 m\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of E58 and R52 is approximately 0.7 meters, which falls within the specified range.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 10.11,
+ "usage": {
+  "input_tokens": 631,
+  "output_tokens": 71
+ },
+ "provider_meta": {
+  "generation_seconds": 10.073,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "68aeccddcefc8926",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

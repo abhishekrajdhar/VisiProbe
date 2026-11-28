@@ -1,0 +1,85 @@
+{
+ "task_id": "task_03915",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T16:25:33",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "99c11031c047ad8c",
+ "request": {
+  "user_prompt": "Question: Exactly one of the listed objects is partially hidden behind another object. Which one?\nOptions:\n1) S66\n2) J33\n3) H45\n4) T79",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0144_v0.png",
+  "image_sha256": "730acd95ab09f5aecdc16ae7c6370f35e0be615ce816d181dd42c8b93dbe04f6",
+  "options_as_listed": [
+   "S66",
+   "J33",
+   "H45",
+   "T79"
+  ],
+  "dataset_order": [
+   "T79",
+   "S66",
+   "J33",
+   "H45"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"T79\", \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The white barrel (T79) is partially obscured by the cardboard box (J27)\"}",
+ "finish_reason": "stop",
+ "latency_s": 15.195,
+ "usage": {
+  "input_tokens": 1206,
+  "output_tokens": 49
+ },
+ "provider_meta": {
+  "generation_seconds": 15.162,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "f82ac33f0dbea987",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

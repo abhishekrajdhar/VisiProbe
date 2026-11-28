@@ -1,0 +1,77 @@
+{
+ "task_id": "task_02569",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "image",
+ "shift": 2,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T15:11:58",
+ "session_id": "8375bd0b5d2a",
+ "request_sha256": "7bd1dfa464879d7f",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged X09? Compare distances along the floor.\nOptions:\n1) X46\n2) G38\n3) C15\n4) C19",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0094_v0.png",
+  "image_sha256": "69642fb18712c63585c2331fb2f4f3abae867403401f3746eb780ab8550e9492",
+  "options_as_listed": [
+   "X46",
+   "G38",
+   "C15",
+   "C19"
+  ],
+  "dataset_order": [
+   "C15",
+   "C19",
+   "X46",
+   "G38"
+  ],
+  "shift": 2,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"C19\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"I measured the distance between X09 and each object, and C19 is the closest.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.108,
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 67
+ },
+ "provider_meta": {
+  "generation_seconds": 9.07,
+  "peak_vram_mb": 4754,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "14c03d0a8b837e06",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

@@ -1,7 +1,9 @@
 # Blinded human review, version 2 (Phase 6)
 
-**Status: built, not run.** No person has reviewed these items. Nothing in any report counts as a human judgement until
-response files exist. Results must not be written by hand: they come only from `scripts/score_human_review_v2.py`.
+**Status: reviewed and scored (2026-11-29).** Two reviewers, codes R2 and R3, each completed all 71 items. Their
+files are in `responses/` and the scored results in `results/`. Who the reviewers are in relation to the project, and
+the checks made on each file before scoring, are recorded in `responses/NOTES.md`. Results come only from
+`scripts/score_human_review_v2.py` and must not be written by hand.
 
 ## What it asks
 

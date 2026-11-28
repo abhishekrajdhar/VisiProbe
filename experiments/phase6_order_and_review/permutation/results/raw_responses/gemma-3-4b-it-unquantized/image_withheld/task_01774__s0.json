@@ -1,0 +1,57 @@
+{
+ "task_id": "task_01774",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 0,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T19:14:24",
+ "session_id": "80a5025118a9",
+ "request_sha256": "25b78380303e970e",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 0.50 m wide must drive straight through the gap between object C39 and object K31, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "yes",
+   "no"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The distance between the edges of C39 and K31 is 0.60 m, and the robot needs 0.10 m on each side, so the total width required is 0.20 m. 0.60 m > 0.20 m, so the gap is wide enough.\"}",
+ "finish_reason": "stop",
+ "latency_s": 7.467,
+ "usage": {
+  "input_tokens": 405,
+  "output_tokens": 99
+ },
+ "provider_meta": {
+  "generation_seconds": 7.462,
+  "peak_vram_mb": 8303,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "a5e5044b8c9695c3",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

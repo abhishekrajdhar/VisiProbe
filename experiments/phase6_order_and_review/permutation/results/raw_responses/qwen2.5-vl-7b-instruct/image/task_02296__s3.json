@@ -1,0 +1,85 @@
+{
+ "task_id": "task_02296",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T15:30:38",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "2bd574ae34536173",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged U66?\nOptions:\n1) barrel\n2) cardboard box\n3) mobile robot\n4) wooden pallet",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0084_a_part.png",
+  "image_sha256": "67d2ca18a97ee12131fbbc9388bbb9a6df9b5f7966bbe64e94412e880fd70f3b",
+  "options_as_listed": [
+   "barrel",
+   "cardboard box",
+   "mobile robot",
+   "wooden pallet"
+  ],
+  "dataset_order": [
+   "cardboard box",
+   "mobile robot",
+   "wooden pallet",
+   "barrel"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"3) mobile robot\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object tagged U66 has a shape and structure consistent with a mobile robot, including wheels and a rectangular body.\"}",
+ "finish_reason": "stop",
+ "latency_s": 15.984,
+ "usage": {
+  "input_tokens": 1195,
+  "output_tokens": 56
+ },
+ "provider_meta": {
+  "generation_seconds": 15.947,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "63b189cdf60e8722",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

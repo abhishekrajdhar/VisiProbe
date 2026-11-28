@@ -470,6 +470,21 @@
     "check": "8c. one configuration asked the same development tasks in two Kaggle sessions returns the same replies",
     "status": "pass",
     "evidence": "Qwen2.5-VL-7B 4-bit: identical reply text on 90 of 90 tasks (Phase 5 ablation, first and follow-up run)"
+   },
+   {
+    "check": "8c. gemma-3-4b-it: dataset-order replies of the permutation experiment against the Phase 5 ablation",
+    "status": "pass",
+    "evidence": "identical reply text on 32 of 32 shared development tasks"
+   },
+   {
+    "check": "8c. gemma-3-4b-it-unquantized: dataset-order replies of the permutation experiment against the Phase 5 ablation",
+    "status": "pass",
+    "evidence": "identical reply text on 32 of 32 shared development tasks"
+   },
+   {
+    "check": "8c. qwen2.5-vl-7b-instruct: dataset-order replies of the permutation experiment against the Phase 5 ablation",
+    "status": "pass",
+    "evidence": "identical reply text on 32 of 32 shared development tasks"
    }
   ],
   "9. Metric denominators": [
@@ -579,7 +594,7 @@
   ]
  },
  "tally": {
-  "pass": 21,
+  "pass": 24,
   "finding": 5,
   "note": 3
  },
@@ -631,7 +646,7 @@
   },
   {
    "origin": "pre-specified design, post-hoc question",
-   "finding": "Balanced permutation of options on 188 development tasks, with the image and with it withheld, with a repeat control (pending: results only after the run).",
+   "finding": "Balanced permutation of options on 188 development tasks, every order of every task, with the image and with it withheld. First-listed option against 1/k, in points with the scene-resampled 95% interval: gemma-3-4b-it, with the image: yes/no +14.8 [+10.9, +19.2]; shuffled lists +17.7 [+12.9, +22.9]. gemma-3-4b-it, image withheld: yes/no +28.2 [+23.1, +33.1]; shuffled lists +37.3 [+31.1, +43.7]. gemma-3-4b-it-unquantized, with the image: yes/no +9.5 [+3.8, +15.8]; shuffled lists +13.2 [+7.8, +18.9]. gemma-3-4b-it-unquantized, image withheld: yes/no +31.7 [+27.4, +35.9]; shuffled lists +18.5 [+12.8, +24.3]. qwen2.5-vl-7b-instruct, with the image: yes/no -14.3 [-19.4, -9.2]; shuffled lists -1.6 [-5.2, +1.8]. qwen2.5-vl-7b-instruct, image withheld: yes/no -2.5 [-6.8, +0.0]; shuffled lists +1.0 [-3.4, +5.3]. Full tables and the repeat control: permutation/results/PERMUTATION_RESULTS.md.",
    "basis": "Phase 6 design written before any request and amended once, also before any request"
   }
  ]

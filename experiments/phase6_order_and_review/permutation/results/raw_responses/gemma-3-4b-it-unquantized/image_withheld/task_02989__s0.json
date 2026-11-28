@@ -1,0 +1,57 @@
+{
+ "task_id": "task_02989",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 0,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T19:25:11",
+ "session_id": "80a5025118a9",
+ "request_sha256": "b0fbf8fe8a0cb58b",
+ "request": {
+  "user_prompt": "Question: Object U59 is nearer to the camera than object W55. Is any part of W55 hidden behind U59 in this image?\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "yes",
+   "no"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"U59 is to the left of W55, and U59 is closer to the camera than W55, so W55 is not obscured by U59.\"}",
+ "finish_reason": "stop",
+ "latency_s": 5.439,
+ "usage": {
+  "input_tokens": 352,
+  "output_tokens": 67
+ },
+ "provider_meta": {
+  "generation_seconds": 5.435,
+  "peak_vram_mb": 8289,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "b63bc04663688f07",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

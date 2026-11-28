@@ -1,0 +1,67 @@
+{
+ "task_id": "task_03128",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image_withheld",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T17:26:20",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "51621b2e50baf7f7",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: X47 or D20?\nOptions:\n1) D20\n2) X47",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "D20",
+   "X47"
+  ],
+  "dataset_order": [
+   "X47",
+   "D20"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"X47\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"X47 is positioned further left than D20, indicating it is farther from the camera.\"}",
+ "finish_reason": "stop",
+ "latency_s": 7.136,
+ "usage": {
+  "input_tokens": 335,
+  "output_tokens": 51
+ },
+ "provider_meta": {
+  "generation_seconds": 7.133,
+  "peak_vram_mb": 5836,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "2d3a66baead7b241",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

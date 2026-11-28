@@ -1,0 +1,63 @@
+{
+ "task_id": "task_02570",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 4,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T19:20:47",
+ "session_id": "80a5025118a9",
+ "request_sha256": "7a879b6e3f3b5f83",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: U86, X09, U06, C19?\nOptions:\n1) 4\n2) 0\n3) 1\n4) 2\n5) 3",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "4",
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "dataset_order": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "shift": 4,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"3\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"U06, X09, and C19 are partially hidden behind other objects.\"}",
+ "finish_reason": "stop",
+ "latency_s": 4.176,
+ "usage": {
+  "input_tokens": 366,
+  "output_tokens": 48
+ },
+ "provider_meta": {
+  "generation_seconds": 4.172,
+  "peak_vram_mb": 8293,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "d9008e8ec5b2b631",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

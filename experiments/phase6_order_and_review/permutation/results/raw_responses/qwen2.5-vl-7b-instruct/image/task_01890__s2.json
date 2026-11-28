@@ -1,0 +1,87 @@
+{
+ "task_id": "task_01890",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 2,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T15:19:45",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "9c260f46720c1e8d",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: W38, D36, T06, S05?\nOptions:\n1) 2\n2) 3\n3) 4\n4) 0\n5) 1",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0069_a_full.png",
+  "image_sha256": "4b5e47904dd807dbdfef26fd23bcb9ecbf7f36103267b7f0003f00d50266acda",
+  "options_as_listed": [
+   "2",
+   "3",
+   "4",
+   "0",
+   "1"
+  ],
+  "dataset_order": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "shift": 2,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": 1, \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"T06 is partially hidden behind F86.\"}",
+ "finish_reason": "stop",
+ "latency_s": 14.563,
+ "usage": {
+  "input_tokens": 1219,
+  "output_tokens": 40
+ },
+ "provider_meta": {
+  "generation_seconds": 14.527,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "8860df8a4af2a732",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

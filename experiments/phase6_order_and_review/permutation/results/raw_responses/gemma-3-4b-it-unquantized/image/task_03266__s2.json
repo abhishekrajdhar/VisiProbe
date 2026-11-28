@@ -1,0 +1,73 @@
+{
+ "task_id": "task_03266",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 2,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:37:03",
+ "session_id": "80a5025118a9",
+ "request_sha256": "ddb060a24ad75623",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object D35, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) X49\n2) the floor\n3) B66\n4) K04\n5) P97",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0119_v1.png",
+  "image_sha256": "5c65db13b7bfc06e0c2c2b9672d4838f0588c30588bf3d782cf06473b5f71663",
+  "options_as_listed": [
+   "X49",
+   "the floor",
+   "B66",
+   "K04",
+   "P97"
+  ],
+  "dataset_order": [
+   "K04",
+   "P97",
+   "X49",
+   "the floor",
+   "B66"
+  ],
+  "shift": 2,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"the floor\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object D35 is directly on the floor, as indicated by its position and lack of any other supporting object.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.271,
+ "usage": {
+  "input_tokens": 601,
+  "output_tokens": 58
+ },
+ "provider_meta": {
+  "generation_seconds": 9.238,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "aafd6e0852a1c2d1",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

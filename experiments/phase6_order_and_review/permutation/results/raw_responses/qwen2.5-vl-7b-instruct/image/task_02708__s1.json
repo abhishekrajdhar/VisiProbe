@@ -1,0 +1,81 @@
+{
+ "task_id": "task_02708",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T15:46:04",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "11ec4b87fe024b78",
+ "request": {
+  "user_prompt": "Question: A robot whose body is 1.00 m wide must drive straight through the gap between object H47 and object H20, keeping at least 0.10 m free on each side. Is the gap wide enough? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges. The floor grid lines are 1 m apart.\nOptions:\n1) no\n2) yes",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0099_v0.png",
+  "image_sha256": "ff9f55542c5bdf1d6ede35a1f0e6036016afaa4ac1fbae456e580f7f4262076e",
+  "options_as_listed": [
+   "no",
+   "yes"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The distance between the nearest edges of H47 and H20 is greater than 1.10 meters, which is sufficient for the robot to pass through.\"}",
+ "finish_reason": "stop",
+ "latency_s": 16.972,
+ "usage": {
+  "input_tokens": 1258,
+  "output_tokens": 61
+ },
+ "provider_meta": {
+  "generation_seconds": 16.936,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "b7694b38e7c4d4df",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

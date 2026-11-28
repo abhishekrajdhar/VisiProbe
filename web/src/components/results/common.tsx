@@ -4,7 +4,7 @@ import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useApi } from "../../hooks/useApi";
 import { useSelection } from "../../hooks/useSelection";
-import { runLabel } from "../../lib/labels";
+import { fixed, runLabel } from "../../lib/labels";
 import { api, imageUrl, type LeaderboardRow, type Report, type ResultsSummary } from "../../services/api";
 import { Badge, cx, Empty, Loading, Note, RunKind, Segmented, Unavailable } from "../ui";
 
@@ -12,15 +12,15 @@ import { Badge, cx, Empty, Loading, Note, RunKind, Segmented, Unavailable } from
 export const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
 /** Percent of a 0-1 share. */
-export const fpct = (v: unknown, d = 1) => (isNum(v) ? `${(v * 100).toFixed(d)}%` : "n/a");
+export const fpct = (v: unknown, d = 1) => (isNum(v) ? `${fixed(v * 100, d)}%` : "n/a");
 /** A 0-1 difference as signed percentage points. */
-export const fpts = (v: unknown, d = 1) => (isNum(v) ? `${v >= 0 ? "+" : ""}${(v * 100).toFixed(d)} pts` : "n/a");
+export const fpts = (v: unknown, d = 1) => (isNum(v) ? `${v >= 0 ? "+" : ""}${fixed(v * 100, d)} pts` : "n/a");
 /** A value already in points (e.g. excess_points). */
-export const fptsRaw = (v: unknown, d = 1) => (isNum(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(d)}` : "n/a");
+export const fptsRaw = (v: unknown, d = 1) => (isNum(v) ? `${v >= 0 ? "+" : ""}${fixed(v, d)}` : "n/a");
 /** The API sends non-finite stored values (an unbounded interval end, for example) as "Infinity" / "-Infinity". */
 const inf = (v: unknown) => (v === "Infinity" ? "∞" : v === "-Infinity" ? "−∞" : null);
-export const fnum = (v: unknown, d = 2) => (isNum(v) ? v.toFixed(d) : inf(v) ?? "n/a");
-export const fsigned = (v: unknown, d = 2) => (isNum(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(d)}` : inf(v) ?? "n/a");
+export const fnum = (v: unknown, d = 2) => (isNum(v) ? fixed(v, d) : inf(v) ?? "n/a");
+export const fsigned = (v: unknown, d = 2) => (isNum(v) ? `${v >= 0 ? "+" : ""}${fixed(v, d)}` : inf(v) ?? "n/a");
 export const fint = (v: unknown) => (isNum(v) ? v.toLocaleString("en-US") : "n/a");
 export const pval = (v: unknown) => (!isNum(v) ? "n/a" : v < 0.0001 ? "<0.0001" : v < 0.01 ? v.toFixed(4) : v.toFixed(3));
 
@@ -30,7 +30,7 @@ const asCi = (ci: unknown): [number, number] | null =>
 /** Interval of a 0-1 quantity, as percentages. */
 export const fciPct = (ci: unknown, d = 0) => {
   const c = asCi(ci);
-  return c ? `[${(c[0] * 100).toFixed(d)}, ${(c[1] * 100).toFixed(d)}]` : "n/a";
+  return c ? `[${fixed(c[0] * 100, d)}, ${fixed(c[1] * 100, d)}]` : "n/a";
 };
 /** Interval of a 0-1 difference, as signed points. */
 export const fciPts = (ci: unknown, d = 1) => {
@@ -255,10 +255,10 @@ export function H({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
 }
 
 /** Banner for a stored experiment that has not been run: never shown as a zero. */
-export function NotRun({ title = "Not run", children }: { title?: string; children: ReactNode }) {
+export function NotRun({ title = "Not run", label = "not run", children }: { title?: string; label?: string; children: ReactNode }) {
   return (
     <div role="status" className="rounded-xl border border-bad/30 bg-bad/5 p-4 text-[13.5px] leading-relaxed">
-      <div className="mb-1 flex items-center gap-2"><Badge tone="bad">not run</Badge><span className="font-medium text-fg">{title}</span></div>
+      <div className="mb-1 flex items-center gap-2"><Badge tone="bad">{label}</Badge><span className="font-medium text-fg">{title}</span></div>
       <div className="text-fg-muted">{children}</div>
     </div>
   );

@@ -1,0 +1,73 @@
+{
+ "task_id": "task_01890",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:08:41",
+ "session_id": "80a5025118a9",
+ "request_sha256": "b5210d8eb833dca2",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: W38, D36, T06, S05?\nOptions:\n1) 3\n2) 4\n3) 0\n4) 1\n5) 2",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0069_a_full.png",
+  "image_sha256": "4b5e47904dd807dbdfef26fd23bcb9ecbf7f36103267b7f0003f00d50266acda",
+  "options_as_listed": [
+   "3",
+   "4",
+   "0",
+   "1",
+   "2"
+  ],
+  "dataset_order": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"2\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"W38 is partially hidden behind F86, and D36 is partially hidden behind N96.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.277,
+ "usage": {
+  "input_tokens": 599,
+  "output_tokens": 58
+ },
+ "provider_meta": {
+  "generation_seconds": 9.246,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "83ea4fe6134be7dd",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

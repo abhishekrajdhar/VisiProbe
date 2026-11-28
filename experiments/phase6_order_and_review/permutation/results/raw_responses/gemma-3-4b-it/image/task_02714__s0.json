@@ -1,0 +1,73 @@
+{
+ "task_id": "task_02714",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T15:16:57",
+ "session_id": "8375bd0b5d2a",
+ "request_sha256": "d8f19ef87371f6f4",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object H47 to the left of object N44?\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0099_v1.png",
+  "image_sha256": "6fab1ac7588c2e88cb158e3dc61252038ec8506d71111a09f6569bf6b5ac4fec",
+  "options_as_listed": [
+   "yes",
+   "no"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"yes\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The tags for H47 and N44 are visible, and H47 is positioned to the left of N44.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.576,
+ "usage": {
+  "input_tokens": 575,
+  "output_tokens": 71
+ },
+ "provider_meta": {
+  "generation_seconds": 9.542,
+  "peak_vram_mb": 4748,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "1c4cc13ab3ea3564",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

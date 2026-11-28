@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { colorFor, GroupedBars, HBars } from "../components/charts";
 import { Badge, cx, Empty, Loading, Note, PageHeader, Panel, RunKind, Segmented, Unavailable, ReportLink } from "../components/ui";
 import { useSelection } from "../hooks/useSelection";
-import { CATEGORY_LABELS, CATEGORY_ORDER, DIFFICULTY_ORDER, FAILURE_LABELS, OUTCOME_LABELS, pct, runLabel, type Cell } from "../lib/labels";
+import { fixed, CATEGORY_LABELS, CATEGORY_ORDER, DIFFICULTY_ORDER, FAILURE_LABELS, OUTCOME_LABELS, pct, runLabel, type Cell } from "../lib/labels";
 import { api, type ResultsSummary } from "../services/api";
 
 interface Run { key: string; folder: string; run_id: string; simulated: boolean; blind: boolean; split?: string; m: Record<string, any>; row: Record<string, any> }
@@ -156,8 +156,8 @@ function FamilyFocus({ shown, family, setFamily }: { shown: Run[]; family: strin
                 <tr key={r.key}>
                   <td className="text-fg">{runLabel(r.run_id)}</td>
                   <td className="num">{cell ? `${pct(cell.value, 0)} (${cell.k}/${cell.n})` : "n/a"}{cell?.low_n && <span className="ml-1 text-warn" title="fewer than 30 tasks">⚠</span>}</td>
-                  <td className="num">{gap ? `${(gap.difference * 100).toFixed(0)} pts` : "n/a"}</td>
-                  <td className="num text-fg-dim">{gap?.difference_ci95 ? `[${(gap.difference_ci95[0] * 100).toFixed(0)}, ${(gap.difference_ci95[1] * 100).toFixed(0)}]` : "n/a"}</td>
+                  <td className="num">{gap ? `${fixed(gap.difference * 100, 0)} pts` : "n/a"}</td>
+                  <td className="num text-fg-dim">{gap?.difference_ci95 ? `[${fixed(gap.difference_ci95[0] * 100, 0)}, ${fixed(gap.difference_ci95[1] * 100, 0)}]` : "n/a"}</td>
                 </tr>
               );
             })}

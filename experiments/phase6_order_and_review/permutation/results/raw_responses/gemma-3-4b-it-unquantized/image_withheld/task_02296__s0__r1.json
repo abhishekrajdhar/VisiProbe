@@ -1,0 +1,61 @@
+{
+ "task_id": "task_02296",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 0,
+ "repeat": 1,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T20:15:57",
+ "session_id": "80a5025118a9",
+ "request_sha256": "f97e21531b775061",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged U66?\nOptions:\n1) cardboard box\n2) mobile robot\n3) wooden pallet\n4) barrel",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "cardboard box",
+   "mobile robot",
+   "wooden pallet",
+   "barrel"
+  ],
+  "dataset_order": [
+   "cardboard box",
+   "mobile robot",
+   "wooden pallet",
+   "barrel"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"cardboard box\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"U66 is a white rectangular object with a black tag, consistent with a cardboard box.\"}",
+ "finish_reason": "stop",
+ "latency_s": 4.266,
+ "usage": {
+  "input_tokens": 342,
+  "output_tokens": 50
+ },
+ "provider_meta": {
+  "generation_seconds": 4.262,
+  "peak_vram_mb": 8287,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "fd55a6ec3b0df09a",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

@@ -25,6 +25,9 @@ export function ClearanceView({ clr, gallery, colors }: { clr: M; gallery?: M[] 
   return (
     <div className="flex flex-col gap-4">
       {clr.note && <Note tone="warn">{String(clr.note)}</Note>}
+      <Note tone="warn">Scores measured with one fixed option order: “yes” is listed first in every passability question and scales are listed in scale order. They are kept as measured.
+        Where a model's reply follows the position of the options (tested on development tasks, Answer Order &amp; Integrity), its passability figures and any ranking against another
+        model are confounded with that position and are not a clean comparison of geometric ability.</Note>
       <div className="flex flex-wrap gap-x-6 gap-y-1 text-[13.5px] text-fg-muted tabular">
         <span>Clearance tasks: <b className="text-fg">{fint(clr.n_clearance_tasks)}</b></span>
         <span>Answerable: <b className="text-fg">{fint(clr.n_answerable)}</b></span>
@@ -78,7 +81,8 @@ export function ClearanceView({ clr, gallery, colors }: { clr: M; gallery?: M[] 
 
       {clr.paired && <Paired p={clr.paired} />}
       {clr.versus_reference && <VersusReference vr={clr.versus_reference} />}
-      <Note>No human has answered these questions, so a flag marks an item as potentially ambiguous, nothing more.</Note>
+      <Note>These flags come from measurement and from an inspection by an AI model. A flag marks an item as potentially ambiguous, nothing more. Two reviewers have checked the
+        geometric items of the frozen benchmark's held-out subset; their verdicts are under Answer Order &amp; Integrity, Human review.</Note>
       {gallery && gallery.length > 0 && <GeometricGallery gallery={gallery} />}
     </div>
   );

@@ -1,0 +1,226 @@
+{
+ "what": "Kaggle run of notebooks/visiprobe_permutation_kaggle.ipynb (kernel abhishekrajdhardubey/visiprobe-option-permutation, version 8), pushed with `kaggle kernels push` on 2026-11-27 with the GPU enabled; facts extracted from the kernel log, the run summary and the stored replies",
+ "development_tasks_only": true,
+ "config": "experiments/phase6_order_and_review/permutation/permutation.yaml",
+ "earlier_versions": "version 6 (pushed the same day) was cancelled about a minute after it started and version 7 was created from the Kaggle site and did not run; neither sent a request that is part of these results (every stored reply carries one of the three session ids below)",
+ "gpu": "0, Tesla T4, 15360 MiB, 580.178.04; 1, Tesla T4, 15360 MiB, 580.178.04",
+ "gpu_plan": "{'0': ['gemma-3-4b-it', 'gemma-3-4b-it-unquantized'], '1': ['qwen2.5-vl-7b-instruct']}",
+ "versions": {
+  "visiprobe": "1.4.3",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "accelerate": "1.15.0",
+  "bitsandbytes": "0.50.2",
+  "huggingface_hub": "1.33.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.1.3",
+  "python": "3.13.16",
+  "installed_now": [
+   "bitsandbytes"
+  ]
+ },
+ "torch_sees": {
+  "cuda_available": true,
+  "torch": "2.11.0+cu130",
+  "cuda_runtime": "13.0",
+  "device_count": 2,
+  "devices": [
+   {
+    "index": 0,
+    "name": "Tesla T4",
+    "total_memory_mb": 14912,
+    "compute_capability": "7.5"
+   },
+   {
+    "index": 1,
+    "name": "Tesla T4",
+    "total_memory_mb": 14912,
+    "compute_capability": "7.5"
+   }
+  ],
+  "bf16_supported_natively": false,
+  "bf16_usable": true,
+  "cuda_smoke": true
+ },
+ "hf_token_present": true,
+ "preflight": {
+  "expected_version": "1.4.3",
+  "source_version": "1.4.3",
+  "permutation_code_present": true,
+  "subset": "dev_permutation_188_seed23",
+  "subset_tasks": 188,
+  "subset_ids_sha256": "9ea40eab03e5e44d",
+  "subset_ids_hash_matches": true,
+  "all_tasks_are_development_tasks": true,
+  "tasks_also_in_the_held_out_subset": 0,
+  "tasks_also_in_the_prompt_development_subset": 0,
+  "requests_per_model": 1486,
+  "conditions": [
+   "image",
+   "image_withheld"
+  ],
+  "repeat_dataset_order": true,
+  "config_conditions": [
+   "image",
+   "image_withheld"
+  ],
+  "config_repeat_dataset_order": true,
+  "ok": true
+ },
+ "steps_in_main_log": {
+  "00_install_visiprobe": {
+   "exit_code": 0,
+   "seconds": 6.2
+  },
+  "01_pip": {
+   "exit_code": 0,
+   "seconds": 3.6
+  },
+  "30_permutation_report": {
+   "exit_code": 0,
+   "seconds": 17.5
+  }
+ },
+ "hours": 6.46,
+ "stop_reason": null,
+ "first_and_last_request_started_utc": [
+  "2026-11-27T14:13:04",
+  "2026-11-27T20:22:41"
+ ],
+ "per_model": {
+  "gemma-3-4b-it": {
+   "first_and_last_request_started_utc": [
+    "2026-11-27T14:22:38",
+    "2026-11-27T17:20:17"
+   ],
+   "median_seconds_per_request": 8.12,
+   "peak_vram_mb": 4772,
+   "session_id": "8375bd0b5d2a"
+  },
+  "gemma-3-4b-it-unquantized": {
+   "first_and_last_request_started_utc": [
+    "2026-11-27T17:28:32",
+    "2026-11-27T20:22:41"
+   ],
+   "median_seconds_per_request": 7.97,
+   "peak_vram_mb": 10646,
+   "session_id": "80a5025118a9"
+  },
+  "qwen2.5-vl-7b-instruct": {
+   "first_and_last_request_started_utc": [
+    "2026-11-27T14:13:04",
+    "2026-11-27T18:55:15"
+   ],
+   "median_seconds_per_request": 13.88,
+   "peak_vram_mb": 7511,
+   "session_id": "0dbecba3cdc6"
+  }
+ },
+ "smoke_step": [
+  "smoke gemma-3-4b-it: {'requests': 66, 'ok': 66, 'ok_by_condition': {'image': 33, 'image_withheld': 33}",
+  "smoke gemma-3-4b-it-unquantized: {'requests': 66, 'ok': 66, 'ok_by_condition': {'image': 33, 'image_withheld': 33}",
+  "smoke qwen2.5-vl-7b-instruct: {'requests': 66, 'ok': 66, 'ok_by_condition': {'image': 33, 'image_withheld': 33}"
+ ],
+ "run_summary": [
+  {
+   "run": "gemma-3-4b-it",
+   "rows": 1486,
+   "requests": {
+    "requested": 1486
+   },
+   "errors": 0,
+   "not_sent": 0,
+   "conditions": [
+    "image",
+    "image_withheld"
+   ],
+   "repeat": true
+  },
+  {
+   "run": "qwen2.5-vl-7b-instruct",
+   "rows": 1486,
+   "requests": {
+    "requested": 1486
+   },
+   "errors": 0,
+   "not_sent": 0,
+   "conditions": [
+    "image",
+    "image_withheld"
+   ],
+   "repeat": true
+  },
+  {
+   "run": "gemma-3-4b-it-unquantized",
+   "rows": 1486,
+   "requests": {
+    "requested": 1486
+   },
+   "errors": 0,
+   "not_sent": 0,
+   "conditions": [
+    "image",
+    "image_withheld"
+   ],
+   "repeat": true
+  }
+ ],
+ "checks_after_download": {
+  "by": "a script that imports the independent scorer (scripts/independent_audit.py) and nothing from the visiprobe package; run on 2026-11-28",
+  "archive_sha256": "717aca28ddcb98aad86c89d356afd84ab1638a2ab0e592459ffd9d0920cc37ce",
+  "tasks_jsonl_sha256": "e047b38b333b42317c02d72f608d2d37fc203b6266b7867ea8a9de2bc320e51d",
+  "subset_tasks": 188,
+  "subset_tasks_in_dev_split": 188,
+  "subset_tasks_also_in_a_held_out_subset": 0,
+  "subset_tasks_also_in_the_prompt_development_subset": 0,
+  "requests_expected_from_the_manifest": 4458,
+  "requests_answered": 4458,
+  "requests_failed": 0,
+  "stored_requests_differing_from_the_manifest": {},
+  "image_requests_whose_recorded_image_hash_was_checked_against_the_dataset_file": 2229,
+  "of_them_not_equal": 0,
+  "replies_rescored_independently": 4458,
+  "scorer_disagreements": 0,
+  "per_model": {
+   "gemma-3-4b-it": {
+    "requests": 1486,
+    "sessions": {
+     "8375bd0b5d2a": 1486
+    },
+    "revisions_used": {
+     "093f9f388b31de276ce2de164bdc2081324b9767": 1486
+    },
+    "revision_in_protocol": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "revision_as_configured": true
+   },
+   "gemma-3-4b-it-unquantized": {
+    "requests": 1486,
+    "sessions": {
+     "80a5025118a9": 1486
+    },
+    "revisions_used": {
+     "093f9f388b31de276ce2de164bdc2081324b9767": 1486
+    },
+    "revision_in_protocol": "093f9f388b31de276ce2de164bdc2081324b9767",
+    "revision_as_configured": true
+   },
+   "qwen2.5-vl-7b-instruct": {
+    "requests": 1486,
+    "sessions": {
+     "0dbecba3cdc6": 1486
+    },
+    "revisions_used": {
+     "cc594898137f460bfe9f0759e9844b3ce807cfb5": 1486
+    },
+    "revision_in_protocol": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "revision_as_configured": true
+   }
+  },
+  "model_commits_as_configured": true,
+  "problems_found": 0,
+  "problems": [],
+  "archive": "permutation_results.zip tested with unzip -tq: no errors",
+  "report_regenerated_locally": "python -m visiprobe.evaluation.permutation report, from the same stored replies: every number equal to the report made on Kaggle (13 cells differ only in the sign printed for a zero); the local report adds the comparison with the Phase 5 ablation replies, which are not part of the uploaded source"
+ },
+ "note": "the smoke step asked 8 tasks under every order and both conditions before the full run (66 requests per model, kept apart in permutation_smoke and not part of the results). The time estimate written before the run was 5.5 to 6 hours; the run took 6.46 hours, inside the notebook's limit of 8."
+}

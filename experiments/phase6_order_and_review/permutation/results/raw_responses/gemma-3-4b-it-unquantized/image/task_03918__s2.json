@@ -1,0 +1,69 @@
+{
+ "task_id": "task_03918",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 2,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:49:10",
+ "session_id": "80a5025118a9",
+ "request_sha256": "0bcf47bbc5324197",
+ "request": {
+  "user_prompt": "Question: How much of object S48 is hidden behind other objects, as seen from the camera? Consider only the part of it that would be visible if nothing stood in front.\nOptions:\n1) more than half of it\n2) none of it (fully visible)\n3) less than half of it",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0144_v1.png",
+  "image_sha256": "257419dd9c0b7e3d13aa90fdd873f7fb43b962dbc514c28a66444cced2606e1b",
+  "options_as_listed": [
+   "more than half of it",
+   "none of it (fully visible)",
+   "less than half of it"
+  ],
+  "dataset_order": [
+   "none of it (fully visible)",
+   "less than half of it",
+   "more than half of it"
+  ],
+  "shift": 2,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"2\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object S48 is completely visible as it is not obstructed by any other objects.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.934,
+ "usage": {
+  "input_tokens": 607,
+  "output_tokens": 51
+ },
+ "provider_meta": {
+  "generation_seconds": 8.901,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "0c376561be89f021",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

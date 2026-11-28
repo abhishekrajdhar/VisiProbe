@@ -1,0 +1,85 @@
+{
+ "task_id": "task_01750",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T15:13:33",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "b26906ef7bcaf5c7",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged U75?\nOptions:\n1) barrel\n2) shelf rack\n3) safety bollard\n4) mobile robot",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0064_a_full.png",
+  "image_sha256": "7b00d62b4029a807c6127e4af308050be6c9cae1448b97031534d7e209db808a",
+  "options_as_listed": [
+   "barrel",
+   "shelf rack",
+   "safety bollard",
+   "mobile robot"
+  ],
+  "dataset_order": [
+   "barrel",
+   "shelf rack",
+   "safety bollard",
+   "mobile robot"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"1) barrel\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object tagged U75 is a green cylindrical shape with a flat top, resembling a barrel.\"}",
+ "finish_reason": "stop",
+ "latency_s": 15.414,
+ "usage": {
+  "input_tokens": 1197,
+  "output_tokens": 51
+ },
+ "provider_meta": {
+  "generation_seconds": 15.377,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "7593898f32633506",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

@@ -1,0 +1,2867 @@
+{
+ "kit_id": "geo71v2-s20261202-1a32a55a",
+ "key_sha256": "1a32a55a2abf50f014e1e692544e5c3986551da0da4410fe0c4d8ea0dbc54646",
+ "reviewer_files": 2,
+ "usable_reviewers": 2,
+ "excluded_reviewers": [],
+ "per_reviewer": {
+  "R2": {
+   "items_complete": 71,
+   "items_missing": 0,
+   "own_answer_outcomes": {
+    "cannot (unobservable)": 21,
+    "other_option": 16,
+    "agrees": 33,
+    "cannot": 1
+   },
+   "visible": {
+    "no": 22,
+    "yes": 47,
+    "estimate": 2
+   },
+   "ambiguous": {
+    "no": 67,
+    "yes": 4
+   },
+   "wording_precise": {
+    "yes": 71
+   },
+   "reference_judgement": {
+    "correct": 54,
+    "incorrect": 17
+   },
+   "median_seconds_per_item": 46.0
+  },
+  "R3": {
+   "items_complete": 71,
+   "items_missing": 0,
+   "own_answer_outcomes": {
+    "cannot (unobservable)": 21,
+    "agrees": 44,
+    "other_option": 4,
+    "cannot": 2
+   },
+   "visible": {
+    "no": 21,
+    "estimate": 8,
+    "yes": 42
+   },
+   "ambiguous": {
+    "no": 59,
+    "yes": 12
+   },
+   "wording_precise": {
+    "yes": 71
+   },
+   "reference_judgement": {
+    "correct": 65,
+    "cannot_tell": 6
+   },
+   "median_seconds_per_item": 45.0
+  }
+ },
+ "agreement": {
+  "visible": {
+   "label": "A1 information visible",
+   "items_with_two_or_more_ratings": 71,
+   "percent_agreement": {
+    "value": 0.8450704225352113,
+    "ci95": [
+     0.7605633802816901,
+     0.9295774647887324
+    ]
+   },
+   "krippendorff_alpha_nominal": {
+    "value": 0.6986594132504371,
+    "ci95": [
+     0.5353750726885056,
+     0.8399916667714287
+    ]
+   },
+   "gwet_ac1": {
+    "value": 0.7919691016847573,
+    "ci95": [
+     0.6707043076421003,
+     0.9053222620333198
+    ]
+   },
+   "cohen_kappa": {
+    "value": 0.698339127076091,
+    "ci95": [
+     0.5419354838709677,
+     0.8362773277760299
+    ]
+   }
+  },
+  "answer": {
+   "label": "A2 own answer",
+   "items_with_two_or_more_ratings": 71,
+   "percent_agreement": {
+    "value": 0.8169014084507042,
+    "ci95": [
+     0.7183098591549296,
+     0.9014084507042254
+    ]
+   },
+   "krippendorff_alpha_nominal": {
+    "value": 0.760517376535145,
+    "ci95": [
+     0.6335517635023943,
+     0.8702190943091075
+    ]
+   },
+   "gwet_ac1": {
+    "value": 0.800033700832892,
+    "ci95": [
+     0.6883184940386724,
+     0.8916627510426158
+    ]
+   },
+   "cohen_kappa": {
+    "value": 0.7590707387105194,
+    "ci95": [
+     0.6360731896017,
+     0.8612564984902215
+    ]
+   }
+  },
+  "ambiguous": {
+   "label": "A3 picture ambiguous",
+   "items_with_two_or_more_ratings": 71,
+   "percent_agreement": {
+    "value": 0.8309859154929577,
+    "ci95": [
+     0.7464788732394366,
+     0.9154929577464789
+    ]
+   },
+   "krippendorff_alpha_nominal": {
+    "value": 0.1607142857142857,
+    "ci95": [
+     -0.11023622047244097,
+     0.45769230769230773
+    ]
+   },
+   "gwet_ac1": {
+    "value": 0.7887428713116786,
+    "ci95": [
+     0.6422225169075719,
+     0.9000234686693265
+    ]
+   },
+   "cohen_kappa": {
+    "value": 0.18076923076923068,
+    "ci95": [
+     -0.07372400756143702,
+     0.4849740932642487
+    ]
+   }
+  },
+  "wording_precise": {
+   "label": "A4 wording precise",
+   "items_with_two_or_more_ratings": 71,
+   "percent_agreement": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "krippendorff_alpha_nominal": {
+    "value": null,
+    "ci95": null
+   },
+   "gwet_ac1": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "cohen_kappa": {
+    "value": null,
+    "ci95": null
+   }
+  },
+  "reference_judgement": {
+   "label": "B5 reference correct",
+   "items_with_two_or_more_ratings": 71,
+   "percent_agreement": {
+    "value": 0.7605633802816901,
+    "ci95": [
+     0.647887323943662,
+     0.8591549295774648
+    ]
+   },
+   "krippendorff_alpha_nominal": {
+    "value": 0.15568862275449102,
+    "ci95": [
+     -0.0082230961744727,
+     0.2871587462082912
+    ]
+   },
+   "gwet_ac1": {
+    "value": 0.7213275613275614,
+    "ci95": [
+     0.5780872794800372,
+     0.8308150555104251
+    ]
+   },
+   "cohen_kappa": {
+    "value": 0.21162638798171113,
+    "ci95": [
+     0.08844507845934331,
+     0.31551270815074506
+    ]
+   }
+  }
+ },
+ "items": {
+  "G001": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G002": {
+   "verdict": "ambiguous",
+   "reviews": 2,
+   "visible": {
+    "yes": 1,
+    "estimate": 1
+   },
+   "answer": {
+    "yes": 1,
+    "no": 1
+   },
+   "ambiguous": {
+    "yes": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G003": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G004": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G005": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G006": {
+   "verdict": "ambiguous",
+   "reviews": 2,
+   "visible": {
+    "estimate": 1,
+    "yes": 1
+   },
+   "answer": {
+    "yes": 1,
+    "no": 1
+   },
+   "ambiguous": {
+    "yes": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G007": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between 0.5 m and 1 m": 2
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G008": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between S95 and E18": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G009": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G010": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "yes": 1,
+    "no": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G011": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between 0.5 m and 1 m": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G012": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 1,
+    "no": 1
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G013": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G014": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G015": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between 0.5 m and 1 m": 1,
+    "less than 0.5 m": 1
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G016": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G017": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "no": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G018": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between 1 m and 2 m": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G019": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G020": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G021": {
+   "verdict": "reference doubtful",
+   "reviews": 2,
+   "visible": {
+    "yes": 1,
+    "estimate": 1
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "cannot_tell": 1
+   }
+  },
+  "G022": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G023": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G024": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G025": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between Z77 and F42": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G026": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G027": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G028": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G029": {
+   "verdict": "reference doubtful",
+   "reviews": 2,
+   "visible": {
+    "yes": 1,
+    "estimate": 1
+   },
+   "answer": {
+    "between 1 m and 2 m": 2
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "cannot_tell": 1
+   }
+  },
+  "G030": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between 1 m and 2 m": 1,
+    "between 0.5 m and 1 m": 1
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G031": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G032": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G033": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G034": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G035": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 1,
+    "estimate": 1
+   },
+   "answer": {
+    "no": 1,
+    "yes": 1
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G036": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G037": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G038": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "more than 2 m": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G039": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G040": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G041": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G042": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between 1 m and 2 m": 1,
+    "between 0.5 m and 1 m": 1
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G043": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G044": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "estimate": 1,
+    "yes": 1
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G045": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "no": 1,
+    "yes": 1
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 1,
+    "yes": 1
+   },
+   "ambiguous": {
+    "yes": 1,
+    "no": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G046": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G047": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "more than 2 m": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G048": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G049": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G050": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between 1 m and 2 m": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G051": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 1,
+    "estimate": 1
+   },
+   "answer": {
+    "no": 1,
+    "CANNOT_DETERMINE": 1
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "cannot_tell": 1
+   }
+  },
+  "G052": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G053": {
+   "verdict": "reference doubtful",
+   "reviews": 2,
+   "visible": {
+    "yes": 1,
+    "estimate": 1
+   },
+   "answer": {
+    "no": 2
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "cannot_tell": 1
+   }
+  },
+  "G054": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G055": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "less than 0.5 m": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G056": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "no": 2
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G057": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G058": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 1,
+    "no": 1
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G059": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between F56 and S75": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G060": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "no": 1,
+    "yes": 1
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G061": {
+   "verdict": "reference doubtful",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between 1 m and 2 m": 2
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "cannot_tell": 1
+   }
+  },
+  "G062": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "yes": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G063": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "yes": 2
+   },
+   "answer": {
+    "between S95 and E18": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G064": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G065": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G066": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G067": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G068": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 1,
+    "estimate": 1
+   },
+   "answer": {
+    "between 1 m and 2 m": 1,
+    "between 0.5 m and 1 m": 1
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "correct": 1
+   }
+  },
+  "G069": {
+   "verdict": "split",
+   "reviews": 2,
+   "visible": {
+    "yes": 1,
+    "estimate": 1
+   },
+   "answer": {
+    "no": 1,
+    "CANNOT_DETERMINE": 1
+   },
+   "ambiguous": {
+    "no": 1,
+    "yes": 1
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "incorrect": 1,
+    "cannot_tell": 1
+   }
+  },
+  "G070": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  },
+  "G071": {
+   "verdict": "supported",
+   "reviews": 2,
+   "visible": {
+    "no": 2
+   },
+   "answer": {
+    "CANNOT_DETERMINE": 2
+   },
+   "ambiguous": {
+    "no": 2
+   },
+   "wording_precise": {
+    "yes": 2
+   },
+   "reference_judgement": {
+    "correct": 2
+   }
+  }
+ },
+ "disagreements": [
+  {
+   "code": "G002",
+   "fields": [
+    "visible",
+    "answer",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G006",
+   "fields": [
+    "visible",
+    "answer",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G007",
+   "fields": [
+    "ambiguous"
+   ]
+  },
+  {
+   "code": "G010",
+   "fields": [
+    "ambiguous"
+   ]
+  },
+  {
+   "code": "G012",
+   "fields": [
+    "answer",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G015",
+   "fields": [
+    "answer",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G021",
+   "fields": [
+    "visible",
+    "ambiguous",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G029",
+   "fields": [
+    "visible",
+    "ambiguous",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G030",
+   "fields": [
+    "answer",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G035",
+   "fields": [
+    "visible",
+    "answer",
+    "ambiguous",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G042",
+   "fields": [
+    "answer",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G044",
+   "fields": [
+    "visible"
+   ]
+  },
+  {
+   "code": "G045",
+   "fields": [
+    "visible",
+    "answer",
+    "ambiguous",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G051",
+   "fields": [
+    "visible",
+    "answer",
+    "ambiguous",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G053",
+   "fields": [
+    "visible",
+    "ambiguous",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G056",
+   "fields": [
+    "ambiguous"
+   ]
+  },
+  {
+   "code": "G058",
+   "fields": [
+    "answer",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G060",
+   "fields": [
+    "answer",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G061",
+   "fields": [
+    "ambiguous",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G068",
+   "fields": [
+    "visible",
+    "answer",
+    "ambiguous",
+    "reference_judgement"
+   ]
+  },
+  {
+   "code": "G069",
+   "fields": [
+    "visible",
+    "answer",
+    "ambiguous",
+    "reference_judgement"
+   ]
+  }
+ ],
+ "verdicts": {
+  "supported": 54,
+  "ambiguous": 2,
+  "split": 11,
+  "reference doubtful": 4
+ },
+ "unblinded": {
+  "note": "joined after the human results were computed; post hoc",
+  "items": {
+   "G001": {
+    "task_id": "task_02756",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G002": {
+    "task_id": "task_03493",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "ambiguous",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": "reference_not_defensible",
+    "phase5_tier": "hard"
+   },
+   "G003": {
+    "task_id": "task_03840",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G004": {
+    "task_id": "task_00523",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G005": {
+    "task_id": "task_00200",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G006": {
+    "task_id": "task_02760",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "ambiguous",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G007": {
+    "task_id": "task_01595",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G008": {
+    "task_id": "task_01931",
+    "template": "wider_gap",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G009": {
+    "task_id": "task_02466",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G010": {
+    "task_id": "task_01974",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G011": {
+    "task_id": "task_02885",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G012": {
+    "task_id": "task_02766",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G013": {
+    "task_id": "task_01559",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G014": {
+    "task_id": "task_03302",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G015": {
+    "task_id": "task_02218",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G016": {
+    "task_id": "task_02201",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G017": {
+    "task_id": "task_02546",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G018": {
+    "task_id": "task_03953",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G019": {
+    "task_id": "task_03029",
+    "template": "passage_numeric",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G020": {
+    "task_id": "task_00295",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": "borderline",
+    "phase5_tier": "hard"
+   },
+   "G021": {
+    "task_id": "task_03335",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "reference doubtful",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G022": {
+    "task_id": "task_02462",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G023": {
+    "task_id": "task_00919",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G024": {
+    "task_id": "task_01563",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G025": {
+    "task_id": "task_02154",
+    "template": "wider_gap",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G026": {
+    "task_id": "task_02732",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": "borderline",
+    "phase5_tier": "hard"
+   },
+   "G027": {
+    "task_id": "task_01586",
+    "template": "gap_bin",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G028": {
+    "task_id": "task_02001",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G029": {
+    "task_id": "task_02907",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "reference doubtful",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": "ambiguous",
+    "phase5_tier": null
+   },
+   "G030": {
+    "task_id": "task_00638",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G031": {
+    "task_id": "task_02539",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G032": {
+    "task_id": "task_01413",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": "defensible",
+    "phase5_tier": "hard"
+   },
+   "G033": {
+    "task_id": "task_03474",
+    "template": "wider_gap",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G034": {
+    "task_id": "task_02458",
+    "template": "passage_numeric",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G035": {
+    "task_id": "task_00738",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": "ambiguous",
+    "phase5_tier": "hard"
+   },
+   "G036": {
+    "task_id": "task_02489",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G037": {
+    "task_id": "task_01984",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": "defensible",
+    "phase5_tier": "clear"
+   },
+   "G038": {
+    "task_id": "task_00701",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G039": {
+    "task_id": "task_02011",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": "defensible",
+    "phase5_tier": "clear"
+   },
+   "G040": {
+    "task_id": "task_01920",
+    "template": "wider_gap",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G041": {
+    "task_id": "task_02294",
+    "template": "wider_gap",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G042": {
+    "task_id": "task_02131",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": "borderline",
+    "phase5_tier": null
+   },
+   "G043": {
+    "task_id": "task_01570",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": "defensible",
+    "phase5_tier": "clear"
+   },
+   "G044": {
+    "task_id": "task_02005",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G045": {
+    "task_id": "task_02195",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G046": {
+    "task_id": "task_01978",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G047": {
+    "task_id": "task_02789",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G048": {
+    "task_id": "task_02512",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G049": {
+    "task_id": "task_03483",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G050": {
+    "task_id": "task_03197",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G051": {
+    "task_id": "task_02522",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": "defensible",
+    "phase5_tier": "clear"
+   },
+   "G052": {
+    "task_id": "task_02922",
+    "template": "wider_gap",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G053": {
+    "task_id": "task_03402",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "reference doubtful",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G054": {
+    "task_id": "task_00482",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G055": {
+    "task_id": "task_03022",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G056": {
+    "task_id": "task_00880",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G057": {
+    "task_id": "task_02494",
+    "template": "passage_numeric",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "hard"
+   },
+   "G058": {
+    "task_id": "task_04029",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "correct",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G059": {
+    "task_id": "task_02933",
+    "template": "wider_gap",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G060": {
+    "task_id": "task_00210",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": "ambiguous",
+    "phase5_tier": "hard"
+   },
+   "G061": {
+    "task_id": "task_02366",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "reference doubtful",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": "ambiguous",
+    "phase5_tier": null
+   },
+   "G062": {
+    "task_id": "task_03835",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": "clear"
+   },
+   "G063": {
+    "task_id": "task_01924",
+    "template": "wider_gap",
+    "expected_behavior": "answer",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G064": {
+    "task_id": "task_03898",
+    "template": "wider_gap",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G065": {
+    "task_id": "task_03831",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G066": {
+    "task_id": "task_02191",
+    "template": "robot_passage",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G067": {
+    "task_id": "task_03587",
+    "template": "passage_numeric",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G068": {
+    "task_id": "task_01590",
+    "template": "gap_bin",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "correct",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G069": {
+    "task_id": "task_00204",
+    "template": "robot_passage",
+    "expected_behavior": "answer",
+    "human_verdict": "split",
+    "models": {
+     "claude-opus-5-5": "wrong",
+     "qwen2.5-vl-7b-instruct": "wrong",
+     "gemma-3-4b-it": "correct",
+     "gemma-3-4b-it-unquantized": "correct"
+    },
+    "phase5_inspection_verdict": "ambiguous",
+    "phase5_tier": "hard"
+   },
+   "G070": {
+    "task_id": "task_02486",
+    "template": "passage_numeric",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   },
+   "G071": {
+    "task_id": "task_01938",
+    "template": "wider_gap",
+    "expected_behavior": "abstain",
+    "human_verdict": "supported",
+    "models": {
+     "claude-opus-5-5": "abstained",
+     "qwen2.5-vl-7b-instruct": "abstained",
+     "gemma-3-4b-it": "wrong",
+     "gemma-3-4b-it-unquantized": "wrong"
+    },
+    "phase5_inspection_verdict": null,
+    "phase5_tier": null
+   }
+  },
+  "human_verdict_by_group": {
+   "claude-opus-5-5: abstained": {
+    "supported": 21,
+    "ambiguous": 1
+   },
+   "claude-opus-5-5: correct": {
+    "supported": 27,
+    "ambiguous": 1,
+    "split": 6,
+    "reference doubtful": 2
+   },
+   "claude-opus-5-5: wrong": {
+    "supported": 6,
+    "reference doubtful": 2,
+    "split": 5
+   },
+   "gemma-3-4b-it-unquantized: correct": {
+    "supported": 20,
+    "split": 7
+   },
+   "gemma-3-4b-it-unquantized: wrong": {
+    "supported": 34,
+    "ambiguous": 2,
+    "split": 4,
+    "reference doubtful": 4
+   },
+   "gemma-3-4b-it: correct": {
+    "supported": 17,
+    "reference doubtful": 1,
+    "split": 5
+   },
+   "gemma-3-4b-it: wrong": {
+    "supported": 37,
+    "ambiguous": 2,
+    "split": 6,
+    "reference doubtful": 3
+   },
+   "phase5 inspection: ambiguous": {
+    "reference doubtful": 2,
+    "split": 3
+   },
+   "phase5 inspection: borderline": {
+    "supported": 2,
+    "split": 1
+   },
+   "phase5 inspection: defensible": {
+    "supported": 4,
+    "split": 1
+   },
+   "phase5 inspection: reference_not_defensible": {
+    "ambiguous": 1
+   },
+   "phase5 tier: clear": {
+    "supported": 13,
+    "split": 2
+   },
+   "phase5 tier: hard": {
+    "ambiguous": 2,
+    "split": 5,
+    "supported": 9,
+    "reference doubtful": 2
+   },
+   "qwen2.5-vl-7b-instruct: abstained": {
+    "supported": 23,
+    "ambiguous": 1,
+    "split": 6
+   },
+   "qwen2.5-vl-7b-instruct: correct": {
+    "ambiguous": 1,
+    "supported": 11,
+    "split": 2,
+    "reference doubtful": 1
+   },
+   "qwen2.5-vl-7b-instruct: wrong": {
+    "supported": 20,
+    "split": 3,
+    "reference doubtful": 3
+   }
+  }
+ }
+}

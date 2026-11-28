@@ -1,0 +1,85 @@
+{
+ "task_id": "task_01230",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 1,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T17:58:19",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "d5f5f110ebb4371d",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged N67?\nOptions:\n1) cardboard box\n2) plastic crate\n3) barrel\n4) shelf rack",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0044_v2.png",
+  "image_sha256": "15bd3e639b9b101ede8268e87d5291b1e9e547f423cffedc91650d11ca566212",
+  "options_as_listed": [
+   "cardboard box",
+   "plastic crate",
+   "barrel",
+   "shelf rack"
+  ],
+  "dataset_order": [
+   "cardboard box",
+   "plastic crate",
+   "barrel",
+   "shelf rack"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"plastic crate\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object tagged N67 is a rectangular container with a handle, which is characteristic of a plastic crate.\"}",
+ "finish_reason": "stop",
+ "latency_s": 15.624,
+ "usage": {
+  "input_tokens": 1195,
+  "output_tokens": 53
+ },
+ "provider_meta": {
+  "generation_seconds": 15.585,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "33773f3ebe15eb59",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

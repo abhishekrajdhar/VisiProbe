@@ -1,0 +1,67 @@
+{
+ "task_id": "task_03653",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 1,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T20:03:11",
+ "session_id": "80a5025118a9",
+ "request_sha256": "9c1a997c3a154933",
+ "request": {
+  "user_prompt": "Question: Object A16 is nearer to the camera than object J04. Is any part of J04 hidden behind A16 in this image?\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0134_v1.png",
+  "image_sha256": "d5d1898323c83e37a730d1437079afd15296f3966baa8585f5c16c06c82eaca5",
+  "options_as_listed": [
+   "yes",
+   "no"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"no\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object A16 is positioned to the left of object J04, and neither object obscures the other.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.153,
+ "usage": {
+  "input_tokens": 585,
+  "output_tokens": 56
+ },
+ "provider_meta": {
+  "generation_seconds": 9.123,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "4a95fc5424266bdb",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

@@ -1,0 +1,67 @@
+{
+ "task_id": "task_01357",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T17:58:51",
+ "session_id": "80a5025118a9",
+ "request_sha256": "bac1104bad11ae43",
+ "request": {
+  "user_prompt": "Question: Object C07 is nearer to the camera than object B90. Is any part of B90 hidden behind C07 in this image?\nOptions:\n1) no\n2) yes",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0049_v1.png",
+  "image_sha256": "57fdf94a02214ced7a765be258e46be7712c0a2ccbbfe831240007d301534f7a",
+  "options_as_listed": [
+   "no",
+   "yes"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"no\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"C07 is to the left of B90, and there is sufficient space between them for B90 to be fully visible.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.66,
+ "usage": {
+  "input_tokens": 585,
+  "output_tokens": 62
+ },
+ "provider_meta": {
+  "generation_seconds": 9.627,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "126dbb4e5f8bc655",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

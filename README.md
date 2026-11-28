@@ -37,11 +37,17 @@ Claude ran through the Anthropic API, the open-weight models locally on one Kagg
 | Spatial | 100.0% (50/50) | 62.0% (31/50) | 58.0% (29/50) | 56.0% (28/50) |
 | Physical | 98.0% (49/50) | 52.0% (26/50) | 36.0% (18/50) | 32.0% (16/50) |
 | Occlusion | 92.0% (46/50) | 24.0% (12/50) | 14.0% (7/50) | 38.0% (19/50) |
-| Geometric clearance | 72.0% (36/50) | 30.0% (15/50) | 46.0% (23/50) | 54.0% (27/50) |
+| Geometric clearance ¹ | 72.0% (36/50) | 30.0% (15/50) | 46.0% (23/50) | 54.0% (27/50) |
 | Abstained when the evidence was missing | 58 of 60 | 45 of 60 | 0 of 60 | 1 of 60 |
 | False confident answers (lower is better) | 3 of 300 | 95 of 300 | 199 of 300 | 183 of 300 |
-| Too-narrow gap called passable (lower is better) | 0 of 7 | 2 of 7 | 5 of 7 | 7 of 7 |
+| Too-narrow gap called passable ¹ (lower is better) | 0 of 7 | 2 of 7 | 5 of 7 | 7 of 7 |
 | Answerable tasks correct with the image withheld | 31.2% (75/240) | 8.8% (21/240) | 35.8% (86/240) | 41.2% (99/240) |
+
+¹ Replies under the benchmark's fixed option order: every yes/no question lists "yes" first. For the three open-weight
+configurations these two rows are confounded with option position (finding 6). They are kept as measured and are not a
+clean measure, or ranking, of geometric ability. For scale, two answer rules that never look at the image (they are
+not models and were not run): always taking the first-listed option would score 29 of 50 on the clearance tasks, and
+always taking the last-listed 14 of 50.
 
 What this shows:
 
@@ -50,16 +56,44 @@ What this shows:
    [+0.15, +0.62] (bf16). This was the hypothesis fixed before the first held-out request. The open-weight models
    read the tags and name the objects, then answer the reasoning questions at about the guessing level.
 2. **The strongest model's weakness is one capability.** Claude Opus 5.5 is at or near 100% on spatial and physical
-   questions and at 72% on metric clearance: judging from one image whether a gap is wide enough.
-3. **The same accuracy can hide opposite risks.** On the "does the robot fit" questions Claude's errors are all on
-   the safe side (10 passable gaps called too narrow, no too-narrow gap called passable), while the unquantized Gemma
-   calls all 7 too-narrow gaps passable. Small counts, found after the runs: an observation, not a measured rate.
+   questions and at 72% on metric clearance: judging from one image whether a gap is wide enough. That figure was
+   measured with one option order; whether Claude's answers depend on the order has not been tested through the
+   benchmark's API request.
+3. **One accuracy figure hides which way the errors fall, and that direction has to be checked before it is
+   believed.** Observed on the 33 held-out "does the robot fit" questions: Claude called 10 passable gaps too narrow
+   and none of the 7 too-narrow gaps passable; the unquantized Gemma called all 7 passable. Small counts, found after
+   the runs: observations, not measured rates. For Claude it is an observation under one option order. For the
+   open-weight models finding 6 shows that it is confounded with the position of the options.
 4. **Knowing that the evidence is missing separates the models more than accuracy does**: 58 of 60 against 0 of 60.
+   In 57 of those 60 tasks a named tag is absent from the picture, so this is the simplest form of the behaviour.
 5. **The image-withheld control tells two stories.** Claude Opus 5.5 falls from 92.1% on answerable tasks to 31.2%
    without the image, the level of guessing (36.1%): its answers come from the picture. Gemma is only 6 to 7 points
    higher with the image than without it (42.1% against 35.8% in 4-bit, 47.9% against 41.2% in bf16): most of what it
    answers does not depend on the picture.
-6. **The project audited itself and corrected its own claims.** An independent audit re-derived the numbers and all 71
+6. **The benchmark tested its own answer format and found a confound in its yes/no results.**
+   *Controlled.* 188 development tasks were asked in every rotation of their options, with the image and without it,
+   by the three open-weight configurations (4,458 requests, none failed). Question, image, option set, prompt and
+   settings are identical across the orders of a task; only the order differs. With the image, Gemma chose the
+   first-listed option more often than a position-blind answer would: +14.8 points on yes/no questions [+10.9, +19.2]
+   and +17.7 on shuffled lists [+12.9, +22.9] in 4-bit, +9.5 [+3.8, +15.8] and +13.2 [+7.8, +18.9] in bf16. Qwen chose
+   the second of two yes/no options more often (first option -14.3 points [-19.4, -9.2]) and showed no effect on longer
+   lists. These are development-set figures with scene-resampled intervals, not benchmark scores. Of the five, four
+   also hold after Holm's adjustment over all 23 cells of the experiment; the bf16 yes/no figure (+9.5) passes the
+   sign-flip test (p = 0.006) but not the adjustment (0.085). Across the experiment the interval excludes zero in 14
+   cells, 10 of them pass the test, and 8 of those survive the adjustment. Each dataset-order request, sent again unchanged, returned the same reply (188 of 188, every model, both
+   conditions), so the requests are reproducible.
+   *Not one rule.* On the tagged-robot question every reply moved with the option's position (Gemma: first-listed in
+   44 of 44 requests; Qwen: second-listed in 30 of 30). On the stated-width question the replies mostly kept their
+   word (the same answer in both orders on 22 of 22, 17 of 22 and 16 of 19 tasks).
+   *Observed earlier.* Every v3 yes/no question lists "yes" first, and on the 22 held-out tagged-robot questions Gemma
+   answered "yes" 22 times in both configurations and Qwen "no" 14 times, with 8 abstentions.
+   *Interpretation.* Those held-out answers, and the clearance scores and collision counts built on them, are
+   confounded with option position. They stay in the tables as measured outputs. The experiment does not show that
+   these models cannot judge a gap, or that position caused every reply; it covers development tasks, one run per
+   model, and not Claude.
+   [Results](experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md);
+   [claim audit](docs/PHASE6_CLAIM_AUDIT.md).
+7. **The project audited itself and corrected its own claims.** An independent audit re-derived the numbers and all 71
    geometric references, and three earlier statements were withdrawn, among them one that called the difference between
    the two Gemma runs the cost of quantization.
 
@@ -133,7 +167,7 @@ Then `shasum -a 256 dataset_v3/questions/tasks.jsonl` should print `e047b38b…e
 | Criterion | What VisiProbe provides | Where to see it |
 |---|---|---|
 | Working implementation (25%) | One application covers configure → generate → validate → evaluate → analyse → export; persistent jobs with progress, logs, stop and resume; a 3D web application and a Streamlit dashboard over the same backend; 226 automated tests; runs from a fresh clone with no GPU, key or network | Task Factory, Evaluate, Export; `tests/` |
-| Accuracy and validation (25%) | Reference answers from geometry with a second independent derivation; evidence checked against the pixels; ambiguous or unobservable candidates rejected with the reason kept; fault injection of the validator; an independent audit of every reported number | Validation, Independent Audit; [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) |
+| Accuracy and validation (25%) | Reference answers from geometry with a second independent derivation; evidence checked against the pixels; ambiguous or unobservable candidates rejected with the reason kept; fault injection of the validator; an independent audit of the reported numbers; a controlled option-order experiment that exposed a confound in the benchmark's own yes/no format | Validation, Independent Audit; [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) |
 | Meaningful variation (20%) | Procedural scenes, several cameras, evidence-ablation renders, 21 templates in 5 families, difficulty defined by scene properties; every factor is recorded per task so results can be broken down by it | Task Factory (advanced settings), Task Explorer |
 | Originality and engineering (15%) | Answers checked against the image, not only the simulator; abstention when the evidence is missing; the unsafe error measured apart from the costly one; image-withheld control for every model; protocols frozen with code hashes before any request | Reliability, Answer Order & Integrity |
 | Practical impact and clarity (15%) | A stated application with the cost of each kind of error; findings that accuracy hides; every chart and report generated from stored replies, with simulated runs always labelled | [`docs/APPLICATION.md`](docs/APPLICATION.md); Home, Reports |
@@ -144,8 +178,23 @@ Then `shasum -a 256 dataset_v3/questions/tasks.jsonl` should print `e047b38b…e
   cost estimate and a run script, not run ([Phase 7](experiments/phase7_frontier_family/README.md)).
 * **Models of other providers.** Gemini was blocked at the smoke test by a zero free-tier quota; no OpenAI key exists.
   Nothing was substituted.
-* **The balanced option-order experiment** (Phase 6) is prepared on Kaggle and not run; only observational figures exist.
-* **A human baseline.** A blinded review kit exists; it needs two people and has not been run.
+* **The option-order experiment for Claude, and on held-out tasks.** It ran for the three open-weight configurations on
+  development tasks. The Claude arm is in the configuration and switched off (API credit, about $11, an estimate).
+  A separate exploratory probe through Claude Code agents, not the benchmark's API request, asked the 22 development
+  tagged-robot questions in both orders (44 requests, no repeat): 17 of the 20 tasks answered in both orders got the
+  same answer, 1 changed to the first-listed option and 2 to the second-listed. No consistent directional preference
+  was observed in that small probe. It does not establish option-order robustness for the API path and is not a
+  benchmark result ([probe](experiments/phase6_order_and_review/permutation/agent_probe/PROBE_RESULTS.md)).
+* **A human baseline.** There is none. Two reviewers, reported by the project owner as independent, checked the 71
+  geometric items of the held-out subset with the blinded kit. Under the rule fixed beforehand both support 54 items;
+  11 are split between the two, on 4 both gave a different answer from the reference, and 2 are ambiguous. Their
+  agreement on whether a reference is correct is low (76% of items, Cohen's kappa 0.21). Human review supports the
+  reference answers for 6 of the 13 items answered incorrectly by Claude. The remaining 7 involve disputed or doubted
+  references, so their model-scoring outcomes should be interpreted cautiously. This checks items and references. It
+  is not a human baseline and not a test of any model. The 17 unsupported items (11 split, 4 "reference doubtful", 2
+  ambiguous) stay in v3 unchanged and still count in every official score; they are candidates for adjudication or
+  for a new benchmark version. The repository does not establish that the reviewers worked independently
+  ([results](experiments/phase6_order_and_review/human_review_v2/results/HUMAN_REVIEW_RESULTS.md), [audit](docs/RELEASE_INTEGRITY_AUDIT.md)).
 * **Real images.** See the limits in [`docs/APPLICATION.md`](docs/APPLICATION.md).
 
 ## Where everything is
@@ -155,6 +204,9 @@ Then `shasum -a 256 dataset_v3/questions/tasks.jsonl` should print `e047b38b…e
 | The application and why errors matter | [`docs/APPLICATION.md`](docs/APPLICATION.md) |
 | The whole study in one report | [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) |
 | Full technical and research record (status tables, all results, dataset format, cost, every limitation) | [`docs/TECHNICAL_RECORD.md`](docs/TECHNICAL_RECORD.md) |
+| Which claims hold after the option-order experiment, and which were qualified | [`docs/PHASE6_CLAIM_AUDIT.md`](docs/PHASE6_CLAIM_AUDIT.md) |
+| Release check: rounding, p-values, human review status, what is staged | [`docs/RELEASE_INTEGRITY_AUDIT.md`](docs/RELEASE_INTEGRITY_AUDIT.md) |
+| Blinded human review of the 71 geometric items, two reviewers | [`HUMAN_REVIEW_RESULTS.md`](experiments/phase6_order_and_review/human_review_v2/results/HUMAN_REVIEW_RESULTS.md) |
 | Five-minute demo script | [`docs/DEMO.md`](docs/DEMO.md) |
 | Architecture and decisions | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | Readiness audit before submission | [`docs/READINESS_AUDIT.md`](docs/READINESS_AUDIT.md) |

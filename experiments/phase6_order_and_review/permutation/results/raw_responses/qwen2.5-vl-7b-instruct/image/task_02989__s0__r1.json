@@ -1,0 +1,81 @@
+{
+ "task_id": "task_02989",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 1,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:17:45",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "229e7295bd049034",
+ "request": {
+  "user_prompt": "Question: Object U59 is nearer to the camera than object W55. Is any part of W55 hidden behind U59 in this image?\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0109_v1.png",
+  "image_sha256": "805aab961f8e286f87db5c36d6e183a09282d3627a04c66adbf92e1cd393d201",
+  "options_as_listed": [
+   "yes",
+   "no"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The tag for W55 is partially obscured by the tag for U59, indicating that W55 is behind U59.\"}",
+ "finish_reason": "stop",
+ "latency_s": 16.076,
+ "usage": {
+  "input_tokens": 1205,
+  "output_tokens": 57
+ },
+ "provider_meta": {
+  "generation_seconds": 16.042,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "d92c7b88fd326a4f",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

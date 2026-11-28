@@ -1,0 +1,61 @@
+{
+ "task_id": "task_00537",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T19:00:24",
+ "session_id": "80a5025118a9",
+ "request_sha256": "28249ce91c7b47c8",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object R24? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) H40\n2) S34\n3) nothing\n4) X64",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "H40",
+   "S34",
+   "nothing",
+   "X64"
+  ],
+  "dataset_order": [
+   "S34",
+   "nothing",
+   "X64",
+   "H40"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"nothing\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object R24 is not visible, so it is impossible to determine which object rests on it.\"}",
+ "finish_reason": "stop",
+ "latency_s": 4.38,
+ "usage": {
+  "input_tokens": 360,
+  "output_tokens": 49
+ },
+ "provider_meta": {
+  "generation_seconds": 4.375,
+  "peak_vram_mb": 8292,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "597eeffc5f484c18",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

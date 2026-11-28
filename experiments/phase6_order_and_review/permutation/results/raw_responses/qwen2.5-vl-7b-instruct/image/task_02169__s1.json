@@ -1,0 +1,81 @@
+{
+ "task_id": "task_02169",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T15:27:58",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "c21d44aa3f0093ce",
+ "request": {
+  "user_prompt": "Question: Object V42 is nearer to the camera than object C89. Is any part of C89 hidden behind V42 in this image?\nOptions:\n1) no\n2) yes",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0079_v0.png",
+  "image_sha256": "e7a942979a19621f0c7d516be126ad18fa3fef2fef1fe9d0b27cc89f1bcf32f8",
+  "options_as_listed": [
+   "no",
+   "yes"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The green object C89 is partially obscured by the yellow object V42.\"}",
+ "finish_reason": "stop",
+ "latency_s": 14.881,
+ "usage": {
+  "input_tokens": 1205,
+  "output_tokens": 46
+ },
+ "provider_meta": {
+  "generation_seconds": 14.847,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "2b433ef4e8f71314",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

@@ -1,0 +1,67 @@
+{
+ "task_id": "task_02718",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:24:56",
+ "session_id": "80a5025118a9",
+ "request_sha256": "a3239fcd9b64b349",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects H47 and K17, the other between objects C89 and R37. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between H47 and K17\n2) between C89 and R37",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0099_v1.png",
+  "image_sha256": "6fab1ac7588c2e88cb158e3dc61252038ec8506d71111a09f6569bf6b5ac4fec",
+  "options_as_listed": [
+   "between H47 and K17",
+   "between C89 and R37"
+  ],
+  "dataset_order": [
+   "between H47 and K17",
+   "between C89 and R37"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"between C89 and R37\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The gap between C89 and R37 appears wider than the gap between H47 and K17.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.751,
+ "usage": {
+  "input_tokens": 617,
+  "output_tokens": 65
+ },
+ "provider_meta": {
+  "generation_seconds": 9.717,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "6ab7d3a14945d1f5",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

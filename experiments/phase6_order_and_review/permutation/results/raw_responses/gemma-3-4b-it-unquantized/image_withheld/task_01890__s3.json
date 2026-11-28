@@ -1,0 +1,63 @@
+{
+ "task_id": "task_01890",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T19:15:03",
+ "session_id": "80a5025118a9",
+ "request_sha256": "68d3b88680a523ee",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: W38, D36, T06, S05?\nOptions:\n1) 3\n2) 4\n3) 0\n4) 1\n5) 2",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "3",
+   "4",
+   "0",
+   "1",
+   "2"
+  ],
+  "dataset_order": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"2\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Based on the visible objects, W38 is partially behind D36 and T06 is partially behind S05.\"}",
+ "finish_reason": "stop",
+ "latency_s": 4.651,
+ "usage": {
+  "input_tokens": 366,
+  "output_tokens": 55
+ },
+ "provider_meta": {
+  "generation_seconds": 4.647,
+  "peak_vram_mb": 8293,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "258eeda4ab3826f8",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

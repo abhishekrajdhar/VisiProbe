@@ -1,0 +1,61 @@
+{
+ "task_id": "task_00257",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 0,
+ "repeat": 1,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T20:08:22",
+ "session_id": "80a5025118a9",
+ "request_sha256": "4ae38d03a8f4ba88",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects rests directly on top of object P08? Answer \"nothing\" if nothing rests on it.\nOptions:\n1) U02\n2) N38\n3) nothing\n4) D19",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "U02",
+   "N38",
+   "nothing",
+   "D19"
+  ],
+  "dataset_order": [
+   "U02",
+   "N38",
+   "nothing",
+   "D19"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"nothing\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object P08 is not directly above any of the listed objects.\"}",
+ "finish_reason": "stop",
+ "latency_s": 3.853,
+ "usage": {
+  "input_tokens": 360,
+  "output_tokens": 43
+ },
+ "provider_meta": {
+  "generation_seconds": 3.849,
+  "peak_vram_mb": 8292,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "eac43dba0e76ba49",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

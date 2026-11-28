@@ -1,5 +1,8 @@
 # VisiProbe: live demo script (about four minutes)
 
+> **Superseded by [`DEMO.md`](DEMO.md).** This is the script of the first version (one model, the earlier dashboard
+> pages, 204 tests). It is kept as a record and is not current.
+
 ## Before you start
 
 ```bash

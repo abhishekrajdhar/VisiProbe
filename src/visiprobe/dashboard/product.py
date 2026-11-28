@@ -400,6 +400,10 @@ def page_reliability(ctx):
     if rows:
         ctx.stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
         st.caption("Calling a gap that is too narrow passable is the error that ends in a collision; calling a passable gap too narrow costs a detour. Accuracy adds the two together. Exploratory and small: read the counts, not percentages.")
+        st.warning("**These are replies under one fixed option order.** Every yes/no question lists \"yes\" first, so a run that answers by option position produces \"passable\" "
+                   "without judging the gap. The option-order experiment found exactly that for some configurations on development tasks (**Answer Order & Integrity**). For a run "
+                   "whose order sensitivity has not been tested, the counts are observations, not evidence of how it judges width; for one that follows position, they are confounded "
+                   "with it.")
     else:
         st.info("The selected results contain no robot-passage question.")
     st.subheader("Consistency across camera views")

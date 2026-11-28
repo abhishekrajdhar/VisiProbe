@@ -2,7 +2,7 @@
 
 _Reads stored files only; no model was asked anything. Produced by `scripts/integrity_audit.py` from `integrity_audit.json`. `pass`: the check holds. `finding`: something a reader of any v3 result must know. `note`: context, no verdict._
 
-**21 checks pass, 5 findings, 3 notes.**
+**24 checks pass, 5 findings, 3 notes.**
 
 ## 1. Dataset and protocol hashes
 
@@ -85,6 +85,9 @@ _Reads stored files only; no model was asked anything. Produced by `scripts/inte
 | 8a. the frozen parser and scorer, re-run on every stored held-out reply, give the stored answer, abstention and outcome | **pass** | 2400 of 2400 replies |
 | 8b. the independent scorer agrees with the stored correctness | **pass** | 2400 of 2400 replies |
 | 8c. one configuration asked the same development tasks in two Kaggle sessions returns the same replies | **pass** | Qwen2.5-VL-7B 4-bit: identical reply text on 90 of 90 tasks (Phase 5 ablation, first and follow-up run) |
+| 8c. gemma-3-4b-it: dataset-order replies of the permutation experiment against the Phase 5 ablation | **pass** | identical reply text on 32 of 32 shared development tasks |
+| 8c. gemma-3-4b-it-unquantized: dataset-order replies of the permutation experiment against the Phase 5 ablation | **pass** | identical reply text on 32 of 32 shared development tasks |
+| 8c. qwen2.5-vl-7b-instruct: dataset-order replies of the permutation experiment against the Phase 5 ablation | **pass** | identical reply text on 32 of 32 shared development tasks |
 
 ## 9. Metric denominators
 
@@ -127,6 +130,6 @@ _Reads stored files only; no model was asked anything. Produced by `scripts/inte
 | pre-specified design, post-hoc question | With yes/no options reversed, the robot-passage reply follows the listed position (both Gemma configurations: first; Qwen: second). | control designed before the ablation run; the question came from the post-hoc finding above |
 | pre-specified design, post-hoc question | Pan-and-scan may raise 4-bit Gemma's recognition (21 vs 15 of 30, interval excludes zero, exact test p = 0.070); higher resolution does not change geometric answers detectably. | follow-up ablation designed before its run |
 | post hoc | In stored held-out replies with randomly ordered options, wrong answers favour the first-listed option for Claude and both Gemma configurations when the image is withheld (intervals above zero); for Qwen, and for every system with the image, the interval includes zero or there are too few wrong answers. | Phase 6 option-order audit of existing replies |
-| pre-specified design, post-hoc question | Balanced permutation of options on 188 development tasks, with the image and with it withheld, with a repeat control (pending: results only after the run). | Phase 6 design written before any request and amended once, also before any request |
+| pre-specified design, post-hoc question | Balanced permutation of options on 188 development tasks, every order of every task, with the image and with it withheld. First-listed option against 1/k, in points with the scene-resampled 95% interval: gemma-3-4b-it, with the image: yes/no +14.8 [+10.9, +19.2]; shuffled lists +17.7 [+12.9, +22.9]. gemma-3-4b-it, image withheld: yes/no +28.2 [+23.1, +33.1]; shuffled lists +37.3 [+31.1, +43.7]. gemma-3-4b-it-unquantized, with the image: yes/no +9.5 [+3.8, +15.8]; shuffled lists +13.2 [+7.8, +18.9]. gemma-3-4b-it-unquantized, image withheld: yes/no +31.7 [+27.4, +35.9]; shuffled lists +18.5 [+12.8, +24.3]. qwen2.5-vl-7b-instruct, with the image: yes/no -14.3 [-19.4, -9.2]; shuffled lists -1.6 [-5.2, +1.8]. qwen2.5-vl-7b-instruct, image withheld: yes/no -2.5 [-6.8, +0.0]; shuffled lists +1.0 [-3.4, +5.3]. Full tables and the repeat control: permutation/results/PERMUTATION_RESULTS.md. | Phase 6 design written before any request and amended once, also before any request |
 
 _"Pre-specified design, post-hoc question": the experiment and its analysis were written down before its data existed, but the question it answers arose from looking at earlier results. Such results are stronger than post-hoc observations and weaker than the frozen primary analysis._

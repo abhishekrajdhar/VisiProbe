@@ -46,6 +46,7 @@ def build():
     hires = load(os.environ.get("VISIPROBE_PHASE5_HIRES_RESULTS") or P5 / "ablation/results_hires/ablation_results.json") if abl else None
     protos = {p.name: json.loads(p.read_text()) for p in sorted((ROOT / "protocol").glob("eval_protocol_v*.json"))}
     p6 = P6S.inputs()
+    hf = P6S.human_facts(p6, A.REFERENCE)  # None until the blinded human review has been scored
     if p6["oa"] is None or p6["ia"] is None:
         raise SystemExit("missing Phase 6 inputs: run scripts/option_order_audit.py and scripts/integrity_audit.py first.")
     M = list(au["models"])
@@ -110,7 +111,8 @@ def build():
     add("")
     add("**What is not established.**\n")
     add("- Whether people can read the geometric answers from the pictures. The references are correct as geometry; a blinded human review package (version 2) is built and "
-        + ("has been run (section 8)." if p6["hr"] and p6["hr"].get("usable_reviewers") else "**has not been run**."))
+        + ("was run: " + P6S.human_one_line(hf) + ". So the question is answered for the items both reviewers support and stays open for the others (section 8)."
+           if hf else "has " + P6S.review_status()))
     if abl:
         not_eval = sorted({c for m in abl["models"].values() for c in m["conditions_run"] if not m["by_condition"][c]["evaluated"]})
         hires_done = bool(hires) and any(m["by_condition"].get("full_hires", {}).get("evaluated") for m in hires["models"].values())
@@ -187,9 +189,14 @@ def build():
     add(f"| Independent re-derivation of geometric references (Phase 5) | gap, robot width and requirement from raw scene geometry | done: {r['derived_reference_equals_stored']} of {r['tasks_checked']} agree |")
     add("| Measured answerability of geometric items (Phase 5) | gap floor in view, margin in pixels, robot visibility | done for all 71 geometric tasks in the subset |")
     add("| Inspection of the reference model's geometric errors | whether each reference is visually defensible | done, **unblinded, by an AI model of the same family as the reference system** |")
-    add("| Blinded human review | whether people read the reference from the picture | " + (f"done: {len(human['reviewers'])} reviewers" if human else "**kit built; not run**") + " |")
-    add("\nA human baseline does not exist. Until it does, \"visually defensible\" in this report means: correct as geometry, in view by measurement, and judged readable by an "
-        "unblinded AI reviewer. That is weaker than a human judgement and is treated as such.\n")
+    add("| Blinded human review | whether people read the reference from the picture | " + (f"done: {len(human['reviewers'])} reviewers" if human else (f"done: {len(hf['reviewers'])} reviewers, {hf['n']} geometric items of the held-out subset; both support {hf['supported']} (section 8)" if hf else P6S.review_status(short=True))) + " |")
+    if hf:
+        add(f"\nA human baseline does not exist: {len(hf['reviewers'])} people checking {hf['n']} items is a check on those items, not a measurement of how well people do on the "
+            "benchmark. Where an item has a human verdict (section 8) that verdict is the evidence for it. For every other item, \"visually defensible\" in this report still "
+            "means: correct as geometry, in view by measurement, and judged readable by an unblinded AI reviewer, which is weaker than a human judgement.\n")
+    else:
+        add("\nA human baseline does not exist. Until it does, \"visually defensible\" in this report means: correct as geometry, in view by measurement, and judged readable by an "
+            "unblinded AI reviewer. That is weaker than a human judgement and is treated as such.\n")
 
     # ------------------------------------------------------------------ 4
     add("## 4. Frozen protocols\n")
@@ -285,7 +292,9 @@ def build():
         f"{gs['gap_size_and_comparison'][0]} of {gs['gap_size_and_comparison'][1]} on gap size and comparison.")
     add(f"- **Direction.** Of {len(err['passability'])} passability errors, 10 are \"no\" where the reference is \"yes\" and one is an abstention; none is a \"yes\" where the reference is \"no\". "
         f"In {sg['replies_stating_a_gap_width']} replies that state a gap width, the stated width is below the true gap in {sg['below_the_true_gap']} (mean {sg['mean_difference_m']:+.2f} m). "
-        "The pattern is a conservative reading of gaps. For a robot deciding whether to drive through, that errs on the safe side, at the cost of refusing passable routes.")
+        "The stated widths point to gaps read as narrower than they are. For a robot deciding whether to drive through, errors in that direction are the safe ones, at the cost of "
+        "refusing passable routes. These replies were all given with `yes` listed first; whether the direction holds with the options in the other order was not tested for the "
+        "reference model under the protocol request (section 10).")
     add(f"- **Not confined to hard items.** By rules that describe the item and not the answer (margin, gap floor in view, robot visibility), it is right on {t['clear']['correct'][A.REFERENCE]} of "
         f"{t['clear']['items']} clear items and {t['hard']['correct'][A.REFERENCE]} of {t['hard']['items']} hard ones.")
     add(f"- **Are the references defensible?** As geometry, yes: {r['derived_reference_equals_stored']} of {r['tasks_checked']} re-derived independently. By unblinded inspection of the "
@@ -316,6 +325,9 @@ def build():
         f"{rc['gemma-3-4b-it-unquantized'].get('compares_the_gap_with_0.1_or_0.2_m', 0)} of {rc['gemma-3-4b-it-unquantized'].get('answers_given', 0)} replies, leaving the robot's width out; under that "
         "misreading every gap passes. So the accurate statement is a failure to use the image and to apply the requirement as written. It is not evidence about how these models would judge a "
         "gap they attended to, in either direction.\n")
+
+    for line in P6S.human_review_section(p6, A.REFERENCE):
+        add(line)
 
     # ------------------------------------------------------------------ 9
     add("## 9. Image preprocessing ablation (exploratory)\n")
@@ -424,7 +436,9 @@ def build():
     add("## 14. Limitations, threats to validity and future work\n")
     add("**Construct validity**\n")
     add("- Synthetic, rendered scenes with tags and a floor grid. Performance here may not predict performance on photographs or on a robot.")
-    add("- No human baseline. Whether each answer can be read from its picture is established by measurement and by an unblinded AI reviewer, not by people.")
+    add(f"- No human baseline. {len(hf['reviewers'])} reviewers checked the {hf['n']} geometric items of the held-out subset and both support {hf['supported']} of them (section 8). "
+        "For all other items, whether the answer can be read from the picture rests on measurement and on an unblinded AI reviewer, not on people." if hf else
+        "- No human baseline. Whether each answer can be read from its picture is established by measurement and by an unblinded AI reviewer, not by people.")
     add("- Geometric questions need metric judgement from a perspective view. Roughly half of v3's answerable passability tasks have a margin under 30% of the requirement; some items "
         "are ambiguous at the image's resolution (section 8).")
     add("- One prompt with a fixed output format. A model that handles the format differently (option numbers, a bare `null`) is scored through reading rules.")

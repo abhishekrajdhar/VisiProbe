@@ -146,6 +146,11 @@ What the comparison shows, and how far it goes:
 | Bin errors: narrower / wider than the truth | 3 / 0 | 4 / 3 | 9 / 2 | 6 / 2 |
 | Same gap asked twice, answered differently | 3 of 9 | 3 of 9 | 0 of 9 | 0 of 9 |
 
+> **Historical interpretation note (28 November 2026):** Subsequent controlled option-permutation testing found that
+> Gemma and Qwen responses on tagged-robot questions were sensitive to answer position. The original results
+> therefore do not establish that these models were or were not judging geometric clearance. See
+> `docs/PHASE6_CLAIM_AUDIT.md` for the revised interpretation.
+
 - **The open-weight models do not judge the gap.** Qwen and 4-bit Gemma give one constant answer per question type
   whatever the gap, and unquantized Gemma nearly so: "yes" to all 22 robot-passage questions, and "no" to 8 of the 11
   stated-width questions. Their passability scores are therefore the share of questions for which the habitual answer
@@ -158,6 +163,9 @@ What the comparison shows, and how far it goes:
   includes zero. For a robot the false pass is the costly error.
 - **No item was missed by every model.**
 - No human has answered these questions, so nothing here establishes which items are ambiguous.
+  *Note added 29 November 2026:* two reviewers have since checked the 71 geometric items of the held-out subset
+  (`experiments/phase6_order_and_review/human_review_v2/results/HUMAN_REVIEW_RESULTS.md`). The line above is kept as
+  it was written on 21 November.
 
 ## Reproduction
 

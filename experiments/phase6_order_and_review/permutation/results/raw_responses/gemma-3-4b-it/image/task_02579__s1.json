@@ -1,0 +1,77 @@
+{
+ "task_id": "task_02579",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "image",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T15:13:42",
+ "session_id": "8375bd0b5d2a",
+ "request_sha256": "8b0a600c9481abf9",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object U06?\nOptions:\n1) green\n2) blue\n3) yellow\n4) red",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0094_v1.png",
+  "image_sha256": "e99d7c2dd20fbbc9b66e5481250d9a0ce774e13bf7786a426a15092da52ac6e8",
+  "options_as_listed": [
+   "green",
+   "blue",
+   "yellow",
+   "red"
+  ],
+  "dataset_order": [
+   "red",
+   "green",
+   "blue",
+   "yellow"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"blue\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"reasoning_summary\": \"Object U06 has a blue tag attached to it.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.403,
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 56
+ },
+ "provider_meta": {
+  "generation_seconds": 8.366,
+  "peak_vram_mb": 4747,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "452e1d42e0294a4c",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

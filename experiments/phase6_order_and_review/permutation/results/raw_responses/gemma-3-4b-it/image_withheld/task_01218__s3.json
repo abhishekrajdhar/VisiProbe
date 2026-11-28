@@ -1,0 +1,67 @@
+{
+ "task_id": "task_01218",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "image_withheld",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T16:00:42",
+ "session_id": "8375bd0b5d2a",
+ "request_sha256": "ae2a45f4207326cf",
+ "request": {
+  "user_prompt": "Question: Object A45 is partially hidden. Which of the listed objects is hiding part of it from the camera?\nOptions:\n1) H86\n2) T13\n3) G93\n4) X16",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "H86",
+   "T13",
+   "G93",
+   "X16"
+  ],
+  "dataset_order": [
+   "T13",
+   "G93",
+   "X16",
+   "H86"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"H86\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"H86 is the closest object to A45, partially obscuring it from the camera's view.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 6.005,
+ "usage": {
+  "input_tokens": 359,
+  "output_tokens": 59
+ },
+ "provider_meta": {
+  "generation_seconds": 6.0,
+  "peak_vram_mb": 4645,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "32a04f7b0b42e581",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

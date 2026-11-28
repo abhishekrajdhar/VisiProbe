@@ -1,0 +1,71 @@
+{
+ "task_id": "task_01617",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:03:01",
+ "session_id": "80a5025118a9",
+ "request_sha256": "9951fe49897acf26",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged J26? Compare distances along the floor.\nOptions:\n1) Y31\n2) J54\n3) B78\n4) H74",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0059_a_part.png",
+  "image_sha256": "affa97b33f42a3fdd6a0035f62d0bb1b08fcc46681bd553d409423c1677f8a57",
+  "options_as_listed": [
+   "Y31",
+   "J54",
+   "B78",
+   "H74"
+  ],
+  "dataset_order": [
+   "J54",
+   "B78",
+   "H74",
+   "Y31"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"J54\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"I measured the distance from J54 to the edge of the doorway tagged J26, which is 2.5 meters.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.695,
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 64
+ },
+ "provider_meta": {
+  "generation_seconds": 9.658,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "55bb16b741fda9df",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

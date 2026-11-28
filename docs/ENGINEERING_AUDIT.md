@@ -21,7 +21,7 @@ Written before the product work, from the code and from running it (`visiprobe s
 | Protocol freezing and guards | `evaluation/protocol.py`, `cli.cmd_evaluate` | working | a real model needs a passing provider check; held-out tasks need a frozen protocol |
 | Metrics, failures, reports | `metrics.py`, `failures.py`, `report.py`, `compare*.py` | working | per category, abstention, false-confident answers, calibration, paired comparisons, failure gallery |
 | Dashboard | `dashboard/app.py` (10 pages) | partial | strong read-only analysis of stored data; the Scene Generator page builds one scene live but keeps nothing |
-| Frozen research assets | `dataset_v3/`, `protocol/`, `results_real/`, `experiments/` | working | v3 (4,065 tasks), four frozen protocols, 2,400 real replies, Phase 5 and 6 audits; Phase 6 permutation run prepared on Kaggle, **not run** |
+| Frozen research assets | `dataset_v3/`, `protocol/`, `results_real/`, `experiments/` | working | v3 (4,065 tasks), four frozen protocols, 2,400 real replies, Phase 5 and 6 audits; Phase 6 permutation run prepared on Kaggle, **not run** at the time of this audit (it ran on 2026-11-27: `experiments/phase6_order_and_review/permutation/results/`) |
 | Tests | `tests/` | working | 169 tests: generation, validation, fault injection, parsing, providers, protocols, audits |
 
 ## Gaps

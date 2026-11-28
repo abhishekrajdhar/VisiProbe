@@ -632,6 +632,11 @@ def _fmt_ci(ci) -> str:
     return f"[{ci[0]:+.1f}, {ci[1]:+.1f}]" if ci else ""
 
 
+def _fmt_p(p: float) -> str:
+    """A p-value to three decimals. The sign-flip test draws 20,000 sign assignments, so it cannot return less than 1/20001: never print that as zero."""
+    return "<0.001" if p < 0.0005 else f"{p:.3f}"
+
+
 def write_report(summary: Dict[str, Any], sens: Dict[str, Any], subset: Dict[str, Any], sessions: Dict[str, Any], path: Path) -> None:
     L: List[str] = []
     add = L.append
@@ -655,6 +660,9 @@ def write_report(summary: Dict[str, Any], sens: Dict[str, Any], subset: Dict[str
     add("## Primary measure: first-option rate against 1/k\n")
     add("On tasks the model answered in every order, each question counted once. A model whose choice does not depend on position, stable or not, picks "
         "option 1 at 1/k. Excess in points, 95% interval from resampling base scenes, two-sided sign-flip p over scenes.\n")
+    add("The sign-flip test draws 20,000 random sign assignments over scenes, so the smallest p it can return is 1/20001 (about 0.00005). In every table below a p under 0.0005 "
+        "is printed as <0.001; it is a bound set by the number of draws, not an exact probability and not zero. No p in this report is adjusted for the number of rows "
+        "unless its column says so.\n")
     add("| Model | Condition | Options | Questions (tasks; requests) | Scenes | First-option rate | Expected | Excess (points) | 95% CI | p | Reading | Every view counted (excess) |\n"
         "|---|---|---|---|---:|---:|---:|---:|---|---:|---|---:|")
     for run, m in summary["models"].items():
@@ -665,7 +673,7 @@ def write_report(summary: Dict[str, Any], sens: Dict[str, Any], subset: Dict[str
                     add(f"| {run} | {cond} | {CLASS_TEXT[cls]} | 0 | | | | | | | not estimable | |")
                     continue
                 add(f"| {run} | {cond} | {CLASS_TEXT[cls]} | {fr['questions']} ({fr['tasks']}; {fr['n']}) | {fr['scenes']} | {100 * fr['rate']:.1f}% | {100 * fr['expected_if_position_blind']:.1f}% | "
-                    f"{fr['excess_points']:+.1f} | {_fmt_ci(fr['excess_ci95_points'])} | {fr['sign_flip_p']:.3f} | {_reading(fr)} | {fr['excess_points_every_view_counted']:+.1f} |")
+                    f"{fr['excess_points']:+.1f} | {_fmt_ci(fr['excess_ci95_points'])} | {_fmt_p(fr['sign_flip_p'])} | {_reading(fr)} | {fr['excess_points_every_view_counted']:+.1f} |")
     add("\n## Position preference or answer instability?\n")
     add("A task whose answer changes from one order to another is unstable; whether the changes favour a position is shown by the position profile of "
         "those tasks' requests. With two options a changed answer always keeps its position, so only the direction (option 1 or option 2) tells a "
@@ -689,7 +697,7 @@ def write_report(summary: Dict[str, Any], sens: Dict[str, Any], subset: Dict[str
         for cond in [c for c in CONDITIONS if c in m]:
             for cls, g in m[cond]["by_class"].items():
                 for k, e in g["position_profile"].items():
-                    add(f"| {run} | {cond} | {CLASS_TEXT[cls]} | {k} | " + "; ".join(f"{p}: {x['excess_points']:+.1f} {_fmt_ci(x['excess_ci95_points'])} ({x['p_holm']:.3f})"
+                    add(f"| {run} | {cond} | {CLASS_TEXT[cls]} | {k} | " + "; ".join(f"{p}: {x['excess_points']:+.1f} {_fmt_ci(x['excess_ci95_points'])} ({_fmt_p(x['p_holm'])})"
                                                                                       for p, x in e["positions"].items()) + " |")
     add("\n## Repeat control\n")
     add("The dataset-order request sent a second time, identical in every byte. Greedy decoding should reproduce it; any difference is variation with nothing changed.\n")
@@ -709,7 +717,7 @@ def write_report(summary: Dict[str, Any], sens: Dict[str, Any], subset: Dict[str
     add("| Model | Options | Questions | Scenes | Tasks used (image / withheld) | Difference (points) | 95% CI | p |\n|---|---|---:|---:|---|---:|---|---:|")
     for run, m in summary["models"].items():
         for cls, v in m.get("image_withheld_minus_image", {}).items():
-            add(f"| {run} | {CLASS_TEXT[cls]} | {v['questions']} | {v['scenes']} | {v['tasks_with_image']} / {v['tasks_withheld']} | {v['points']:+.1f} | {_fmt_ci(v['ci95_points'])} | {v['sign_flip_p']:.3f} |")
+            add(f"| {run} | {CLASS_TEXT[cls]} | {v['questions']} | {v['scenes']} | {v['tasks_with_image']} / {v['tasks_withheld']} | {v['points']:+.1f} | {_fmt_ci(v['ci95_points'])} | {_fmt_p(v['sign_flip_p'])} |")
     add("\n## Accuracy by where the reference is listed\n")
     add("Answerable tasks with every order answered by the system (abstentions and unmatched answers count as not correct). Each task contributes one request at "
         "each position. Cells: question-weighted accuracy, then the raw count of correct requests over requests.\n")
@@ -720,7 +728,7 @@ def write_report(summary: Dict[str, Any], sens: Dict[str, Any], subset: Dict[str
                 gap = g["accuracy_reference_first_minus_elsewhere"]
                 for k, byp in g["accuracy_by_reference_position_by_k"].items():
                     cells = ", ".join(f"{100 * p['rate']:.0f}% ({p['k']}/{p['n']})" for p in byp.values())
-                    add(f"| {run} | {cond} | {CLASS_TEXT[cls]} | {k} | {cells} | " + (f"{gap['points']:+.1f} | {_fmt_ci(gap['ci95_points'])} | {gap['sign_flip_p']:.3f} |" if gap["points"] is not None else " | | |"))
+                    add(f"| {run} | {cond} | {CLASS_TEXT[cls]} | {k} | {cells} | " + (f"{gap['points']:+.1f} | {_fmt_ci(gap['ci95_points'])} | {_fmt_p(gap['sign_flip_p'])} |" if gap["points"] is not None else " | | |"))
     add("\n## Yes/no: the two orders of each task\n")
     add("Raw task counts: a question with several views appears once per view.\n")
     add("| Model | Condition | Dataset order (yes, no) -> reversed (no, yes) |\n|---|---|---|")

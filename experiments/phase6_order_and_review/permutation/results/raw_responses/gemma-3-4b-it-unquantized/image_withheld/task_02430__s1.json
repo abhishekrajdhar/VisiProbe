@@ -1,0 +1,61 @@
+{
+ "task_id": "task_02430",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T19:19:12",
+ "session_id": "80a5025118a9",
+ "request_sha256": "4df7979f825dab41",
+ "request": {
+  "user_prompt": "Question: Exactly one of the listed objects is partially hidden behind another object. Which one?\nOptions:\n1) N67\n2) B30\n3) Z36\n4) F92",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "N67",
+   "B30",
+   "Z36",
+   "F92"
+  ],
+  "dataset_order": [
+   "F92",
+   "N67",
+   "B30",
+   "Z36"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"N67\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"N67 is partially obscured by the object to its right.\"}",
+ "finish_reason": "stop",
+ "latency_s": 3.914,
+ "usage": {
+  "input_tokens": 353,
+  "output_tokens": 44
+ },
+ "provider_meta": {
+  "generation_seconds": 3.91,
+  "peak_vram_mb": 8290,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "ab768a899e189188",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

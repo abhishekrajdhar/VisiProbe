@@ -1,0 +1,77 @@
+{
+ "task_id": "task_01344",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "image",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T14:50:30",
+ "session_id": "8375bd0b5d2a",
+ "request_sha256": "26235eb379242b53",
+ "request": {
+  "user_prompt": "Question: Object C42 is partially hidden. Which of the listed objects is hiding part of it from the camera?\nOptions:\n1) V16\n2) C07\n3) B90\n4) H50",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0049_a_full.png",
+  "image_sha256": "c4be583ecec2fd34d7dc8f0a7f2d12d9f30d570e7f4f830ba05f4336f12923e6",
+  "options_as_listed": [
+   "V16",
+   "C07",
+   "B90",
+   "H50"
+  ],
+  "dataset_order": [
+   "C07",
+   "B90",
+   "H50",
+   "V16"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"H50\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"reasoning_summary\": \"The tag on H50 is positioned directly above C42, indicating it is partially obscuring it.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.394,
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 69
+ },
+ "provider_meta": {
+  "generation_seconds": 9.353,
+  "peak_vram_mb": 4754,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "ad8bd10f71a030f2",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

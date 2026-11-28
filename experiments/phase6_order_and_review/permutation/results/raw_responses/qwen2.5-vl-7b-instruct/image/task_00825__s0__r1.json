@@ -1,0 +1,85 @@
+{
+ "task_id": "task_00825",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 1,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T17:52:41",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "b45fb55349f56110",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the entrance doorway tagged A84? Compare distances along the floor.\nOptions:\n1) D46\n2) B62\n3) S60\n4) K62",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0029_v2.png",
+  "image_sha256": "c852a67523620c12a2d3c75e445cc699ec5c05308a6f9c2183292294b6ea119b",
+  "options_as_listed": [
+   "D46",
+   "B62",
+   "S60",
+   "K62"
+  ],
+  "dataset_order": [
+   "D46",
+   "B62",
+   "S60",
+   "K62"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.5, \"abstain\": true, \"reasoning_summary\": \"The entrance doorway tagged A84 is not visible in the image.\"}",
+ "finish_reason": "stop",
+ "latency_s": 14.473,
+ "usage": {
+  "input_tokens": 1212,
+  "output_tokens": 42
+ },
+ "provider_meta": {
+  "generation_seconds": 14.437,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "c89c4cd32f4243f4",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

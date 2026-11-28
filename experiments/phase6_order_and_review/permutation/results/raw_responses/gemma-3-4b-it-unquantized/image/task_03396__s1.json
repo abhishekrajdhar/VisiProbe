@@ -1,0 +1,67 @@
+{
+ "task_id": "task_03396",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:38:53",
+ "session_id": "80a5025118a9",
+ "request_sha256": "083a960016aba622",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object W83 to the left of object X97?\nOptions:\n1) no\n2) yes",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0124_v2.png",
+  "image_sha256": "de0293e720e2ddaf65692aa90ea32c2001d5cd470bfe580efedd882f3df72577",
+  "options_as_listed": [
+   "no",
+   "yes"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"yes\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Comparing the positions of the tags for W83 and X97, W83 is to the right of X97.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.264,
+ "usage": {
+  "input_tokens": 575,
+  "output_tokens": 61
+ },
+ "provider_meta": {
+  "generation_seconds": 9.226,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "38c3a4494033d128",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

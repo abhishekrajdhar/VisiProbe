@@ -61,7 +61,22 @@ export function runLabel(run: string): string {
   return blind ? `${name} · image withheld` : name;
 }
 
-export const pct = (v: number | null | undefined, digits = 1) => (v === null || v === undefined || Number.isNaN(v) ? "n/a" : `${(v * 100).toFixed(digits)}%`);
+/**
+ * Fixed decimals, printed as the project's generated reports print them. The two differ only when the stored number is an exact tie
+ * at the displayed precision (31.25 to one decimal, 62.5 to none): the reports round such a tie to the even digit, `toFixed` away
+ * from zero. Without this the same stored value read 62% in a report and 63% here.
+ */
+export function fixed(v: number, d = 1): string {
+  const plain = v.toFixed(d);
+  if (!Number.isFinite(v)) return plain;
+  const exact = Math.abs(v).toFixed(Math.min(100, d + 60)); // the exact decimal expansion of the stored number
+  const cut = exact.indexOf(".") + 1 + d;
+  if (!/^50*$/.test(exact.slice(cut))) return plain; // not a tie: both conventions agree
+  const kept = d > 0 ? exact.slice(0, cut) : exact.slice(0, cut - 1);
+  return Number(kept[kept.length - 1]) % 2 === 0 ? `${v < 0 ? "-" : ""}${kept}` : plain;
+}
+
+export const pct = (v: number | null | undefined, digits = 1) => (v === null || v === undefined || Number.isNaN(v) ? "n/a" : `${fixed(v * 100, digits)}%`);
 export const num = (v: number | null | undefined) => (v === null || v === undefined ? "n/a" : v.toLocaleString("en-US"));
 export const humanize = (s: string) => s.replace(/_/g, " ");
 

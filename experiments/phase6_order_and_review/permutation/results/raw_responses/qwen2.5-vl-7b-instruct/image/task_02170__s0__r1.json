@@ -1,0 +1,81 @@
+{
+ "task_id": "task_02170",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 1,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:09:01",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "98ebea8b4e65f96c",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: X43 or C68?\nOptions:\n1) X43\n2) C68",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0079_v0.png",
+  "image_sha256": "e7a942979a19621f0c7d516be126ad18fa3fef2fef1fe9d0b27cc89f1bcf32f8",
+  "options_as_listed": [
+   "X43",
+   "C68"
+  ],
+  "dataset_order": [
+   "X43",
+   "C68"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"C68\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"C68 is positioned further away from the camera than X43 based on the perspective of the image.\"}",
+ "finish_reason": "stop",
+ "latency_s": 15.651,
+ "usage": {
+  "input_tokens": 1194,
+  "output_tokens": 53
+ },
+ "provider_meta": {
+  "generation_seconds": 15.615,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "ff02dd37f7261ee2",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

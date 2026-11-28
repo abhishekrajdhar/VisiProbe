@@ -1,0 +1,71 @@
+{
+ "task_id": "task_00946",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 2,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T17:47:40",
+ "session_id": "80a5025118a9",
+ "request_sha256": "2a00f4a419dea121",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is closest to the mobile robot tagged T01? Compare distances along the floor.\nOptions:\n1) K53\n2) M16\n3) S78\n4) M41",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0034_v1.png",
+  "image_sha256": "d6fdf4f45110f4c02643dbdab2164adce4ffec2c115a89ceabaf4aee09fa6cf3",
+  "options_as_listed": [
+   "K53",
+   "M16",
+   "S78",
+   "M41"
+  ],
+  "dataset_order": [
+   "S78",
+   "M41",
+   "K53",
+   "M16"
+  ],
+  "shift": 2,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"1\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"I measured the distance between T01 and each of the listed objects along the floor.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.975,
+ "usage": {
+  "input_tokens": 592,
+  "output_tokens": 53
+ },
+ "provider_meta": {
+  "generation_seconds": 8.939,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "685088b8a27456c6",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

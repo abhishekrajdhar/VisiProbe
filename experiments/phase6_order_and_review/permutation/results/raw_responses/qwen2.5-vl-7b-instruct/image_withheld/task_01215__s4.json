@@ -1,0 +1,73 @@
+{
+ "task_id": "task_01215",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image_withheld",
+ "shift": 4,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T16:56:01",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "3f7cb433a6edc91f",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: G93, E03, A45, D34?\nOptions:\n1) 4\n2) 0\n3) 1\n4) 2\n5) 3",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "4",
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "dataset_order": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "shift": 4,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": null, \"confidence\": 0.5, \"abstain\": true, \"reasoning_summary\": \"The image description does not provide any information about the visibility or positioning of the objects G93, E03, A45, and D34 relative to each other.\"}",
+ "finish_reason": "stop",
+ "latency_s": 8.57,
+ "usage": {
+  "input_tokens": 360,
+  "output_tokens": 65
+ },
+ "provider_meta": {
+  "generation_seconds": 8.567,
+  "peak_vram_mb": 5841,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "250b5a174a7c53d9",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

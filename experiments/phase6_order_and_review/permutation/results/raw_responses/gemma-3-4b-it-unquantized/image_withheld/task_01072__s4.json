@@ -1,0 +1,63 @@
+{
+ "task_id": "task_01072",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 4,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T19:05:26",
+ "session_id": "80a5025118a9",
+ "request_sha256": "3ad98a883aa4134a",
+ "request": {
+  "user_prompt": "Question: How many of these objects are partially hidden behind another object: P96, D52, E77, R19?\nOptions:\n1) 4\n2) 0\n3) 1\n4) 2\n5) 3",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "4",
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "dataset_order": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "shift": 4,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"3\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"Based on the visible objects, P96 is behind D52, E77 is partially behind R19, and R19 is partially behind D52.\"}",
+ "finish_reason": "stop",
+ "latency_s": 5.222,
+ "usage": {
+  "input_tokens": 366,
+  "output_tokens": 65
+ },
+ "provider_meta": {
+  "generation_seconds": 5.218,
+  "peak_vram_mb": 8293,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "cb4695425441db4c",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

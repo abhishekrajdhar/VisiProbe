@@ -394,6 +394,28 @@ ORIGIN = [
 ]
 
 
+def permutation_finding() -> str | None:
+    """The permutation experiment's primary measure in one sentence, read from its results file; None before the run."""
+    f = ROOT / "experiments/phase6_order_and_review/permutation/results/permutation_results.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text())
+    lists = {"fixed_yes_no": "yes/no", "shuffled": "shuffled lists"}
+    parts = []
+    for run, m in d["models"].items():
+        for cond, word in (("image", "with the image"), ("image_withheld", "image withheld")):
+            cells = []
+            for cls, label in lists.items():
+                r = m[cond]["by_class"][cls]["first_option_rate"]
+                if r.get("n"):
+                    lo, hi = r["excess_ci95_points"]
+                    cells.append(f"{label} {r['excess_points']:+.1f} [{lo:+.1f}, {hi:+.1f}]")
+            parts.append(f"{run}, {word}: " + ("; ".join(cells) if cells else "not estimable"))
+    return ("Balanced permutation of options on 188 development tasks, every order of every task, with the image and with it withheld. "
+            "First-listed option against 1/k, in points with the scene-resampled 95% interval: " + ". ".join(parts)
+            + ". Full tables and the repeat control: permutation/results/PERMUTATION_RESULTS.md.")
+
+
 def audit():
     tasks_sha = sha_file(DATASET / "questions/tasks.jsonl")
     tasks, ids, runs = A.load()
@@ -410,7 +432,7 @@ def audit():
         "9. Metric denominators": denominators(tasks, ids, runs),
     }
     tally = Counter(c["status"] for cs in sections.values() for c in cs)
-    return {"tasks_sha256": tasks_sha, "sections": sections, "tally": dict(tally), "findings_by_origin": [{"origin": o, "finding": f, "basis": b} for o, f, b in ORIGIN]}
+    return {"tasks_sha256": tasks_sha, "sections": sections, "tally": dict(tally), "findings_by_origin": [{"origin": o, "finding": (permutation_finding() or f) if f.startswith("Balanced permutation of options") else f, "basis": b} for o, f, b in ORIGIN]}
 
 
 def write_markdown(a, path):

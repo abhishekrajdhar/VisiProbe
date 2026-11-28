@@ -37,8 +37,13 @@ REPORTS = {
     "integrity_audit": "experiments/phase6_order_and_review/integrity/integrity_audit.json",
     "permutation_results": "experiments/phase6_order_and_review/permutation/results/permutation_results.json",
     "permutation_subset": "experiments/phase6_order_and_review/permutation/dev_permutation_subset.json",
+    # exploratory, through Claude Code agents: never merged with the permutation experiment's results
+    "claude_agent_probe": "experiments/phase6_order_and_review/permutation/agent_probe/probe_results.json",
     "permutation_manifest_audit": "experiments/phase6_order_and_review/permutation/manifest/manifest_audit.json",
-    "human_review_v2": "experiments/phase6_order_and_review/human_review_v2/human_review_scores.json",
+    # where scripts/score_human_review_v2.py writes (its default --out is the kit folder's results/)
+    "human_review_v2": "experiments/phase6_order_and_review/human_review_v2/results/human_review_scores.json",
+    # recomputation of the permutation cells, with Holm's adjustment over all estimable cells (scripts/phase6_claim_audit.py)
+    "phase6_claim_audit": "experiments/phase6_order_and_review/claim_audit/claim_audit_checks.json",
 }
 
 
@@ -406,6 +411,7 @@ def protocols() -> Dict[str, Any]:
 DOCUMENTS: List[Tuple[str, str, str, str, str]] = [
     ("final", "Start here", "Final report", "docs/FINAL_REPORT.md", "The whole study: design, results for every model, the independent audit, limits and corrections."),
     ("application", "Start here", "The application, and why errors matter", "docs/APPLICATION.md", "What the benchmark is for: the warehouse robot's questions, what a wrong answer costs, and how the synthetic scenes stand for them."),
+    ("claim-audit", "Start here", "Claim audit after the option-order experiment", "docs/PHASE6_CLAIM_AUDIT.md", "Which statements hold, which are confounded with option position, and what was corrected."),
     ("readiness", "Start here", "Readiness audit", "docs/READINESS_AUDIT.md", "What was verified before submission, and the defects found and fixed."),
     ("record", "Start here", "Technical and research record", "docs/TECHNICAL_RECORD.md", "Status tables, every result with its limits, dataset format, reproducibility, cost and the full list of limitations."),
     ("architecture", "Start here", "Architecture and decisions", "docs/ARCHITECTURE.md", "How the system is built, milestone by milestone, and why."),
@@ -414,7 +420,7 @@ DOCUMENTS: List[Tuple[str, str, str, str, str]] = [
     ("frontier-report", "Model results", "Claude Fable 5.2, Sonnet 5.5, Haiku 5.5 on the same 300 tasks", "experiments/phase7_frontier_family/results/report/VISIPROBE_REPORT.md", "Generated report of the Phase 7 run, with figures."),
     ("frontier-cross-model", "Model results", "Cross-model comparison: seven systems", "experiments/phase7_frontier_family/comparison/CROSS_MODEL_REPORT.md", "All evaluated systems against Claude Opus 5.5 on the same task ids."),
     ("open-weight", "Model results", "Open-weight models on the same 300 tasks", "experiments/phase4_open_weight/results/report/VISIPROBE_REPORT.md", "Generated report for Qwen2.5-VL-7B and Gemma 3 4B on a Kaggle T4."),
-    ("cross-model", "Model results", "Cross-model comparison", "experiments/phase4_open_weight/comparison/CROSS_MODEL_REPORT.md", "Paired statistics against the reference model and the geometric clearance investigation."),
+    ("cross-model", "Model results", "Cross-model comparison", "experiments/phase4_open_weight/comparison/CROSS_MODEL_REPORT.md", "Paired statistics against the reference model and the geometric clearance investigation. Written before the option-order experiment: read its clearance sections with the claim audit."),
     ("gemma-configurations", "Model results", "Gemma 3 4B: two inference configurations", "experiments/phase4_open_weight/gemma_quantization/COMPARISON_REPORT.md", "4-bit against bfloat16 on identical tasks."),
     ("precision", "Model results", "What the Gemma comparison can and cannot show", "experiments/phase5_validation/PRECISION.md", "Why it is an inference-configuration comparison, not a quantization effect."),
     ("open-weight-audit", "Model results", "Open-weight run audit", "experiments/phase4_open_weight/AUDIT.md", "How the local-inference runs were set up, checked and corrected."),
@@ -427,7 +433,10 @@ DOCUMENTS: List[Tuple[str, str, str, str, str]] = [
     ("proposed-v4", "Independent audit (Phase 5)", "Proposed changes for a v4 benchmark", "experiments/phase5_validation/PROPOSED_V4.md", "A proposal only: v3 is unchanged."),
     ("option-order", "Answer order and integrity (Phase 6)", "Option-order audit", "experiments/phase6_order_and_review/option_order_audit/OPTION_ORDER_AUDIT.md", "How every template orders its options, and what the stored replies show."),
     ("integrity", "Answer order and integrity (Phase 6)", "Integrity report", "experiments/phase6_order_and_review/integrity/INTEGRITY_REPORT.md", "Hashes, task ids, leakage and denominators: checks, findings and notes."),
-    ("permutation-design", "Answer order and integrity (Phase 6)", "Permutation experiment: design", "experiments/phase6_order_and_review/permutation/DESIGN.md", "The balanced experiment that is prepared and has not been run."),
+    ("permutation-design", "Answer order and integrity (Phase 6)", "Permutation experiment: design", "experiments/phase6_order_and_review/permutation/DESIGN.md", "The balanced experiment as it was specified before any request."),
+    ("permutation-results", "Answer order and integrity (Phase 6)", "Permutation experiment: results", "experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md", "Every task in every order of its options, with the image and without it: what position does to the answers."),
+    ("claude-probe-design", "Answer order and integrity (Phase 6)", "Claude agent probe: design (exploratory, separate)", "experiments/phase6_order_and_review/permutation/agent_probe/DESIGN.md", "Why a probe through Claude Code agents is not the Claude arm of the experiment, fixed before the first request."),
+    ("claude-probe-results", "Answer order and integrity (Phase 6)", "Claude agent probe: results (exploratory, separate)", "experiments/phase6_order_and_review/permutation/agent_probe/PROBE_RESULTS.md", "22 development robot questions in both option orders through the agent harness; not a benchmark result."),
     ("permutation-manifest", "Answer order and integrity (Phase 6)", "Permutation experiment: request accounting", "experiments/phase6_order_and_review/permutation/manifest/MANIFEST_AUDIT.md", "Every planned request counted before launch."),
     ("phase2-audit", "Engineering", "Pre-evaluation audit", "docs/AUDIT_PHASE2.md", "The evaluation stack audited before any real request."),
     ("engineering-audit", "Engineering", "Engineering audit", "docs/ENGINEERING_AUDIT.md", "What existed before the product work, and what was built."),

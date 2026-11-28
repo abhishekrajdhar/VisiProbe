@@ -1,0 +1,71 @@
+{
+ "task_id": "task_00938",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T17:46:29",
+ "session_id": "80a5025118a9",
+ "request_sha256": "e67a17adcb1135db",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object M41?\nOptions:\n1) yellow\n2) green\n3) blue\n4) purple",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0034_a_part.png",
+  "image_sha256": "60f8c1f0e6c929cce0a41276dcbc0791f64d4eacfb711962f14c6401275d680b",
+  "options_as_listed": [
+   "yellow",
+   "green",
+   "blue",
+   "purple"
+  ],
+  "dataset_order": [
+   "yellow",
+   "green",
+   "blue",
+   "purple"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"purple\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"Object M41 is tagged with a purple cylinder.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.423,
+ "usage": {
+  "input_tokens": 573,
+  "output_tokens": 45
+ },
+ "provider_meta": {
+  "generation_seconds": 8.388,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "4f6b9849cee34b41",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

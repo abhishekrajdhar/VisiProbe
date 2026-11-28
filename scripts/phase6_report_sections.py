@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +37,224 @@ def inputs():
             # the environment variable exists only so this code can be exercised on stand-in results kept outside the repository
             "pr": load(os.environ.get("VISIPROBE_PHASE6_PERM_RESULTS") or P6 / "permutation/results/permutation_results.json"),
             "ps": load(P6 / "permutation/dev_permutation_subset.json"),
-            "hr": load(P6 / "human_review_v2/results/human_review_scores.json"), "kit": load(P6 / "human_review_v2/key/answer_key.json")}
+            "hr": load(P6 / "human_review_v2/results/human_review_scores.json"), "kit": load(P6 / "human_review_v2/key/answer_key.json"),
+            # written by scripts/phase6_claim_audit.py and scripts/claude_agent_probe.py; both optional
+            "ca": load(P6 / "claim_audit/claim_audit_checks.json"), "probe": load(P6 / "permutation/agent_probe/probe_results.json")}
+
+
+HR_DIR = "experiments/phase6_order_and_review/human_review_v2"
+VERDICT_ORDER = ["supported", "supported, but flagged ambiguous or imprecise", "ambiguous", "split", "not decidable from the picture", "reference doubtful", "not reviewed"]
+
+
+def review_files():
+    """Reviewer codes of the response files in the responses folder. A file is not a result."""
+    codes = []
+    for f in sorted((P6 / "human_review_v2" / "responses").glob("review_v2_*.json")):
+        try:
+            codes.append(str(json.loads(f.read_text()).get("reviewer") or f.stem.removeprefix("review_v2_")))
+        except Exception:
+            codes.append(f.stem.removeprefix("review_v2_"))
+    return codes
+
+
+def review_status(short=False):
+    """State of the human review when nothing has been scored."""
+    codes = review_files()
+    got = f"{len(codes)} response file{'s' if len(codes) != 1 else ''} on record"
+    if short:
+        return f"kit built; **no scored result** ({got})"
+    return (f"**no scored result.** {got}; nothing has been scored, so no human judgement is reported. The record is "
+            f"`{HR_DIR}/responses/NOTES.md`.")
+
+
+def human_facts(d, ref=None):
+    """Counts read from the scorer's output (human_review_v2/results/human_review_scores.json), or None when nothing has been scored."""
+    hr = d.get("hr")
+    if not hr or not hr.get("usable_reviewers"):
+        return None
+    items, un = hr["items"], (hr.get("unblinded") or {}).get("items") or {}
+    kind = Counter((un[c]["expected_behavior"], v["verdict"]) for c, v in items.items() if c in un)
+    f = {"hr": hr, "n": len(items), "reviewers": sorted(hr["per_reviewer"]), "verdicts": {k: hr["verdicts"].get(k, 0) for k in VERDICT_ORDER if hr["verdicts"].get(k)},
+         "supported": hr["verdicts"].get("supported", 0) + hr["verdicts"].get("supported, but flagged ambiguous or imprecise", 0),
+         "answerable": sum(1 for c in items if c in un and un[c]["expected_behavior"] == "answer"),
+         "unobservable": sum(1 for c in items if c in un and un[c]["expected_behavior"] != "answer")}
+    f["not_supported"] = f["n"] - f["supported"]
+    n_rev = len(f["reviewers"])
+    doubt = [c for c, v in items.items() if v["verdict"] == "reference doubtful"]
+    f["doubtful_all_judged_incorrect"] = sum(1 for c in doubt if items[c]["reference_judgement"].get("incorrect", 0) == n_rev)
+    unsup = [c for c, v in items.items() if not v["verdict"].startswith("supported")]
+    f["unsupported_one_judged_incorrect"] = sum(1 for c in unsup if 0 < items[c]["reference_judgement"].get("incorrect", 0) < n_rev)
+    f["unsupported_none_judged_incorrect"] = sum(1 for c in unsup if items[c]["reference_judgement"].get("incorrect", 0) == 0)
+    sup_ans = [c for c, v in items.items() if v["verdict"].startswith("supported") and c in un and un[c]["expected_behavior"] == "answer"]
+    all_ans = [c for c in items if c in un and un[c]["expected_behavior"] == "answer"]
+    runs = sorted({r for c in all_ans for r in un[c].get("models", {})}, key=lambda r: list(NAMES).index(r) if r in NAMES else 99)
+    f["sensitivity"] = [(r, sum(un[c]["models"].get(r) == "correct" for c in all_ans), len(all_ans), sum(un[c]["models"].get(r) == "correct" for c in sup_ans), len(sup_ans)) for r in runs]
+    f["supported_answerable"] = sum(n for (k, v), n in kind.items() if k == "answer" and v.startswith("supported"))
+    f["supported_unobservable"] = sum(n for (k, v), n in kind.items() if k != "answer" and v.startswith("supported"))
+    f["incorrect_by_reviewer"] = {r: hr["per_reviewer"][r]["reference_judgement"].get("incorrect", 0) for r in f["reviewers"]}
+    b5 = (hr.get("agreement") or {}).get("reference_judgement") or {}
+    f["b5_agreement"] = (b5.get("percent_agreement") or {}).get("value")
+    f["b5_kappa"] = b5.get("cohen_kappa") or b5.get("fleiss_kappa") or {}
+    groups = (hr.get("unblinded") or {}).get("human_verdict_by_group") or {}
+    if ref:
+        w, c = groups.get(f"{ref}: wrong") or {}, groups.get(f"{ref}: correct") or {}
+        f["ref_wrong"] = sum(w.values())
+        f["ref_wrong_supported"] = sum(n for k, n in w.items() if k.startswith("supported"))
+        f["ref_wrong_by_verdict"] = {k: w[k] for k in VERDICT_ORDER if w.get(k)}
+        f["ref_correct"] = sum(c.values())
+        f["ref_correct_supported"] = sum(n for k, n in c.items() if k.startswith("supported"))
+    return f
+
+
+def _n_reviewers(f):
+    return {2: "two", 3: "three"}.get(len(f["reviewers"]), str(len(f["reviewers"])))
+
+
+def human_one_line(f):
+    """One sentence with the verdict counts, for the summary and the tables."""
+    parts = ", ".join(f"{n} {k}" for k, n in f["verdicts"].items() if not k.startswith("supported"))
+    k = f["b5_kappa"].get("value")
+    return (f"{_n_reviewers(f)} reviewers ({', '.join(f['reviewers'])}), reported by the project owner as independent, reviewed the {f['n']} geometric items of the held-out subset; under the rule fixed before any "
+            f"response, both support {f['supported']} of {f['n']}" + (f" ({parts})" if parts else "")
+            + (f"; they agree on whether the reference is correct in {100 * f['b5_agreement']:.0f}% of items (kappa {k:.2f})" if k is not None and f["b5_agreement"] is not None else ""))
+
+
+def _val(e):
+    if not e or e.get("value") is None:
+        return "n/a"
+    return f"{e['value']:.2f}" + (f" [{e['ci95'][0]:.2f}, {e['ci95'][1]:.2f}]" if e.get("ci95") else "")
+
+
+def human_review_section(d, ref):
+    """The blinded human review, written from the scorer's output only. Empty when nothing has been scored."""
+    f = human_facts(d, ref)
+    if not f:
+        return []
+    hr, n = f["hr"], f["n"]
+    L = []
+    add = L.append
+    add("### Blinded human review of the geometric items (Phase 6)\n")
+    add(f"{_n_reviewers(f).capitalize()} reviewers (codes {', '.join(f['reviewers'])}) reviewed the {n} geometric items of the held-out subset with the blinded kit. For each item a reviewer "
+        "recorded whether the needed information is visible, their own answer, whether the picture is ambiguous and whether the wording is precise; only after those were locked was "
+        "the reference shown and judged. That the reviewers are independent of the project, worked separately and had not seen its results is the project owner's statement; the "
+        f"repository cannot establish it (`{HR_DIR}/responses/NOTES.md` lists what it does show). Everything below is computed by `scripts/score_human_review_v2.py` from the two response files, under the rule written in the kit's "
+        f"README before any response existed (`{HR_DIR}/results/HUMAN_REVIEW_RESULTS.md`).\n")
+    add("| Reviewer | Items | Own answer on answerable items: agrees with the reference / another option / cannot tell | Unobservable items: cannot tell / gave an answer | "
+        "Reference judged correct / incorrect / cannot tell | Median seconds per item |")
+    add("|---|---:|---|---|---|---:|")
+    for r in f["reviewers"]:
+        v = hr["per_reviewer"][r]
+        o, j = v["own_answer_outcomes"], v["reference_judgement"]
+        add(f"| {r} | {v['items_complete']} | {o.get('agrees', 0)} / {o.get('other_option', 0)} / {o.get('cannot', 0)} | {o.get('cannot (unobservable)', 0)} / "
+            f"{o.get('answers (unobservable)', 0)} | {j.get('correct', 0)} / {j.get('incorrect', 0)} / {sum(x for k, x in j.items() if k not in ('correct', 'incorrect'))} | "
+            f"{v['median_seconds_per_item']:.0f} |")
+    if hr.get("agreement"):
+        add("\nAgreement between the reviewers (95% intervals from 2,000 item-bootstrap draws):\n")
+        add("| Question | Items | Percent agreement | " + ("Cohen's" if len(f["reviewers"]) == 2 else "Fleiss'") + " kappa | Gwet's AC1 |")
+        add("|---|---:|---|---|---|")
+        for e in hr["agreement"].values():
+            add(f"| {e['label']} | {e['items_with_two_or_more_ratings']} | {_val(e['percent_agreement'])} | {_val(e.get('cohen_kappa') or e.get('fleiss_kappa'))} | {_val(e['gwet_ac1'])} |")
+    add("\nItem verdicts. With two reviewers a majority means both: an item is *supported* only if both gave the reference as their own answer and both judged it correct; "
+        "*reference doubtful* if both judged it incorrect or both gave another option as their own answer; *ambiguous* if both marked the picture ambiguous or the wording "
+        "imprecise; otherwise *split*. An item with a \"cannot tell\" on the reference cannot be supported. No response was missing.\n")
+    un = (hr.get("unblinded") or {}).get("items") or {}
+    tpl = sorted({v["template"] for v in un.values()})
+    cnt = Counter((v["template"], hr["items"][c]["verdict"]) for c, v in un.items())
+    add("| Verdict | Items | " + " | ".join(f"`{t}`" for t in tpl) + " |")
+    add("|---|---:|" + "---:|" * len(tpl))
+    for k, x in f["verdicts"].items():
+        add(f"| {k} | {x} | " + " | ".join(str(cnt.get((t, k), 0)) for t in tpl) + " |")
+    inc = f["incorrect_by_reviewer"]
+    add(f"\nBoth reviewers support {f['supported']} of the {n} items: all {f['supported_unobservable']} of the {f['unobservable']} unobservable items"
+        if f["supported_unobservable"] == f["unobservable"] else
+        f"\nBoth reviewers support {f['supported']} of the {n} items: {f['supported_unobservable']} of the {f['unobservable']} unobservable items")
+    L[-1] += (f" and {f['supported_answerable']} of the {f['answerable']} answerable ones. The other {f['not_supported']} answerable items are not supported by both. "
+              "The reviewers differ most on the reference itself: " + " and ".join(f"{r} judged {inc[r]} reference{'s' if inc[r] != 1 else ''} incorrect" for r in f["reviewers"])
+              + (f"; they agree on that question in {100 * f['b5_agreement']:.0f}% of items, with a kappa of {_val(f['b5_kappa'])}" if f["b5_agreement"] is not None else "")
+              + ". That agreement is low. "
+              + (f"Every one of the {f['not_supported']} items not supported is an item on which one reviewer judged the reference incorrect and the other did not. "
+                 if f["unsupported_one_judged_incorrect"] == f["not_supported"] else
+                 f"Of the {f['not_supported']} items not supported, {f['unsupported_one_judged_incorrect']} are items on which one reviewer judged the reference incorrect and the "
+                 f"other did not, and {f['unsupported_none_judged_incorrect']} are items neither judged incorrect. ")
+              + (f"On none of the {hr['verdicts'].get('reference doubtful', 0)} \"reference doubtful\" items did both reviewers judge the reference incorrect: the label comes from "
+                 "both giving another option as their own answer before they saw the reference. " if hr["verdicts"].get("reference doubtful") and not f["doubtful_all_judged_incorrect"] else "")
+              + "A split item is a disagreement between two people. It does not say which of them is right.\n")
+    groups = (hr.get("unblinded") or {}).get("human_verdict_by_group") or {}
+    if groups:
+        cols = list(f["verdicts"])
+        add("After unblinding, post hoc: the item verdicts against how each evaluated system answered the item, and against the Phase 5 inspection (unblinded, by an AI model).\n")
+        add("| Group | Items | " + " | ".join(cols) + " |")
+        add("|---|---:|" + "---:|" * len(cols))
+        for g in groups:
+            run, _, what = g.partition(": ")
+            label = f"{NAMES.get(run, run)}: {what}" if run in NAMES else g.replace("phase5", "Phase 5").replace("_", " ")
+            add(f"| {label} | {sum(groups[g].values())} | " + " | ".join(str(groups[g].get(k, 0)) for k in cols) + " |")
+        if f.get("ref_wrong"):
+            rest = ", ".join(f"{x} {k}" for k, x in f["ref_wrong_by_verdict"].items() if not k.startswith("supported"))
+            add(f"\nHuman review supports the reference answers for {f['ref_wrong_supported']} of the {f['ref_wrong']} items answered incorrectly by {NAMES.get(ref, ref)}. The "
+                f"remaining {f['ref_wrong'] - f['ref_wrong_supported']} involve disputed or doubted references" + (f" ({rest})" if rest else "")
+                + f", so their model-scoring outcomes should be interpreted cautiously. Of its {f['ref_correct']} correct answers, {f['ref_correct_supported']} are on supported "
+                "items. This is a statement about these items only. It does not confirm the errors as model failures, it does not show the model right where the reference is "
+                "disputed, and it says nothing about geometric tasks that were not reviewed or about the rest of the benchmark.\n")
+        if f.get("sensitivity"):
+            add("Sensitivity check, post hoc and **not a benchmark score**: accuracy on the answerable geometric items of the held-out subset, on all of them and on those both "
+                "reviewers support. The official scores are the ones in section 5, computed on all items; nothing is removed from v3.\n")
+            add("| System | All answerable geometric items | Items both reviewers support |")
+            add("|---|---|---|")
+            for r, a, na, b, nb in f["sensitivity"]:
+                add(f"| {NAMES.get(r, r)} | {a} of {na} ({100 * a / na:.1f}%) | {b} of {nb} ({100 * b / nb:.1f}%) |")
+            add(f"\nEvery system scores somewhat higher on the supported items and the order of the systems is the same. With {f['sensitivity'][0][4]} items the intervals are wide, and "
+                "which items are \"supported\" was decided by two reviewers who disagree often.\n" if all(b / nb >= a / na for _, a, na, b, nb in f["sensitivity"])
+                and [x[0] for x in sorted(f["sensitivity"], key=lambda x: -x[1] / x[2])] == [x[0] for x in sorted(f["sensitivity"], key=lambda x: -x[3] / x[4])] else
+                "\nThe supported subset is small and was decided by two reviewers who disagree often; read the two columns as a check, not as a result.\n")
+    add(f"Two people are a check on items, not a human baseline for the benchmark, and not a test of any model. The {f['not_supported']} items that are doubtful, split or ambiguous "
+        "stay in v3 as they are; they are candidates for adjudication by more reviewers or for a new benchmark version. v3 is not edited and no v3 score changes.\n")
+    return L
+
+
+def _p(p):
+    """A p-value to three decimals; the sign-flip test cannot return less than 1/20001, which is a bound and is never printed as zero."""
+    return "n/a" if p is None else "<0.001" if p < 0.0005 else f"{p:.3f}"
+
+
+def _holm(ps):
+    """Holm's step-down adjustment."""
+    order, out, run = sorted(range(len(ps)), key=lambda i: ps[i]), [0.0] * len(ps), 0.0
+    for rank, i in enumerate(order):
+        run = max(run, min(1.0, (len(ps) - rank) * ps[i]))
+        out[i] = run
+    return out
+
+
+def _cells(pr):
+    """Every estimable cell of the primary measure: (text, interval excludes zero, sign-flip p, Holm-adjusted p over all estimable cells)."""
+    out = []
+    for run, m in pr["models"].items():
+        for cond in ("image", "image_withheld"):
+            for cls, g in (m.get(cond) or {}).get("by_class", {}).items():
+                fr = g["first_option_rate"]
+                ci = fr.get("excess_ci95_points")
+                if fr["n"] and fr.get("estimable", True) and ci:
+                    out.append((f"{NAMES.get(run, run)}, {COND[cond]}, {CLASS[cls]}: {100 * fr['rate']:.0f}% against {100 * fr['expected_if_position_blind']:.0f}%, "
+                                f"{fr['excess_points']:+.1f} points {_ci({'ci95_points': ci})}", ci[0] > 1e-7 or ci[1] < -1e-7, fr.get("sign_flip_p"), (run, cond, cls)))
+    adj = _holm([c[2] for c in out])
+    return [(t, ex, pv, h, key) for (t, ex, pv, key), h in zip(out, adj)]
+
+
+def _passage_rule(pr):
+    """Sentence on the two passage questions with the image: first-listed share of requests and tasks with one answer in both orders."""
+    parts = []
+    for run, m in pr["models"].items():
+        bt = (m.get("image") or {}).get("by_template", {})
+        cells = []
+        for tpl, label in (("robot_passage", "tagged-robot question"), ("passage_numeric", "stated-width question")):
+            g = bt.get(tpl)
+            if g and g["first_option_rate"]["n"]:
+                fr, so = g["first_option_rate"], g["same_option_in_every_order"]
+                cells.append(f"{label}: first-listed option in {fr['k']} of {fr['n']} requests, the same answer in both orders on {so['k']} of {so['n']} tasks")
+        if cells:
+            parts.append(f"{NAMES.get(run, run)}, " + "; ".join(cells))
+    return ". ".join(parts)
 
 
 def _ci(e):
@@ -85,32 +303,38 @@ def summary_lines(d, abl, hires):
                    + (". Too few wrong answers to tell: " + ", ".join(run_name(r) for r in few) if few else "")
                    + ". Observational: each task was asked in one order.")
     if pr:
-        lines = []
-        for run, m in pr["models"].items():
-            for cond in ("image", "image_withheld"):
-                for cls, g in (m.get(cond) or {}).get("by_class", {}).items():
-                    fr = g["first_option_rate"]
-                    ci = fr.get("excess_ci95_points")
-                    if fr["n"] and fr.get("estimable", True) and ci and (ci[0] > 1e-7 or ci[1] < -1e-7):
-                        lines.append(f"{NAMES.get(run, run)}, {COND[cond]}, {CLASS[cls]}: {100 * fr['rate']:.0f}% against {100 * fr['expected_if_position_blind']:.0f}%, "
-                                     f"{fr['excess_points']:+.1f} points {_ci({'ci95_points': ci})}")
-        out.append("**Balanced permutation of options (188 development tasks, every order of every task, with the image and without it):** "
-                   + ("position changes the chosen option in " + "; ".join(lines) + "." if lines else "no first-option effect whose interval excludes zero in any model or kind of option list.")
-                   + " Other cells: no detectable effect (section 10).")
+        cells = _cells(pr)
+        robust = [t for t, ex, p, h, _ in cells if ex and h < 0.05]
+        tested = [t for t, ex, p, h, _ in cells if ex and p < 0.05 and not h < 0.05]
+        weak = [t for t, ex, p, h, _ in cells if ex and not p < 0.05]
+        out.append("**Balanced permutation of options (188 development tasks, three open-weight configurations, every order of every task, with the image and without it; "
+                   "exploratory, not a benchmark score):** "
+                   + "the option chosen depends on where it is listed. First-listed option against 1/k, in three groups that are not to be merged. "
+                   + (f"({len(robust)}) Interval excludes zero, sign-flip p < 0.05, and still below 0.05 after Holm's adjustment over all {len(cells)} estimable cells: "
+                      + "; ".join(robust) + ". " if robust else "No cell passes Holm's adjustment. ")
+                   + (f"({len(tested)}) Interval excludes zero and p < 0.05, but not after the adjustment: " + "; ".join(tested) + ". " if tested else "")
+                   + (f"({len(weak)}) Interval excludes zero only (the design's own rule; the test does not reach 0.05): " + "; ".join(weak) + ". " if weak else "")
+                   + "Other cells: no detectable effect. The adjustment was added by the claim audit after the run; the design specified unadjusted intervals. "
+                   "The effect differs by question type (section 10).")
+        out.append("**What that does to the earlier clearance results.** Every v3 yes/no question lists `yes` first. On the tagged-robot passage question the open-weight "
+                   "configurations' replies changed with the order on every development task they answered in both orders: " + _passage_rule(pr) + ". Their held-out answers to that question (and the collision and "
+                   "detour counts built on them) are therefore replies under one fixed order, confounded with option position; they are kept as measured and are not evidence of how "
+                   "these models judge a gap. This does not show that the models have no geometric ability, and it does not show that every reply was caused by position (section 10).")
     else:
         out.append("**The balanced permutation experiment is designed, tested and prepared on Kaggle, and has not been run.** It has no result yet (section 10).")
     t = ia["tally"]
     out.append(f"**Integrity audit: {t.get('pass', 0)} checks pass, {t.get('finding', 0)} findings.** Hashes, task ids, prompts, images, splits, protocol timing and "
                "reproducibility hold; the findings are the fixed option orders, three templates with no development task, the observability rules of the clearance items, "
                "and that 57 of 60 held-out unobservable tasks are unobservable because a named object is missing (section 11).")
-    out.append("**Blinded human review, version 2:** " + (f"{hr['usable_reviewers']} reviewers; verdicts " + ", ".join(f"{k} {v}" for k, v in hr["verdicts"].items()) + "."
-                                                       if hr and hr.get("usable_reviewers") else "built (71 items, reviewers judge visibility, their own answer, ambiguity, wording, then the reference), **not run**."))
+    out.append("**Blinded human review, version 2:** " + (human_one_line(human_facts(d)) + ". Two people are a check on items, not a human baseline (section 8)."
+                                                       if hr and hr.get("usable_reviewers") else "built (71 items, reviewers judge visibility, their own answer, ambiguity, wording, then the reference); " + review_status()))
     return out
 
 
 # ------------------------------------------------------------------------------------------------ section 10
 def order_section(d, abl, hires):
     oa, pr, ps = d["oa"], d["pr"], d["ps"]
+    ca, probe = d.get("ca"), d.get("probe")
     L = []
     add = L.append
     add("## 10. Answer-order sensitivity (Phase 6)\n")
@@ -174,7 +398,8 @@ def order_section(d, abl, hires):
     else:
         add(f"{ps['size']} development tasks, every cyclic order of every task. Full tables: `experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md`.\n")
         add("Rates are question-weighted: each question counts once, whatever its number of camera views; scenes are resampled. Raw counts in brackets.\n")
-        add("| System | Condition | Option list | Questions (tasks; requests) answered in every order | First-option rate | Expected | Excess (points) [95% CI] | Answer changed across orders | Repeat identical (raw requests) |\n|---|---|---|---|---:|---:|---|---:|---|")
+        add("| System | Condition | Option list | Questions (tasks; requests) answered in every order | First-option rate | Expected | Excess (points) [95% CI] | Sign-flip p | Holm p (all cells) | Answer changed across orders | Repeat identical (raw requests) |\n|---|---|---|---|---:|---:|---|---:|---:|---:|---|")
+        strength = {c[4]: c for c in _cells(pr)}
         for run, m in pr["models"].items():
             for cond in ("image", "image_withheld"):
                 if cond not in m:
@@ -183,11 +408,55 @@ def order_section(d, abl, hires):
                 for cls, g in m[cond]["by_class"].items():
                     fr, ch = g["first_option_rate"], g["answer_changed_across_orders"]
                     if not fr["n"]:
-                        add(f"| {NAMES.get(run, run)} | {COND[cond]} | {CLASS[cls]} | 0 | not estimable | | | | |")
+                        add(f"| {NAMES.get(run, run)} | {COND[cond]} | {CLASS[cls]} | 0 | not estimable | | | | | | |")
                         continue
                     add(f"| {NAMES.get(run, run)} | {COND[cond]} | {CLASS[cls]} | {fr['questions']} ({fr['tasks']}; {fr['n']}) | {100 * fr['rate']:.0f}% | {100 * fr['expected_if_position_blind']:.0f}% | "
-                        f"{fr['excess_points']:+.1f} {_ci({'ci95_points': fr['excess_ci95_points']})} | {100 * (ch['rate'] or 0):.0f}% | {rep_['identical_reply_text']} of {rep_['tasks']} |")
+                        f"{fr['excess_points']:+.1f} {_ci({'ci95_points': fr['excess_ci95_points']})} | {_p(fr.get('sign_flip_p'))} | "
+                        f"{_p(strength[(run, cond, cls)][3]) if (run, cond, cls) in strength else 'n/a'} | {100 * (ch['rate'] or 0):.0f}% | {rep_['identical_reply_text']} of {rep_['tasks']} |")
         add("\nA position effect is stated only where the interval excludes zero. Development tasks, one prompt, one run per model.\n")
+        cells = _cells(pr)
+        ex = [c for c in cells if c[1]]
+        n_p, n_h = sum(1 for c in ex if c[2] < 0.05), sum(1 for c in ex if c[3] < 0.05)
+        if ca and (ca["permutation_experiment"]["cells_estimable"], ca["permutation_experiment"]["of_them_holm_below_0.05"]) != (len(cells), n_h):
+            raise SystemExit("the Holm count computed here differs from experiments/phase6_order_and_review/claim_audit/claim_audit_checks.json")
+        add(f"**How strong each cell is.** {len(cells)} cells can be estimated. The design's own rule is the interval alone, not adjusted for the number of cells: it excludes zero "
+            f"in {len(ex)}. Two stricter readings, kept apart: in {n_p} of those {len(ex)} the sign-flip test over scenes also gives p < 0.05, and {n_h} of those {n_p} stay below "
+            f"0.05 after Holm's adjustment over all {len(cells)} cells (last two columns). The adjustment was added by the claim audit after the run and is not part of the design; "
+            f"the {n_h} cells that pass it are the robust ones, and the other {len(ex) - n_h} are weaker and are named as such wherever they are quoted. All of it is exploratory in "
+            "this report's sense: development tasks, one prompt, one run per model. "
+            "The test draws 20,000 random sign assignments over scenes and returns (count + 1) / 20001, so the smallest p it can return is 1/20001 (about 0.00005): that is a "
+            "bound set by the number of draws, printed as <0.001, and not an exact probability. For lists of mixed length (ordered scales and shuffled lists hold 3 to 5 "
+            "options) the rate pools requests, so a task with five options weighs more than one with three.\n")
+        add("**What the repeat shows.** The dataset-order request, sent a second time unchanged, returned the same reply text in every case counted in the last column. That "
+            "establishes that these requests are reproducible; it covers rotation 0 only. It is the experiment's design that ties a changed answer to the order: the question, the "
+            "image, the option set, the prompt and the settings are identical across the orders of a task, and only the order differs.\n")
+        add("**Not one rule.** " + _passage_rule(pr) + ". On the tagged-robot question the reply moved with the option's position; on the stated-width question it mostly kept its "
+            "word. A first-listed or second-listed preference found for yes/no questions is therefore not a general bias across question types, and the yes/no figures say nothing "
+            "about templates outside the experiment (`on_floor`, `in_contact`, `stack_count`).\n")
+        if ca:
+            h = ca["held_out_geometric_tasks"]
+            f1, fl = h["a_reply_that_always_takes_the_first_listed_option"], h["a_reply_that_always_takes_the_last_listed_option"]
+            runs = h["held_out_runs"]
+            add("**The held-out clearance scores, read again.**\n")
+            add("- *Observed (held-out, one fixed order, `yes` first):* on the " + str(h["answerable_by_template"]["robot_passage"]) + " answerable tagged-robot questions, "
+                + "; ".join(f"{NAMES.get(r, r)} chose the first-listed option in {v['by_template']['robot_passage']['first_listed_chosen']} of {v['by_template']['robot_passage']['answered']} "
+                            f"answered ({v['by_template']['robot_passage']['correct']} correct)" for r, v in runs.items())
+                + f". Two answer rules that never look at the image, for scale (they are not models and were not run): always taking the first-listed option scores "
+                f"{f1['correct']} of {f1['of']} on the answerable clearance tasks, and always taking the last-listed {fl['correct']} of {fl['of']}; the measured scores are "
+                + ", ".join(f"{NAMES.get(r, r)} {v['geometric_correct']}" for r, v in runs.items()) + ".")
+            add("- *Controlled (development tasks, both orders):* the open-weight replies to the tagged-robot question followed the position on every task (above).")
+            add("- *Interpretation:* the open-weight clearance scores, and the difference between them, are not a clean comparison of geometric ability: they depend on which option was "
+                "listed first and on how many references are `yes`. The measured scores stand as outputs under the frozen protocol. What is not shown: that these models cannot judge a gap "
+                "under another format, or that position alone produced every reply (the stated-width replies kept their word).\n")
+        add("**The reference model was not part of this experiment.** Its arm is configured and switched off (API credit). Its held-out replies were also given with `yes` listed "
+            "first; whether they depend on the order under the protocol request is not known."
+            + (f" A separate exploratory probe through Claude Code agents, not the protocol request, asked {probe['tasks']} development tagged-robot questions in both orders "
+               f"({probe['requests']} requests, no repeat): of {probe['tasks_answered_in_both_orders']} tasks answered in both orders, {probe['of_them_same_answer']} got the same answer, "
+               f"{probe['of_them_changed_to_the_first_listed']} changed to the first-listed option and {probe['of_them_changed_to_the_second_listed']} to the second-listed. No consistent "
+               "directional preference was observed in that small agent-harness probe. It does not establish option-order robustness for the benchmark's API inference path, is not part of the "
+               f"{sum(v['rows'] for v in ca['permutation_experiment']['request_counts'].values()):,} requests above, and is reported apart "
+               "(`experiments/phase6_order_and_review/permutation/agent_probe/PROBE_RESULTS.md`)." if probe and ca else "")
+            + " In stored held-out replies with the image withheld, its wrong answers favour the first-listed option where the order is random (above), so an order effect cannot be assumed absent.\n")
     add("**What this does not change.** No v3 task, protocol or held-out score. It changes how yes/no and scale results can be read: as answers to a question asked in one fixed "
         "order. Randomised order and balanced references are proposed for version 4 (A1, C1).\n")
     return L
@@ -218,6 +487,7 @@ def integrity_section(d):
 # ------------------------------------------------------------------------------------------------ section 12
 def positioning_section(d, au, st, cl, abl, hires, M, ref):
     oa, ia, pr, hr = d["oa"], d["ia"], d["pr"], d["hr"]
+    hf = human_facts(d, ref)
     L = []
     add = L.append
     add("## 12. Research positioning\n")
@@ -259,11 +529,17 @@ def positioning_section(d, au, st, cl, abl, hires, M, ref):
                  "post hoc (tiers and inspection written after the errors were known)",
                  f"The reference model's weakest capability ({geo['k']} of {geo['n']}); {no_for_yes} of its {len(err)} passability errors are \"no\" where the reference is \"yes\", and "
                  f"in {sg['below_the_true_gap']} of the {sg['replies_stating_a_gap_width']} passability replies that state a gap width it is below the true width (mean "
-                 f"{sg['mean_difference_m']:+.2f} m). The open-weight scores in this capability are mostly base rates.",
+                 f"{sg['mean_difference_m']:+.2f} m). The open-weight scores in this capability are mostly base rates"
+                 + (", and their replies to the tagged-robot question follow the position of the option (section 10): they are confounded with option order and are not a "
+                    "comparison of geometric ability. The reference model's replies were also given in one fixed order, which was not varied for it." if d.get("pr") else "."),
                  f"An unblinded inspection by a model of the same family finds {defensible} of {len(err)} errors on references the image supports; the others are borderline, "
                  "ambiguous or, in one case, not defensible. "
-                 + (f"Blinded human review: {hr['usable_reviewers']} reviewers." if hr and hr.get("usable_reviewers") else "The blinded human review has not been run."),
-                 "suggestive and specific, but not established until people have reviewed the items"))
+                 + (f"Blinded human review by {_n_reviewers(hf)} reviewers (section 8): human review supports the reference answers for {hf['ref_wrong_supported']} of the "
+                    f"{hf['ref_wrong']} items answered incorrectly by the reference model; the remaining {hf['ref_wrong'] - hf['ref_wrong_supported']} involve disputed or doubted "
+                    f"references, so their model-scoring outcomes should be interpreted cautiously. Both reviewers support {hf['supported']} of the {hf['n']} geometric items." if hf and hf.get("ref_wrong")
+                    else "The blinded human review has no scored result."),
+                 ("specific; supported by the human check on part of the items and open on the rest, where the reviewers did not both support the reference" if hf
+                  else "suggestive and specific, but not established until people have reviewed the items")))
     order_ev = []
     if abl:
         for data in (abl, hires):
@@ -297,7 +573,11 @@ def limitations_lines(d):
         "- Phase 6 order analyses: the observational estimates use tasks asked in one order; the permutation experiment is on development tasks only"
         + ("" if pr else " and has not been run") + "; three templates (`on_floor`, `in_contact`, `stack_count`) have no development task and cannot be tested without the test split.",
         "- The human review package hides the benchmark's answer by obfuscation, not encryption; it relies on reviewers following the instructions, and records when each answer was locked."
-        + ("" if hr and hr.get("usable_reviewers") else " It has not been run, so no item has been judged by a person."),
+        + ((f" {_n_reviewers(human_facts(d)).capitalize()} people reviewed the items; with two, an item is supported only if both agree, and a split item is a disagreement that the "
+            "review cannot resolve. They agree poorly on whether a reference is correct. That they are independent of the project, worked separately and had not seen its results "
+            "is the project owner's statement and is not established by the repository, where the answer key and the held-out predictions were already public. Only the "
+            "geometric items of the held-out subset were reviewed, so nothing follows for the other items.")
+           if hr and hr.get("usable_reviewers") else " No response has been scored, so no item carries a human judgement in this report."),
         "- 57 of the 60 held-out unobservable tasks are unobservable because a named object is missing, so the abstention results say little about evidence hidden by occlusion.",
     ]
 
@@ -306,9 +586,17 @@ def future_work_lines(d):
     pr, hr = d["pr"], d["hr"]
     out = []
     if not hr or not hr.get("usable_reviewers"):
-        out.append("1. **Run the blinded human review (version 2)** with at least two independent reviewers; it decides which clearance items are visually defensible.")
+        out.append("1. **Complete the blinded human review (version 2):** collect the files of at least two independent reviewers and score them; it decides which clearance "
+                   "items are visually defensible.")
+    else:
+        hf = human_facts(d)
+        out.append(f"1. **Act on the blinded human review:** the {hf['not_supported']} geometric items that the reviewers did not both support are candidates for removal or "
+                   "redesign in version 4; a human baseline would need more reviewers and the non-geometric items as well.")
     if not pr:
         out.append(f"{len(out) + 1}. **Run the balanced permutation experiment** (prepared on Kaggle; about six hours on two T4s, an estimate). Optionally add the reference model (about $11 of API credit for both conditions, an estimate).")
+    if pr:
+        out.append(f"{len(out) + 1}. **Run the option-permutation experiment for the reference model through the protocol request** (the arm is configured and switched off; about $11 "
+                   "of API credit, an estimate). The agent-harness probe does not replace it.")
     n = len(out)
     out += [
         f"{n + 1}. **Build version 4** from the proposals in `experiments/phase5_validation/PROPOSED_V4.md`: random option order per task (A1), balanced references (C1), stricter "
@@ -325,5 +613,6 @@ def deliverables(d):
     return [("Phase 6: option-order audit", "experiments/phase6_order_and_review/option_order_audit/OPTION_ORDER_AUDIT.md"),
             ("Phase 6: permutation experiment" + ("" if d["pr"] else " (design; not run)"),
              "experiments/phase6_order_and_review/permutation/" + ("results/PERMUTATION_RESULTS.md" if d["pr"] else "DESIGN.md")),
-            ("Phase 6: blinded human review package v2" + ("" if d["hr"] else " (not run)"), "experiments/phase6_order_and_review/human_review_v2/README.md"),
+            ("Phase 6: blinded human review package v2" + ("" if d["hr"] else " (no scored result)"), "experiments/phase6_order_and_review/human_review_v2/README.md"),
+            *([("Phase 6: blinded human review, results", "experiments/phase6_order_and_review/human_review_v2/results/HUMAN_REVIEW_RESULTS.md")] if d["hr"] else []),
             ("Phase 6: benchmark integrity report", "experiments/phase6_order_and_review/integrity/INTEGRITY_REPORT.md")]

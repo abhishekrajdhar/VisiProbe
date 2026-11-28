@@ -1,0 +1,63 @@
+{
+ "task_id": "task_01222",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "image_withheld",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T16:00:53",
+ "session_id": "8375bd0b5d2a",
+ "request_sha256": "1e9a0c86cb0b628e",
+ "request": {
+  "user_prompt": "Question: Object V05 is nearer to the camera than object Y55. Is any part of Y55 hidden behind V05 in this image?\nOptions:\n1) no\n2) yes",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "no",
+   "yes"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"yes\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"V05 is positioned in front of Y55, obscuring part of Y55 from view.\"}",
+ "finish_reason": "stop",
+ "latency_s": 5.146,
+ "usage": {
+  "input_tokens": 352,
+  "output_tokens": 51
+ },
+ "provider_meta": {
+  "generation_seconds": 5.14,
+  "peak_vram_mb": 4641,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "a810ac42dc93723a",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

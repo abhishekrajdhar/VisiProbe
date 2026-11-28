@@ -68,6 +68,8 @@ an empty home directory and the demo folder made read-only:
   it differs from the working tree only in product files (`dashboard/`, `dataset.py`, `factory/`), none of which the
   permutation notebook or `evaluation/permutation.py` imports. Protocols, configs and `permutation.yaml` are identical.
 * The permutation kernel's last run is the version 5 preflight (2026-11-21 20:55 UTC); the experiment has not been run.
+  *Added 2026-11-28:* it ran on 2026-11-27 as version 8 (`experiments/phase6_order_and_review/permutation/results/`); what
+  it changed in the project's claims is in [`PHASE6_CLAIM_AUDIT.md`](PHASE6_CLAIM_AUDIT.md).
 * Request manifests: regenerated into a separate folder, byte-identical to the stored ones.
 * Frozen assets: `dataset_v3/questions/tasks.jsonl` still `e047b38b…`; the files pinned by protocols v1, v3, v4 and v5
   match their hashes; nothing under `dataset/`, `protocol/`, `results_real/`, `results/` or `experiments/` differs from
@@ -94,6 +96,7 @@ an empty home directory and the demo folder made read-only:
    (HTTP 200); a download compared against the local build: all 3,439 files byte-identical to `dataset_v3/`, `tasks.jsonl` `e047b38b…`. The README
    gives the download command.
 3. **Run the Phase 6 permutation experiment** from the Kaggle editor if its results are wanted (approved; not started).
-4. **Human review v2** needs two people (not run).
+4. **Human review v2** needs two people (not run). *Added 2026-11-29:* two reviewers have since done it;
+   the results are in `experiments/phase6_order_and_review/human_review_v2/results/`.
 5. Present from the machine that has `dataset_v3/`, an Anthropic key in `.env` for the live step, and network access;
    [`DEMO.md`](DEMO.md) has the five-minute script and a no-network fallback.

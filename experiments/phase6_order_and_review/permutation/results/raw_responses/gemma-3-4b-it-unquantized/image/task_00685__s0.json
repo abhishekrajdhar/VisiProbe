@@ -1,0 +1,67 @@
+{
+ "task_id": "task_00685",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T17:41:58",
+ "session_id": "80a5025118a9",
+ "request_sha256": "818962a53b6a70ad",
+ "request": {
+  "user_prompt": "Question: Object Y71 is nearer to the camera than object X61. Is any part of X61 hidden behind Y71 in this image?\nOptions:\n1) yes\n2) no",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0024_v2.png",
+  "image_sha256": "28763c31309ba4160ff51f92883a23575d44c54180330aa3c422f01158d21018",
+  "options_as_listed": [
+   "yes",
+   "no"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"no\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"I visually determined that Y71 is closer to the camera than X61, and there is no obstruction between them.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.392,
+ "usage": {
+  "input_tokens": 585,
+  "output_tokens": 59
+ },
+ "provider_meta": {
+  "generation_seconds": 9.358,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "73e01be2886f74f8",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

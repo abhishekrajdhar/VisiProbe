@@ -40,7 +40,7 @@ A single accuracy figure treats every error alike. The application does not.
 **1. Some wrong answers are dangerous and others are only costly.** On the question "does the robot fit through this
 gap", calling a gap that is too narrow passable sends the robot into an obstacle. Calling a passable gap too narrow
 costs a longer route. The 300 held-out tasks contain 33 such questions: 26 gaps are passable and 7 are too narrow.
-Counted from the stored replies:
+Counted from the stored replies, given under the benchmark's fixed option order ("yes" listed first):
 
 | Model | Too narrow, called passable (collision) | Passable, called too narrow (detour) |
 |---|---|---|
@@ -50,13 +50,23 @@ Counted from the stored replies:
 | Gemma 3 4B (bf16) | 7 of 7 | 8 of 26 |
 
 The remaining replies were correct or gave no answer (Claude abstained on 1 too-narrow gap; Qwen abstained on 2
-too-narrow and 6 passable gaps). Claude Opus 5.5 loses 10 points of accuracy on these 33 questions and every one of
-those errors is on the safe side. The unquantized Gemma scores a similar number correct on the passable gaps and calls
-every too-narrow gap passable. Accuracy alone does not show this difference; for a robot it is the difference that
-matters. Seven too-narrow gaps is a small sample and this split was not specified before the runs, so it is an
-observation to test on more data, not a measured rate. The web application and the dashboard compute it for any
-evaluation (Reliability page).
+too-narrow and 6 passable gaps). Accuracy adds the two kinds of error together; a robot cannot. Seven too-narrow gaps
+is a small sample and this split was not specified before the runs, so these are observations, not measured rates.
+The web application and the dashboard compute the split for any evaluation (Reliability page).
 Source: `results_real/predictions/`, `experiments/phase4_open_weight/results/predictions/`.
+
+*How far each row can be read.* The counts are what the models answered. What they say about judging a gap differs
+by model, and the option-order experiment (next section) is the reason:
+
+* **Claude Opus 5.5.** Its 10 errors on these questions are all on the safe side. In the 26 replies that state a gap
+  width, the width is below the true gap in 23, which fits answers that come from reading the gap as narrower than
+  it is. All of this was measured with "yes" listed first; whether it holds in the other order has not been tested
+  through the benchmark's API request.
+* **Gemma 3 4B and Qwen2.5-VL-7B.** Each gave close to one reply per kind of question: on the 22 tagged-robot
+  questions Gemma answered "yes" 22 times in both configurations and Qwen never did (14 "no", 8 abstentions); on the
+  11 stated-width questions the 4-bit Gemma answered "no" 11 times and Qwen "yes" 11 times. Their rows are therefore
+  the share of gaps for which a fixed reply happens to be wrong. They are not evidence that Gemma is reckless or that
+  Qwen is cautious about gaps.
 
 **2. A confident answer without evidence is worse than no answer.** In 60 of the 300 held-out tasks the deciding
 object or region is not in the image, and the only correct response is to say so. Claude Opus 5.5 abstained on 58 of
@@ -74,6 +84,51 @@ with the image withheld. A score that survives without the image comes from the 
 The dataset is balanced so that an image-blind guesser stays near chance: one that learns each template's most
 frequent answer on half of the scenes scores 39.0% on the other half, against 35.6% for uniform guessing
 (`dataset_v3/validation_report.json`). Each model's image-withheld run is reported next to its real one.
+
+## What the option-order experiment showed about the evaluation itself
+
+A benchmark can be wrong about a model without any reference answer being wrong. VisiProbe checked for one way that
+happens: an answer that follows the layout of the question instead of the picture.
+
+**What was done.** 188 development tasks were asked again in every rotation of their options, with the image and with
+it withheld, by the three open-weight configurations (4,458 requests, none failed). Across the orders of a task the
+question, the image, the option set, the prompt and the settings are identical; only the order changes. Each
+dataset-order request was also sent a second time unchanged, and returned the same reply every time (188 of 188, each
+model, both conditions), so the requests are reproducible.
+
+**What it established, on those tasks.**
+
+* With the image, both Gemma configurations chose the first-listed option more often than a position-blind answer
+  would (yes/no questions: +14.8 points [+10.9, +19.2] in 4-bit, +9.5 [+3.8, +15.8] in bf16), and Qwen chose the
+  second of two yes/no options more often (first option -14.3 points [-19.4, -9.2]). The 4-bit and Qwen figures also
+  hold after Holm's adjustment over all 23 cells of the experiment; the bf16 figure passes the sign-flip test
+  (p = 0.006) but not the adjustment (0.085), and is the weaker of the three.
+* On the tagged-robot passage question the reply moved with the option's position on every task answered in both
+  orders: Gemma gave the first-listed option in 44 of 44 requests, Qwen the second-listed in 30 of 30.
+* It is not one rule. On the stated-width passage question the replies mostly kept their word when the order changed
+  (the same answer in both orders on 22 of 22, 17 of 22 and 16 of 19 tasks).
+
+**Why it matters for a warehouse robot.** The benchmark always lists "yes" first. A model that takes the first option
+answers "passable" to every tagged-robot question, and is then scored correct on every passable gap and wrong on
+every too-narrow one, without having judged any of them. Read naively, that looks like a model that drives into
+obstacles; with the options in the other order the same model would look like one that refuses every route. Neither
+reading is about geometry. An evaluation meant to inform a decision about collisions and detours has to separate
+visual understanding from an artefact of the answer format, and this one could only do so after changing the format
+on purpose.
+
+**What it does not establish.** It is not a measurement of robot safety, and not a benchmark score: development tasks,
+one prompt, one run per model. It does not show that these models cannot judge a gap when asked differently, or that
+position caused every reply. Claude Opus 5.5 was not part of it. A separate exploratory probe through Claude Code
+agents, not the benchmark's API request, asked 22 development tagged-robot questions in both orders (44 requests, no
+repeat): 17 of the 20 tasks answered in both orders got the same answer, 1 changed to the first-listed option and 2
+to the second-listed. No consistent directional preference was observed in that small agent-harness probe; this does
+not establish option-order robustness for the benchmark's API inference path.
+
+**What changes.** The held-out scores stay as measured. Their reading changes: the yes/no and scale results are
+answers to questions asked in one fixed order. A next version of the benchmark randomises the option order per task
+and balances the references, as proposed in `experiments/phase5_validation/PROPOSED_V4.md`.
+Sources: `experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md`,
+`experiments/phase6_order_and_review/permutation/agent_probe/PROBE_RESULTS.md`, [`PHASE6_CLAIM_AUDIT.md`](PHASE6_CLAIM_AUDIT.md).
 
 ## How the synthetic scenes stand for the visual challenges
 
@@ -102,8 +157,12 @@ and 0 of 449 clean tasks were rejected (`dataset_v3/validator_selftest.json`).
 * **Tags.** Objects are named by drawn tags so that every question refers to exactly one object. A real system has to
   work out which object is meant; here it has to read a tag instead.
 * **A single still image.** No video, stereo or depth sensor, which a real robot would also have.
-* **A human baseline.** Whether a person answers each question correctly from the image has not been measured; a
-  blinded review kit exists and has not been run.
+* **A human baseline.** How well people answer the benchmark from the image has not been measured. Two reviewers,
+  reported by the project owner as independent, checked the 71 geometric items of the held-out subset with a blinded
+  kit. Both support 54 items; 11 are split between the two, on 4 both gave a different answer from the reference, and
+  2 are ambiguous. Their agreement on whether a reference is correct is low (76% of items, Cohen's kappa 0.21). That
+  is a check on items and references, not a baseline and not a test of any model. The 17 unsupported items stay in
+  the frozen benchmark unchanged, and the repository does not establish that the reviewers worked independently.
 
 These limits are the price of the property the benchmark is built on: in a synthetic scene every answer is known
 exactly and the presence of the evidence in the image can be checked by code. With photographs, neither is possible

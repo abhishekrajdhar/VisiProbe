@@ -1,0 +1,67 @@
+{
+ "task_id": "task_01488",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:00:11",
+ "session_id": "80a5025118a9",
+ "request_sha256": "1806c27063d0880d",
+ "request": {
+  "user_prompt": "Question: From the camera's viewpoint, is object W73 to the left of object X87?\nOptions:\n1) no\n2) yes",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0054_v0.png",
+  "image_sha256": "8d2eefdb864358f5e248db59095b9aca00fa3e4307f363ee71efa318d942ff3a",
+  "options_as_listed": [
+   "no",
+   "yes"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"yes\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The positions of W73 and X87 are visible in the image, and W73 is to the left of X87.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.467,
+ "usage": {
+  "input_tokens": 575,
+  "output_tokens": 63
+ },
+ "provider_meta": {
+  "generation_seconds": 9.432,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "0e0502978eb7a493",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

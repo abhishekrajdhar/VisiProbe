@@ -1,0 +1,1292 @@
+{
+ "kit_id": "geo71v2-s20261202-1a32a55a",
+ "key_sha256": "1a32a55a2abf50f014e1e692544e5c3986551da0da4410fe0c4d8ea0dbc54646",
+ "kit_version": 2,
+ "reviewer": "R3",
+ "started": "2026-11-27T16:05:36.740Z",
+ "finished": "2026-11-27T17:40:38.624Z",
+ "order": [
+  "G048",
+  "G069",
+  "G015",
+  "G009",
+  "G051",
+  "G041",
+  "G023",
+  "G013",
+  "G016",
+  "G012",
+  "G028",
+  "G021",
+  "G044",
+  "G011",
+  "G061",
+  "G052",
+  "G010",
+  "G036",
+  "G050",
+  "G046",
+  "G017",
+  "G042",
+  "G032",
+  "G054",
+  "G068",
+  "G058",
+  "G034",
+  "G039",
+  "G026",
+  "G020",
+  "G025",
+  "G007",
+  "G001",
+  "G024",
+  "G062",
+  "G031",
+  "G035",
+  "G005",
+  "G002",
+  "G008",
+  "G029",
+  "G071",
+  "G037",
+  "G043",
+  "G049",
+  "G038",
+  "G027",
+  "G014",
+  "G047",
+  "G003",
+  "G066",
+  "G057",
+  "G067",
+  "G053",
+  "G056",
+  "G040",
+  "G065",
+  "G059",
+  "G030",
+  "G063",
+  "G004",
+  "G006",
+  "G055",
+  "G018",
+  "G022",
+  "G045",
+  "G060",
+  "G064",
+  "G070",
+  "G019",
+  "G033"
+ ],
+ "answered": 71,
+ "of": 71,
+ "answers": {
+  "G048": {
+   "seconds": 315,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:10:27.304Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:10:51.518Z"
+   }
+  },
+  "G069": {
+   "seconds": 299,
+   "a": {
+    "visible": "estimate",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": "Estimation makes it hard."
+   },
+   "locked_at": "2026-11-27T16:15:00.588Z",
+   "b": {
+    "reference_judgement": "cannot_tell",
+    "note": "",
+    "answered_at": "2026-11-27T16:15:51.048Z"
+   }
+  },
+  "G015": {
+   "seconds": 79,
+   "a": {
+    "visible": "yes",
+    "answer": "less than 0.5 m",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:17:01.597Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:17:09.562Z"
+   }
+  },
+  "G009": {
+   "seconds": 67,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:18:06.404Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:18:16.609Z"
+   }
+  },
+  "G051": {
+   "seconds": 129,
+   "a": {
+    "visible": "estimate",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:20:13.536Z",
+   "b": {
+    "reference_judgement": "cannot_tell",
+    "note": "",
+    "answered_at": "2026-11-27T16:20:25.885Z"
+   }
+  },
+  "G041": {
+   "seconds": 113,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:22:12.714Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:22:19.112Z"
+   }
+  },
+  "G023": {
+   "seconds": 44,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:22:57.674Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:23:02.610Z"
+   }
+  },
+  "G013": {
+   "seconds": 66,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:24:02.956Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:24:08.606Z"
+   }
+  },
+  "G016": {
+   "seconds": 71,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:25:15.210Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:25:19.661Z"
+   }
+  },
+  "G012": {
+   "seconds": 76,
+   "a": {
+    "visible": "yes",
+    "answer": "no",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:26:29.081Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:26:35.754Z"
+   }
+  },
+  "G028": {
+   "seconds": 118,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:28:25.161Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:28:34.193Z"
+   }
+  },
+  "G021": {
+   "seconds": 114,
+   "a": {
+    "visible": "estimate",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:30:20.164Z",
+   "b": {
+    "reference_judgement": "cannot_tell",
+    "note": "",
+    "answered_at": "2026-11-27T16:30:28.184Z"
+   }
+  },
+  "G044": {
+   "seconds": 65,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:31:25.814Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:31:32.531Z"
+   }
+  },
+  "G011": {
+   "seconds": 43,
+   "a": {
+    "visible": "yes",
+    "answer": "between 0.5 m and 1 m",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:32:09.652Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:32:15.174Z"
+   }
+  },
+  "G061": {
+   "seconds": 69,
+   "a": {
+    "visible": "yes",
+    "answer": "between 1 m and 2 m",
+    "sure": "sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:33:17.660Z",
+   "b": {
+    "reference_judgement": "cannot_tell",
+    "note": "",
+    "answered_at": "2026-11-27T16:33:24.507Z"
+   }
+  },
+  "G052": {
+   "seconds": 74,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:34:32.730Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:34:38.285Z"
+   }
+  },
+  "G010": {
+   "seconds": 58,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:35:29.872Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:35:35.639Z"
+   }
+  },
+  "G036": {
+   "seconds": 45,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:36:15.386Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:36:20.548Z"
+   }
+  },
+  "G050": {
+   "seconds": 29,
+   "a": {
+    "visible": "yes",
+    "answer": "between 1 m and 2 m",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:36:44.255Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:36:48.996Z"
+   }
+  },
+  "G046": {
+   "seconds": 36,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:37:20.973Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:37:25.262Z"
+   }
+  },
+  "G017": {
+   "seconds": 59,
+   "a": {
+    "visible": "yes",
+    "answer": "no",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:38:19.148Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:38:23.986Z"
+   }
+  },
+  "G042": {
+   "seconds": 33,
+   "a": {
+    "visible": "yes",
+    "answer": "between 0.5 m and 1 m",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:38:52.461Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:38:57.208Z"
+   }
+  },
+  "G032": {
+   "seconds": 28,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:39:21.332Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:39:25.417Z"
+   }
+  },
+  "G054": {
+   "seconds": 55,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:40:16.027Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:40:20.329Z"
+   }
+  },
+  "G068": {
+   "seconds": 112,
+   "a": {
+    "visible": "estimate",
+    "answer": "between 0.5 m and 1 m",
+    "sure": "fairly_sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:42:07.277Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:42:12.650Z"
+   }
+  },
+  "G058": {
+   "seconds": 55,
+   "a": {
+    "visible": "yes",
+    "answer": "no",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:43:03.252Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:43:07.164Z"
+   }
+  },
+  "G034": {
+   "seconds": 37,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:43:39.057Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:43:44.307Z"
+   }
+  },
+  "G039": {
+   "seconds": 39,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:44:19.434Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:44:23.354Z"
+   }
+  },
+  "G026": {
+   "seconds": 43,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:45:01.223Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:45:05.964Z"
+   }
+  },
+  "G020": {
+   "seconds": 480,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:53:01.774Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:53:06.027Z"
+   }
+  },
+  "G025": {
+   "seconds": 48,
+   "a": {
+    "visible": "yes",
+    "answer": "between Z77 and F42",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:53:48.775Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:53:53.372Z"
+   }
+  },
+  "G007": {
+   "seconds": 55,
+   "a": {
+    "visible": "yes",
+    "answer": "between 0.5 m and 1 m",
+    "sure": "sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:54:44.348Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:54:47.850Z"
+   }
+  },
+  "G001": {
+   "seconds": 53,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:55:37.455Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:55:40.417Z"
+   }
+  },
+  "G024": {
+   "seconds": 36,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:56:11.104Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:56:15.768Z"
+   }
+  },
+  "G062": {
+   "seconds": 40,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:56:50.747Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:56:55.479Z"
+   }
+  },
+  "G031": {
+   "seconds": 155,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T16:59:26.078Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T16:59:30.426Z"
+   }
+  },
+  "G035": {
+   "seconds": 70,
+   "a": {
+    "visible": "estimate",
+    "answer": "yes",
+    "sure": "fairly_sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:00:33.505Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:00:40.618Z"
+   }
+  },
+  "G005": {
+   "seconds": 36,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:01:12.504Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:01:16.724Z"
+   }
+  },
+  "G002": {
+   "seconds": 57,
+   "a": {
+    "visible": "estimate",
+    "answer": "no",
+    "sure": "sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:02:09.829Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:02:13.661Z"
+   }
+  },
+  "G008": {
+   "seconds": 62,
+   "a": {
+    "visible": "yes",
+    "answer": "between S95 and E18",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:02:56.649Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:03:15.722Z"
+   }
+  },
+  "G029": {
+   "seconds": 109,
+   "a": {
+    "visible": "estimate",
+    "answer": "between 1 m and 2 m",
+    "sure": "fairly_sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:04:57.204Z",
+   "b": {
+    "reference_judgement": "cannot_tell",
+    "note": "",
+    "answered_at": "2026-11-27T17:05:04.863Z"
+   }
+  },
+  "G071": {
+   "seconds": 32,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:05:32.476Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:05:36.228Z"
+   }
+  },
+  "G037": {
+   "seconds": 836,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:19:27.508Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:19:32.438Z"
+   }
+  },
+  "G043": {
+   "seconds": 32,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:19:56.339Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:20:04.721Z"
+   }
+  },
+  "G049": {
+   "seconds": 33,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:20:29.499Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:20:37.087Z"
+   }
+  },
+  "G038": {
+   "seconds": 27,
+   "a": {
+    "visible": "yes",
+    "answer": "more than 2 m",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:20:58.170Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:21:04.179Z"
+   }
+  },
+  "G027": {
+   "seconds": 42,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:21:42.468Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:21:46.210Z"
+   }
+  },
+  "G014": {
+   "seconds": 127,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:23:47.771Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:23:53.238Z"
+   }
+  },
+  "G047": {
+   "seconds": 26,
+   "a": {
+    "visible": "yes",
+    "answer": "more than 2 m",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:24:14.205Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:24:18.809Z"
+   }
+  },
+  "G003": {
+   "seconds": 119,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:26:14.081Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:26:17.602Z"
+   }
+  },
+  "G066": {
+   "seconds": 43,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:26:57.730Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:27:00.993Z"
+   }
+  },
+  "G057": {
+   "seconds": 25,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:27:23.309Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:27:26.280Z"
+   }
+  },
+  "G067": {
+   "seconds": 29,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:27:50.383Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:27:55.197Z"
+   }
+  },
+  "G053": {
+   "seconds": 104,
+   "a": {
+    "visible": "estimate",
+    "answer": "no",
+    "sure": "fairly_sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:29:34.338Z",
+   "b": {
+    "reference_judgement": "cannot_tell",
+    "note": "",
+    "answered_at": "2026-11-27T17:29:39.649Z"
+   }
+  },
+  "G056": {
+   "seconds": 32,
+   "a": {
+    "visible": "yes",
+    "answer": "no",
+    "sure": "sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:30:07.915Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:30:11.902Z"
+   }
+  },
+  "G040": {
+   "seconds": 32,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:30:39.547Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:30:43.712Z"
+   }
+  },
+  "G065": {
+   "seconds": 35,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:31:13.368Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:31:18.256Z"
+   }
+  },
+  "G059": {
+   "seconds": 60,
+   "a": {
+    "visible": "yes",
+    "answer": "between F56 and S75",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:32:02.176Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:32:17.876Z"
+   }
+  },
+  "G030": {
+   "seconds": 29,
+   "a": {
+    "visible": "yes",
+    "answer": "between 0.5 m and 1 m",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:32:43.122Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:32:47.206Z"
+   }
+  },
+  "G063": {
+   "seconds": 39,
+   "a": {
+    "visible": "yes",
+    "answer": "between S95 and E18",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:33:21.787Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:33:26.019Z"
+   }
+  },
+  "G004": {
+   "seconds": 32,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:33:54.354Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:33:58.358Z"
+   }
+  },
+  "G006": {
+   "seconds": 66,
+   "a": {
+    "visible": "yes",
+    "answer": "no",
+    "sure": "sure",
+    "ambiguous": "yes",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:35:01.298Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:35:04.518Z"
+   }
+  },
+  "G055": {
+   "seconds": 36,
+   "a": {
+    "visible": "yes",
+    "answer": "less than 0.5 m",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:35:36.133Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:35:40.550Z"
+   }
+  },
+  "G018": {
+   "seconds": 32,
+   "a": {
+    "visible": "yes",
+    "answer": "between 1 m and 2 m",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:36:07.390Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:36:12.136Z"
+   }
+  },
+  "G022": {
+   "seconds": 23,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:36:30.033Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:36:34.715Z"
+   }
+  },
+  "G045": {
+   "seconds": 34,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:37:01.831Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:37:09.297Z"
+   }
+  },
+  "G060": {
+   "seconds": 40,
+   "a": {
+    "visible": "yes",
+    "answer": "yes",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:37:36.462Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:37:49.054Z"
+   }
+  },
+  "G064": {
+   "seconds": 37,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:38:23.338Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:38:26.535Z"
+   }
+  },
+  "G070": {
+   "seconds": 36,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:38:59.305Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:39:02.552Z"
+   }
+  },
+  "G019": {
+   "seconds": 27,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:39:25.256Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:39:29.139Z"
+   }
+  },
+  "G033": {
+   "seconds": 69,
+   "a": {
+    "visible": "no",
+    "answer": "CANNOT_DETERMINE",
+    "sure": "sure",
+    "ambiguous": "no",
+    "wording_precise": "yes",
+    "note": ""
+   },
+   "locked_at": "2026-11-27T17:40:14.553Z",
+   "b": {
+    "reference_judgement": "correct",
+    "note": "",
+    "answered_at": "2026-11-27T17:40:21.474Z"
+   }
+  }
+ }
+}

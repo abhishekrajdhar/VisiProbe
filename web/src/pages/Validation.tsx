@@ -132,7 +132,7 @@ function ItemList({ ds, kind, setKind, pick, setPick, flagged, reasons, template
       </div>
       </div>
       {kind === "inspect" && (
-        <Note tone="warn">Flagged by the Phase 5 audit (unblinded, by a model of the same family as one evaluated model). These await the blinded human review, which has not been run.</Note>
+        <Note tone="warn">Flagged by the Phase 5 audit (unblinded, by a model of the same family as one evaluated model). For the blinded human review of the geometric items, see Answer Order &amp; Integrity, Human review.</Note>
       )}
       <div className="mt-3 max-h-[236px] overflow-y-auto pr-1">
         {kind !== "inspect" && page.loading && !page.data && <Loading />}
@@ -263,7 +263,7 @@ function Report({ det, view, reasonTexts, inspect }: {
         <div className="mt-3 rounded-lg border border-warn/30 bg-warn/[0.06] p-3 text-[13.5px] leading-relaxed text-[#f4dfa8]">
           <div className="font-medium">Audit verdict: {VERDICT[inspect.verdict]}</div>
           <div className="mt-1 text-fg-muted">{inspect.note}</div>
-          <div className="mt-1 text-fg-dim">Unblinded model inspection (Phase 5); the blinded human review has not been run.</div>
+          <div className="mt-1 text-fg-dim">Unblinded model inspection (Phase 5). The blinded human review of the geometric items is under Answer Order &amp; Integrity.</div>
         </div>
       )}
       <p className="mt-3 text-[14px] font-medium leading-snug text-fg">{t.question}</p>

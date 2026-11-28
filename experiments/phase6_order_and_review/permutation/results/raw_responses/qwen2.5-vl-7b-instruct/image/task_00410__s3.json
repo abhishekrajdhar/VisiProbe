@@ -1,0 +1,85 @@
+{
+ "task_id": "task_00410",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T14:27:34",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "f3e571122e9af396",
+ "request": {
+  "user_prompt": "Question: What is the main colour of object U38?\nOptions:\n1) red\n2) green\n3) purple\n4) blue",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0014_v2.png",
+  "image_sha256": "dd2ff5b79a252f2293445f2237167a2cecb47e8ba5a8107f0568c28e67de26d8",
+  "options_as_listed": [
+   "red",
+   "green",
+   "purple",
+   "blue"
+  ],
+  "dataset_order": [
+   "green",
+   "purple",
+   "blue",
+   "red"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": 4, \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"The object U38 is clearly blue based on the color of the tag attached to it.\"}",
+ "finish_reason": "stop",
+ "latency_s": 15.091,
+ "usage": {
+  "input_tokens": 1193,
+  "output_tokens": 48
+ },
+ "provider_meta": {
+  "generation_seconds": 15.054,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "98a820323daffc66",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

@@ -621,6 +621,8 @@ def page_leaderboard():
     stretch(st.plotly_chart, grouped_bars([S.CATEGORY_LABELS[c_] for c_ in cats], {r: [metrics[r]["by_category"].get(c_) for c_ in cats] for r in run_ids},
                                           colors, "Answer accuracy by capability"), key="lb1")
     table_view(pd.DataFrame([{"run": r, **{S.CATEGORY_LABELS[c_]: cell(metrics[r]["by_category"].get(c_)) for c_ in cats}} for r in run_ids]))
+    st.caption("Yes/no questions list \"yes\" first and scales are listed in scale order in every task. A capability score that rests on such questions (geometric clearance "
+               "most of all) can reflect a preference for an option's position; see **Answer Order & Integrity** before comparing models on it.")
     a, b = st.columns(2)
     a.plotly_chart(line_chart(S.DIFFICULTY_ORDER, {r: [metrics[r]["by_difficulty"].get(d) for d in S.DIFFICULTY_ORDER] for r in run_ids}, colors,
                               "Answer accuracy by difficulty"), width="stretch", key="lb2")
@@ -987,6 +989,7 @@ def render_clearance(clr, gallery, palette):
         st.info("No clearance analysis in this experiment folder.")
         return
     st.caption(clr["note"])
+    st.warning("Scores measured with one fixed option order: \"yes\" is listed first in every yes/no question and scales are listed in scale order. They are kept as measured. Where a model's reply follows the position of the options (tested on development tasks: Answer Order & Integrity), its passability figures and any ranking against another model are confounded with that position and are not a clean comparison of geometric ability.")
     models = clr["models"]
     pal = {m: palette.get(m, S.SERIES[i % len(S.SERIES)]) for i, m in enumerate(models)}
     stretch(st.dataframe, pd.DataFrame([{
@@ -1022,7 +1025,8 @@ def render_clearance(clr, gallery, palette):
         ea = clr["paired"]["error_attribution"]
         st.markdown(f"Missed by both models: **{len(ea['missed_by_both'])}** ({len(ea['missed_by_both_and_flagged'])} flagged). Missed only by {clr['paired']['a']}: "
                     f"**{len(ea['missed_only_by_a'])}**. Missed only by {clr['paired']['b']}: **{len(ea['missed_only_by_b'])}**. {ea['reading']}.")
-    st.caption("No human has answered these questions, so a flag marks an item as potentially ambiguous, nothing more.")
+    st.caption("These flags come from measurement and from an inspection by an AI model. A flag marks an item as potentially ambiguous, nothing more. Two reviewers have "
+               "checked the geometric items of the frozen benchmark's held-out subset; their verdicts are under Answer Order & Integrity, Human review.")
     if gallery:
         st.markdown(f"**Gallery: {len(gallery)} clearance items at least one model got wrong.** The yellow line is the measured gap.")
         pick = st.selectbox("Item", range(len(gallery)), format_func=lambda i: f"{gallery[i]['task_id']} · {gallery[i]['template']} · "
@@ -1336,7 +1340,7 @@ def page_answer_order():
     tile(c1, f"{s['yes_no_tasks_with_yes_first']:,} / {s['yes_no_tasks']:,}", "yes/no tasks list yes first", "position and word confounded")
     tile(c2, f"{t.get('pass', 0)} pass · {t.get('finding', 0)} findings", "integrity checks", f"{t.get('note', 0)} notes")
     tile(c3, "run" if pr else "not run", "balanced permutation", f"{ps['size']} dev tasks, {2 * ps['composition']['requests_per_model'] + 2 * ps['size']:,} requests per model" if ps else "")
-    tile(c4, f"{hr['usable_reviewers']} reviewers" if hr else "not run", "blinded human review v2", "needs at least two people" if not hr else "scored against the sealed key")
+    tile(c4, f"{hr['usable_reviewers']} reviewers" if hr else "no result", "blinded human review v2", "nothing scored; no human result exists" if not hr else "scored against the sealed key")
     tabs = st.tabs(["Option order", "Permutation experiment", "Integrity", "Human review"])
     with tabs[0]:
         st.subheader("How each template orders its options")
@@ -1362,6 +1366,9 @@ def page_answer_order():
             rows = []
             cells = [(run, cond, cls, g) for run, m in pr["models"].items() for cond in ("image", "image_withheld")
                      for cls, g in (m.get(cond) or {}).get("by_class", {}).items()]
+            # Holm's adjustment over all estimable cells is read from the claim audit's file, never computed here.
+            pe = (jload(base / "claim_audit" / "claim_audit_checks.json") or {}).get("permutation_experiment", {})
+            holm = {(c["run"], c["condition"], c["list"]): c["holm_over_all_estimable_cells"] for c in pe.get("primary_cells", []) if c.get("estimable")}
             for run, cond, cls, g in cells:
                 fr = g["first_option_rate"]
                 rows.append({"model": run, "condition": cond, "option list": cls,
@@ -1370,10 +1377,44 @@ def page_answer_order():
                              "first-option rate": pct(fr["rate"], 0) if fr["n"] else "n/a", "expected": pct(fr["expected_if_position_blind"], 0) if fr["n"] else "n/a",
                              "excess (points)": round(fr["excess_points"], 1) if fr["n"] else None,
                              "95% CI": f"[{fr['excess_ci95_points'][0]:+.1f}, {fr['excess_ci95_points'][1]:+.1f}]" if fr["n"] and fr["excess_ci95_points"] else "",
+                             "sign-flip p": pval(fr.get("sign_flip_p")) if fr["n"] else "n/a", "Holm p (all rows)": pval(holm.get((run, cond, cls))),
                              "same option in every order": pct(g["same_option_in_every_order"]["rate"], 0) if g["same_option_in_every_order"]["n"] else "n/a"})
             stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
-            st.caption("Development tasks only; one run per model. Rates are question-weighted (each question once, whatever its camera views); intervals resample scenes. "
-                       "A position effect is stated only where the interval excludes zero. Full tables, including raw request counts, the position profile, the instability split and the repeat control: `experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md`.")
+            st.caption("Development tasks only; one run per model; exploratory, not a benchmark score. Rates are question-weighted (each question once, whatever its camera views); "
+                       "intervals resample scenes. A position effect is stated only where the interval excludes zero, and nothing is adjusted for the number of rows. Full tables, "
+                       "including raw request counts, the position profile, the instability split and the repeat control: "
+                       "`experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md`.")
+            if pe:
+                st.markdown(f"**How strong each row is.** Three readings, which are not the same set of rows. The experiment's own rule is the interval alone, unadjusted: it "
+                            f"excludes zero in {pe['cells_report_interval_excludes_zero']} of {pe['cells_estimable']} rows that can be estimated. In "
+                            f"{pe['of_them_sign_flip_p_below_0.05']} of those the sign-flip test over scenes also gives p < 0.05, and {pe['of_them_holm_below_0.05']} of those stay "
+                            "below 0.05 after Holm's adjustment over all estimable rows (added by the claim audit after the run, not part of the design). Rows outside that last "
+                            "group are weaker and exploratory. The test draws 20,000 sign assignments, so the smallest p it can return is 1/20001: a bound, not an exact "
+                            "probability. Source of the adjusted values: `experiments/phase6_order_and_review/claim_audit/claim_audit_checks.json`.")
+            st.markdown("**How to read it.** A model whose choice ignores position picks the first-listed option at the expected rate. A rate above it is a preference for the "
+                        "first-listed option; a rate below it, with two options, is a preference for the second-listed one. The same question, image, option set, prompt and settings "
+                        "are used for every order of a task, so a difference between orders is an effect of the order.\n\n"
+                        "**What the repeat shows.** Each dataset-order request was sent a second time unchanged. Identical replies mean the requests are reproducible; the repeat by "
+                        "itself says nothing about why an answer changes between orders.")
+            st.warning("**What it changes.** Every v3 yes/no question lists \"yes\" first. Where a model's reply follows the position (the full report gives each question type; it is "
+                       "not one rule), its held-out yes/no answers, and the clearance scores and passage error counts built on them, are confounded with option position. Those scores "
+                       "are kept as measured. This does not show that a model cannot judge a gap.")
+            st.caption("Three open-weight configurations took part. Claude Opus 5.5 did not: its arm is configured and switched off.")
+        probe = jload(base / "permutation" / "agent_probe" / "probe_results.json")
+        if probe:
+            st.divider()
+            st.subheader("Separate and exploratory: Claude agent probe (not part of the permutation experiment)")
+            st.warning("Claude Opus 5.5 answered through Claude Code agents, not through the benchmark's API request. These counts are not benchmark results, are not included in the "
+                       "table above, and are not comparable with it.")
+            stretch(st.dataframe, pd.DataFrame([
+                {"what": "development tagged-robot tasks, each in both option orders", "count": f"{probe['tasks']} tasks, {probe['requests']} requests, {probe['replies']} replies; no repeat"},
+                {"what": "tasks answered in both orders", "count": str(probe["tasks_answered_in_both_orders"])},
+                {"what": "same answer in both orders", "count": str(probe["of_them_same_answer"])},
+                {"what": "changed to the first-listed option", "count": str(probe["of_them_changed_to_the_first_listed"])},
+                {"what": "changed to the second-listed option", "count": str(probe["of_them_changed_to_the_second_listed"])}]), hide_index=True)
+            st.caption("With no repeat, a single changed answer may be ordinary variation; only a consistent direction of the changes would point to position. Whatever these counts "
+                       "show, they do not establish option-order robustness, or the lack of it, for the benchmark's API inference path, and they do not replace a controlled Claude API "
+                       "permutation experiment. `experiments/phase6_order_and_review/permutation/agent_probe/PROBE_RESULTS.md`")
     with tabs[2]:
         rows = [{"area": sec, "check": c["check"], "status": c["status"], "evidence": c["evidence"]} for sec, cs in ia["sections"].items() for c in cs]
         stretch(st.dataframe, pd.DataFrame(rows), hide_index=True)
@@ -1381,10 +1422,43 @@ def page_answer_order():
         stretch(st.dataframe, pd.DataFrame(ia["findings_by_origin"]), hide_index=True)
     with tabs[3]:
         if not hr:
-            st.error("**Not run.** The package (71 geometric tasks; visibility, own answer, ambiguity, wording, then the reference) is built in "
-                     "`experiments/phase6_order_and_review/human_review_v2/kit/`. It needs people. No human result exists.", icon="🚫")
+            st.error("**No result: nothing has been scored.** The package (71 geometric tasks; visibility, own answer, ambiguity, wording, then the reference) is built in "
+                     "`experiments/phase6_order_and_review/human_review_v2/kit/`. Who has been given it and which response files are back is recorded in "
+                     "`experiments/phase6_order_and_review/human_review_v2/responses/NOTES.md`; a response file is not a result. No human result exists.", icon="🚫")
         else:
-            st.json({k: hr[k] for k in ("usable_reviewers", "verdicts", "agreement") if k in hr})
+            st.warning(f"**{hr['usable_reviewers']} reviewers checked the {len(hr.get('items') or {})} geometric items of the held-out subset**: visibility, their own answer, ambiguity and "
+                       "wording first, the reference only afterwards. Two people are a check on items, not a human baseline for the benchmark. With two reviewers an item is "
+                       "\"supported\" only if both gave the reference as their own answer and both judged it correct; a \"split\" item is a disagreement between two people and does "
+                       "not say which of them is right. Who the reviewers are in relation to the project is recorded in "
+                       "`experiments/phase6_order_and_review/human_review_v2/responses/NOTES.md`. That they are independent of the project and worked separately is the project "
+                       "owner's statement; the stored files do not establish it. This is a check of items and references, not a test of any model.")
+            st.subheader("Item verdicts under the rule fixed before any response")
+            stretch(st.dataframe, pd.DataFrame([{"verdict": k, "items": v} for k, v in (hr.get("verdicts") or {}).items()]), hide_index=True)
+            st.subheader("Per reviewer")
+            stretch(st.dataframe, pd.DataFrame([{
+                "reviewer": r, "items": v.get("items_complete"),
+                "own answer, answerable items: agrees / another option / cannot tell":
+                    f"{v['own_answer_outcomes'].get('agrees', 0)} / {v['own_answer_outcomes'].get('other_option', 0)} / {v['own_answer_outcomes'].get('cannot', 0)}",
+                "reference judged correct / incorrect / cannot tell":
+                    f"{v['reference_judgement'].get('correct', 0)} / {v['reference_judgement'].get('incorrect', 0)} / "
+                    f"{sum(x for k, x in v['reference_judgement'].items() if k not in ('correct', 'incorrect'))}",
+                "median seconds per item": v.get("median_seconds_per_item")} for r, v in (hr.get("per_reviewer") or {}).items()]), hide_index=True)
+            if hr.get("agreement"):
+                def _est(e):
+                    return "n/a" if not e or e.get("value") is None else f"{e['value']:.2f}" + (f" [{e['ci95'][0]:.2f}, {e['ci95'][1]:.2f}]" if e.get("ci95") else "")
+                st.subheader("Agreement between the reviewers")
+                stretch(st.dataframe, pd.DataFrame([{"question": e["label"], "agreement (share of items)": _est(e["percent_agreement"]),
+                                                     "kappa": _est(e.get("cohen_kappa") or e.get("fleiss_kappa")), "Gwet's AC1": _est(e["gwet_ac1"])}
+                                                    for e in hr["agreement"].values()]), hide_index=True)
+                _b5 = hr["agreement"].get("reference_judgement") or {}
+                _k = _b5.get("cohen_kappa") or _b5.get("fleiss_kappa") or {}
+                if (_b5.get("percent_agreement") or {}).get("value") is not None and _k.get("value") is not None:
+                    st.markdown(f"The reviewers agree on whether the reference is correct in **{100 * _b5['percent_agreement']['value']:.0f}%** of items, with a kappa of "
+                                f"**{_k['value']:.2f}**." + (" That agreement is low, so the verdicts above rest on two people who often disagree." if _k["value"] < 0.4 else ""))
+            _uns = sum(v for k, v in (hr.get("verdicts") or {}).items() if not k.startswith("supported"))
+            st.caption((f"The {_uns} items not supported by both reviewers stay in the frozen benchmark as they are; they are candidates for adjudication or for a new benchmark "
+                        "version. " if _uns else "") + "The frozen benchmark is not edited and no score is recomputed without those items. Per-item "
+                       "verdicts and the comparison made after unblinding: `experiments/phase6_order_and_review/human_review_v2/results/HUMAN_REVIEW_RESULTS.md`.")
 
 
 # --------------------------------------------------------------------------

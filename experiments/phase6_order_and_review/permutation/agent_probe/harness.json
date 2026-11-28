@@ -1,0 +1,9 @@
+{
+ "Date": "2026-11-28",
+ "Harness": "Claude Code workflow subagents (agent type workflow-subagent), one fresh agent per request, run id wf_c6ecc21f-868; 44 agents, 44 finished, 0 errors",
+ "Model and effort requested": "model `opus`, effort `medium`; what the transcripts record is under Transcripts below",
+ "What each agent was sent": "the frozen system prompt quoted in full inside the task message, the path of its one image, the stored question with its two options as listed, and the instruction to make one Read call on that image and no other tool call",
+ "What else was in each agent's context (the harness adds it; it cannot be removed)": "the Claude Code agent system prompt and tool list; the owner's one-line instruction that started the run (\"run the Claude arm as small agent probe seprately and leave the api for now\"); the index of the owner's project notes, one line per project, which names this benchmark and its models and contains no result, no answer and nothing about option order; a git status listing",
+ "Image": "a copy of the dataset image (hash checked) in its own folder outside the repository, read with the Read tool",
+ "Cost": "no API credit; 2,717,155 subagent tokens of Claude usage, about 60 seconds of wall time"
+}

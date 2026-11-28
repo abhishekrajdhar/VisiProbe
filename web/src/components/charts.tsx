@@ -1,5 +1,6 @@
 // Chart kit (Recharts) in the VisiProbe style. Charts only ever plot values passed in from the API; a missing value is
 // drawn as a gap and listed as n/a, never interpolated.
+import { fixed } from "../lib/labels";
 import type { ReactNode } from "react";
 import {
   Bar, BarChart, CartesianGrid, Cell, ErrorBar, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis,
@@ -36,9 +37,9 @@ function TooltipBox({ active, payload, label, percent }: { active?: boolean; pay
           <div key={p.dataKey} className="flex items-center gap-2 text-fg-muted">
             <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
             <span className="truncate">{p.name}</span>
-            <span className="ml-auto tabular text-fg">{p.value === null || p.value === undefined ? "n/a" : percent ? `${(p.value * 100).toFixed(1)}%` : p.value}</span>
+            <span className="ml-auto tabular text-fg">{p.value === null || p.value === undefined ? "n/a" : percent ? `${fixed(p.value * 100, 1)}%` : p.value}</span>
             {n !== undefined && <span className="tabular text-fg-dim">n={n}</span>}
-            {ci && <span className="tabular text-fg-dim">[{(ci[0] * 100).toFixed(0)}, {(ci[1] * 100).toFixed(0)}]</span>}
+            {ci && <span className="tabular text-fg-dim">[{fixed(ci[0] * 100, 0)}, {fixed(ci[1] * 100, 0)}]</span>}
           </div>
         );
       })}

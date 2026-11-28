@@ -1,0 +1,67 @@
+{
+ "task_id": "task_02718",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image_withheld",
+ "shift": 0,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T17:20:33",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "2d00e9b5fef447cf",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects H47 and K17, the other between objects C89 and R37. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between H47 and K17\n2) between C89 and R37",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "between H47 and K17",
+   "between C89 and R37"
+  ],
+  "dataset_order": [
+   "between H47 and K17",
+   "between C89 and R37"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\n  \"answer\": null,\n  \"confidence\": 0.5,\n  \"abstain\": true,\n  \"reasoning_summary\": \"The image does not provide any visual evidence of the objects H47, K17, C89, or R37, making it impossible to determine which route has more available space.\"\n}",
+ "finish_reason": "stop",
+ "latency_s": 9.332,
+ "usage": {
+  "input_tokens": 377,
+  "output_tokens": 73
+ },
+ "provider_meta": {
+  "generation_seconds": 9.327,
+  "peak_vram_mb": 5843,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "e6f56154d322dd07",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

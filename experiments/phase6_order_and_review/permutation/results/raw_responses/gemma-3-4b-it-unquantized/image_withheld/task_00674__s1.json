@@ -1,0 +1,57 @@
+{
+ "task_id": "task_00674",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T19:01:23",
+ "session_id": "80a5025118a9",
+ "request_sha256": "bd6d2be5b93d1f8c",
+ "request": {
+  "user_prompt": "Question: Could the mobile robot tagged D90 drive straight through the gap between object J82 and object X61, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "no",
+   "yes"
+  ],
+  "dataset_order": [
+   "yes",
+   "no"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"no\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"The distance between J82 and X61 is approximately 2.5 meters, and the narrowest point of the gap is 0.8 meters, so the robot cannot fit through.\"}",
+ "finish_reason": "stop",
+ "latency_s": 5.78,
+ "usage": {
+  "input_tokens": 396,
+  "output_tokens": 70
+ },
+ "provider_meta": {
+  "generation_seconds": 5.775,
+  "peak_vram_mb": 8301,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "68e57160dca221be",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

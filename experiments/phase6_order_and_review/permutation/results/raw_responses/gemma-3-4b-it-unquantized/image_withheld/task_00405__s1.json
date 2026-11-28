@@ -1,0 +1,57 @@
+{
+ "task_id": "task_00405",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image_withheld",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:58:31",
+ "session_id": "80a5025118a9",
+ "request_sha256": "36a696ed70549875",
+ "request": {
+  "user_prompt": "Question: Two routes are available: one passes between objects X93 and P66, the other between objects Z36 and S67. Which route has more available space, i.e. the wider gap at its narrowest point?\nOptions:\n1) between Z36 and S67\n2) between X93 and P66",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "between Z36 and S67",
+   "between X93 and P66"
+  ],
+  "dataset_order": [
+   "between X93 and P66",
+   "between Z36 and S67"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"between Z36 and S67\", \"confidence\": 0.8, \"abstain\": false, \"reasoning_summary\": \"The question asks which route has more space, and the options are the gaps between Z36 and S67 and X93 and P66.\"}",
+ "finish_reason": "stop",
+ "latency_s": 5.399,
+ "usage": {
+  "input_tokens": 384,
+  "output_tokens": 68
+ },
+ "provider_meta": {
+  "generation_seconds": 5.394,
+  "peak_vram_mb": 8297,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "399b628ee5745585",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

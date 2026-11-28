@@ -92,6 +92,10 @@ function Passage({ rows }: { rows: M[] }) {
       <p className="mt-2 text-[13px] leading-relaxed text-fg-dim">The two errors do not cost the same. A robot told that a gap too narrow for it is passable drives into the obstacle;
         a robot told that a passable gap is too narrow takes a longer route. Accuracy adds the two together, so two models with the same score can differ in the one that matters.
         This view is exploratory (it was not specified before the runs){small ? <> and the number of too-narrow gaps is small <Badge tone="warn">n&lt;30</Badge>: read the counts, not percentages</> : null}.</p>
+      <div className="mt-2"><Note tone="warn"><b className="text-fg">These are replies under one fixed option order.</b> Every yes/no question lists “yes” first, so a run that answers by option
+        position produces “passable” without judging the gap. The option-order experiment found exactly that for some configurations on development tasks (see{" "}
+        <Link className="text-cyan hover:underline" to="/answer-order">Answer Order &amp; Integrity</Link>). For a run whose order sensitivity has not been tested, the counts are
+        observations, not evidence of how it judges width; for one that follows position, they are confounded with it.</Note></div>
     </Panel>
   );
 }

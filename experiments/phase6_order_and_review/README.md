@@ -8,8 +8,8 @@ to v5, or any held-out result. New experiments run on development tasks only.
 | # | Deliverable | Where | Status |
 |---|---|---|---|
 | 1 | Option-order audit | `option_order_audit/OPTION_ORDER_AUDIT.md`, `option_order_audit.json`; `scripts/option_order_audit.py` | done, from stored files |
-| 2 | Development-only permutation experiment | `permutation/DESIGN.md`, `permutation.yaml`, `dev_permutation_subset.json`; `src/visiprobe/evaluation/permutation.py`; notebook `notebooks/visiprobe_permutation_kaggle.ipynb` | **designed, amended before any request (image-withheld condition, repeat control, position profile), tested, prepared on Kaggle; not run** |
-| 3 | Blinded human review package | `human_review_v2/README.md`, `kit/`, `key/`; `scripts/build_human_review_kit_v2.py`, `scripts/score_human_review_v2.py` | **built, not run** (needs at least two people) |
+| 2 | Development-only permutation experiment | `permutation/DESIGN.md`, `permutation.yaml`, `dev_permutation_subset.json`; `src/visiprobe/evaluation/permutation.py`; notebook `notebooks/visiprobe_permutation_kaggle.ipynb` | designed, amended before any request (image-withheld condition, repeat control, position profile), tested, and **run on Kaggle on 2026-11-27**: `permutation/results/PERMUTATION_RESULTS.md`, `results/kaggle_run_record.json` |
+| 3 | Blinded human review package | `human_review_v2/README.md`, `kit/`, `key/`; `scripts/build_human_review_kit_v2.py`, `scripts/score_human_review_v2.py` | built; **reviewed by two reviewers (R2, R3) and scored on 2026-11-29**: both support 54 of the 71 items, 11 are split, 4 are "reference doubtful" under the rule, 2 are ambiguous; independence is reported by the project owner (see finding 9) (`human_review_v2/results/HUMAN_REVIEW_RESULTS.md`; who the reviewers are: `human_review_v2/responses/NOTES.md`) |
 | 4 | Benchmark integrity report | `integrity/INTEGRITY_REPORT.md`, `integrity_audit.json`; `scripts/integrity_audit.py` | done, from stored files |
 | 5 | Updated final research report | `../../docs/FINAL_REPORT.md`, sections 10 to 12 and 14 | done; rebuilt when results arrive |
 | 6 | Limitations and future work | `../../docs/FINAL_REPORT.md`, section 14 | done |
@@ -34,8 +34,8 @@ to v5, or any held-out result. New experiments run on development tasks only.
    named object is missing.
 5. **Positioning** (final report, section 12): the pre-specified recognition-reasoning separation should lead;
    abstention separates systems most sharply but mostly tests a missing tag; answer-order sensitivity is the most robust
-   post-hoc finding and a validity threat for the yes/no and scale results; geometric clearance failure is specific but
-   not established until people review the items.
+   post-hoc finding and a validity threat for the yes/no and scale results; geometric clearance failure is specific,
+   and the human review supports the references on part of the error items only (finding 9).
 
 6. **The permutation experiment was amended before any request** (`permutation/DESIGN.md`, "Amendment"): it now asks
    every order with the image and with it withheld, repeats the dataset-order request once unchanged, and reports a
@@ -52,6 +52,20 @@ to v5, or any held-out result. New experiments run on development tasks only.
 8. **Analysis safeguard: one question, one weight.** 188 tasks are 173 questions; every measure weighs each question
    once, whatever its number of camera views, so the 30 identical withheld requests add no weight. Raw request counts
    and the deduplicated analytical sample are reported separately; scene clustering is unchanged (`permutation/DESIGN.md`).
+
+9. **Blinded human review (2026-11-29).** Two reviewers (R2, R3) each reviewed the 71 geometric items of the held-out
+   subset: visibility, their own answer, ambiguity and wording first, the reference only afterwards. Under the rule
+   fixed before any response, both support 54 items (all 21 unobservable ones and 33 of the 50 answerable ones); 11
+   are split between the two, 2 are ambiguous, and 4 are "reference doubtful" because both gave a different answer
+   from the reference before seeing it (on none of the 4 did both judge the reference incorrect). Agreement on
+   whether a reference is correct is low: 76% of items, Cohen's kappa 0.21. R2 judged 17 references incorrect and R3
+   none, and those 17 are exactly the items not supported. Human review supports the reference answers for 6 of the
+   13 items answered incorrectly by Claude. The remaining 7 involve disputed or doubted references, so their
+   model-scoring outcomes should be interpreted cautiously. This is a check on items and references, not a human
+   baseline and not a test of any model. The 17 items stay in v3 unchanged and no score was recomputed. That the
+   reviewers are independent of the project and worked separately is the project owner's statement; the repository
+   does not establish it (`human_review_v2/responses/NOTES.md`, `docs/RELEASE_INTEGRITY_AUDIT.md` section 4; results:
+   `human_review_v2/results/HUMAN_REVIEW_RESULTS.md`).
 
 ## Reproduce (stored files only; no model, no GPU)
 
@@ -77,7 +91,39 @@ python scripts/phase5_report.py
 
 ## The permutation experiment (development tasks; Kaggle)
 
-The notebook `abhishekrajdhardubey/visiprobe-option-permutation` (version 5) is on Kaggle with the 1.4.3 source, pushed
+**Run on 2026-11-27** (notebook version 8, pushed with `kaggle kernels push`, two T4s, 6.46 hours): 4,458 of 4,458
+requests answered, none failed. The replies are in `permutation/results/`, the report in
+`permutation/results/PERMUTATION_RESULTS.md`, the facts of the session and the checks made after download in
+`permutation/results/kaggle_run_record.json` and `docs/logs/24_phase6_permutation.txt`. After download: every stored
+request equals its row in the manifest written before the run, an independent scorer agrees with the pipeline on all
+4,458 replies, and the report rebuilt locally from the stored replies has the same numbers as the one made on Kaggle.
+The identical repeat reproduced 188 of 188 replies for every model in both conditions: the dataset-order requests
+are reproducible. The repeat does not by itself show what causes a change; the design does, because only the order
+differs between the requests of a task.
+
+What it found, in short (development tasks, one run per model, exploratory, not a benchmark score):
+
+- With the image, both Gemma configurations chose the first-listed option more often than 1/k on yes/no questions and
+  shuffled lists, and Qwen chose the second option of yes/no questions more often; Qwen shows no effect on longer
+  lists. Of 23 estimable cells the interval excludes zero in 14 (the design's rule, unadjusted); the sign-flip test
+  also gives p < 0.05 in 10 of them; 8 of those 10 stay below 0.05 after Holm's adjustment over all 23, which the
+  claim audit added after the run. The 8 are both Gemma configurations on yes/no questions without the image and on
+  shuffled lists in both conditions, Gemma 4-bit on yes/no questions with the image, and Qwen on yes/no questions
+  with the image. The other 6 are weaker and exploratory. The test's smallest possible p is 1/20001 (20,000 draws);
+  the report prints it as <0.001.
+- Without the image the first-option share is higher for Gemma on yes/no questions (both configurations) and on
+  shuffled lists (4-bit); for Qwen and the other cells the paired interval includes zero.
+- It is not one rule. On `robot_passage` every reply moved with the option's position (Gemma first-listed, Qwen
+  second-listed). On `passage_numeric` the replies mostly kept their word.
+- Consequence: v3 lists `yes` first in every yes/no task, so the open-weight held-out answers to the tagged-robot
+  question, and the clearance scores and collision counts built on them, are confounded with option position. They
+  are kept as measured. The experiment does not show that these models cannot judge a gap.
+
+Every claim in the project's documents was checked against these results in
+[`docs/PHASE6_CLAIM_AUDIT.md`](../../docs/PHASE6_CLAIM_AUDIT.md); the recomputation behind it is
+`scripts/phase6_claim_audit.py` -> `claim_audit/claim_audit_checks.json`.
+
+How it was prepared and how to repeat it. The notebook `abhishekrajdhardubey/visiprobe-option-permutation` (version 5) was put on Kaggle with the 1.4.3 source, pushed
 with the accelerator off; its CPU preflight passed (source 1.4.3, both conditions and the repeat configured, 188
 development tasks, none held out, none from the prompt development subset, 1,486 requests per model). Version 2 ran
 against the previous source before the new dataset version had propagated; its preflight failed as designed and sent
@@ -116,21 +162,40 @@ bash scripts/package_for_kaggle.sh
 The Claude arm is in `permutation.yaml` and switched off (API credit, about $11 for its 1,486 requests at the held-out
 run's token counts and list prices; an estimate). It would run locally with the key in `.env`, not on Kaggle.
 
+**Exploratory agent probe (2026-11-28), kept apart.** On the owner's instruction, the 22 `robot_passage` tasks of the
+subset were asked in both option orders through Claude Code agents (Opus 5.5, one fresh agent per request), not
+through the protocol request: `permutation/agent_probe/DESIGN.md` (written before the first request) and
+`PROBE_RESULTS.md`. 44 of 44 replied; of the 20 tasks answered in both orders 17 got the same answer, 1 changed to
+the first-listed option and 2 to the second-listed. No consistent directional preference was observed in this small
+agent-harness probe; with no repeat, a single changed answer may be ordinary variation. It does not establish
+option-order robustness for the benchmark's API inference path and does not replace the Claude arm. Every transcript
+was checked: one read of the agent's own image and nothing else. It is not part of the 4,458 requests, is not
+comparable with the tables above, and appears in the final report and the applications only as a separate, labelled
+note. To repeat: `python scripts/claude_agent_probe.py prepare --work <empty folder>`, run the agents, then
+`python scripts/claude_agent_probe.py score --journal <journal> --transcripts <folder>`.
+
 ## The human review
 
-Give each reviewer `human_review_v2/kit/` only (never `key/`). After collecting `review_v2_<code>.json` files in
-`human_review_v2/responses/`:
+Each reviewer was given `human_review_v2/kit/` only (never `key/`). Two reviewers, R2 and R3, returned
+`review_v2_<code>.json` files; both are in `human_review_v2/responses/`, and the review is closed with them. They were
+scored on 2026-11-29, both files together:
 
 ```bash
 python scripts/score_human_review_v2.py experiments/phase6_order_and_review/human_review_v2/responses/*.json
 ```
 
-Without response files the scorer writes nothing: there are no human results until people have reviewed the items.
+The scorer counts every file it is given as a reviewer, so only reviewers' files belong in that folder. It writes
+`human_review_v2/results/human_review_scores.json` and `HUMAN_REVIEW_RESULTS.md`; running it again gives the same
+files. That the reviewers are independent of the project and had not seen its results is the project owner's
+statement; what the files do and do not show, and the checks made on each before scoring, are in `responses/NOTES.md`.
+Finding 9 above gives the result.
 
 ## Rules this phase kept
 
 - The audit of existing option-order distributions came first; the permutation experiment was designed afterwards and
   written down before any request.
 - No held-out task was used for any new experiment, and no frozen protocol, held-out reply or score was changed.
-- No human-review result exists or is reported; the scorer was tested only with synthetic files inside test folders.
+- Human-review results come only from `scripts/score_human_review_v2.py` run on the reviewers' files, under the rule
+  written before any response existed; until responses existed the scorer was tested only with synthetic files inside
+  test folders.
 - The local rehearsal of the notebook used a stand-in backend that always abstains; its replies were never kept.

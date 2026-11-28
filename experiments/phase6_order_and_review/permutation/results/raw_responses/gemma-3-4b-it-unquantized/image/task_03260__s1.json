@@ -1,0 +1,71 @@
+{
+ "task_id": "task_03260",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:36:18",
+ "session_id": "80a5025118a9",
+ "request_sha256": "d0c2305035de8621",
+ "request": {
+  "user_prompt": "Question: Which of the listed objects is partly hidden behind object D35, as seen from the camera?\nOptions:\n1) W23\n2) N53\n3) P97\n4) N57",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0119_v0.png",
+  "image_sha256": "e081735648887840191e6651649e207e8a3a1fa78d89632d8b6970dde530e83d",
+  "options_as_listed": [
+   "W23",
+   "N53",
+   "P97",
+   "N57"
+  ],
+  "dataset_order": [
+   "N57",
+   "W23",
+   "N53",
+   "P97"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"W23\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"Object W23 is positioned directly behind object D35, partially obscuring it from the camera's view.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 9.448,
+ "usage": {
+  "input_tokens": 590,
+  "output_tokens": 61
+ },
+ "provider_meta": {
+  "generation_seconds": 9.413,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "43ab9d2fbd1cfa42",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

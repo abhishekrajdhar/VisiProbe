@@ -1,0 +1,44 @@
+[
+ {
+  "run": "gemma-3-4b-it",
+  "rows": 1486,
+  "requests": {
+   "requested": 1486
+  },
+  "errors": 0,
+  "not_sent": 0,
+  "conditions": [
+   "image",
+   "image_withheld"
+  ],
+  "repeat": true
+ },
+ {
+  "run": "qwen2.5-vl-7b-instruct",
+  "rows": 1486,
+  "requests": {
+   "requested": 1486
+  },
+  "errors": 0,
+  "not_sent": 0,
+  "conditions": [
+   "image",
+   "image_withheld"
+  ],
+  "repeat": true
+ },
+ {
+  "run": "gemma-3-4b-it-unquantized",
+  "rows": 1486,
+  "requests": {
+   "requested": 1486
+  },
+  "errors": 0,
+  "not_sent": 0,
+  "conditions": [
+   "image",
+   "image_withheld"
+  ],
+  "repeat": true
+ }
+]

@@ -1,0 +1,73 @@
+{
+ "task_id": "task_01223",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "image",
+ "shift": 1,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T14:48:45",
+ "session_id": "8375bd0b5d2a",
+ "request_sha256": "213f3053addd3b99",
+ "request": {
+  "user_prompt": "Question: Which object is farther from the camera: E44 or A45?\nOptions:\n1) A45\n2) E44",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0044_v1.png",
+  "image_sha256": "50be3b4b8eed8ef7a441d7e2b96525a7d7bb782b6d5a04df03b11cda9ef40fd1",
+  "options_as_listed": [
+   "A45",
+   "E44"
+  ],
+  "dataset_order": [
+   "E44",
+   "A45"
+  ],
+  "shift": 1,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\n  \"answer\": \"E44\",\n  \"confidence\": 0.9,\n  \"abstain\": false,\n  \"reasoning_summary\": \"E44 is located further to the left than A45.\"\n}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.58,
+ "usage": {
+  "input_tokens": 574,
+  "output_tokens": 60
+ },
+ "provider_meta": {
+  "generation_seconds": 8.545,
+  "peak_vram_mb": 4748,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "f3ad03470ae81036",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

@@ -1,0 +1,67 @@
+{
+ "task_id": "task_01230",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it",
+ "condition": "image_withheld",
+ "shift": 3,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T16:01:41",
+ "session_id": "8375bd0b5d2a",
+ "request_sha256": "9e984937155d96c0",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged N67?\nOptions:\n1) shelf rack\n2) cardboard box\n3) plastic crate\n4) barrel",
+  "system_prompt_sha256": "c701489a44b8317c",
+  "image": null,
+  "image_sha256": null,
+  "options_as_listed": [
+   "shelf rack",
+   "cardboard box",
+   "plastic crate",
+   "barrel"
+  ],
+  "dataset_order": [
+   "cardboard box",
+   "plastic crate",
+   "barrel",
+   "shelf rack"
+  ],
+  "shift": 3,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "float32",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float32"
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"shelf rack\", \"confidence\": 0.9, \"abstain\": false, \"reasoning_summary\": \"N67 is directly above a shelf rack.\"}",
+ "finish_reason": "stop",
+ "latency_s": 3.998,
+ "usage": {
+  "input_tokens": 342,
+  "output_tokens": 40
+ },
+ "provider_meta": {
+  "generation_seconds": 3.994,
+  "peak_vram_mb": 4637,
+  "device": "cuda:0",
+  "image_sizes": [],
+  "images_argument_form": "none",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": null,
+  "prompt_sha256": "03cb8451a5294e30",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "float32"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

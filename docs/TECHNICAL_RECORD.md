@@ -19,8 +19,8 @@ from link paths. Start with the README and [the application](APPLICATION.md) if 
 | Dataset and evaluation export with checksums | fully implemented | export test |
 | Runs from a fresh clone | fully implemented | clean clone, new virtual environment, no keys: without `dataset_v3/`, 180 tests pass and 20 skip (they need v3), every page renders and the demo files are unchanged afterwards; with v3 downloaded from the public Kaggle dataset, all 204 tests pass and 85 page renders raise no exception |
 | Precomputed demonstration | fully implemented: a generated dataset, an evaluation with simulated models, and one live Claude Opus 5.5 evaluation, each labelled | `scripts/build_demo.py` (refuses to delete the paid Claude job) |
-| Phase 6 option-permutation experiment | prepared on Kaggle; **not run** | Answer Order & Integrity page |
-| Blinded human review | package built; **not run** (needs two people) | Independent Audit page |
+| Phase 6 option-permutation experiment | **run on Kaggle on 2026-11-27** (three open-weight configurations, development tasks; 4,458 requests, none failed) | Answer Order & Integrity page; [`PERMUTATION_RESULTS.md`](../experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md) |
+| Blinded human review | two reviewers (R2, R3), reported by the project owner as independent, reviewed the 71 geometric items; scored on 2026-11-29: both support 54, 11 split, 4 "reference doubtful", 2 ambiguous; agreement on the references is low (kappa 0.21) | Answer Order & Integrity page, Human review tab |
 
 ## Research status: what has been run, and what has not
 
@@ -38,7 +38,7 @@ from link paths. Start with the README and [the application](APPLICATION.md) if 
 | Cross-model comparison | **Three runs compared with Claude, and Gemma with itself.** Paired statistics (scene-clustered interval and permutation test, exact McNemar, effect sizes, Holm adjustment), a geometric clearance investigation with a failure gallery, report generators and a dashboard page. Gemini (Phase 3) has no result and is shown as not run. |
 | Evaluation protocol (version 1.1.0) | Audited before any real run: [`docs/AUDIT_PHASE2.md`](AUDIT_PHASE2.md). Frozen as `protocol/eval_protocol_v1.json` before any held-out request: dataset hash, prompt, model settings, scoring thresholds, the 300-task subset, the primary analysis, and a hash of every source file that builds requests, parses replies, scores them and computes metrics. `evaluate` refuses to run if any of them differs. |
 | Independent validation (Phase 5) | **Done.** An audit that shares no code with the pipeline reproduced 137 of 139 reported numbers from the stored replies, verified the Gemma robot-passage behaviour, re-derived all 71 geometric references, and revised the statistics. Three earlier statements were corrected (see [Independent audit](#independent-audit-phase-5-what-holds-and-what-was-corrected)). An image ablation was then **run on 90 development tasks** (Gemma and Qwen, one Kaggle T4): crop, full plus crop and an option-order control completed; the higher-resolution condition ran out of GPU memory on every request. A follow-up run evaluated that condition in configurations that fit (4-bit Gemma with pan-and-scan, Qwen upsampled 1.4x; 389 of 389 requests answered) and repeated the option-order control for 4-bit Gemma. **Not run:** the blinded human review (kit built, needs people). Report: [`docs/FINAL_REPORT.md`](FINAL_REPORT.md). |
-| Answer order and integrity (Phase 6) | **Audits done; experiment prepared; review built.** Every template's option order audited from stored files: yes/no is always `yes` first and scales are always in scale order, the other 11 templates are random and uniform. An integrity audit of 29 checks: 21 pass, 5 findings, 3 notes (see [Phase 6](#phase-6-answer-order-and-benchmark-integrity)). **Not run:** the balanced option-permutation experiment (188 development tasks, prepared on Kaggle, preflight passed) and the blinded human review version 2 (needs people). Report: [`docs/FINAL_REPORT.md`](FINAL_REPORT.md), sections 10 to 12. |
+| Answer order and integrity (Phase 6) | **Audits done; experiment run; review done.** Every template's option order audited from stored files: yes/no is always `yes` first and scales are always in scale order, the other 11 templates are random and uniform. An integrity audit of 32 checks: 24 pass, 5 findings, 3 notes (see [Phase 6](#phase-6-answer-order-and-benchmark-integrity)). The balanced option-permutation experiment ran on 188 development tasks for the three open-weight configurations: position changes the chosen option for both Gemma configurations (towards the first listed) and for Qwen on yes/no questions (towards the second). **Blinded human review version 2:** two reviewers (independence reported by the project owner, not established by the repository), scored on 2026-11-29; both support 54 of the 71 geometric items, 11 split, 4 "reference doubtful", 2 ambiguous; a check on items, not a human baseline. Report: [`docs/FINAL_REPORT.md`](FINAL_REPORT.md), sections 10 to 12. |
 | Tests | 204 passing locally (`docs/logs/22_product_pytest.txt`). The 87 that existed at version 1.0.0 also passed on Kaggle (Linux x86, Python 3.13) during the v3 build; the tests added since have only been run locally. |
 
 Everything in `results/` (and in the Kaggle run's results) comes from simulated models that never look at an image. Those files exist to show that the
@@ -127,7 +127,10 @@ how each was run and what to know about it: [`experiments/phase4_open_weight/`](
 | Image withheld, answerable tasks correct | 31.2% (75/240) | 8.8% (21/240) | 35.8% (86/240) | 41.2% (99/240) |
 
 Paired differences from Claude overall (points, 95% interval, scenes resampled): Qwen +39.0 [+32.8, +45.0]; Gemma 4-bit
-+59.3 [+53.3, +65.5]; Gemma unquantized +54.3 [+48.9, +60.1].
++59.3 [+53.3, +65.5]; Gemma unquantized +54.3 [+48.9, +60.1]. These intervals are from the Phase 4 comparison
+(`experiments/phase4_open_weight/comparison/CROSS_MODEL_REPORT.md`). The Phase 5 statistical report, which the final
+report quotes, resampled the same differences separately and gives [+33.0, +45.0], [+53.2, +65.4] and [+48.7, +59.9]:
+the same point estimates, with limits up to 0.2 points apart from the resampling.
 
 - Claude scored higher than every open-weight run overall and on every capability, with one exception: against
   unquantized Gemma on geometric clearance the paired interval includes zero (+18.0 [-3.9, +39.2]). **That exception is
@@ -136,9 +139,13 @@ Paired differences from Claude overall (points, 95% interval, scenes resampled):
 - **Recognition without reasoning.** The open-weight runs recognise tagged objects well above chance and answer the
   reasoning questions at or near the guessing level. Chance-corrected recognition minus reasoning: Qwen +0.71
   [+0.50, +0.89], Gemma 4-bit +0.46 [+0.22, +0.70], Gemma unquantized +0.39 [+0.15, +0.62], Claude +0.15 [+0.10, +0.22].
-- **On passability the open-weight models do not judge the gap** (exploratory): they give a constant or near-constant
-  answer per question type, so their clearance scores reflect the answer key. Unquantized Gemma passes all seven gaps
-  that are too narrow; Claude passes none. Accuracy alone does not show the difference.
+- **On passability the open-weight replies did not vary with the gap** (exploratory): each run gave a constant or
+  near-constant answer per question type, so its clearance score reflects the answer key. Unquantized Gemma passes all
+  seven gaps that are too narrow; Claude passes none. Accuracy alone does not show the difference. *Qualified after
+  Phase 6:* the constant answer to the tagged-robot question follows the position of the option ("yes" is always
+  listed first), so these counts are confounded with option position and are not a measure of how the open-weight
+  models judge a gap; that they cannot judge one is not shown either
+  ([claim audit](PHASE6_CLAIM_AUDIT.md)).
 - **The two Gemma runs are an inference-configuration comparison, not a quantization effect.** They differ in weight
   format (4-bit NF4 against bfloat16) and in compute precision (float32 against bfloat16) at once. The unquantized run
   is +5.0 points [+1.0, +9.2] overall, a net of 15 tasks, of which 12 are one question type whose reference is "no"
@@ -206,7 +213,7 @@ narrower statement than wrong geometric reasoning. The stored replies could not 
 passability errors, an inspection finds 5 on references the image supports, 2 borderline, 3 ambiguous (a 6 to 7 pixel
 margin on a gap seen end-on) and 1 where the reference is not defensible (the robot whose width must be read is a
 third visible; Claude abstained). **That inspection is not blinded and was done by an AI model of the same family as
-Claude.** A blinded human review kit is built and has not been run. No task was removed from v3; proposed changes are
+Claude.** A blinded human review by two reviewers followed (scored on 2026-11-29; the project owner reports them as independent): both support 54 of the 71 geometric items, 11 are split, on 4 both gave a different answer from the reference, and 2 are ambiguous; their agreement on whether a reference is correct is low, kappa 0.21 (final report, section 8). No task was removed from v3; proposed changes are
 in [`PROPOSED_V4.md`](../experiments/phase5_validation/PROPOSED_V4.md).
 
 **Image ablation on development tasks (exploratory).** 90 development tasks, none in the held-out set, asked with the
@@ -279,10 +286,70 @@ and both Gemma configurations **when the image is withheld** (for example Claude
 +30.8 points [+16.5, +43.6]); with the image, and for Qwen, the interval includes zero or there are too few wrong
 answers. That is observational. The balanced test, every task asked in every rotation of its options, with the
 image and with it withheld, plus an identical repeat that measures variation with nothing changed
-([`permutation/DESIGN.md`](../experiments/phase6_order_and_review/permutation/DESIGN.md)), is prepared and **has not been
-run**.
+([`permutation/DESIGN.md`](../experiments/phase6_order_and_review/permutation/DESIGN.md)), **ran on Kaggle on
+2026-11-27** for the three open-weight configurations on 188 development tasks
+([`PERMUTATION_RESULTS.md`](../experiments/phase6_order_and_review/permutation/results/PERMUTATION_RESULTS.md),
+run record in `results/kaggle_run_record.json`).
 
-**Integrity** ([`INTEGRITY_REPORT.md`](../experiments/phase6_order_and_review/integrity/INTEGRITY_REPORT.md)): 21 checks pass
+What it measured (question-weighted rates, intervals from resampling scenes; exploratory, one run per model):
+
+| Configuration | Condition | Yes/no: first option against 50% | Shuffled lists: first option against 1/k | Answer changed across orders (yes/no; shuffled) |
+|---|---|---|---|---|
+| Gemma 3 4B (4-bit) | with the image | +14.8 [+10.9, +19.2] | +17.7 [+12.9, +22.9] | 32%; 54% |
+| Gemma 3 4B (4-bit) | image withheld | +28.2 [+23.1, +33.1] | +37.3 [+31.1, +43.7] | 56%; 82% |
+| Gemma 3 4B (bf16) | with the image | +9.5 [+3.8, +15.8] | +13.2 [+7.8, +18.9] | 27%; 53% |
+| Gemma 3 4B (bf16) | image withheld | +31.7 [+27.4, +35.9] | +18.5 [+12.8, +24.3] | 63%; 59% |
+| Qwen2.5-VL-7B (4-bit) | with the image | -14.3 [-19.4, -9.2] | -1.6 [-5.2, +1.8] | 29%; 27% |
+| Qwen2.5-VL-7B (4-bit) | image withheld | -2.5 [-6.8, +0.0] (20 questions answered in both orders) | +1.0 [-3.4, +5.3] | 5%; 14% |
+
+* 4,458 requests were planned in a manifest before the run; 4,458 were answered, none failed, and every stored request
+  equals its manifest row. An independent scorer agrees with the pipeline on all 4,458 replies.
+* The identical repeat of the dataset-order request reproduced the reply text on 188 of 188 tasks for every
+  configuration in both conditions, and 32 of 32 replies shared with the Phase 5 ablation are identical across
+  sessions. The requests are therefore reproducible (the repeat covers the dataset order only). What ties a changed
+  answer to the order is the design: question, image, option set, prompt and settings are identical across the orders
+  of a task.
+* Of the 23 cells that can be estimated (configuration x condition x kind of option list), the interval excludes zero
+  in 14; in 10 of those the sign-flip test over scenes also gives p < 0.05, and 8 stay below 0.05 under Holm's
+  adjustment over all 23 (the table above holds 9 of the 10; the tenth is the 4-bit ordered scale without the image).
+  The four interval-only cells are three ordered-scale cells and Qwen's "two options named" cell without the image
+  (8 questions). No figure is adjusted for the number of cells in the experiment's own report; the adjustment was
+  added by the claim audit. The 10 and the 8 are different sets: Gemma bf16 on yes/no with the image (+9.5, p = 0.006,
+  adjusted 0.085) and Gemma 4-bit on ordered scales without it (+7.3, p = 0.015, adjusted 0.214) pass the test only.
+  The test draws 20,000 sign assignments, so its smallest p is 1/20001, a bound and not an exact probability.
+* Without the image the first-option share is higher than with it, by a paired difference whose interval excludes
+  zero, for Gemma 4-bit on yes/no (+13.4 points) and shuffled lists (+20.5) and for Gemma bf16 on yes/no (+22.2) and
+  ordered scales (+11.1). For Gemma bf16 on shuffled lists and for Qwen the interval includes zero. The image-withheld
+  request also uses a different system prompt (best guess, no abstention), and Qwen abstained on 352 of its 555
+  image-withheld requests.
+* With the image, Gemma is correct more often when the reference is listed first: 66% (56/80) against 37% (27/80) on
+  yes/no questions in 4-bit, 58% (50/80) against 39% (28/80) in bf16. For Qwen it is the reverse on yes/no: 41%
+  (29/80) against 64% (50/80).
+* **Not one rule.** On `robot_passage` with the image, both Gemma configurations chose the first-listed option in
+  every request of 12 questions (22 tasks, 44 requests), and Qwen the second-listed in every request of 12 questions
+  (15 tasks, 30 requests). On `passage_numeric` the replies mostly kept their word: the same answer in both orders on
+  22 of 22 tasks (Gemma 4-bit), 17 of 22 (Gemma bf16) and 16 of 19 (Qwen). A preference found for yes/no questions as
+  a whole is therefore not a general bias across question types.
+* **What it does to the held-out clearance results.** *Observed:* on the 22 held-out `robot_passage` tasks, asked
+  only in the order yes, no, Gemma answered "yes" on 22 of 22 in both configurations and Qwen "no" on 14 of 22 with 8
+  abstentions; a reply that always takes the first-listed option scores 29 of the 50 answerable clearance tasks and
+  one that always takes the last-listed 14, against measured scores of 23 and 27 (Gemma) and 15 (Qwen).
+  *Controlled:* on development tasks the same replies moved with the option's position. *Interpretation:* the
+  open-weight clearance scores, the collision and detour counts, and any ranking between those configurations are
+  confounded with option position. They are kept as measured outputs. Not shown: that these models cannot judge a
+  gap, or that position caused every reply.
+* **Claude is not covered.** Its arm is switched off. An exploratory probe through Claude Code agents, not the
+  protocol request (22 development `robot_passage` tasks in both orders, 44 requests, no repeat), found the same
+  answer on 17 of 20 tasks answered in both orders, 1 change to the first-listed option and 2 to the second-listed:
+  no consistent directional preference in that small probe, which does not establish option-order robustness for the
+  API path (`permutation/agent_probe/PROBE_RESULTS.md`).
+* Accuracy in the dataset order differs from the mean over all orders by at most 4.9 points for yes/no, scale and
+  shuffled lists (18 cells); in the cells of 16 questions whose two options are named in the question it differs by up
+  to 18.8 points.
+* Not covered: Claude (the arm is switched off), held-out tasks, and the templates `on_floor`, `in_contact` and
+  `stack_count`, which have no development task.
+
+**Integrity** ([`INTEGRITY_REPORT.md`](../experiments/phase6_order_and_review/integrity/INTEGRITY_REPORT.md)): 24 checks pass
 (hashes, pinned files, identical task ids, prompts and images across systems, scene-level splits, protocols frozen
 before their first held-out request, 2,400 of 2,400 stored outcomes reproduced by the frozen parser, two independent
 derivations of the references agreeing). Findings: the fixed option orders; `on_floor`, `in_contact` and `stack_count`
@@ -292,14 +359,16 @@ unobservable because a named object is missing, so abstention results mostly tes
 **Positioning** (final report, section 12): the pre-specified recognition-reasoning separation leads; abstention
 separates the systems most sharply, within that narrower scope; answer-order sensitivity is the most robust post-hoc
 finding and qualifies the yes/no and scale results; geometric clearance failure is the most specific observation and
-the least established until people review the items.
+the least established. Human review supports the reference answers for 6 of the 13 items answered incorrectly by
+Claude. The remaining 7 involve disputed or doubted references, so their model-scoring outcomes should be interpreted
+cautiously.
 
 **Not run**
 
 | Step | State | What it needs |
 |---|---|---|
-| Balanced option-permutation experiment (188 development tasks in every order, with the image and without it, plus a repeat control: 1,486 requests per model) | prepared on Kaggle (`visiprobe-option-permutation`, CPU preflight passed) | one Kaggle session with two T4s, about 5.5 to 6 hours (estimate), started from the editor |
-| Blinded human review, version 2 (71 geometric tasks: visibility, own answer, ambiguity, wording, then the reference) | built ([`human_review_v2/`](../experiments/phase6_order_and_review/human_review_v2/README.md)); version 1 superseded, never used | at least two people who have not seen the results |
+| Balanced option-permutation experiment (188 development tasks in every order, with the image and without it, plus a repeat control: 1,486 requests per model) | **run on 2026-11-27** (`visiprobe-option-permutation`, version 8): 4,458 of 4,458 requests answered | one Kaggle session with two T4s, 6.46 hours (estimated beforehand: 5.5 to 6) |
+| Blinded human review, version 2 (71 geometric tasks: visibility, own answer, ambiguity, wording, then the reference) | done: two reviewers (independence reported by the project owner), scored on 2026-11-29 ([results](../experiments/phase6_order_and_review/human_review_v2/results/HUMAN_REVIEW_RESULTS.md)); version 1 superseded, never used | nothing further planned; a human baseline would need more reviewers and the other items |
 | Permutation experiment for Claude | in the configuration, switched off | API credit (about $11, an estimate) |
 | Image ablation for Claude; crop conditions for 4-bit Gemma; higher resolution for unquantized Gemma | not run | API credit (Claude arm is switched off in `ablation.yaml`); the last does not fit a 16 GB T4 |
 | Controlled precision experiment for Gemma | designed, not recommended | a clear reason to want a quantization claim |
@@ -756,7 +825,7 @@ every page that shows scores carries the same label.
 | Analyze | **Task Explorer** | any task: image, question, options, reference behind *Reveal*, validation evidence, and every model's reply |
 | | **Reliability** | abstention on unobservable tasks, consistency across camera views (each question counted once), option-order sensitivity |
 | | **Failure Analysis** | failure taxonomy and gallery, incorrect predictions with the relevant objects outlined, the controlled experiments |
-| | **Answer Order & Integrity** | Phase 6: option-order audit, integrity audit, the permutation experiment (shown as not run until it is) |
+| | **Answer Order & Integrity** | Phase 6: option-order audit, integrity audit, the permutation experiment and its results |
 | | **Independent Audit** | Phase 5: reproduced numbers, corrections, ablations, human-review package |
 | Export & docs | **Export** | dataset or evaluation archives with a README and SHA256SUMS, verified before download |
 | | **Reproducibility** | run manifests, provider checks, frozen protocols and subsets |
@@ -776,8 +845,9 @@ Opening a page never starts a model request or a build: jobs start only from the
 - **Tag legibility is not guaranteed for every model.** Gemma's default preprocessing leaves the tags only partly
   readable (24 of 40 on the recognition control), so its reasoning scores mix perception with reasoning.
 - **No human baseline.** Whether a person can answer each question from the single image has not been measured. The
-  validator establishes that the evidence is in the image, not that the judgement is easy. A blinded review kit for the
-  geometric tasks exists and has not been run.
+  validator establishes that the evidence is in the image, not that the judgement is easy. Two reviewers,
+  reported by the project owner as independent, checked the 71 geometric tasks with a blinded kit and both support 54
+  of them; that is a check on items, not a baseline, and the two agree poorly on the references (kappa 0.21).
 - **The 300-task subset is unbalanced within question types.** It was stratified by capability, difficulty and evidence
   condition, not by question type or reference answer: every depth-versus-occlusion reference in it is "no", and
   robot-passage references are 17 "yes" to 5 "no". A single repeated reply can therefore score far from chance.

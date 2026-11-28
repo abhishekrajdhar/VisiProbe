@@ -1,0 +1,71 @@
+{
+ "task_id": "task_01916",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 0,
+ "repeat": 1,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T19:52:07",
+ "session_id": "80a5025118a9",
+ "request_sha256": "2acfc5702b855a57",
+ "request": {
+  "user_prompt": "Question: Exactly one of the listed objects is partially hidden behind another object. Which one?\nOptions:\n1) T06\n2) M19\n3) S05\n4) D36",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0069_v2.png",
+  "image_sha256": "ed1008fb1accc6b1274bf2f10a2c2b2c6c7b4fedf48360d9d8799ae6a09004d9",
+  "options_as_listed": [
+   "T06",
+   "M19",
+   "S05",
+   "D36"
+  ],
+  "dataset_order": [
+   "T06",
+   "M19",
+   "S05",
+   "D36"
+  ],
+  "shift": 0,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"T06\", \"confidence\": 0.95, \"abstain\": false, \"reasoning_summary\": \"T06 is partially obscured by S05.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.752,
+ "usage": {
+  "input_tokens": 586,
+  "output_tokens": 48
+ },
+ "provider_meta": {
+  "generation_seconds": 8.717,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "fa06ea421bbda70e",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

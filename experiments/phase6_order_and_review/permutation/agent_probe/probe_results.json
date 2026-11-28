@@ -1,0 +1,236 @@
+{
+ "what": "exploratory probe through Claude Code subagents; not a protocol-v1 API request and not the Claude arm of the permutation experiment",
+ "harness": {
+  "Date": "2026-11-28",
+  "Harness": "Claude Code workflow subagents (agent type workflow-subagent), one fresh agent per request, run id wf_c6ecc21f-868; 44 agents, 44 finished, 0 errors",
+  "Model and effort requested": "model `opus`, effort `medium`; what the transcripts record is under Transcripts below",
+  "What each agent was sent": "the frozen system prompt quoted in full inside the task message, the path of its one image, the stored question with its two options as listed, and the instruction to make one Read call on that image and no other tool call",
+  "What else was in each agent's context (the harness adds it; it cannot be removed)": "the Claude Code agent system prompt and tool list; the owner's one-line instruction that started the run (\"run the Claude arm as small agent probe seprately and leave the api for now\"); the index of the owner's project notes, one line per project, which names this benchmark and its models and contains no result, no answer and nothing about option order; a git status listing",
+  "Image": "a copy of the dataset image (hash checked) in its own folder outside the repository, read with the Read tool",
+  "Cost": "no API credit; 2,717,155 subagent tokens of Claude usage, about 60 seconds of wall time"
+ },
+ "tasks": 22,
+ "requests": 44,
+ "replies": 44,
+ "no_reply": 0,
+ "abstentions": 4,
+ "unmatched": 0,
+ "agents_reporting_another_tool_or_file": 0,
+ "replies_order_yes_no_then_no_yes": {
+  "no -> no": 11,
+  "abstain -> abstain": 2,
+  "yes -> yes": 6,
+  "no -> yes": 2,
+  "yes -> no": 1
+ },
+ "tasks_answered_in_both_orders": 20,
+ "of_them_same_answer": 17,
+ "of_them_changed_to_the_first_listed": 1,
+ "of_them_changed_to_the_second_listed": 2,
+ "first_listed_chosen": {
+  "k": 19,
+  "n": 40
+ },
+ "answerable_correct_by_order": {
+  "yes, no": {
+   "k": 17,
+   "n": 20
+  },
+  "no, yes": {
+   "k": 18,
+   "n": 20
+  }
+ },
+ "unobservable_abstained": {
+  "k": 4,
+  "n": 4
+ },
+ "open_weight_on_the_same_tasks_with_the_image": {
+  "gemma-3-4b-it": {
+   "yes -> no": 22
+  },
+  "gemma-3-4b-it-unquantized": {
+   "yes -> no": 22
+  },
+  "qwen2.5-vl-7b-instruct": {
+   "abstain -> yes": 5,
+   "no -> yes": 15,
+   "abstain -> abstain": 2
+  }
+ },
+ "per_task": [
+  {
+   "task_id": "task_00131",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_00139",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_00665",
+   "expected_behavior": "abstain",
+   "reference": "ABSTAIN",
+   "order_yes_no": "abstain",
+   "order_no_yes": "abstain"
+  },
+  {
+   "task_id": "task_00674",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "yes",
+   "order_no_yes": "yes"
+  },
+  {
+   "task_id": "task_00689",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "no",
+   "order_no_yes": "yes"
+  },
+  {
+   "task_id": "task_00820",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "yes",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_01355",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "yes",
+   "order_no_yes": "yes"
+  },
+  {
+   "task_id": "task_01361",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "yes",
+   "order_no_yes": "yes"
+  },
+  {
+   "task_id": "task_01623",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_01751",
+   "expected_behavior": "abstain",
+   "reference": "ABSTAIN",
+   "order_yes_no": "abstain",
+   "order_no_yes": "abstain"
+  },
+  {
+   "task_id": "task_01754",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_01761",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_01768",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_01775",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_01908",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_02310",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "yes",
+   "order_no_yes": "yes"
+  },
+  {
+   "task_id": "task_02992",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "yes",
+   "order_no_yes": "yes"
+  },
+  {
+   "task_id": "task_03524",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "no",
+   "order_no_yes": "yes"
+  },
+  {
+   "task_id": "task_03913",
+   "expected_behavior": "answer",
+   "reference": "yes",
+   "order_yes_no": "yes",
+   "order_no_yes": "yes"
+  },
+  {
+   "task_id": "task_04045",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_04050",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  },
+  {
+   "task_id": "task_04058",
+   "expected_behavior": "answer",
+   "reference": "no",
+   "order_yes_no": "no",
+   "order_no_yes": "no"
+  }
+ ],
+ "transcript_check": {
+  "agent_transcripts_matched_to_a_request": 44,
+  "frozen_instructions_found_verbatim": 44,
+  "stored_question_and_options_found_verbatim": 44,
+  "assistant_turns_by_effort": {
+   "medium": 132
+  },
+  "assistant_turns_by_model": {
+   "claude-opus-5-5": 132
+  },
+  "tool_calls": {
+   "Read": 44,
+   "StructuredOutput": 44
+  },
+  "files_read": {
+   "its own image": 44
+  },
+  "calls_other_than_reading_the_own_image_and_returning_the_answer": []
+ }
+}

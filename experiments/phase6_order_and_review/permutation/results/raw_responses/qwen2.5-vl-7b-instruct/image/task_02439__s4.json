@@ -1,0 +1,87 @@
+{
+ "task_id": "task_02439",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "run": "qwen2.5-vl-7b-instruct",
+ "condition": "image",
+ "shift": 4,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T15:36:32",
+ "session_id": "0dbecba3cdc6",
+ "request_sha256": "14bdcdeec7c3f5f9",
+ "request": {
+  "user_prompt": "Question: What is directly underneath object B42, bearing its weight? Answer \"the floor\" if it stands directly on the floor.\nOptions:\n1) U35\n2) F92\n3) X64\n4) N20\n5) the floor",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0089_v0.png",
+  "image_sha256": "282a6e707003e1a3fc297821f9879b0cfff3aeeec685d06d9e2e52a7eae43b29",
+  "options_as_listed": [
+   "U35",
+   "F92",
+   "X64",
+   "N20",
+   "the floor"
+  ],
+  "dataset_order": [
+   "F92",
+   "X64",
+   "N20",
+   "the floor",
+   "U35"
+  ],
+  "shift": 4,
+  "params": {
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "model_class": "Qwen2_5_VLForConditionalGeneration",
+   "dtype": "bfloat16",
+   "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "llm_int8_skip_modules": [
+     "visual",
+     "lm_head"
+    ]
+   },
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "{\"answer\": \"U35\", \"confidence\": 1, \"abstain\": false, \"reasoning_summary\": \"The tag U35 is directly below B42.\"}",
+ "finish_reason": "stop",
+ "latency_s": 14.718,
+ "usage": {
+  "input_tokens": 1221,
+  "output_tokens": 41
+ },
+ "provider_meta": {
+  "generation_seconds": 14.682,
+  "peak_vram_mb": 7511,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": [
+   [
+    1,
+    52,
+    68
+   ]
+  ],
+  "pixel_values_shape": [
+   3536,
+   1176
+  ],
+  "prompt_sha256": "d4509fd8791a3836",
+  "gpu_name": "Tesla T4",
+  "quantized": true,
+  "dtype": "bfloat16"
+ },
+ "model_version": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "error": null
+}

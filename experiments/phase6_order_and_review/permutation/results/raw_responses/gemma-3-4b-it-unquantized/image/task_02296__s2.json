@@ -1,0 +1,71 @@
+{
+ "task_id": "task_02296",
+ "model": "google/gemma-3-4b-it",
+ "run": "gemma-3-4b-it-unquantized",
+ "condition": "image",
+ "shift": 2,
+ "repeat": 0,
+ "prompt_version": "v1",
+ "started_at": "2026-11-27T18:14:54",
+ "session_id": "80a5025118a9",
+ "request_sha256": "7de9e5405c8539cc",
+ "request": {
+  "user_prompt": "Question: What kind of object is tagged U66?\nOptions:\n1) wooden pallet\n2) barrel\n3) cardboard box\n4) mobile robot",
+  "system_prompt_sha256": "039ea5f4d890a3f1",
+  "image": "images/s0084_a_part.png",
+  "image_sha256": "67d2ca18a97ee12131fbbc9388bbb9a6df9b5f7966bbe64e94412e880fd70f3b",
+  "options_as_listed": [
+   "wooden pallet",
+   "barrel",
+   "cardboard box",
+   "mobile robot"
+  ],
+  "dataset_order": [
+   "cardboard box",
+   "mobile robot",
+   "wooden pallet",
+   "barrel"
+  ],
+  "shift": 2,
+  "params": {
+   "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+   "model_class": "Gemma3ForConditionalGeneration",
+   "dtype": "bfloat16",
+   "max_new_tokens": 512
+  }
+ },
+ "status": "ok",
+ "response_text": "```json\n{\"answer\": \"mobile robot\", \"confidence\": 1.0, \"abstain\": false, \"reasoning_summary\": \"The image shows a robot tagged U66 on the floor.\"}\n```",
+ "finish_reason": "stop",
+ "latency_s": 8.388,
+ "usage": {
+  "input_tokens": 575,
+  "output_tokens": 48
+ },
+ "provider_meta": {
+  "generation_seconds": 8.354,
+  "peak_vram_mb": 10646,
+  "device": "cuda:0",
+  "image_sizes": [
+   [
+    960,
+    720
+   ]
+  ],
+  "images_argument_form": "flat",
+  "processor_call": {},
+  "image_grid_thw": null,
+  "pixel_values_shape": [
+   1,
+   3,
+   896,
+   896
+  ],
+  "prompt_sha256": "998b8499e71e7def",
+  "gpu_name": "Tesla T4",
+  "quantized": false,
+  "dtype": "bfloat16"
+ },
+ "model_version": "google/gemma-3-4b-it@093f9f388b31de276ce2de164bdc2081324b9767",
+ "error": null
+}

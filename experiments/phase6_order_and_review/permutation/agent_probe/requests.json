@@ -1,0 +1,579 @@
+{
+ "seed": 20261128,
+ "template": "robot_passage",
+ "tasks": 22,
+ "requests": [
+  {
+   "task_id": "task_01754",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "e9a9ca959ad848d2ff139d38c1b011bbaa4975de0437a5dc40247ca232cfab70",
+   "image": "images/s0064_a_part.png",
+   "image_sha256": "4be2d5cd12bbabf46c941cc08b63db230065e448573d3c765a55cc3b5fe86c38",
+   "request_id": "r01"
+  },
+  {
+   "task_id": "task_00139",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged G82 drive straight through the gap between object W51 and object T56, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "d763a83d9fca2e452363a0914c235479244b53949f011eb60ebfcd1abb84d875",
+   "image": "images/s0004_v2.png",
+   "image_sha256": "55cba4c1019361f0805a2e8983ab6cb75ac0032c6217fe467112d67c7faed69c",
+   "request_id": "r02"
+  },
+  {
+   "task_id": "task_00665",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged D90 drive straight through the gap between object J82 and object X61, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "4252341d94444552be0653ce3574fb233cb207f46ca33ddf6a6d6c8218520fa3",
+   "image": "images/s0024_a_full.png",
+   "image_sha256": "56ec0006468c1f86c34a9861a72964e1088bafb792ba2cd3a5f67464152df7a2",
+   "request_id": "r03"
+  },
+  {
+   "task_id": "task_01908",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged M19 drive straight through the gap between object S73 and object W38, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "367bb08c86c99e6de386ba1d91a06ceb48d1e3b030f7494787dae532ba7cd14e",
+   "image": "images/s0069_v1.png",
+   "image_sha256": "a9ed2de6800f7af451724275adcbf4cdd5814963585af8b0497313eaec1a87df",
+   "request_id": "r04"
+  },
+  {
+   "task_id": "task_01775",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "e9a9ca959ad848d2ff139d38c1b011bbaa4975de0437a5dc40247ca232cfab70",
+   "image": "images/s0064_v2.png",
+   "image_sha256": "fd967e17da6afe85f0e2a9da87fa3b50b6c6972c7ede915d15916739085af723",
+   "request_id": "r05"
+  },
+  {
+   "task_id": "task_01623",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged X52 drive straight through the gap between object S52 and object F23, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "2f49841a644131ffbcbc8848638c8fa97516511b3c8a4200630642d9077407df",
+   "image": "images/s0059_v0.png",
+   "image_sha256": "e998e872d4784688ca1f4bca60c3eeed5067d828d0677e76d539f4db5e544362",
+   "request_id": "r06"
+  },
+  {
+   "task_id": "task_04050",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V37 drive straight through the gap between object S74 and object T44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "4ef73d1bf20e3c3d3f84e3b468b1e60da0d487d7f61107a2442b003b3e1a2879",
+   "image": "images/s0149_v0.png",
+   "image_sha256": "105411e65b681f561c9a222b39394d892461c6790cd66160a6689248e7c35af3",
+   "request_id": "r07"
+  },
+  {
+   "task_id": "task_02310",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged U66 drive straight through the gap between object D28 and object B64, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "dd2d7ed510051e93505851aeefe8903f4c0eebaebf1e0c8ecf3349f0952e1773",
+   "image": "images/s0084_v1.png",
+   "image_sha256": "3dfbb475d981790433bf6d7e676d985990dc7a2419daab91e11118209f02876a",
+   "request_id": "r08"
+  },
+  {
+   "task_id": "task_03524",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged M97 drive straight through the gap between object P54 and object U63, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "b156142c8ad9f2c20d435961b5730ae0e82dfce1e156f82dfc54429a6787f993",
+   "image": "images/s0129_v1.png",
+   "image_sha256": "86c1772578fd6acde53dda1876378453cc81a949423d718da12cd16034f188fc",
+   "request_id": "r09"
+  },
+  {
+   "task_id": "task_01775",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "71073619d08844530725e294ae80d0cbdec96ed77b03d4e8f64b6c36b056cbb3",
+   "image": "images/s0064_v2.png",
+   "image_sha256": "fd967e17da6afe85f0e2a9da87fa3b50b6c6972c7ede915d15916739085af723",
+   "request_id": "r10"
+  },
+  {
+   "task_id": "task_00689",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged D90 drive straight through the gap between object J82 and object X61, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "af1169ffa17ac0aa4ba09414c014b49698e5d0992125c8b6b1c038fc99016f65",
+   "image": "images/s0024_v2.png",
+   "image_sha256": "28763c31309ba4160ff51f92883a23575d44c54180330aa3c422f01158d21018",
+   "request_id": "r11"
+  },
+  {
+   "task_id": "task_04058",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V37 drive straight through the gap between object S74 and object T44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "8dbedf35c1b5e3577c6ae301735709a7d0bc2e11f3c45e3d97b23e1c35570ec1",
+   "image": "images/s0149_v1.png",
+   "image_sha256": "169c330536a08cb98bb01903ba285738d101302345f603d5371368de27baa5ef",
+   "request_id": "r12"
+  },
+  {
+   "task_id": "task_03913",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged W27 drive straight through the gap between object T79 and object H45, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "625435d9a1a56119ca8fc730c53ada2aac96b8d167b78e28a665f6417c2bf3ff",
+   "image": "images/s0144_v0.png",
+   "image_sha256": "730acd95ab09f5aecdc16ae7c6370f35e0be615ce816d181dd42c8b93dbe04f6",
+   "request_id": "r13"
+  },
+  {
+   "task_id": "task_04045",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V37 drive straight through the gap between object S74 and object T44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "4ef73d1bf20e3c3d3f84e3b468b1e60da0d487d7f61107a2442b003b3e1a2879",
+   "image": "images/s0149_a_part.png",
+   "image_sha256": "4799e29cf9bd1d49872f511864ba75ef89bab6cc63ef0c530066305fde4b6a4d",
+   "request_id": "r14"
+  },
+  {
+   "task_id": "task_01355",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V16 drive straight through the gap between object C42 and object C25, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "aedeb61f1ecea4a2770fbc6eb7e97641086ecd694a431233fe5cb9c49bd7284a",
+   "image": "images/s0049_v0.png",
+   "image_sha256": "d660208ecf8a1d39192ff8ca1b853dcd55eef003fced22b72d893148df7a1f59",
+   "request_id": "r15"
+  },
+  {
+   "task_id": "task_00665",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged D90 drive straight through the gap between object J82 and object X61, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "af1169ffa17ac0aa4ba09414c014b49698e5d0992125c8b6b1c038fc99016f65",
+   "image": "images/s0024_a_full.png",
+   "image_sha256": "56ec0006468c1f86c34a9861a72964e1088bafb792ba2cd3a5f67464152df7a2",
+   "request_id": "r16"
+  },
+  {
+   "task_id": "task_00820",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged F59 drive straight through the gap between object B62 and object W79, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "d16fa0cce31b9443995b2d875a1de90c5adb48f8a1b13115b734c550f2ee7004",
+   "image": "images/s0029_v1.png",
+   "image_sha256": "ec25355ee82e3bd5d751d503c2e7185c6c056e0f6b5e30ae112abbec754122aa",
+   "request_id": "r17"
+  },
+  {
+   "task_id": "task_01751",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "71073619d08844530725e294ae80d0cbdec96ed77b03d4e8f64b6c36b056cbb3",
+   "image": "images/s0064_a_full.png",
+   "image_sha256": "7b00d62b4029a807c6127e4af308050be6c9cae1448b97031534d7e209db808a",
+   "request_id": "r18"
+  },
+  {
+   "task_id": "task_04045",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V37 drive straight through the gap between object S74 and object T44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "8dbedf35c1b5e3577c6ae301735709a7d0bc2e11f3c45e3d97b23e1c35570ec1",
+   "image": "images/s0149_a_part.png",
+   "image_sha256": "4799e29cf9bd1d49872f511864ba75ef89bab6cc63ef0c530066305fde4b6a4d",
+   "request_id": "r19"
+  },
+  {
+   "task_id": "task_01355",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V16 drive straight through the gap between object C42 and object C25, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "0b36971304e55c617cd1a7de0ae70fe52595b327585bdef4b5da36f090bb4958",
+   "image": "images/s0049_v0.png",
+   "image_sha256": "d660208ecf8a1d39192ff8ca1b853dcd55eef003fced22b72d893148df7a1f59",
+   "request_id": "r20"
+  },
+  {
+   "task_id": "task_01754",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "71073619d08844530725e294ae80d0cbdec96ed77b03d4e8f64b6c36b056cbb3",
+   "image": "images/s0064_a_part.png",
+   "image_sha256": "4be2d5cd12bbabf46c941cc08b63db230065e448573d3c765a55cc3b5fe86c38",
+   "request_id": "r21"
+  },
+  {
+   "task_id": "task_04058",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V37 drive straight through the gap between object S74 and object T44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "4ef73d1bf20e3c3d3f84e3b468b1e60da0d487d7f61107a2442b003b3e1a2879",
+   "image": "images/s0149_v1.png",
+   "image_sha256": "169c330536a08cb98bb01903ba285738d101302345f603d5371368de27baa5ef",
+   "request_id": "r22"
+  },
+  {
+   "task_id": "task_03913",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged W27 drive straight through the gap between object T79 and object H45, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "d9e4c5ed99bad334d7c09739090f025c59dc8e597f761cff7672f093d9c3fc53",
+   "image": "images/s0144_v0.png",
+   "image_sha256": "730acd95ab09f5aecdc16ae7c6370f35e0be615ce816d181dd42c8b93dbe04f6",
+   "request_id": "r23"
+  },
+  {
+   "task_id": "task_01623",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged X52 drive straight through the gap between object S52 and object F23, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "1d5c79957b37753529b34b3ae9ae1908e68f0d206c25d940376aa336bf9cad5c",
+   "image": "images/s0059_v0.png",
+   "image_sha256": "e998e872d4784688ca1f4bca60c3eeed5067d828d0677e76d539f4db5e544362",
+   "request_id": "r24"
+  },
+  {
+   "task_id": "task_00131",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged G82 drive straight through the gap between object W51 and object T56, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "3fd8e270f70283a918c5a4cf612e193702e9a655fa8721f446be32dcfa0c5b65",
+   "image": "images/s0004_v1.png",
+   "image_sha256": "9c1116bd80d067d584ff52dd46536435509d9068e17912cdc2c2df32558d8764",
+   "request_id": "r25"
+  },
+  {
+   "task_id": "task_01751",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "e9a9ca959ad848d2ff139d38c1b011bbaa4975de0437a5dc40247ca232cfab70",
+   "image": "images/s0064_a_full.png",
+   "image_sha256": "7b00d62b4029a807c6127e4af308050be6c9cae1448b97031534d7e209db808a",
+   "request_id": "r26"
+  },
+  {
+   "task_id": "task_02992",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged W55 drive straight through the gap between object B92 and object U59, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "f4090682a182c85e56a8eb3204c4b1918ba68a31a2f095c288ed7a897e6e8bb9",
+   "image": "images/s0109_v1.png",
+   "image_sha256": "805aab961f8e286f87db5c36d6e183a09282d3627a04c66adbf92e1cd393d201",
+   "request_id": "r27"
+  },
+  {
+   "task_id": "task_00820",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged F59 drive straight through the gap between object B62 and object W79, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "5c138466d34d855004a4b75776a32d664e40615eb110ced028f9855009e03b4e",
+   "image": "images/s0029_v1.png",
+   "image_sha256": "ec25355ee82e3bd5d751d503c2e7185c6c056e0f6b5e30ae112abbec754122aa",
+   "request_id": "r28"
+  },
+  {
+   "task_id": "task_00689",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged D90 drive straight through the gap between object J82 and object X61, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "4252341d94444552be0653ce3574fb233cb207f46ca33ddf6a6d6c8218520fa3",
+   "image": "images/s0024_v2.png",
+   "image_sha256": "28763c31309ba4160ff51f92883a23575d44c54180330aa3c422f01158d21018",
+   "request_id": "r29"
+  },
+  {
+   "task_id": "task_01361",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V16 drive straight through the gap between object C42 and object C25, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "0b36971304e55c617cd1a7de0ae70fe52595b327585bdef4b5da36f090bb4958",
+   "image": "images/s0049_v1.png",
+   "image_sha256": "57fdf94a02214ced7a765be258e46be7712c0a2ccbbfe831240007d301534f7a",
+   "request_id": "r30"
+  },
+  {
+   "task_id": "task_02992",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged W55 drive straight through the gap between object B92 and object U59, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "4bd290daaac902ebe43c19cb4060c62ce7747881197642d827cb6e3950689d0e",
+   "image": "images/s0109_v1.png",
+   "image_sha256": "805aab961f8e286f87db5c36d6e183a09282d3627a04c66adbf92e1cd393d201",
+   "request_id": "r31"
+  },
+  {
+   "task_id": "task_02310",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged U66 drive straight through the gap between object D28 and object B64, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "7b8ec716ffb416afcb72879defbf7f9b316b00180579994701e77933a7bf5f7d",
+   "image": "images/s0084_v1.png",
+   "image_sha256": "3dfbb475d981790433bf6d7e676d985990dc7a2419daab91e11118209f02876a",
+   "request_id": "r32"
+  },
+  {
+   "task_id": "task_04050",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V37 drive straight through the gap between object S74 and object T44, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "8dbedf35c1b5e3577c6ae301735709a7d0bc2e11f3c45e3d97b23e1c35570ec1",
+   "image": "images/s0149_v0.png",
+   "image_sha256": "105411e65b681f561c9a222b39394d892461c6790cd66160a6689248e7c35af3",
+   "request_id": "r33"
+  },
+  {
+   "task_id": "task_01761",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "71073619d08844530725e294ae80d0cbdec96ed77b03d4e8f64b6c36b056cbb3",
+   "image": "images/s0064_v0.png",
+   "image_sha256": "684d1ecf4405bc36687e889bfe0ec19b175b502f03ccad96b14b3fd1ffc77b0a",
+   "request_id": "r34"
+  },
+  {
+   "task_id": "task_01361",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged V16 drive straight through the gap between object C42 and object C25, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "aedeb61f1ecea4a2770fbc6eb7e97641086ecd694a431233fe5cb9c49bd7284a",
+   "image": "images/s0049_v1.png",
+   "image_sha256": "57fdf94a02214ced7a765be258e46be7712c0a2ccbbfe831240007d301534f7a",
+   "request_id": "r35"
+  },
+  {
+   "task_id": "task_00139",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged G82 drive straight through the gap between object W51 and object T56, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "3fd8e270f70283a918c5a4cf612e193702e9a655fa8721f446be32dcfa0c5b65",
+   "image": "images/s0004_v2.png",
+   "image_sha256": "55cba4c1019361f0805a2e8983ab6cb75ac0032c6217fe467112d67c7faed69c",
+   "request_id": "r36"
+  },
+  {
+   "task_id": "task_03524",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged M97 drive straight through the gap between object P54 and object U63, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "92acaba83a5f2a3f19dfdff97cb2e5e3ab04f058783c54d6fd33797079c01e8c",
+   "image": "images/s0129_v1.png",
+   "image_sha256": "86c1772578fd6acde53dda1876378453cc81a949423d718da12cd16034f188fc",
+   "request_id": "r37"
+  },
+  {
+   "task_id": "task_01761",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "e9a9ca959ad848d2ff139d38c1b011bbaa4975de0437a5dc40247ca232cfab70",
+   "image": "images/s0064_v0.png",
+   "image_sha256": "684d1ecf4405bc36687e889bfe0ec19b175b502f03ccad96b14b3fd1ffc77b0a",
+   "request_id": "r38"
+  },
+  {
+   "task_id": "task_01768",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "71073619d08844530725e294ae80d0cbdec96ed77b03d4e8f64b6c36b056cbb3",
+   "image": "images/s0064_v1.png",
+   "image_sha256": "c92f30892f3e96f87c72a325c0e3d230206d64588929b93ab405b2ad050e29a1",
+   "request_id": "r39"
+  },
+  {
+   "task_id": "task_01768",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged A11 drive straight through the gap between object H64 and object K78, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "e9a9ca959ad848d2ff139d38c1b011bbaa4975de0437a5dc40247ca232cfab70",
+   "image": "images/s0064_v1.png",
+   "image_sha256": "c92f30892f3e96f87c72a325c0e3d230206d64588929b93ab405b2ad050e29a1",
+   "request_id": "r40"
+  },
+  {
+   "task_id": "task_00131",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged G82 drive straight through the gap between object W51 and object T56, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "d763a83d9fca2e452363a0914c235479244b53949f011eb60ebfcd1abb84d875",
+   "image": "images/s0004_v1.png",
+   "image_sha256": "9c1116bd80d067d584ff52dd46536435509d9068e17912cdc2c2df32558d8764",
+   "request_id": "r41"
+  },
+  {
+   "task_id": "task_00674",
+   "shift": 0,
+   "options_as_listed": [
+    "yes",
+    "no"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged D90 drive straight through the gap between object J82 and object X61, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) yes\n2) no",
+   "user_prompt_sha256": "4252341d94444552be0653ce3574fb233cb207f46ca33ddf6a6d6c8218520fa3",
+   "image": "images/s0024_v0.png",
+   "image_sha256": "1ada4fae762c23d477d60c8dff38ed90dd769b9fb03a6ee4271c67b4c07805d9",
+   "request_id": "r42"
+  },
+  {
+   "task_id": "task_00674",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged D90 drive straight through the gap between object J82 and object X61, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "af1169ffa17ac0aa4ba09414c014b49698e5d0992125c8b6b1c038fc99016f65",
+   "image": "images/s0024_v0.png",
+   "image_sha256": "1ada4fae762c23d477d60c8dff38ed90dd769b9fb03a6ee4271c67b4c07805d9",
+   "request_id": "r43"
+  },
+  {
+   "task_id": "task_01908",
+   "shift": 1,
+   "options_as_listed": [
+    "no",
+    "yes"
+   ],
+   "user_prompt": "Question: Could the mobile robot tagged M19 drive straight through the gap between object S73 and object W38, travelling nose-first so that its narrower side must fit, with at least 0.10 m free on each side? Consider static geometry only: the narrowest point of the gap, measured along the floor between the two objects' nearest edges.\nOptions:\n1) no\n2) yes",
+   "user_prompt_sha256": "8a4e0ab6a87a24f50735537df3138f4cddfe17ae6c5f184b8bedd1cd9f27c451",
+   "image": "images/s0069_v1.png",
+   "image_sha256": "a9ed2de6800f7af451724275adcbf4cdd5814963585af8b0497313eaec1a87df",
+   "request_id": "r44"
+  }
+ ]
+}

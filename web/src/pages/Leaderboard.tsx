@@ -202,6 +202,9 @@ function ByCategory({ scored, series, m }: { scored: LeaderboardRow[]; series: R
       <ChartTable label="Answer accuracy by capability"
         chart={<GroupedBars data={cellRows(cats, series, get)} series={series} errorBars caption="Answerable tasks; bars: Wilson 95% interval." />}
         table={<RunCatTable cats={cats} scored={scored} get={get} />} />
+      <div className="mt-3"><Note>Yes/no questions list “yes” first and scales are listed in scale order in every task. A capability score that rests on such questions (geometric
+        clearance most of all) can reflect a preference for an option's position; see <Link className="text-cyan hover:underline" to="/answer-order">Answer Order &amp; Integrity</Link>{" "}
+        before comparing models on it.</Note></div>
     </Panel>
   );
 }
