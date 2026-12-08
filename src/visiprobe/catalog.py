@@ -11,7 +11,21 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-REPO = Path(__file__).resolve().parents[2]
+def _find_repo() -> Path:
+    """Resolve the repository root even when visiprobe is installed non-editably (e.g. site-packages)."""
+    env = os.environ.get("VISIPROBE_REPO")
+    if env:
+        return Path(env).resolve()
+    src_parent = Path(__file__).resolve().parents[2]
+    if (src_parent / "src").is_dir():
+        return src_parent
+    cwd = Path.cwd().resolve()
+    if (cwd / "src").is_dir() or (cwd / "web").is_dir():
+        return cwd
+    return src_parent
+
+
+REPO = _find_repo()
 
 RESULT_KINDS = {"results_real": "Claude Opus 5.5 · v3 held-out (frozen, real)", "results": "Sample dataset · simulated runs",
                 "results_simulated_pilot": "v3 pilot · simulated dry run",

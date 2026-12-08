@@ -463,3 +463,9 @@ def create_app() -> Starlette:
 def main(host: str = "127.0.0.1", port: int = 8787) -> None:
     import uvicorn
     uvicorn.run(create_app(), host=host, port=port, log_level="info")
+
+
+if os.environ.get("VERCEL"):
+    if not os.environ.get("VISIPROBE_WORKSPACE"):
+        os.environ["VISIPROBE_WORKSPACE"] = "/tmp/visiprobe_workspace"
+    app = create_app()

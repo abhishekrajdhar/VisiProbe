@@ -28,7 +28,7 @@ import yaml
 
 from . import store
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = store.REPO
 # tokens per request measured in the held-out Claude Opus 5.5 run (README, "Resources and cost"); other models may use
 # more or fewer output tokens (reasoning is billed as output), so every figure derived from these is an estimate
 CLAUDE_TOKENS = {"image": (1370, 250), "image_withheld": (490, 140)}

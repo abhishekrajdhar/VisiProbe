@@ -15,6 +15,7 @@ dependencies = [
     "pyyaml>=6.0",
     "pandas>=2.0",
     "matplotlib>=3.7",
+    "starlette>=0.41",
 ]
 
 [project.optional-dependencies]
@@ -39,3 +40,6 @@ markers = [
     "pybullet: needs the optional pybullet package",
     "slow: end-to-end tests that render several scenes",
 ]
+
+[tool.vercel]
+entrypoint = "api/index.py"

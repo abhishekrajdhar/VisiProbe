@@ -35,7 +35,9 @@ FINAL = ("cancelled", "interrupted", "failed", "partial", "completed")
 RESUMABLE = ("created", "cancelled", "interrupted", "failed", "partial")
 
 
-REPO = Path(__file__).resolve().parents[3]
+from .. import catalog
+
+REPO = catalog.REPO
 
 
 def workspace() -> Path:
