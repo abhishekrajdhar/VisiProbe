@@ -42,4 +42,4 @@ markers = [
 ]
 
 [tool.vercel]
-entrypoint = "api/index.py"
+entrypoint = "app:app"

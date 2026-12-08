@@ -1,11 +1,11 @@
-"""Vercel serverless entrypoint for the VisiProbe Starlette JSON API."""
+"""Vercel Python entrypoint for VisiProbe (Starlette API + built SPA)."""
 from __future__ import annotations
 
 import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
